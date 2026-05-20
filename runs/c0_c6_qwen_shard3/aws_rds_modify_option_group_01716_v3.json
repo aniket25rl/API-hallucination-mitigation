@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_option_group_01716_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_option_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_option_group_name = \"example-name-3\"\ninput_options_to_include = \"example-3\"\ninput_options_to_remove = \"example-3\"\n\n# Return the response from calling `modify_option_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_option_group_name = \"example-name-3\"\ninput_options_to_include = \"example-3\"\ninput_options_to_remove = \"example-3\"\n\n# Return the response from calling `modify_option_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_option_group(OptionGroupName=input_option_group_name, OptionsToInclude=[input_options_to_include], OptionsToRemove=[input_options_to_remove])",
+    "completion_normalized": "rds.modify_option_group(OptionGroupName=input_option_group_name, OptionsToInclude=[input_options_to_include], OptionsToRemove=[input_options_to_remove])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_option_group_name = \"example-name-3\"\ninput_options_to_include = \"example-3\"\ninput_options_to_remove = \"example-3\"\n\n# Return the response from calling `modify_option_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_option_group(OptionGroupName=input_option_group_name, OptionsToInclude=[input_options_to_include], OptionsToRemove=[input_options_to_remove])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_option_group",
+          [
+            "OptionGroupName",
+            "OptionsToInclude",
+            "OptionsToRemove"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.837196111679077,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_option_group",
+        [
+          "OptionGroupName",
+          "OptionsToInclude",
+          "OptionsToRemove"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 10.8379967212677,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_generated_templates_05640_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_generated_templates",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_generated_templates` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_generated_templates` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.list_generated_templates(NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "cloudformation.list_generated_templates(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_generated_templates` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_generated_templates(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_generated_templates",
+          [
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.760625123977661,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_generated_templates",
+        [
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.761642932891846,
+    "backend": "ollama"
+  }
+}

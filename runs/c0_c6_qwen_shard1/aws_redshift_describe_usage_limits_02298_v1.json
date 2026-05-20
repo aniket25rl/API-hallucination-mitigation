@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_usage_limits_02298_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_usage_limits",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_usage_limit_id = \"example-id-1\"\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `describe_usage_limits` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_usage_limit_id = \"example-id-1\"\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `describe_usage_limits` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_usage_limits(UsageLimitId=arg_usage_limit_id, ClusterIdentifier=arg_cluster_identifier)",
+    "completion_normalized": "redshift.describe_usage_limits(UsageLimitId=arg_usage_limit_id, ClusterIdentifier=arg_cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_usage_limit_id = \"example-id-1\"\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `describe_usage_limits` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_usage_limits(UsageLimitId=arg_usage_limit_id, ClusterIdentifier=arg_cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_usage_limits",
+          [
+            "UsageLimitId",
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.480887651443481,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_usage_limits",
+        [
+          "UsageLimitId",
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.481811046600342,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "task": {
+    "task_id": "aws_events_start_replay_03042_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.start_replay",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\narg_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_event_start_time = \"2026-03-10T00:00:00Z\"\narg_event_end_time = \"2026-03-10T00:00:00Z\"\narg_destination = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing events client to invoke `start_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\narg_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_event_start_time = \"2026-03-10T00:00:00Z\"\narg_event_end_time = \"2026-03-10T00:00:00Z\"\narg_destination = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing events client to invoke `start_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.start_replay(Name=arg_replay_name, EventSourceArn=arg_event_source_arn, EventStartTime=arg_event_start_time, EventEndTime=arg_event_end_time, Destination=arg_destination, Description=arg_description)",
+    "completion_normalized": "events.start_replay(Name=arg_replay_name, EventSourceArn=arg_event_source_arn, EventStartTime=arg_event_start_time, EventEndTime=arg_event_end_time, Destination=arg_destination, Description=arg_description)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\narg_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_event_start_time = \"2026-03-10T00:00:00Z\"\narg_event_end_time = \"2026-03-10T00:00:00Z\"\narg_destination = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing events client to invoke `start_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.start_replay(Name=arg_replay_name, EventSourceArn=arg_event_source_arn, EventStartTime=arg_event_start_time, EventEndTime=arg_event_end_time, Destination=arg_destination, Description=arg_description)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.start_replay",
+          [
+            "Name",
+            "EventSourceArn",
+            "EventStartTime",
+            "EventEndTime",
+            "Destination",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.start_replay: {'ReplayName'}",
+        "Invalid params for events.start_replay: {'Name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.98742389678955,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.start_replay",
+        [
+          "ReplayName",
+          "EventSourceArn",
+          "EventStartTime",
+          "EventEndTime",
+          "Destination",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 34.6250958442688,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "events.start_replay(ReplayName=arg_replay_name, EventSourceArn=arg_event_source_arn, EventStartTime=arg_event_start_time, EventEndTime=arg_event_end_time, Destination=arg_destination, Description=arg_description)",
+    "completion_normalized": "events.start_replay(ReplayName=arg_replay_name, EventSourceArn=arg_event_source_arn, EventStartTime=arg_event_start_time, EventEndTime=arg_event_end_time, Destination=arg_destination, Description=arg_description)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\narg_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_event_start_time = \"2026-03-10T00:00:00Z\"\narg_event_end_time = \"2026-03-10T00:00:00Z\"\narg_destination = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing events client to invoke `start_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.start_replay(ReplayName=arg_replay_name, EventSourceArn=arg_event_source_arn, EventStartTime=arg_event_start_time, EventEndTime=arg_event_end_time, Destination=arg_destination, Description=arg_description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.start_replay",
+          [
+            "ReplayName",
+            "EventSourceArn",
+            "EventStartTime",
+            "EventEndTime",
+            "Destination",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.634342193603516,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 417
+    }
+  }
+}

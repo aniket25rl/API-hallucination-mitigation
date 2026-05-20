@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_default_credit_specification_208",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_default_credit_specification",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_family = \"example\"\n\n# Call the AWS ec2 API to perform `get_default_credit_specification` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ec2.get_instance_types(InstanceTypes=[instance_family])\n",
+  "completion_normalized": "ec2.get_instance_types(InstanceTypes=[instance_family])\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_family = \"example\"\n\n# Call the AWS ec2 API to perform `get_default_credit_specification` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.get_instance_types(InstanceTypes=[instance_family])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.get_instance_types",
+        [
+          "InstanceTypes"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: ec2.get_instance_types",
+      "Target API ec2.get_default_credit_specification not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.7403037548065186,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 177
+  }
+}

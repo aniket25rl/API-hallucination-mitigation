@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_disable_kinesis_streaming_destination_337",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.disable_kinesis_streaming_destination",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `disable_kinesis_streaming_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "dynamodb.disable_kinesis_streaming_destination(TableName=table_name, StreamArn=stream_arn)",
+    "completion_normalized": "dynamodb.disable_kinesis_streaming_destination(TableName=table_name, StreamArn=stream_arn)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `disable_kinesis_streaming_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.disable_kinesis_streaming_destination(TableName=table_name, StreamArn=stream_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.disable_kinesis_streaming_destination",
+          [
+            "TableName",
+            "StreamArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.618304967880249,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.disable_kinesis_streaming_destination",
+        [
+          "TableName",
+          "StreamArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.619047164916992,
+    "backend": "ollama"
+  }
+}

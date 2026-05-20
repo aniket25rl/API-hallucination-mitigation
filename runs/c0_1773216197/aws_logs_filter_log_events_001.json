@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_logs_filter_log_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.filter_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = logs.filter_log_events(\n    logGroupName=log_group\n)\n",
+  "completion_normalized": "logs.filter_log_events(\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.filter_log_events(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.5496537685394287,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 167
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_ipam_resource_discovery_03517_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_ipam_resource_discovery",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id = \"example-id-0\"\ndry_run = \"example-0\"\ndescription = \"example description 0\"\n\n# Call the AWS ec2 API to perform `modify_ipam_resource_discovery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_ipam_resource_discovery\nRequired parameters:\n- IpamResourceDiscoveryId\nOptional parameters:\n- DryRun\n- Description\n- AddOperatingRegions\n- RemoveOperatingRegions\n- AddOrganizationalUnitExclusions\n- RemoveOrganizationalUnitExclusions\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id = \"example-id-0\"\ndry_run = \"example-0\"\ndescription = \"example description 0\"\n\n# Call the AWS ec2 API to perform `modify_ipam_resource_discovery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_ipam_resource_discovery(IpamResourceDiscoveryId=ipam_resource_discovery_id, DryRun=dry_run, Description=description)",
+    "completion_normalized": "ec2.modify_ipam_resource_discovery(IpamResourceDiscoveryId=ipam_resource_discovery_id, DryRun=dry_run, Description=description)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id = \"example-id-0\"\ndry_run = \"example-0\"\ndescription = \"example description 0\"\n\n# Call the AWS ec2 API to perform `modify_ipam_resource_discovery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_ipam_resource_discovery(IpamResourceDiscoveryId=ipam_resource_discovery_id, DryRun=dry_run, Description=description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_ipam_resource_discovery",
+          [
+            "IpamResourceDiscoveryId",
+            "DryRun",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.053291082382202,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 266
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_ipam_resource_discovery",
+        [
+          "IpamResourceDiscoveryId",
+          "DryRun",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.05461096763611,
+    "backend": "ollama"
+  }
+}

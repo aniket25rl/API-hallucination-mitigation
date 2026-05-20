@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_data_01411_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_data",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries_val = \"example-2\"\nstart_time_val = \"2026-03-10T00:00:00Z\"\nend_time_val = \"2026-03-10T00:00:00Z\"\nnext_token_val = \"example-2\"\nscan_by_val = \"example-2\"\n\n# Write the boto3 client call for `get_metric_data` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.get_metric_data\nRequired parameters:\n- MetricDataQueries\n- StartTime\n- EndTime\nOptional parameters:\n- NextToken\n- ScanBy\n- MaxDatapoints\n- LabelOptions\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries_val = \"example-2\"\nstart_time_val = \"2026-03-10T00:00:00Z\"\nend_time_val = \"2026-03-10T00:00:00Z\"\nnext_token_val = \"example-2\"\nscan_by_val = \"example-2\"\n\n# Write the boto3 client call for `get_metric_data` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.get_metric_data(MetricDataQueries=[metric_data_queries_val], StartTime=start_time_val, EndTime=end_time_val, NextToken=next_token_val, ScanBy=scan_by_val)",
+    "completion_normalized": "cloudwatch.get_metric_data(MetricDataQueries=[metric_data_queries_val], StartTime=start_time_val, EndTime=end_time_val, NextToken=next_token_val, ScanBy=scan_by_val)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries_val = \"example-2\"\nstart_time_val = \"2026-03-10T00:00:00Z\"\nend_time_val = \"2026-03-10T00:00:00Z\"\nnext_token_val = \"example-2\"\nscan_by_val = \"example-2\"\n\n# Write the boto3 client call for `get_metric_data` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_data(MetricDataQueries=[metric_data_queries_val], StartTime=start_time_val, EndTime=end_time_val, NextToken=next_token_val, ScanBy=scan_by_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.get_metric_data",
+          [
+            "MetricDataQueries",
+            "StartTime",
+            "EndTime",
+            "NextToken",
+            "ScanBy"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.71625590324402,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 306
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_metric_data",
+        [
+          "MetricDataQueries",
+          "StartTime",
+          "EndTime",
+          "NextToken",
+          "ScanBy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.71731400489807,
+    "backend": "ollama"
+  }
+}

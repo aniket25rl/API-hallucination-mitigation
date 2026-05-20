@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_s3_create_bucket_metadata_table_configuration_469",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.create_bucket_metadata_table_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nmetadata_table_configuration = \"example\"\n\n# Call the AWS s3 API to perform `create_bucket_metadata_table_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_metadata_table_configuration(\n    Bucket=bucket,\n    MetadataTableConfiguration={\n        'Name': metadata_table_configuration\n    }\n)\n",
+    "completion_normalized": "s3.put_bucket_metadata_table_configuration(\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nmetadata_table_configuration = \"example\"\n\n# Call the AWS s3 API to perform `create_bucket_metadata_table_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_metadata_table_configuration(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.428406000137329,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.094247341156006,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_bucket_metadata_table_configuration(\n    Bucket=bucket,\n    MetadataTableConfiguration={\n        'Name': metadata_table_configuration\n    }\n)\n",
+    "completion_normalized": "s3.put_bucket_metadata_table_configuration(\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nmetadata_table_configuration = \"example\"\n\n# Call the AWS s3 API to perform `create_bucket_metadata_table_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_metadata_table_configuration(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.664950132369995,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 323
+    }
+  }
+}

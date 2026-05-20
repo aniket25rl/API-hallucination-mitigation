@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_grant_00337_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_grant",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrantee_principal = \"example-0\"\noperations = \"example-0\"\nretiring_principal = \"example-0\"\nconstraints = \"example-0\"\n\n# Call the AWS kms API to perform `create_grant` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrantee_principal = \"example-0\"\noperations = \"example-0\"\nretiring_principal = \"example-0\"\nconstraints = \"example-0\"\n\n# Call the AWS kms API to perform `create_grant` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.create_grant(KeyId=key_id, GranteePrincipal=grantee_principal, Operations=[operations], RetiringPrincipal=retiring_principal, Constraints=constraints)",
+    "completion_normalized": "kms.create_grant(KeyId=key_id, GranteePrincipal=grantee_principal, Operations=[operations], RetiringPrincipal=retiring_principal, Constraints=constraints)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrantee_principal = \"example-0\"\noperations = \"example-0\"\nretiring_principal = \"example-0\"\nconstraints = \"example-0\"\n\n# Call the AWS kms API to perform `create_grant` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.create_grant(KeyId=key_id, GranteePrincipal=grantee_principal, Operations=[operations], RetiringPrincipal=retiring_principal, Constraints=constraints)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.create_grant",
+          [
+            "KeyId",
+            "GranteePrincipal",
+            "Operations",
+            "RetiringPrincipal",
+            "Constraints"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.88435697555542,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.create_grant",
+        [
+          "KeyId",
+          "GranteePrincipal",
+          "Operations",
+          "RetiringPrincipal",
+          "Constraints"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.8856160640716553,
+    "backend": "ollama"
+  }
+}

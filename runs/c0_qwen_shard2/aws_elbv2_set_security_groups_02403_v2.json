@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_set_security_groups_02403_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.set_security_groups",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nsecurity_groups_val = \"example-2\"\nenforce_security_group_inbound_rules_on_private_link_traffic_val = \"example-2\"\n\n# Write the boto3 client call for `set_security_groups` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nsecurity_groups_val = \"example-2\"\nenforce_security_group_inbound_rules_on_private_link_traffic_val = \"example-2\"\n\n# Write the boto3 client call for `set_security_groups` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.set_security_groups(\n    LoadBalancerArn=load_balancer_arn_val,\n    SecurityGroups=[security_groups_val],\n    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic=enforce_security_group_inbound_rules_on_private_link_traffic_val\n)",
+    "completion_normalized": "elbv2.set_security_groups(\n    LoadBalancerArn=load_balancer_arn_val,\n    SecurityGroups=[security_groups_val],\n    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic=enforce_security_group_inbound_rules_on_private_link_traffic_val\n)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nsecurity_groups_val = \"example-2\"\nenforce_security_group_inbound_rules_on_private_link_traffic_val = \"example-2\"\n\n# Write the boto3 client call for `set_security_groups` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.set_security_groups(\n    LoadBalancerArn=load_balancer_arn_val,\n    SecurityGroups=[security_groups_val],\n    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic=enforce_security_group_inbound_rules_on_private_link_traffic_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.set_security_groups",
+          [
+            "LoadBalancerArn",
+            "SecurityGroups",
+            "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.474904775619507,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 204
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.set_security_groups",
+        [
+          "LoadBalancerArn",
+          "SecurityGroups",
+          "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.47602105140686,
+    "backend": "ollama"
+  }
+}

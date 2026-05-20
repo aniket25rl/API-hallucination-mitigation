@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_describe_custom_key_stores_01346_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.describe_custom_key_stores",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_custom_key_store_id = \"example-id-1\"\narg_custom_key_store_name = \"example-name-1\"\n\n# Use the existing kms client to invoke `describe_custom_key_stores` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_custom_key_store_id = \"example-id-1\"\narg_custom_key_store_name = \"example-name-1\"\n\n# Use the existing kms client to invoke `describe_custom_key_stores` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.describe_custom_key_stores(CustomKeyStoreId=arg_custom_key_store_id, CustomKeyStoreName=arg_custom_key_store_name)",
+    "completion_normalized": "kms.describe_custom_key_stores(CustomKeyStoreId=arg_custom_key_store_id, CustomKeyStoreName=arg_custom_key_store_name)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_custom_key_store_id = \"example-id-1\"\narg_custom_key_store_name = \"example-name-1\"\n\n# Use the existing kms client to invoke `describe_custom_key_stores` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.describe_custom_key_stores(CustomKeyStoreId=arg_custom_key_store_id, CustomKeyStoreName=arg_custom_key_store_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.describe_custom_key_stores",
+          [
+            "CustomKeyStoreId",
+            "CustomKeyStoreName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.604479789733887,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.describe_custom_key_stores",
+        [
+          "CustomKeyStoreId",
+          "CustomKeyStoreName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 10.605988025665283,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_configuration_templates_00973_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_configuration_templates",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nservice = \"example-0\"\nlog_types = \"example-0\"\n\n# Call the AWS logs API to perform `describe_configuration_templates` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.describe_configuration_templates\nRequired parameters:\n- None\nOptional parameters:\n- service\n- logTypes\n- resourceTypes\n- deliveryDestinationTypes\n- nextToken\n- limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nservice = \"example-0\"\nlog_types = \"example-0\"\n\n# Call the AWS logs API to perform `describe_configuration_templates` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_configuration_templates(service=service, logTypes=log_types)",
+    "completion_normalized": "logs.describe_configuration_templates(service=service, logTypes=log_types)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nservice = \"example-0\"\nlog_types = \"example-0\"\n\n# Call the AWS logs API to perform `describe_configuration_templates` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_configuration_templates(service=service, logTypes=log_types)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_configuration_templates",
+          [
+            "service",
+            "logTypes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.59800100326538,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 228
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_configuration_templates",
+        [
+          "service",
+          "logTypes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.598719835281372,
+    "backend": "ollama"
+  }
+}

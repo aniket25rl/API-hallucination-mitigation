@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_redshift_idc_application_06573_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_redshift_idc_application",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `delete_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.delete_redshift_idc_application\nRequired parameters:\n- RedshiftIdcApplicationArn\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `delete_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_redshift_idc_application(RedshiftIdcApplicationArn=redshift_idc_application_arn)",
+    "completion_normalized": "redshift.delete_redshift_idc_application(RedshiftIdcApplicationArn=redshift_idc_application_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `delete_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_redshift_idc_application(RedshiftIdcApplicationArn=redshift_idc_application_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_redshift_idc_application",
+          [
+            "RedshiftIdcApplicationArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.230976104736328,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_redshift_idc_application",
+        [
+          "RedshiftIdcApplicationArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.231722116470337,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_model_474",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_model",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nname = \"example-name\"\ncontent_type = \"example\"\n\n# Call the AWS apigateway API to perform `create_model` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "apigateway.create_model(restApiId=rest_api_id, name=name, schema={\"type\": \"object\", \"properties\": {}})",
+    "completion_normalized": "apigateway.create_model(restApiId=rest_api_id, name=name, schema={\"type\": \"object\", \"properties\": {}})\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nname = \"example-name\"\ncontent_type = \"example\"\n\n# Call the AWS apigateway API to perform `create_model` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_model(restApiId=rest_api_id, name=name, schema={\"type\": \"object\", \"properties\": {}})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.create_model",
+          [
+            "restApiId",
+            "name",
+            "schema"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.create_model: {'contentType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.089866876602173,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.create_model",
+        [
+          "restApiId",
+          "name",
+          "schema"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.create_model: {'contentType'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.090829133987427,
+    "backend": "ollama"
+  }
+}

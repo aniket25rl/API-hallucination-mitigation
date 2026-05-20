@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_kms_get_parameters_for_import_112",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.get_parameters_for_import",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nwrapping_algorithm = \"example\"\nwrapping_key_spec = \"example\"\n\n# Call the AWS kms API to perform `get_parameters_for_import` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = kms.get_parameters_for_import(KeyId=key_id, WrappingAlgorithm=wrapping_algorithm, WrappingKeySpec=wrapping_key_spec)\n",
+  "completion_normalized": "kms.get_parameters_for_import(KeyId=key_id, WrappingAlgorithm=wrapping_algorithm, WrappingKeySpec=wrapping_key_spec)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nwrapping_algorithm = \"example\"\nwrapping_key_spec = \"example\"\n\n# Call the AWS kms API to perform `get_parameters_for_import` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.get_parameters_for_import(KeyId=key_id, WrappingAlgorithm=wrapping_algorithm, WrappingKeySpec=wrapping_key_spec)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.get_parameters_for_import",
+        [
+          "KeyId",
+          "WrappingAlgorithm",
+          "WrappingKeySpec"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.0186970233917236,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 44,
+    "prompt_eval_count": 201
+  }
+}

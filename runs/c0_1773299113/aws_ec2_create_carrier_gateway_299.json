@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_carrier_gateway_299",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_carrier_gateway",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_carrier_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.create_carrier_gateway(VpcId=vpc_id)",
+    "completion_normalized": "ec2.create_carrier_gateway(VpcId=vpc_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_carrier_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_carrier_gateway(VpcId=vpc_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_carrier_gateway",
+          [
+            "VpcId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.260162115097046,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_carrier_gateway",
+        [
+          "VpcId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.260910987854004,
+    "backend": "ollama"
+  }
+}

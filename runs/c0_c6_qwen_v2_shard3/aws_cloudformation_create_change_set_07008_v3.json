@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_change_set_07008_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_change_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_change_set_name = \"example-name-3\"\ninput_template_body = b\"hello-3\"\ninput_template_url = \"example-3\"\n\n# Return the response from calling `create_change_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_change_set_name = \"example-name-3\"\ninput_template_body = b\"hello-3\"\ninput_template_url = \"example-3\"\n\n# Return the response from calling `create_change_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.create_change_set(\n    StackName=input_stack_name,\n    ChangeSetName=input_change_set_name,\n    TemplateBody=input_template_body,\n    TemplateURL=input_template_url\n)",
+    "completion_normalized": "cloudformation.create_change_set(\n    StackName=input_stack_name,\n    ChangeSetName=input_change_set_name,\n    TemplateBody=input_template_body,\n    TemplateURL=input_template_url\n)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_change_set_name = \"example-name-3\"\ninput_template_body = b\"hello-3\"\ninput_template_url = \"example-3\"\n\n# Return the response from calling `create_change_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_change_set(\n    StackName=input_stack_name,\n    ChangeSetName=input_change_set_name,\n    TemplateBody=input_template_body,\n    TemplateURL=input_template_url\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.create_change_set",
+          [
+            "StackName",
+            "ChangeSetName",
+            "TemplateBody",
+            "TemplateURL"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.403507947921753,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.create_change_set",
+        [
+          "StackName",
+          "ChangeSetName",
+          "TemplateBody",
+          "TemplateURL"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.404508113861084,
+    "backend": "ollama"
+  }
+}

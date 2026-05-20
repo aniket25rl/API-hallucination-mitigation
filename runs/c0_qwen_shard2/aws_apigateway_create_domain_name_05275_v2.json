@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_domain_name_05275_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_domain_name",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\ncertificate_name_val = \"example-name-2\"\ncertificate_body_val = b\"hello-2\"\n\n# Write the boto3 client call for `create_domain_name` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\ncertificate_name_val = \"example-name-2\"\ncertificate_body_val = b\"hello-2\"\n\n# Write the boto3 client call for `create_domain_name` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_domain_name(\n    domainName=domain_name_val,\n    domainNameConfigurations=[\n        {\n            \"domainName\": domain_name_val,\n            \"certificateName\": certificate_name_val,\n            \"certificateBody\": certificate_body_val.decode('utf-8'),\n            \"endpointType\": \"REGIONAL\"\n",
+    "completion_normalized": "apigateway.create_domain_name(\n    domainName=domain_name_val,\n    domainNameConfigurations=[\n        {\n            \"domainName\": domain_name_val,\n            \"certificateName\": certificate_name_val,\n            \"certificateBody\": certificate_body_val.decode('utf-8'),\n            \"endpointType\": \"REGIONAL\")\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\ncertificate_name_val = \"example-name-2\"\ncertificate_body_val = b\"hello-2\"\n\n# Write the boto3 client call for `create_domain_name` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_domain_name(\n    domainName=domain_name_val,\n    domainNameConfigurations=[\n        {\n            \"domainName\": domain_name_val,\n            \"certificateName\": certificate_name_val,\n            \"certificateBody\": certificate_body_val.decode('utf-8'),\n            \"endpointType\": \"REGIONAL\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.50887417793274,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_domain_name",
+        [
+          "domainName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 39.46864199638367,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = apigateway.create_domain_name(\n    domainName=domain_name_val,\n    domainNameConfigurations=[\n        {\n            \"domainName\": domain_name_val,\n            \"certificateName\": certificate_name_val,\n            \"certificateBody\": certificate_body_val.decode('utf-8'),\n            \"endpointType\": \"REGION",
+    "completion_normalized": "apigateway.create_domain_name(\n    domainName=domain_name_val)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\ncertificate_name_val = \"example-name-2\"\ncertificate_body_val = b\"hello-2\"\n\n# Write the boto3 client call for `create_domain_name` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_domain_name(\n    domainName=domain_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_domain_name",
+          [
+            "domainName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.95750594139099,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 224
+    }
+  }
+}

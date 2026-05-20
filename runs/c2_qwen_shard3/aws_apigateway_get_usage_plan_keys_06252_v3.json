@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_usage_plan_keys_06252_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_usage_plan_keys",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_usage_plan_id = \"example-id-3\"\ninput_position = \"example-3\"\ninput_limit = \"example-3\"\n\n# Return the response from calling `get_usage_plan_keys` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_usage_plan_keys\nRequired parameters:\n- usagePlanId\nOptional parameters:\n- position\n- limit\n- nameQuery\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_usage_plan_id = \"example-id-3\"\ninput_position = \"example-3\"\ninput_limit = \"example-3\"\n\n# Return the response from calling `get_usage_plan_keys` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_usage_plan_keys(usagePlanId=input_usage_plan_id, position=input_position, limit=input_limit)",
+    "completion_normalized": "apigateway.get_usage_plan_keys(usagePlanId=input_usage_plan_id, position=input_position, limit=input_limit)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_usage_plan_id = \"example-id-3\"\ninput_position = \"example-3\"\ninput_limit = \"example-3\"\n\n# Return the response from calling `get_usage_plan_keys` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_usage_plan_keys(usagePlanId=input_usage_plan_id, position=input_position, limit=input_limit)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_usage_plan_keys",
+          [
+            "usagePlanId",
+            "position",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.395636081695557,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 242
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_usage_plan_keys",
+        [
+          "usagePlanId",
+          "position",
+          "limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.396333694458008,
+    "backend": "ollama"
+  }
+}

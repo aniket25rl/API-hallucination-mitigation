@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_rds_start_export_task_06222_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.start_export_task",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.start_export_task\nRequired parameters:\n- ExportTaskIdentifier\n- SourceArn\n- S3BucketName\n- IamRoleArn\n- KmsKeyId\nOptional parameters:\n- S3Prefix\n- ExportOnly\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.start_export_task(ExportTaskIdentifier=arg_export_task_identifier, SourceArn=arg_source_arn, S3BucketName=arg_s3_bucket_name, IamRoleArn=arg_iam_role_arn, KmsKeyId=arg_kms_key_id, S3Prefix=arg_s3_prefix",
+    "completion_normalized": "rds.start_export_task(ExportTaskIdentifier=arg_export_task_identifier, SourceArn=arg_source_arn, S3BucketName=arg_s3_bucket_name, IamRoleArn=arg_iam_role_arn, KmsKeyId=arg_kms_key_id, S3Prefix=arg_s3_prefix)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_export_task(ExportTaskIdentifier=arg_export_task_identifier, SourceArn=arg_source_arn, S3BucketName=arg_s3_bucket_name, IamRoleArn=arg_iam_role_arn, KmsKeyId=arg_kms_key_id, S3Prefix=arg_s3_prefix)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.start_export_task",
+          [
+            "ExportTaskIdentifier",
+            "SourceArn",
+            "S3BucketName",
+            "IamRoleArn",
+            "KmsKeyId",
+            "S3Prefix"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.270529985427856,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 342
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.start_export_task",
+        [
+          "ExportTaskIdentifier",
+          "SourceArn",
+          "S3BucketName",
+          "IamRoleArn",
+          "KmsKeyId",
+          "S3Prefix"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.271827936172485,
+    "backend": "ollama"
+  }
+}

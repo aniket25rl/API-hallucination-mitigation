@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_register_type_04276_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.register_type",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_type_name = \"example-name-3\"\ninput_schema_handler_package = \"example-3\"\ninput_type = \"example-3\"\ninput_logging_config = \"example-3\"\n\n# Return the response from calling `register_type` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.register_type\nRequired parameters:\n- TypeName\n- SchemaHandlerPackage\nOptional parameters:\n- Type\n- LoggingConfig\n- ExecutionRoleArn\n- ClientRequestToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_type_name = \"example-name-3\"\ninput_schema_handler_package = \"example-3\"\ninput_type = \"example-3\"\ninput_logging_config = \"example-3\"\n\n# Return the response from calling `register_type` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.register_type(TypeName=input_type_name, SchemaHandlerPackage=input_schema_handler_package, Type=input_type, LoggingConfig=input_logging_config)",
+    "completion_normalized": "cloudformation.register_type(TypeName=input_type_name, SchemaHandlerPackage=input_schema_handler_package, Type=input_type, LoggingConfig=input_logging_config)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_type_name = \"example-name-3\"\ninput_schema_handler_package = \"example-3\"\ninput_type = \"example-3\"\ninput_logging_config = \"example-3\"\n\n# Return the response from calling `register_type` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.register_type(TypeName=input_type_name, SchemaHandlerPackage=input_schema_handler_package, Type=input_type, LoggingConfig=input_logging_config)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.register_type",
+          [
+            "TypeName",
+            "SchemaHandlerPackage",
+            "Type",
+            "LoggingConfig"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 31.661635160446167,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.register_type",
+        [
+          "TypeName",
+          "SchemaHandlerPackage",
+          "Type",
+          "LoggingConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 31.663931846618652,
+    "backend": "ollama"
+  }
+}

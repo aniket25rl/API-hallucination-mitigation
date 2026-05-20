@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_resources_02610_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_resources",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_position = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_resources` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_resources\nRequired parameters:\n- restApiId\nOptional parameters:\n- position\n- limit\n- embed\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_position = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_resources` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_resources(restApiId=arg_rest_api_id, position=arg_position, limit=arg_limit)",
+    "completion_normalized": "apigateway.get_resources(restApiId=arg_rest_api_id, position=arg_position, limit=arg_limit)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_position = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_resources` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_resources(restApiId=arg_rest_api_id, position=arg_position, limit=arg_limit)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_resources",
+          [
+            "restApiId",
+            "position",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.605448246002197,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_resources",
+        [
+          "restApiId",
+          "position",
+          "limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.606690168380737,
+    "backend": "ollama"
+  }
+}

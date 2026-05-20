@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_stages_07508_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_stages",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_deployment_id = \"example-id-3\"\n\n# Return the response from calling `get_stages` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_stages\nRequired parameters:\n- restApiId\nOptional parameters:\n- deploymentId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_deployment_id = \"example-id-3\"\n\n# Return the response from calling `get_stages` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_stages(restApiId=input_rest_api_id, deploymentId=input_deployment_id)",
+    "completion_normalized": "apigateway.get_stages(restApiId=input_rest_api_id, deploymentId=input_deployment_id)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_deployment_id = \"example-id-3\"\n\n# Return the response from calling `get_stages` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_stages(restApiId=input_rest_api_id, deploymentId=input_deployment_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_stages",
+          [
+            "restApiId",
+            "deploymentId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.816885948181152,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 229
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_stages",
+        [
+          "restApiId",
+          "deploymentId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.817949056625366,
+    "backend": "ollama"
+  }
+}

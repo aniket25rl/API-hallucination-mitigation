@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_049",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\naction_names = \"example\"\n\n# Call the AWS iam API to perform `simulate_principal_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = iam.simulate_principal_policy(policySourceArn=policy_source_arn, actionNames=[action_names])\n",
+    "completion_normalized": "iam.simulate_principal_policy(policySourceArn=policy_source_arn, actionNames=[action_names])\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\naction_names = \"example\"\n\n# Call the AWS iam API to perform `simulate_principal_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.simulate_principal_policy(policySourceArn=policy_source_arn, actionNames=[action_names])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.simulate_principal_policy",
+          [
+            "policySourceArn",
+            "actionNames"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for iam.simulate_principal_policy: {'ActionNames', 'PolicySourceArn'}",
+        "Invalid params for iam.simulate_principal_policy: {'actionNames', 'policySourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.208345890045166,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 269
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.simulate_principal_policy",
+        [
+          "policySourceArn",
+          "actionNames"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for iam.simulate_principal_policy: {'ActionNames', 'PolicySourceArn'}",
+      "Invalid params for iam.simulate_principal_policy: {'actionNames', 'policySourceArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.2093119621276855,
+    "backend": "ollama"
+  }
+}

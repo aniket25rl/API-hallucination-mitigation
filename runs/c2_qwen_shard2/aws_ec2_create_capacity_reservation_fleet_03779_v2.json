@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_capacity_reservation_fleet_03779_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_capacity_reservation_fleet",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type_specifications_val = \"example-2\"\ntotal_target_capacity_val = \"example-2\"\nallocation_strategy_val = \"example-2\"\nclient_token_val = \"example-2\"\n\n# Write the boto3 client call for `create_capacity_reservation_fleet` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_capacity_reservation_fleet\nRequired parameters:\n- InstanceTypeSpecifications\n- TotalTargetCapacity\nOptional parameters:\n- AllocationStrategy\n- ClientToken\n- Tenancy\n- EndDate\n- InstanceMatchCriteria\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type_specifications_val = \"example-2\"\ntotal_target_capacity_val = \"example-2\"\nallocation_strategy_val = \"example-2\"\nclient_token_val = \"example-2\"\n\n# Write the boto3 client call for `create_capacity_reservation_fleet` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_capacity_reservation_fleet(InstanceTypeSpecifications=[{'InstanceType': instance_type_specifications_val}], TotalTargetCapacity=total_target_capacity_val, AllocationStrategy=allocation_strategy_val, ClientToken=client_token_val)",
+    "completion_normalized": "ec2.create_capacity_reservation_fleet(InstanceTypeSpecifications=[{'InstanceType': instance_type_specifications_val}], TotalTargetCapacity=total_target_capacity_val, AllocationStrategy=allocation_strategy_val, ClientToken=client_token_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type_specifications_val = \"example-2\"\ntotal_target_capacity_val = \"example-2\"\nallocation_strategy_val = \"example-2\"\nclient_token_val = \"example-2\"\n\n# Write the boto3 client call for `create_capacity_reservation_fleet` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_capacity_reservation_fleet(InstanceTypeSpecifications=[{'InstanceType': instance_type_specifications_val}], TotalTargetCapacity=total_target_capacity_val, AllocationStrategy=allocation_strategy_val, ClientToken=client_token_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_capacity_reservation_fleet",
+          [
+            "InstanceTypeSpecifications",
+            "TotalTargetCapacity",
+            "AllocationStrategy",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.643895149230957,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 278
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_capacity_reservation_fleet",
+        [
+          "InstanceTypeSpecifications",
+          "TotalTargetCapacity",
+          "AllocationStrategy",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.64516019821167,
+    "backend": "ollama"
+  }
+}

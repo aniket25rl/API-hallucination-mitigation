@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_stale_security_groups_07324_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_stale_security_groups",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpc_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_stale_security_groups` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpc_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_stale_security_groups` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_stale_security_groups(VpcId=input_vpc_id, DryRun=input_dry_run, MaxResults=input_max_results)",
+    "completion_normalized": "ec2.describe_stale_security_groups(VpcId=input_vpc_id, DryRun=input_dry_run, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpc_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_stale_security_groups` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_stale_security_groups(VpcId=input_vpc_id, DryRun=input_dry_run, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_stale_security_groups",
+          [
+            "VpcId",
+            "DryRun",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.972392082214355,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_stale_security_groups",
+        [
+          "VpcId",
+          "DryRun",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.97310996055603,
+    "backend": "ollama"
+  }
+}

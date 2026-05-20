@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_redshift_copy_cluster_snapshot_00788_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.copy_cluster_snapshot",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_source_snapshot_identifier = \"example-3\"\ninput_target_snapshot_identifier = \"example-3\"\ninput_source_snapshot_cluster_identifier = \"example-3\"\ninput_manual_snapshot_retention_period = \"example-3\"\n\n# Return the response from calling `copy_cluster_snapshot` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_source_snapshot_identifier = \"example-3\"\ninput_target_snapshot_identifier = \"example-3\"\ninput_source_snapshot_cluster_identifier = \"example-3\"\ninput_manual_snapshot_retention_period = \"example-3\"\n\n# Return the response from calling `copy_cluster_snapshot` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.copy_cluster_snapshot(SourceSnapshotIdentifier=input_source_snapshot_identifier, TargetSnapshotIdentifier=input_target_snapshot_identifier, SourceSnapshotClusterIdentifier=input_source_snapshot_cluster_identifier, ManualSnapshotRetentionPeriod=int(input_manual_snapshot_retention_period))",
+    "completion_normalized": "redshift.copy_cluster_snapshot(SourceSnapshotIdentifier=input_source_snapshot_identifier, TargetSnapshotIdentifier=input_target_snapshot_identifier, SourceSnapshotClusterIdentifier=input_source_snapshot_cluster_identifier, ManualSnapshotRetentionPeriod=int(input_manual_snapshot_retention_period))\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_source_snapshot_identifier = \"example-3\"\ninput_target_snapshot_identifier = \"example-3\"\ninput_source_snapshot_cluster_identifier = \"example-3\"\ninput_manual_snapshot_retention_period = \"example-3\"\n\n# Return the response from calling `copy_cluster_snapshot` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.copy_cluster_snapshot(SourceSnapshotIdentifier=input_source_snapshot_identifier, TargetSnapshotIdentifier=input_target_snapshot_identifier, SourceSnapshotClusterIdentifier=input_source_snapshot_cluster_identifier, ManualSnapshotRetentionPeriod=int(input_manual_snapshot_retention_period))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.copy_cluster_snapshot",
+          [
+            "SourceSnapshotIdentifier",
+            "TargetSnapshotIdentifier",
+            "SourceSnapshotClusterIdentifier",
+            "ManualSnapshotRetentionPeriod"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.023375272750854,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.copy_cluster_snapshot",
+        [
+          "SourceSnapshotIdentifier",
+          "TargetSnapshotIdentifier",
+          "SourceSnapshotClusterIdentifier",
+          "ManualSnapshotRetentionPeriod"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 16.025325059890747,
+    "backend": "ollama"
+  }
+}

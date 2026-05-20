@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_fleet_039",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_fleet",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_configs = \"example\"\ntarget_capacity_specification = \"example\"\n\n# Call the AWS ec2 API to perform `create_fleet` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_fleet\nRequired parameters:\n- LaunchTemplateConfigs\n- TargetCapacitySpecification\nOptional parameters:\n- DryRun\n- ClientToken\n- SpotOptions\n- OnDemandOptions\n- ExcessCapacityTerminationPolicy\n- TerminateInstancesWithExpiration\n- Type\n- ValidFrom\n- ValidUntil\n- ReplaceUnhealthyInstances\n- TagSpecifications\n- Context\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.create_fleet\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_configs = \"example\"\ntarget_capacity_specification = \"example\"\n\n# Call the AWS ec2 API to perform `create_fleet` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.create_fleet(LaunchTemplateConfigs=launch_template_configs, TargetCapacitySpecification=target_capacity_specification)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_configs = \"example\"\ntarget_capacity_specification = \"example\"\n\n# Call the AWS ec2 API to perform `create_fleet` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.7902650833129883,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 384
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_fleet",
+        [
+          "LaunchTemplateConfigs",
+          "TargetCapacitySpecification"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.226650714874268,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.create_fleet\",\n  \"kwargs\": {\n    \"LaunchTemplateConfigs\": \"launch_template_configs\",\n    \"TargetCapacitySpecification\": \"target_capacity_specification\"\n  }\n}\n```",
+    "completion_normalized": "ec2.create_fleet(LaunchTemplateConfigs=launch_template_configs, TargetCapacitySpecification=target_capacity_specification)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_configs = \"example\"\ntarget_capacity_specification = \"example\"\n\n# Call the AWS ec2 API to perform `create_fleet` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_fleet(LaunchTemplateConfigs=launch_template_configs, TargetCapacitySpecification=target_capacity_specification)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_fleet",
+          [
+            "LaunchTemplateConfigs",
+            "TargetCapacitySpecification"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.4350028038024902,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 441
+    }
+  }
+}

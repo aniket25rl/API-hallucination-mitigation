@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_stack_instance_03300_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_stack_instance",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_stack_instance_account = 1\ninput_stack_instance_region = \"example-3\"\ninput_call_as = \"example-3\"\n\n# Return the response from calling `describe_stack_instance` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_stack_instance_account = 1\ninput_stack_instance_region = \"example-3\"\ninput_call_as = \"example-3\"\n\n# Return the response from calling `describe_stack_instance` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.describe_stack_instance(StackSetName=input_stack_set_name, StackInstanceAccount=input_stack_instance_account, StackInstanceRegion=input_stack_instance_region, CallAs=input_call_as)",
+    "completion_normalized": "cloudformation.describe_stack_instance(StackSetName=input_stack_set_name, StackInstanceAccount=input_stack_instance_account, StackInstanceRegion=input_stack_instance_region, CallAs=input_call_as)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_stack_instance_account = 1\ninput_stack_instance_region = \"example-3\"\ninput_call_as = \"example-3\"\n\n# Return the response from calling `describe_stack_instance` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.describe_stack_instance(StackSetName=input_stack_set_name, StackInstanceAccount=input_stack_instance_account, StackInstanceRegion=input_stack_instance_region, CallAs=input_call_as)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.describe_stack_instance",
+          [
+            "StackSetName",
+            "StackInstanceAccount",
+            "StackInstanceRegion",
+            "CallAs"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.983586072921753,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_stack_instance",
+        [
+          "StackSetName",
+          "StackInstanceAccount",
+          "StackInstanceRegion",
+          "CallAs"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.984771013259888,
+    "backend": "ollama"
+  }
+}

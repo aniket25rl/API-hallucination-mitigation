@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_hosted_zones_by_vpc_00642_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_hosted_zones_by_vpc",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_vpcid = \"example-id-1\"\narg_vpcregion = \"example-1\"\narg_max_items = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing route53 client to invoke `list_hosted_zones_by_vpc` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_vpcid = \"example-id-1\"\narg_vpcregion = \"example-1\"\narg_max_items = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing route53 client to invoke `list_hosted_zones_by_vpc` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.list_hosted_zones_by_vpc(VPCId=arg_vpcid, VPCRegion=arg_vpcregion, MaxItems=arg_max_items, NextToken=arg_next_token)",
+    "completion_normalized": "route53.list_hosted_zones_by_vpc(VPCId=arg_vpcid, VPCRegion=arg_vpcregion, MaxItems=arg_max_items, NextToken=arg_next_token)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_vpcid = \"example-id-1\"\narg_vpcregion = \"example-1\"\narg_max_items = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing route53 client to invoke `list_hosted_zones_by_vpc` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.list_hosted_zones_by_vpc(VPCId=arg_vpcid, VPCRegion=arg_vpcregion, MaxItems=arg_max_items, NextToken=arg_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.list_hosted_zones_by_vpc",
+          [
+            "VPCId",
+            "VPCRegion",
+            "MaxItems",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.46285104751587,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.list_hosted_zones_by_vpc",
+        [
+          "VPCId",
+          "VPCRegion",
+          "MaxItems",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.464202165603638,
+    "backend": "ollama"
+  }
+}

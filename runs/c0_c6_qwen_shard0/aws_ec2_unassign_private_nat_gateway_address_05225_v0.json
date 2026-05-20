@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ec2_unassign_private_nat_gateway_address_05225_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.unassign_private_nat_gateway_address",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id = \"example-id-0\"\nprivate_ip_addresses = \"example-0\"\nmax_drain_duration_seconds = 1\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `unassign_private_nat_gateway_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id = \"example-id-0\"\nprivate_ip_addresses = \"example-0\"\nmax_drain_duration_seconds = 1\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `unassign_private_nat_gateway_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id, PrivateIpAddress=private_ip_addresses, MaxDrainDurationSeconds=max_drain_duration_seconds, DryRun=dry_run)",
+    "completion_normalized": "ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id, PrivateIpAddress=private_ip_addresses, MaxDrainDurationSeconds=max_drain_duration_seconds, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id = \"example-id-0\"\nprivate_ip_addresses = \"example-0\"\nmax_drain_duration_seconds = 1\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `unassign_private_nat_gateway_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id, PrivateIpAddress=private_ip_addresses, MaxDrainDurationSeconds=max_drain_duration_seconds, DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.unassign_private_nat_gateway_address",
+          [
+            "NatGatewayId",
+            "PrivateIpAddress",
+            "MaxDrainDurationSeconds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.unassign_private_nat_gateway_address: {'PrivateIpAddresses'}",
+        "Invalid params for ec2.unassign_private_nat_gateway_address: {'PrivateIpAddress'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.943087100982666,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.unassign_private_nat_gateway_address",
+        [
+          "NatGatewayId",
+          "PrivateIpAddresses",
+          "MaxDrainDurationSeconds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 31.210620880126953,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id, PrivateIpAddresses=[private_ip_addresses], MaxDrainDurationSeconds=max_drain_duration_seconds, DryRun=dry_run)",
+    "completion_normalized": "ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id, PrivateIpAddresses=[private_ip_addresses], MaxDrainDurationSeconds=max_drain_duration_seconds, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id = \"example-id-0\"\nprivate_ip_addresses = \"example-0\"\nmax_drain_duration_seconds = 1\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `unassign_private_nat_gateway_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id, PrivateIpAddresses=[private_ip_addresses], MaxDrainDurationSeconds=max_drain_duration_seconds, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.unassign_private_nat_gateway_address",
+          [
+            "NatGatewayId",
+            "PrivateIpAddresses",
+            "MaxDrainDurationSeconds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.26475429534912,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 341
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_snapshot_446",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `import_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.import_snapshot(Description='My Imported Snapshot', DiskImageFormat='raw', DiskImageLocation='s3://my-bucket/my-image.img', DryRun=False)",
+  "completion_normalized": "ec2.import_snapshot(Description='My Imported Snapshot', DiskImageFormat='raw', DiskImageLocation='s3://my-bucket/my-image.img', DryRun=False)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `import_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.import_snapshot(Description='My Imported Snapshot', DiskImageFormat='raw', DiskImageLocation='s3://my-bucket/my-image.img', DryRun=False)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.import_snapshot",
+        [
+          "Description",
+          "DiskImageFormat",
+          "DiskImageLocation",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.import_snapshot: {'DiskImageFormat', 'DiskImageLocation'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.627948045730591,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 36,
+    "prompt_eval_count": 99
+  }
+}

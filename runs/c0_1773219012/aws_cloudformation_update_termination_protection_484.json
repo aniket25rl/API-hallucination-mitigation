@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_termination_protection_484",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_termination_protection",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example\"\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=True)",
+    "completion_normalized": "cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=True)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example\"\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=True)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_termination_protection",
+          [
+            "StackName",
+            "EnableTerminationProtection"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6174638271331787,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_termination_protection",
+        [
+          "StackName",
+          "EnableTerminationProtection"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.618314027786255,
+    "backend": "ollama"
+  }
+}

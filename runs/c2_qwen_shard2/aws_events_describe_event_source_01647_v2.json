@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_describe_event_source_01647_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.describe_event_source",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname_val = \"example-name-2\"\n\n# Write the boto3 client call for `describe_event_source` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.describe_event_source\nRequired parameters:\n- Name\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nname_val = \"example-name-2\"\n\n# Write the boto3 client call for `describe_event_source` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.describe_event_source(Name=name_val)",
+    "completion_normalized": "events.describe_event_source(Name=name_val)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname_val = \"example-name-2\"\n\n# Write the boto3 client call for `describe_event_source` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.describe_event_source(Name=name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.describe_event_source",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.00491714477539,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 207
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.describe_event_source",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.006007194519043,
+    "backend": "ollama"
+  }
+}

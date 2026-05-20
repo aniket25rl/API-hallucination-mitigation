@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_kms_cancel_key_deletion_024",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.cancel_key_deletion",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\n\n# Call the AWS kms API to perform `cancel_key_deletion` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kms.cancel_key_deletion(KeyId=key_id)",
+  "completion_normalized": "kms.cancel_key_deletion(KeyId=key_id)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\n\n# Call the AWS kms API to perform `cancel_key_deletion` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.cancel_key_deletion(KeyId=key_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.cancel_key_deletion",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.1612107753753662,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 107
+  }
+}

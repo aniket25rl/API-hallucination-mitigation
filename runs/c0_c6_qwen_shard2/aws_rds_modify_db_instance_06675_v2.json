@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_instance_06675_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_instance",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nallocated_storage_val = \"example-2\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_instance` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nallocated_storage_val = \"example-2\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_instance` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_instance(DBInstanceIdentifier=dbinstance_identifier_val, AllocatedStorage=allocated_storage_val, DBInstanceClass=dbinstance_class_val)",
+    "completion_normalized": "rds.modify_db_instance(DBInstanceIdentifier=dbinstance_identifier_val, AllocatedStorage=allocated_storage_val, DBInstanceClass=dbinstance_class_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nallocated_storage_val = \"example-2\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_instance` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_instance(DBInstanceIdentifier=dbinstance_identifier_val, AllocatedStorage=allocated_storage_val, DBInstanceClass=dbinstance_class_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "AllocatedStorage",
+            "DBInstanceClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.276282787322998,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "AllocatedStorage",
+          "DBInstanceClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 18.277647972106934,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disassociate_enclave_certificate_iam_role_01977_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disassociate_enclave_certificate_iam_role",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncertificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disassociate_enclave_certificate_iam_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncertificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disassociate_enclave_certificate_iam_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.disassociate_enclave_certificate_iam_role(CertificateArn=certificate_arn, RoleArn=role_arn, DryRun=dry_run)",
+    "completion_normalized": "ec2.disassociate_enclave_certificate_iam_role(CertificateArn=certificate_arn, RoleArn=role_arn, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncertificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disassociate_enclave_certificate_iam_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disassociate_enclave_certificate_iam_role(CertificateArn=certificate_arn, RoleArn=role_arn, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.disassociate_enclave_certificate_iam_role",
+          [
+            "CertificateArn",
+            "RoleArn",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.945533037185669,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 208
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.disassociate_enclave_certificate_iam_role",
+        [
+          "CertificateArn",
+          "RoleArn",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.946748971939087,
+    "backend": "ollama"
+  }
+}

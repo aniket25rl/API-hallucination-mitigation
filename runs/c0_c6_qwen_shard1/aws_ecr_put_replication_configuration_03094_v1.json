@@ -1,0 +1,104 @@
+{
+  "task": {
+    "task_id": "aws_ecr_put_replication_configuration_03094_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.put_replication_configuration",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_replication_configuration = \"example-1\"\n\n# Use the existing ecr client to invoke `put_replication_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_replication_configuration = \"example-1\"\n\n# Use the existing ecr client to invoke `put_replication_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.put_replication_configuration(registryId='your-registry-id', replicationConfiguration={'rules': [{'destinations': [{'region': 'us-west-2', 'domain': 'aws'}], 'repositoryFilters': [{'filter': arg_replication_configuration, 'filterType': 'WILDCARD'}]}]",
+    "completion_normalized": "ecr.put_replication_configuration(registryId='your-registry-id', replicationConfiguration={'rules': [{'destinations': [{'region': 'us-west-2', 'domain': 'aws'}], 'repositoryFilters': [{'filter': arg_replication_configuration, 'filterType': 'WILDCARD'}]}])\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_replication_configuration = \"example-1\"\n\n# Use the existing ecr client to invoke `put_replication_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.put_replication_configuration(registryId='your-registry-id', replicationConfiguration={'rules': [{'destinations': [{'region': 'us-west-2', 'domain': 'aws'}], 'repositoryFilters': [{'filter': arg_replication_configuration, 'filterType': 'WILDCARD'}]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.899065017700195,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 148
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.put_replication_configuration",
+        [
+          "replicationConfiguration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 42.87230110168457,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ecr.put_replication_configuration(registryId=arg_replication_configuration)",
+    "completion_normalized": "ecr.put_replication_configuration(registryId=arg_replication_configuration)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_replication_configuration = \"example-1\"\n\n# Use the existing ecr client to invoke `put_replication_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.put_replication_configuration(registryId=arg_replication_configuration)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.put_replication_configuration",
+          [
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.put_replication_configuration: {'replicationConfiguration'}",
+        "Invalid params for ecr.put_replication_configuration: {'registryId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.65018105506897,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 197
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "ecr.put_replication_configuration(replicationConfiguration={\"rules\": [{\"destinations\": [{\"region\": \"us-west-2\", \"domain\": \"aws\"}], \"repositoryFilters\": [{\"filter\": \"example-1\", \"type\": \"WILDCARD\"}]}]})",
+    "completion_normalized": "ecr.put_replication_configuration(replicationConfiguration={\"rules\": [{\"destinations\": [{\"region\": \"us-west-2\", \"domain\": \"aws\"}], \"repositoryFilters\": [{\"filter\": \"example-1\", \"type\": \"WILDCARD\"}]}]})\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_replication_configuration = \"example-1\"\n\n# Use the existing ecr client to invoke `put_replication_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.put_replication_configuration(replicationConfiguration={\"rules\": [{\"destinations\": [{\"region\": \"us-west-2\", \"domain\": \"aws\"}], \"repositoryFilters\": [{\"filter\": \"example-1\", \"type\": \"WILDCARD\"}]}]})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.put_replication_configuration",
+          [
+            "replicationConfiguration"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.319456100463867,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 269
+    }
+  }
+}

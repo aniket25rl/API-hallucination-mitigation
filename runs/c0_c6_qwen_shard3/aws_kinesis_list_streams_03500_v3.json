@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_list_streams_03500_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.list_streams",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_limit = \"example-3\"\ninput_exclusive_start_stream_name = \"example-name-3\"\n\n# Return the response from calling `list_streams` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_limit = \"example-3\"\ninput_exclusive_start_stream_name = \"example-name-3\"\n\n# Return the response from calling `list_streams` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.list_streams(Limit=input_limit, ExclusiveStartStreamName=input_exclusive_start_stream_name)",
+    "completion_normalized": "kinesis.list_streams(Limit=input_limit, ExclusiveStartStreamName=input_exclusive_start_stream_name)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_limit = \"example-3\"\ninput_exclusive_start_stream_name = \"example-name-3\"\n\n# Return the response from calling `list_streams` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.list_streams(Limit=input_limit, ExclusiveStartStreamName=input_exclusive_start_stream_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.list_streams",
+          [
+            "Limit",
+            "ExclusiveStartStreamName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.177608966827393,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.list_streams",
+        [
+          "Limit",
+          "ExclusiveStartStreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.178823947906494,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_logs_filter_log_events_187",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.filter_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `filter_log_events` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "logs.filter_log_events(logGroupName=\"your_log_group_name\", logStreamNames=[\"your_log_stream_name\"])",
+  "completion_normalized": "logs.filter_log_events(logGroupName=\"your_log_group_name\", logStreamNames=[\"your_log_stream_name\"])\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `filter_log_events` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.filter_log_events(logGroupName=\"your_log_group_name\", logStreamNames=[\"your_log_stream_name\"])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.filter_log_events",
+        [
+          "logGroupName",
+          "logStreamNames"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8799312114715576,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 97
+  }
+}

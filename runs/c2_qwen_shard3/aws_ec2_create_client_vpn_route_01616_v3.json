@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_client_vpn_route_01616_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_client_vpn_route",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_client_vpn_endpoint_id = \"example-id-3\"\ninput_destination_cidr_block = \"example-3\"\ninput_target_vpc_subnet_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_client_token = \"example-3\"\n\n# Return the response from calling `create_client_vpn_route` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_client_vpn_route\nRequired parameters:\n- ClientVpnEndpointId\n- DestinationCidrBlock\n- TargetVpcSubnetId\nOptional parameters:\n- Description\n- ClientToken\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_client_vpn_endpoint_id = \"example-id-3\"\ninput_destination_cidr_block = \"example-3\"\ninput_target_vpc_subnet_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_client_token = \"example-3\"\n\n# Return the response from calling `create_client_vpn_route` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_client_vpn_route(ClientVpnEndpointId=input_client_vpn_endpoint_id, DestinationCidrBlock=input_destination_cidr_block, TargetVpcSubnetId=input_target_vpc_subnet_id, Description=input_description, ClientToken=input_client_token)",
+    "completion_normalized": "ec2.create_client_vpn_route(ClientVpnEndpointId=input_client_vpn_endpoint_id, DestinationCidrBlock=input_destination_cidr_block, TargetVpcSubnetId=input_target_vpc_subnet_id, Description=input_description, ClientToken=input_client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_client_vpn_endpoint_id = \"example-id-3\"\ninput_destination_cidr_block = \"example-3\"\ninput_target_vpc_subnet_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_client_token = \"example-3\"\n\n# Return the response from calling `create_client_vpn_route` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_client_vpn_route(ClientVpnEndpointId=input_client_vpn_endpoint_id, DestinationCidrBlock=input_destination_cidr_block, TargetVpcSubnetId=input_target_vpc_subnet_id, Description=input_description, ClientToken=input_client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_client_vpn_route",
+          [
+            "ClientVpnEndpointId",
+            "DestinationCidrBlock",
+            "TargetVpcSubnetId",
+            "Description",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.457365036010742,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 286
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_client_vpn_route",
+        [
+          "ClientVpnEndpointId",
+          "DestinationCidrBlock",
+          "TargetVpcSubnetId",
+          "Description",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.458099126815796,
+    "backend": "ollama"
+  }
+}

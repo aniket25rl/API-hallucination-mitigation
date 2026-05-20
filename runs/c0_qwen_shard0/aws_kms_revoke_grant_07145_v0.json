@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_revoke_grant_07145_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.revoke_grant",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrant_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS kms API to perform `revoke_grant` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrant_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS kms API to perform `revoke_grant` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.revoke_grant(KeyId=key_id, GrantId=grant_id, DryRun=dry_run)",
+    "completion_normalized": "kms.revoke_grant(KeyId=key_id, GrantId=grant_id, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrant_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS kms API to perform `revoke_grant` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.revoke_grant(KeyId=key_id, GrantId=grant_id, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.revoke_grant",
+          [
+            "KeyId",
+            "GrantId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.406020641326904,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.revoke_grant",
+        [
+          "KeyId",
+          "GrantId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.406645059585571,
+    "backend": "ollama"
+  }
+}

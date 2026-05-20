@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_list_compliance_items_211",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.list_compliance_items",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `list_compliance_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.list_compliance_items(\n    Filters=[\n        {\n            'Key': 'ComplianceType',\n            'Values': [\n                'COMPLIANT', 'NON_COMPLIANT', 'NOT_APPLICABLE', 'UNK",
+    "completion_normalized": "ssm.list_compliance_items(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `list_compliance_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_compliance_items(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.376521825790405,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 226
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.400835037231445,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.list_compliance_items(\n    Filters=[\n        {\n            'Key': 'ComplianceType',\n            'Values': [\n                'COMPLIANT', 'NON_COMPLIANT', 'NOT_APPLICABLE', 'UNK",
+    "completion_normalized": "ssm.list_compliance_items(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `list_compliance_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_compliance_items(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.023510932922363,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 295
+    }
+  }
+}

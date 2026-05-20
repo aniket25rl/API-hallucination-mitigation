@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_events_list_event_buses_071",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.list_event_buses",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `list_event_buses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.list_event_buses\nRequired parameters:\n- None\nOptional parameters:\n- NamePrefix\n- NextToken\n- Limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `list_event_buses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = events.list_event_buses())\n",
+    "completion_normalized": "events.list_event_buses()\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `list_event_buses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.list_event_buses()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.list_event_buses",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.8941271305084229,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 309
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.list_event_buses",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.8949878215789795,
+    "backend": "ollama"
+  }
+}

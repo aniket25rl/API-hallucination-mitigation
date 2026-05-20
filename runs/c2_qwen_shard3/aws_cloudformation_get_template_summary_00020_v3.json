@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_get_template_summary_00020_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.get_template_summary",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_template_body = b\"hello-3\"\ninput_template_url = \"example-3\"\n\n# Return the response from calling `get_template_summary` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.get_template_summary\nRequired parameters:\n- None\nOptional parameters:\n- TemplateBody\n- TemplateURL\n- StackName\n- StackSetName\n- CallAs\n- TemplateSummaryConfig\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_template_body = b\"hello-3\"\ninput_template_url = \"example-3\"\n\n# Return the response from calling `get_template_summary` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.get_template_summary(TemplateBody=input_template_body.decode('utf-8'))",
+    "completion_normalized": "cloudformation.get_template_summary(TemplateBody=input_template_body.decode('utf-8'))\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_template_body = b\"hello-3\"\ninput_template_url = \"example-3\"\n\n# Return the response from calling `get_template_summary` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.get_template_summary(TemplateBody=input_template_body.decode('utf-8'))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.get_template_summary",
+          [
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.2986931800842285,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.get_template_summary",
+        [
+          "TemplateBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 7.299869060516357,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_set_rule_priorities_06706_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.set_rule_priorities",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_rule_priorities = \"example-1\"\n\n# Use the existing elbv2 client to invoke `set_rule_priorities` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_rule_priorities = \"example-1\"\n\n# Use the existing elbv2 client to invoke `set_rule_priorities` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.set_rule_priorities(RulePriorities=[{'RuleArn': arg_rule_priorities, 'Priority': 1}])",
+    "completion_normalized": "elbv2.set_rule_priorities(RulePriorities=[{'RuleArn': arg_rule_priorities, 'Priority': 1}])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_rule_priorities = \"example-1\"\n\n# Use the existing elbv2 client to invoke `set_rule_priorities` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.set_rule_priorities(RulePriorities=[{'RuleArn': arg_rule_priorities, 'Priority': 1}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.set_rule_priorities",
+          [
+            "RulePriorities"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.419016122817993,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.set_rule_priorities",
+        [
+          "RulePriorities"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.420179843902588,
+    "backend": "ollama"
+  }
+}

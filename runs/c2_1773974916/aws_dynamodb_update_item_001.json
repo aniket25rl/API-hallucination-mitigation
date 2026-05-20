@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.update_item\nRequired parameters:\n- TableName\n- Key\nOptional parameters:\n- AttributeUpdates\n- Expected\n- ConditionalOperator\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- UpdateExpression\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\ndynamodb.update_item(\n    TableName=\"Users\",\n    Key={\"id\": {\"S\": \"123\"}},\n    AttributeUpdates={\"last_login\": {\"Value\": {\"S\": \"2026-03-10\"}, \"Action\": \"PUT\"}}\n)\n```",
+    "completion_normalized": "dynamodb.update_item(\n    TableName=\"Users\",\n    Key={\"id\": {\"S\": \"123\"}},\n    AttributeUpdates={\"last_login\": {\"Value\": {\"S\": \"2026-03-10\"}, \"Action\": \"PUT\"}}\n)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_item(\n    TableName=\"Users\",\n    Key={\"id\": {\"S\": \"123\"}},\n    AttributeUpdates={\"last_login\": {\"Value\": {\"S\": \"2026-03-10\"}, \"Action\": \"PUT\"}}\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.update_item",
+          [
+            "TableName",
+            "Key",
+            "AttributeUpdates"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.134933948516846,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_item",
+        [
+          "TableName",
+          "Key",
+          "AttributeUpdates"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.135849952697754,
+    "backend": "ollama"
+  }
+}

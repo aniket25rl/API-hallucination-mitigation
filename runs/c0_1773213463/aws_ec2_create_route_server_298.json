@@ -1,0 +1,39 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_298",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\namazon_side_asn = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_route_server(VpcId=\"your_vpc_id\", CidrBlock=\"your_cidr_block\", RouteServerId=\"your_route_server_id\")",
+  "completion_normalized": "ec2.create_route_server(VpcId=\"your_vpc_id\", CidrBlock=\"your_cidr_block\", RouteServerId=\"your_route_server_id\")\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\namazon_side_asn = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_route_server(VpcId=\"your_vpc_id\", CidrBlock=\"your_cidr_block\", RouteServerId=\"your_route_server_id\")\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_route_server",
+        [
+          "VpcId",
+          "CidrBlock",
+          "RouteServerId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.create_route_server: {'AmazonSideAsn'}",
+      "Invalid params for ec2.create_route_server: {'RouteServerId', 'VpcId', 'CidrBlock'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.8601999282836914,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 34,
+    "prompt_eval_count": 108
+  }
+}

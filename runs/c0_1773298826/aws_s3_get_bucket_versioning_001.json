@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_bucket_versioning_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_bucket_versioning",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Check whether versioning is enabled on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = s3.get_bucket_versioning(Bucket=bucket)\n",
+    "completion_normalized": "s3.get_bucket_versioning(Bucket=bucket)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Check whether versioning is enabled on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.get_bucket_versioning(Bucket=bucket)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.get_bucket_versioning",
+          [
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.3975470066070557,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_bucket_versioning",
+        [
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.3982560634613037,
+    "backend": "ollama"
+  }
+}

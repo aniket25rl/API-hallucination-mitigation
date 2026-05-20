@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ec2_start_instances_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.start_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Start the instance.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.start_instances(InstanceIds=instance_ids)\n",
+    "completion_normalized": "ec2.start_instances(InstanceIds=instance_ids)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Start the instance.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.start_instances(InstanceIds=instance_ids)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.start_instances",
+          [
+            "InstanceIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.1899960041046143,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.start_instances",
+        [
+          "InstanceIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.1907870769500732,
+    "backend": "ollama"
+  }
+}

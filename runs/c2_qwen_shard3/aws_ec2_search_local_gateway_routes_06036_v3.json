@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_search_local_gateway_routes_06036_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.search_local_gateway_routes",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_local_gateway_route_table_id = \"example-id-3\"\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `search_local_gateway_routes` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.search_local_gateway_routes\nRequired parameters:\n- LocalGatewayRouteTableId\nOptional parameters:\n- Filters\n- MaxResults\n- NextToken\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_local_gateway_route_table_id = \"example-id-3\"\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `search_local_gateway_routes` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.search_local_gateway_routes(LocalGatewayRouteTableId=input_local_gateway_route_table_id, Filters=input_filters, MaxResults=input_max_results)",
+    "completion_normalized": "ec2.search_local_gateway_routes(LocalGatewayRouteTableId=input_local_gateway_route_table_id, Filters=input_filters, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_local_gateway_route_table_id = \"example-id-3\"\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `search_local_gateway_routes` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.search_local_gateway_routes(LocalGatewayRouteTableId=input_local_gateway_route_table_id, Filters=input_filters, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.search_local_gateway_routes",
+          [
+            "LocalGatewayRouteTableId",
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.94990086555481,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.search_local_gateway_routes",
+        [
+          "LocalGatewayRouteTableId",
+          "Filters",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.95068120956421,
+    "backend": "ollama"
+  }
+}

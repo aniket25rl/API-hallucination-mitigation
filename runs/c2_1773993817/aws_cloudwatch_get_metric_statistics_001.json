@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_statistics_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_statistics",
+    "prompt": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.get_metric_statistics\nRequired parameters:\n- Namespace\n- MetricName\n- StartTime\n- EndTime\n- Period\nOptional parameters:\n- Dimensions\n- Statistics\n- ExtendedStatistics\n- Unit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    StartTime=datetime.datetime.utcnow() - datetime.timedelta(seconds=300),\n    EndTime=",
+    "completion_normalized": "cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    StartTime=datetime.datetime.utcnow() - datetime.timedelta(seconds=300),\n    EndTime)\n",
+    "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    StartTime=datetime.datetime.utcnow() - datetime.timedelta(seconds=300),\n    EndTime)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.747403621673584,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.058341979980469,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    StartTime=datetime.datetime.utcnow() - datetime.timedelta(seconds=300),\n    End",
+    "completion_normalized": "cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    StartTime=datetime.datetime.utcnow() - datetime.timedelta(seconds=300),\n    End)\n",
+    "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    StartTime=datetime.datetime.utcnow() - datetime.timedelta(seconds=300),\n    End)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.3092567920684814,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 330
+    }
+  }
+}

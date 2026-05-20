@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_add_trust_store_revocations_005",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.add_trust_store_revocations",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `add_trust_store_revocations` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = elbv2.add_trust_store_revocations(\n    TrustStoreArn=trust_store_arn\n)\n",
+  "completion_normalized": "elbv2.add_trust_store_revocations(\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `add_trust_store_revocations` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.add_trust_store_revocations(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.3202669620513916,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 33,
+    "prompt_eval_count": 208
+  }
+}

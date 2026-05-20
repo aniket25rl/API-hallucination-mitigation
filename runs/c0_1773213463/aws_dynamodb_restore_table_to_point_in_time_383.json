@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_to_point_in_time_383",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_to_point_in_time",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\ndynamodb.restore_table_to_point_in_time(TableName=target_table_name, TargetTableName=\"RestoredUsers\", RestoreDateTime=datetime.datetime(2023, 10, 1, 12, 0, 0))\n```",
+  "completion_normalized": "dynamodb.restore_table_to_point_in_time(TableName=target_table_name, TargetTableName=\"RestoredUsers\", RestoreDateTime=datetime.datetime(2023, 10, 1, 12, 0, 0))\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.restore_table_to_point_in_time(TableName=target_table_name, TargetTableName=\"RestoredUsers\", RestoreDateTime=datetime.datetime(2023, 10, 1, 12, 0, 0))\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.restore_table_to_point_in_time",
+        [
+          "TableName",
+          "TargetTableName",
+          "RestoreDateTime"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for dynamodb.restore_table_to_point_in_time: {'TableName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.244162082672119,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 53,
+    "prompt_eval_count": 110
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_s3_create_session_07246_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.create_session",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_session_mode = \"example-1\"\narg_server_side_encryption = \"example-1\"\n\n# Use the existing s3 client to invoke `create_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_session_mode = \"example-1\"\narg_server_side_encryption = \"example-1\"\n\n# Use the existing s3 client to invoke `create_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.create_session(Bucket=arg_bucket, SessionMode=arg_session_mode, ServerSideEncryption=arg_server_side_encryption)",
+    "completion_normalized": "s3.create_session(Bucket=arg_bucket, SessionMode=arg_session_mode, ServerSideEncryption=arg_server_side_encryption)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_session_mode = \"example-1\"\narg_server_side_encryption = \"example-1\"\n\n# Use the existing s3 client to invoke `create_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.create_session(Bucket=arg_bucket, SessionMode=arg_session_mode, ServerSideEncryption=arg_server_side_encryption)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.create_session",
+          [
+            "Bucket",
+            "SessionMode",
+            "ServerSideEncryption"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.9662446975708,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.create_session",
+        [
+          "Bucket",
+          "SessionMode",
+          "ServerSideEncryption"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.967328071594238,
+    "backend": "ollama"
+  }
+}

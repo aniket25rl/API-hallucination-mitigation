@@ -1,0 +1,66 @@
+{
+  "task": {
+    "task_id": "aws_ecr_upload_layer_part_03956_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.upload_layer_part",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_repository_name = \"example-name-3\"\ninput_upload_id = \"example-id-3\"\ninput_part_first_byte = \"example-3\"\ninput_part_last_byte = \"example-3\"\ninput_layer_part_blob = \"example-3\"\ninput_registry_id = \"example-id-3\"\n\n# Return the response from calling `upload_layer_part` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_repository_name = \"example-name-3\"\ninput_upload_id = \"example-id-3\"\ninput_part_first_byte = \"example-3\"\ninput_part_last_byte = \"example-3\"\ninput_layer_part_blob = \"example-3\"\ninput_registry_id = \"example-id-3\"\n\n# Return the response from calling `upload_layer_part` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.upload_layer_part(\n    repositoryName=input_repository_name,\n    uploadId=input_upload_id,\n    partFirstByte=int(input_part_first_byte),\n    partLastByte=int(input_part_last_byte),\n    layerPartBlob=input_layer_part_blob,\n    registryId=input_registry_id\n)",
+    "completion_normalized": "ecr.upload_layer_part(\n    repositoryName=input_repository_name,\n    uploadId=input_upload_id,\n    partFirstByte=int(input_part_first_byte),\n    partLastByte=int(input_part_last_byte),\n    layerPartBlob=input_layer_part_blob,\n    registryId=input_registry_id\n)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_repository_name = \"example-name-3\"\ninput_upload_id = \"example-id-3\"\ninput_part_first_byte = \"example-3\"\ninput_part_last_byte = \"example-3\"\ninput_layer_part_blob = \"example-3\"\ninput_registry_id = \"example-id-3\"\n\n# Return the response from calling `upload_layer_part` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.upload_layer_part(\n    repositoryName=input_repository_name,\n    uploadId=input_upload_id,\n    partFirstByte=int(input_part_first_byte),\n    partLastByte=int(input_part_last_byte),\n    layerPartBlob=input_layer_part_blob,\n    registryId=input_registry_id\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.upload_layer_part",
+          [
+            "repositoryName",
+            "uploadId",
+            "partFirstByte",
+            "partLastByte",
+            "layerPartBlob",
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.71183466911316,
+      "done_reason": "stop",
+      "eval_count": 58,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.upload_layer_part",
+        [
+          "repositoryName",
+          "uploadId",
+          "partFirstByte",
+          "partLastByte",
+          "layerPartBlob",
+          "registryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.713025093078613,
+    "backend": "ollama"
+  }
+}

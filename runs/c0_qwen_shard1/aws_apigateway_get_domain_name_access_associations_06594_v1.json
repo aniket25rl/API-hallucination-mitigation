@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_domain_name_access_associations_06594_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_domain_name_access_associations",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_position = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_domain_name_access_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_position = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_domain_name_access_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_domain_name_access_associations(domainName=arg_position, limit=arg_limit)",
+    "completion_normalized": "apigateway.get_domain_name_access_associations(domainName=arg_position, limit=arg_limit)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_position = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_domain_name_access_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_domain_name_access_associations(domainName=arg_position, limit=arg_limit)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.get_domain_name_access_associations",
+          [
+            "domainName",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for apigateway.get_domain_name_access_associations: {'domainName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.763604164123535,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_domain_name_access_associations",
+        [
+          "domainName",
+          "limit"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for apigateway.get_domain_name_access_associations: {'domainName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.764198780059814,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_data_key_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_data_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\n\n# Generate a data key (AES_256) under the key.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "kms.generate_data_key(KeyId=key_id, KeySpec='AES_256')",
+  "completion_normalized": "kms.generate_data_key(KeyId=key_id, KeySpec='AES_256')\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\n\n# Generate a data key (AES_256) under the key.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.generate_data_key(KeyId=key_id, KeySpec='AES_256')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "kms.generate_data_key",
+        [
+          "KeyId",
+          "KeySpec"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: kms.generate_data_key"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.640315294265747,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 119
+  }
+}

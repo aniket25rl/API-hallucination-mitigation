@@ -1,0 +1,45 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_resource_data_sync_192",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_resource_data_sync",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsync_name = \"example-name\"\n\n# Call the AWS ssm API to perform `delete_resource_data_sync` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.delete_resource_data_sync\nRequired parameters:\n- SyncName\nOptional parameters:\n- SyncType\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ssm.delete_resource_data_sync\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nsync_name = \"example-name\"\n\n# Call the AWS ssm API to perform `delete_resource_data_sync` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"ssm.delete_resource_data_sync\", \"kwargs\": {\"SyncName\": sync_name}}",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsync_name = \"example-name\"\n\n# Call the AWS ssm API to perform `delete_resource_data_sync` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Expecting value: line 1 column 65 (char 64)"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.409075975418091,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 321
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Expecting value: line 1 column 65 (char 64)"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.4094767570495605,
+    "backend": "ollama"
+  }
+}

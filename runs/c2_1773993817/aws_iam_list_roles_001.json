@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_roles_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_roles",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\n# List IAM roles.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_roles\nRequired parameters:\n- None\nOptional parameters:\n- PathPrefix\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\n# List IAM roles.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_roles(PathPrefix='/', Marker='string', MaxItems=123)\n",
+    "completion_normalized": "iam.list_roles(PathPrefix='/', Marker='string', MaxItems=123)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\n# List IAM roles.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.list_roles(PathPrefix='/', Marker='string', MaxItems=123)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_roles",
+          [
+            "PathPrefix",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.9268622398376465,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_roles",
+        [
+          "PathPrefix",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9277420043945312,
+    "backend": "ollama"
+  }
+}

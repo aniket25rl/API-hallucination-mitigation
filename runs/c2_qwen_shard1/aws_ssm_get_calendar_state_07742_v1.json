@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_calendar_state_07742_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_calendar_state",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_calendar_names = \"arn:aws:service:region:123456789012:resource/example\"\narg_at_time = \"example-1\"\n\n# Use the existing ssm client to invoke `get_calendar_state` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.get_calendar_state\nRequired parameters:\n- CalendarNames\nOptional parameters:\n- AtTime\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_calendar_names = \"arn:aws:service:region:123456789012:resource/example\"\narg_at_time = \"example-1\"\n\n# Use the existing ssm client to invoke `get_calendar_state` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_calendar_state(CalendarNames=arg_calendar_names, AtTime=arg_at_time)",
+    "completion_normalized": "ssm.get_calendar_state(CalendarNames=arg_calendar_names, AtTime=arg_at_time)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_calendar_names = \"arn:aws:service:region:123456789012:resource/example\"\narg_at_time = \"example-1\"\n\n# Use the existing ssm client to invoke `get_calendar_state` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_calendar_state(CalendarNames=arg_calendar_names, AtTime=arg_at_time)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_calendar_state",
+          [
+            "CalendarNames",
+            "AtTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.074504137039185,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 237
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_calendar_state",
+        [
+          "CalendarNames",
+          "AtTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.075539112091064,
+    "backend": "ollama"
+  }
+}

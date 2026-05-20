@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_storage_334",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_storage",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\n\n# Call the AWS redshift API to perform `describe_storage` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = redshift.describe_cluster(ClusterIdentifier='your_cluster_identifier')['Cluster']['TotalStorageBytes']\n",
+  "completion_normalized": "redshift.describe_cluster(ClusterIdentifier='your_cluster_identifier')['Cluster']['TotalStorageBytes']\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\n\n# Call the AWS redshift API to perform `describe_storage` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.describe_cluster(ClusterIdentifier='your_cluster_identifier')['Cluster']['TotalStorageBytes']\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.describe_cluster",
+        [
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: redshift.describe_cluster",
+      "Target API redshift.describe_storage not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.044620990753174,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 161
+  }
+}

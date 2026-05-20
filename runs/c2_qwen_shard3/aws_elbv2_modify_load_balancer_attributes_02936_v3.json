@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_load_balancer_attributes_02936_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_load_balancer_attributes",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_attributes = \"example-3\"\n\n# Return the response from calling `modify_load_balancer_attributes` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.modify_load_balancer_attributes\nRequired parameters:\n- LoadBalancerArn\n- Attributes\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_attributes = \"example-3\"\n\n# Return the response from calling `modify_load_balancer_attributes` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_load_balancer_attributes(LoadBalancerArn=input_load_balancer_arn, Attributes=input_attributes)",
+    "completion_normalized": "elbv2.modify_load_balancer_attributes(LoadBalancerArn=input_load_balancer_arn, Attributes=input_attributes)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_attributes = \"example-3\"\n\n# Return the response from calling `modify_load_balancer_attributes` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_load_balancer_attributes(LoadBalancerArn=input_load_balancer_arn, Attributes=input_attributes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.modify_load_balancer_attributes",
+          [
+            "LoadBalancerArn",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.095608949661255,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 253
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_load_balancer_attributes",
+        [
+          "LoadBalancerArn",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.096741914749146,
+    "backend": "ollama"
+  }
+}

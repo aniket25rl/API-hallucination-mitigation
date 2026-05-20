@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_maintenance_window_01350_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_window_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `delete_maintenance_window` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.delete_maintenance_window\nRequired parameters:\n- WindowId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_window_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `delete_maintenance_window` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_maintenance_window(WindowId=arg_window_id)",
+    "completion_normalized": "ssm.delete_maintenance_window(WindowId=arg_window_id)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_window_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `delete_maintenance_window` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_maintenance_window(WindowId=arg_window_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_maintenance_window",
+          [
+            "WindowId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.135420083999634,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 210
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_maintenance_window",
+        [
+          "WindowId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 10.136477947235107,
+    "backend": "ollama"
+  }
+}

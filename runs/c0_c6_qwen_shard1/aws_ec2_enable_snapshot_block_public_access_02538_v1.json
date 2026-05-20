@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_ec2_enable_snapshot_block_public_access_02538_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.enable_snapshot_block_public_access",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_state = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `enable_snapshot_block_public_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_state = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `enable_snapshot_block_public_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.enable_snapshot_block_public_access(Enable=arg_state, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.enable_snapshot_block_public_access(Enable=arg_state, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_state = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `enable_snapshot_block_public_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.enable_snapshot_block_public_access(Enable=arg_state, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.enable_snapshot_block_public_access",
+          [
+            "Enable",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.enable_snapshot_block_public_access: {'State'}",
+        "Invalid params for ec2.enable_snapshot_block_public_access: {'Enable'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.446239233016968,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.enable_snapshot_block_public_access",
+        [
+          "State",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 28.321413040161133,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.enable_snapshot_block_public_access(State=arg_state, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.enable_snapshot_block_public_access(State=arg_state, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_state = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `enable_snapshot_block_public_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.enable_snapshot_block_public_access(State=arg_state, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.enable_snapshot_block_public_access",
+          [
+            "State",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.872977018356323,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 287
+    }
+  }
+}

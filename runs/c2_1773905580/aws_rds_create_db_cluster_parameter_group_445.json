@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_cluster_parameter_group_445",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_cluster_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name\"\ndbparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_cluster_parameter_group\nRequired parameters:\n- DBClusterParameterGroupName\n- DBParameterGroupFamily\n- Description\nOptional parameters:\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name\"\ndbparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name, DBParameterGroupFamily=dbparameter_group_family, Description=description)",
+    "completion_normalized": "rds.create_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name, DBParameterGroupFamily=dbparameter_group_family, Description=description)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name\"\ndbparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name, DBParameterGroupFamily=dbparameter_group_family, Description=description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_cluster_parameter_group",
+          [
+            "DBClusterParameterGroupName",
+            "DBParameterGroupFamily",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.476182222366333,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 245
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_cluster_parameter_group",
+        [
+          "DBClusterParameterGroupName",
+          "DBParameterGroupFamily",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.477177143096924,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_list_stream_consumers_02052_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.list_stream_consumers",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_stream_consumers` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_stream_consumers` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.list_stream_consumers(StreamARN=input_stream_arn, NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "kinesis.list_stream_consumers(StreamARN=input_stream_arn, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_stream_consumers` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.list_stream_consumers(StreamARN=input_stream_arn, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.list_stream_consumers",
+          [
+            "StreamARN",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.606459856033325,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.list_stream_consumers",
+        [
+          "StreamARN",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.6071937084198,
+    "backend": "ollama"
+  }
+}

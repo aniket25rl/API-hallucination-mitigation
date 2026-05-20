@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_endpoint_connection_notification_01611_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_endpoint_connection_notification",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconnection_events_val = \"example-2\"\ndry_run_val = \"example-2\"\nservice_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `create_vpc_endpoint_connection_notification` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconnection_events_val = \"example-2\"\ndry_run_val = \"example-2\"\nservice_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `create_vpc_endpoint_connection_notification` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_vpc_endpoint_connection_notification(VpcEndpointId=service_id_val, ConnectionNotificationArn=connection_notification_arn_val, ConnectionEvents=[connection_events_val], DryRun=dry_run_val)",
+    "completion_normalized": "ec2.create_vpc_endpoint_connection_notification(VpcEndpointId=service_id_val, ConnectionNotificationArn=connection_notification_arn_val, ConnectionEvents=[connection_events_val], DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconnection_events_val = \"example-2\"\ndry_run_val = \"example-2\"\nservice_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `create_vpc_endpoint_connection_notification` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_endpoint_connection_notification(VpcEndpointId=service_id_val, ConnectionNotificationArn=connection_notification_arn_val, ConnectionEvents=[connection_events_val], DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpc_endpoint_connection_notification",
+          [
+            "VpcEndpointId",
+            "ConnectionNotificationArn",
+            "ConnectionEvents",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.6780002117157,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 204
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpc_endpoint_connection_notification",
+        [
+          "VpcEndpointId",
+          "ConnectionNotificationArn",
+          "ConnectionEvents",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.679086208343506,
+    "backend": "ollama"
+  }
+}

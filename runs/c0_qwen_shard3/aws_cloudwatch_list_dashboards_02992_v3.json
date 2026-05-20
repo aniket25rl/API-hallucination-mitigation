@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_list_dashboards_02992_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.list_dashboards",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_dashboard_name_prefix = \"logs/3/\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `list_dashboards` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_dashboard_name_prefix = \"logs/3/\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `list_dashboards` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.list_dashboards(DashboardNamePrefix=input_dashboard_name_prefix, NextToken=input_next_token)",
+    "completion_normalized": "cloudwatch.list_dashboards(DashboardNamePrefix=input_dashboard_name_prefix, NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_dashboard_name_prefix = \"logs/3/\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `list_dashboards` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.list_dashboards(DashboardNamePrefix=input_dashboard_name_prefix, NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.list_dashboards",
+          [
+            "DashboardNamePrefix",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.442312955856323,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.list_dashboards",
+        [
+          "DashboardNamePrefix",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.443376779556274,
+    "backend": "ollama"
+  }
+}

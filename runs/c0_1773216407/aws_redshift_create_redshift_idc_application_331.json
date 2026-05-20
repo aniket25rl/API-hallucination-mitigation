@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_redshift_idc_application_331",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_redshift_idc_application",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = redshift.create_idp_endpoint_access(\n    ClusterIdentifier='example-cluster-id',\n    EndpointName='example-endpoint-name',\n    ResourceOwner='example-resource-owner',\n    VpcSecurityGroupIds=[\n       ",
+  "completion_normalized": "redshift.create_idp_endpoint_access(\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.create_idp_endpoint_access(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.818404912948608,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 270
+  }
+}

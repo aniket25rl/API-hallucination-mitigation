@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_events_remove_targets_04500_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.remove_targets",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_rule = \"example-3\"\ninput_ids = \"example-3\"\ninput_event_bus_name = \"example-name-3\"\ninput_force = \"example-3\"\n\n# Return the response from calling `remove_targets` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_rule = \"example-3\"\ninput_ids = \"example-3\"\ninput_event_bus_name = \"example-name-3\"\ninput_force = \"example-3\"\n\n# Return the response from calling `remove_targets` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.remove_targets(Rule=input_rule, Ids=[input_ids], EventBusName=input_event_bus_name, Force=input_force)",
+    "completion_normalized": "events.remove_targets(Rule=input_rule, Ids=[input_ids], EventBusName=input_event_bus_name, Force=input_force)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_rule = \"example-3\"\ninput_ids = \"example-3\"\ninput_event_bus_name = \"example-name-3\"\ninput_force = \"example-3\"\n\n# Return the response from calling `remove_targets` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.remove_targets(Rule=input_rule, Ids=[input_ids], EventBusName=input_event_bus_name, Force=input_force)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.remove_targets",
+          [
+            "Rule",
+            "Ids",
+            "EventBusName",
+            "Force"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.424683094024658,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.remove_targets",
+        [
+          "Rule",
+          "Ids",
+          "EventBusName",
+          "Force"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.426167964935303,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disable_image_05913_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disable_image",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disable_image` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disable_image` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.disable_image(ImageId=image_id, DryRun=dry_run)",
+    "completion_normalized": "ec2.disable_image(ImageId=image_id, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disable_image` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disable_image(ImageId=image_id, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.disable_image",
+          [
+            "ImageId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.87463617324829,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.disable_image",
+        [
+          "ImageId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 18.876097917556763,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_bucket_intelligent_tiering_configurations_155",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_bucket_intelligent_tiering_configurations",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `list_bucket_intelligent_tiering_configurations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "s3.list_bucket_intelligent_tiering_configurations(Bucket=bucket)\n",
+    "completion_normalized": "s3.list_bucket_intelligent_tiering_configurations(Bucket=bucket)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `list_bucket_intelligent_tiering_configurations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_bucket_intelligent_tiering_configurations(Bucket=bucket)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.list_bucket_intelligent_tiering_configurations",
+          [
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.111560821533203,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 248
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_bucket_intelligent_tiering_configurations",
+        [
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.112365961074829,
+    "backend": "ollama"
+  }
+}

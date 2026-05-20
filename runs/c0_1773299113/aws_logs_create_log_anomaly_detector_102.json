@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_102",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "logs.create_log_anomaly_detector(\n    LogGroupName=\"example\",\n    LogAnomalyDetectorName=\"example\",\n    LogAnomalyDetectorDescription=\"example\",\n    LogAnomalyDetectorQuery=\"example\",\n    LogAnomalyDetectorThreshold=0.5\n)",
+    "completion_normalized": "logs.create_log_anomaly_detector(\n    LogGroupName=\"example\",\n    LogAnomalyDetectorName=\"example\",\n    LogAnomalyDetectorDescription=\"example\",\n    LogAnomalyDetectorQuery=\"example\",\n    LogAnomalyDetectorThreshold=0.5\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(\n    LogGroupName=\"example\",\n    LogAnomalyDetectorName=\"example\",\n    LogAnomalyDetectorDescription=\"example\",\n    LogAnomalyDetectorQuery=\"example\",\n    LogAnomalyDetectorThreshold=0.5\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_log_anomaly_detector",
+          [
+            "LogGroupName",
+            "LogAnomalyDetectorName",
+            "LogAnomalyDetectorDescription",
+            "LogAnomalyDetectorQuery",
+            "LogAnomalyDetectorThreshold"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+        "Invalid params for logs.create_log_anomaly_detector: {'LogAnomalyDetectorDescription', 'LogAnomalyDetectorThreshold', 'LogAnomalyDetectorQuery', 'LogGroupName', 'LogAnomalyDetectorName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.086660146713257,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.create_log_anomaly_detector",
+        [
+          "LogGroupName",
+          "LogAnomalyDetectorName",
+          "LogAnomalyDetectorDescription",
+          "LogAnomalyDetectorQuery",
+          "LogAnomalyDetectorThreshold"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+      "Invalid params for logs.create_log_anomaly_detector: {'LogAnomalyDetectorDescription', 'LogAnomalyDetectorThreshold', 'LogAnomalyDetectorQuery', 'LogGroupName', 'LogAnomalyDetectorName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.087535858154297,
+    "backend": "ollama"
+  }
+}

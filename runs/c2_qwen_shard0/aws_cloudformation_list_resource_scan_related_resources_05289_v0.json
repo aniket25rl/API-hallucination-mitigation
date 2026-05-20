@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_resource_scan_related_resources_05289_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_resource_scan_related_resources",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nresource_scan_id = \"example-id-0\"\nresources = \"example-0\"\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS cloudformation API to perform `list_resource_scan_related_resources` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.list_resource_scan_related_resources\nRequired parameters:\n- ResourceScanId\n- Resources\nOptional parameters:\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nresource_scan_id = \"example-id-0\"\nresources = \"example-0\"\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS cloudformation API to perform `list_resource_scan_related_resources` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.list_resource_scan_related_resources(ResourceScanId=resource_scan_id, Resources=resources, NextToken=next_token, MaxResults=max_results)",
+    "completion_normalized": "cloudformation.list_resource_scan_related_resources(ResourceScanId=resource_scan_id, Resources=resources, NextToken=next_token, MaxResults=max_results)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nresource_scan_id = \"example-id-0\"\nresources = \"example-0\"\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS cloudformation API to perform `list_resource_scan_related_resources` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_resource_scan_related_resources(ResourceScanId=resource_scan_id, Resources=resources, NextToken=next_token, MaxResults=max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_resource_scan_related_resources",
+          [
+            "ResourceScanId",
+            "Resources",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.563395023345947,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_resource_scan_related_resources",
+        [
+          "ResourceScanId",
+          "Resources",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.564522981643677,
+    "backend": "ollama"
+  }
+}

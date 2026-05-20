@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_db_cluster_automated_backup_00479_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_db_cluster_automated_backup",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndb_cluster_resource_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `delete_db_cluster_automated_backup` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndb_cluster_resource_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `delete_db_cluster_automated_backup` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_db_cluster_automated_backup(AutoBackupIdentifier=db_cluster_resource_id_val)",
+    "completion_normalized": "rds.delete_db_cluster_automated_backup(AutoBackupIdentifier=db_cluster_resource_id_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndb_cluster_resource_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `delete_db_cluster_automated_backup` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_cluster_automated_backup(AutoBackupIdentifier=db_cluster_resource_id_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_cluster_automated_backup",
+          [
+            "AutoBackupIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.delete_db_cluster_automated_backup: {'DbClusterResourceId'}",
+        "Invalid params for rds.delete_db_cluster_automated_backup: {'AutoBackupIdentifier'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.277975797653198,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.delete_db_cluster_automated_backup",
+        [
+          "AutoBackupIdentifier"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for rds.delete_db_cluster_automated_backup: {'DbClusterResourceId'}",
+      "Invalid params for rds.delete_db_cluster_automated_backup: {'AutoBackupIdentifier'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.279155969619751,
+    "backend": "ollama"
+  }
+}

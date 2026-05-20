@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_cluster_parameter_group_01567_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_cluster_parameter_group",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nparameter_group_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_cluster_parameter_group` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.delete_cluster_parameter_group\nRequired parameters:\n- ParameterGroupName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\nparameter_group_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_cluster_parameter_group` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_cluster_parameter_group(ParameterGroupName=parameter_group_name_val)",
+    "completion_normalized": "redshift.delete_cluster_parameter_group(ParameterGroupName=parameter_group_name_val)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nparameter_group_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_cluster_parameter_group` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_cluster_parameter_group(ParameterGroupName=parameter_group_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_cluster_parameter_group",
+          [
+            "ParameterGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.663863182067871,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 216
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_cluster_parameter_group",
+        [
+          "ParameterGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.664777755737305,
+    "backend": "ollama"
+  }
+}

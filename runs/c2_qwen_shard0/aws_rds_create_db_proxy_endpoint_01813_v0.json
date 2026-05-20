@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_proxy_endpoint_01813_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_proxy_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name-0\"\ndbproxy_endpoint_name = \"example-name-0\"\nvpc_subnet_ids = \"example-0\"\nvpc_security_group_ids = \"example-0\"\ntarget_role = \"example-0\"\n\n# Call the AWS rds API to perform `create_db_proxy_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_proxy_endpoint\nRequired parameters:\n- DBProxyName\n- DBProxyEndpointName\n- VpcSubnetIds\nOptional parameters:\n- VpcSecurityGroupIds\n- TargetRole\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name-0\"\ndbproxy_endpoint_name = \"example-name-0\"\nvpc_subnet_ids = \"example-0\"\nvpc_security_group_ids = \"example-0\"\ntarget_role = \"example-0\"\n\n# Call the AWS rds API to perform `create_db_proxy_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_proxy_endpoint(DBProxyName=dbproxy_name, DBProxyEndpointName=dbproxy_endpoint_name, VpcSubnetIds=vpc_subnet_ids, VpcSecurityGroupIds=vpc_security_group_ids, TargetRole=target_role)",
+    "completion_normalized": "rds.create_db_proxy_endpoint(DBProxyName=dbproxy_name, DBProxyEndpointName=dbproxy_endpoint_name, VpcSubnetIds=vpc_subnet_ids, VpcSecurityGroupIds=vpc_security_group_ids, TargetRole=target_role)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name-0\"\ndbproxy_endpoint_name = \"example-name-0\"\nvpc_subnet_ids = \"example-0\"\nvpc_security_group_ids = \"example-0\"\ntarget_role = \"example-0\"\n\n# Call the AWS rds API to perform `create_db_proxy_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_proxy_endpoint(DBProxyName=dbproxy_name, DBProxyEndpointName=dbproxy_endpoint_name, VpcSubnetIds=vpc_subnet_ids, VpcSecurityGroupIds=vpc_security_group_ids, TargetRole=target_role)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_proxy_endpoint",
+          [
+            "DBProxyName",
+            "DBProxyEndpointName",
+            "VpcSubnetIds",
+            "VpcSecurityGroupIds",
+            "TargetRole"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.1948082447052,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_proxy_endpoint",
+        [
+          "DBProxyName",
+          "DBProxyEndpointName",
+          "VpcSubnetIds",
+          "VpcSecurityGroupIds",
+          "TargetRole"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.199450969696045,
+    "backend": "ollama"
+  }
+}

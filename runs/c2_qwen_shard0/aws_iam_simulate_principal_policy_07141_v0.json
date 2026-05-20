@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_07141_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\naction_names = \"example-0\"\npolicy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npermissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS iam API to perform `simulate_principal_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.simulate_principal_policy\nRequired parameters:\n- PolicySourceArn\n- ActionNames\nOptional parameters:\n- PolicyInputList\n- PermissionsBoundaryPolicyInputList\n- ResourceArns\n- ResourcePolicy\n- ResourceOwner\n- CallerArn\n- ContextEntries\n- ResourceHandlingOption\n- MaxItems\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\naction_names = \"example-0\"\npolicy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npermissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS iam API to perform `simulate_principal_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names, PolicyInputList=policy_input_list, PermissionsBoundaryPolicyInputList=permissions_boundary_policy_input_list)",
+    "completion_normalized": "iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names, PolicyInputList=policy_input_list, PermissionsBoundaryPolicyInputList=permissions_boundary_policy_input_list)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\naction_names = \"example-0\"\npolicy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npermissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS iam API to perform `simulate_principal_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names, PolicyInputList=policy_input_list, PermissionsBoundaryPolicyInputList=permissions_boundary_policy_input_list)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.simulate_principal_policy",
+          [
+            "PolicySourceArn",
+            "ActionNames",
+            "PolicyInputList",
+            "PermissionsBoundaryPolicyInputList"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.045133113861084,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 330
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.simulate_principal_policy",
+        [
+          "PolicySourceArn",
+          "ActionNames",
+          "PolicyInputList",
+          "PermissionsBoundaryPolicyInputList"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.045817852020264,
+    "backend": "ollama"
+  }
+}

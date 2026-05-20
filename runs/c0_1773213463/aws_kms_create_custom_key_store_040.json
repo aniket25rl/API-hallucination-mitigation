@@ -1,0 +1,39 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_custom_key_store_040",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_custom_key_store",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_name = \"example-name\"\n\n# Call the AWS kms API to perform `create_custom_key_store` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "kms.create_custom_key_store(BucketName='your-bucket-name', CustomKeyStoreName=custom_key_store_name, KeyStorePassword='your-password', VpcEndpoint='your-vpc-endpoint')",
+  "completion_normalized": "kms.create_custom_key_store(BucketName='your-bucket-name', CustomKeyStoreName=custom_key_store_name, KeyStorePassword='your-password', VpcEndpoint='your-vpc-endpoint')\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_name = \"example-name\"\n\n# Call the AWS kms API to perform `create_custom_key_store` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.create_custom_key_store(BucketName='your-bucket-name', CustomKeyStoreName=custom_key_store_name, KeyStorePassword='your-password', VpcEndpoint='your-vpc-endpoint')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "kms.create_custom_key_store",
+        [
+          "BucketName",
+          "CustomKeyStoreName",
+          "KeyStorePassword",
+          "VpcEndpoint"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for kms.create_custom_key_store: {'VpcEndpoint', 'BucketName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.721312999725342,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 43,
+    "prompt_eval_count": 109
+  }
+}

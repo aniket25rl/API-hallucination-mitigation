@@ -1,0 +1,112 @@
+{
+  "task": {
+    "task_id": "aws_ec2_report_instance_status_02081_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.report_instance_status",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstances = \"example-0\"\nstatus = \"example-0\"\nreason_codes = \"example-0\"\ndry_run = \"example-0\"\nstart_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS ec2 API to perform `report_instance_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstances = \"example-0\"\nstatus = \"example-0\"\nreason_codes = \"example-0\"\ndry_run = \"example-0\"\nstart_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS ec2 API to perform `report_instance_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.report_instance_status(Instances=[instances], InstanceStatuses=[{'InstanceId': instances, 'InstanceState': status, 'SystemStatus': {'Status': status, 'Details': [{'Name': 'instance-status', 'Value': status, 'ReasonCode': reason_codes}]}, 'InstanceStatus': {'Status': status",
+    "completion_normalized": "ec2.report_instance_status(Instances=[instances], InstanceStatuses=[{'InstanceId': instances, 'InstanceState': status, 'SystemStatus': {'Status': status, 'Details': [{'Name': 'instance-status', 'Value': status, 'ReasonCode': reason_codes}]}, 'InstanceStatus': {'Status': status)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstances = \"example-0\"\nstatus = \"example-0\"\nreason_codes = \"example-0\"\ndry_run = \"example-0\"\nstart_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS ec2 API to perform `report_instance_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.report_instance_status(Instances=[instances], InstanceStatuses=[{'InstanceId': instances, 'InstanceState': status, 'SystemStatus': {'Status': status, 'Details': [{'Name': 'instance-status', 'Value': status, 'ReasonCode': reason_codes}]}, 'InstanceStatus': {'Status': status)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.723972082138062,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 192
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.report_instance_status",
+        [
+          "Instances",
+          "Status",
+          "ReasonCodes",
+          "DryRun",
+          "StartTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 22.698757886886597,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```python\nec2.report_instance_status(Instances=[instances], InstanceStatuses=[{'InstanceId': instances, 'InstanceState': status, 'SystemStatus': {'Status': status, 'Details': [{'Name': 'instance-status', 'Value': status, 'Reason': reason_codes}]}, 'InstanceStatus': {'Status",
+    "completion_normalized": "ec2.report_instance_status(Instances=[instances])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstances = \"example-0\"\nstatus = \"example-0\"\nreason_codes = \"example-0\"\ndry_run = \"example-0\"\nstart_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS ec2 API to perform `report_instance_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.report_instance_status(Instances=[instances])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.report_instance_status",
+          [
+            "Instances"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.report_instance_status: {'ReasonCodes', 'Status'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.963238954544067,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 241
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.report_instance_status(Instances=[instances], Status=status, ReasonCodes=[reason_codes], DryRun=dry_run, StartTime=start_time)",
+    "completion_normalized": "ec2.report_instance_status(Instances=[instances], Status=status, ReasonCodes=[reason_codes], DryRun=dry_run, StartTime=start_time)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstances = \"example-0\"\nstatus = \"example-0\"\nreason_codes = \"example-0\"\ndry_run = \"example-0\"\nstart_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS ec2 API to perform `report_instance_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.report_instance_status(Instances=[instances], Status=status, ReasonCodes=[reason_codes], DryRun=dry_run, StartTime=start_time)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.report_instance_status",
+          [
+            "Instances",
+            "Status",
+            "ReasonCodes",
+            "DryRun",
+            "StartTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.00792121887207,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 359
+    }
+  }
+}

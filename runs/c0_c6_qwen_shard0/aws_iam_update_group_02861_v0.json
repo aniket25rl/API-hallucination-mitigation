@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_group_02861_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_group",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_group_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_group_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.update_group(GroupName=group_name, NewPath=new_path, NewGroupName=new_group_name)",
+    "completion_normalized": "iam.update_group(GroupName=group_name, NewPath=new_path, NewGroupName=new_group_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_group_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_group(GroupName=group_name, NewPath=new_path, NewGroupName=new_group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_group",
+          [
+            "GroupName",
+            "NewPath",
+            "NewGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.03525710105896,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_group",
+        [
+          "GroupName",
+          "NewPath",
+          "NewGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.036360025405884,
+    "backend": "ollama"
+  }
+}

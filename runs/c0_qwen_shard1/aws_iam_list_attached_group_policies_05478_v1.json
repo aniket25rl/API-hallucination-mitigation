@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_attached_group_policies_05478_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_attached_group_policies",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_group_name = \"example-name-1\"\narg_path_prefix = \"logs/1/\"\narg_marker = \"example-1\"\n\n# Use the existing iam client to invoke `list_attached_group_policies` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_group_name = \"example-name-1\"\narg_path_prefix = \"logs/1/\"\narg_marker = \"example-1\"\n\n# Use the existing iam client to invoke `list_attached_group_policies` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_attached_group_policies(GroupName=arg_group_name, PathPrefix=arg_path_prefix, Marker=arg_marker)",
+    "completion_normalized": "iam.list_attached_group_policies(GroupName=arg_group_name, PathPrefix=arg_path_prefix, Marker=arg_marker)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_group_name = \"example-name-1\"\narg_path_prefix = \"logs/1/\"\narg_marker = \"example-1\"\n\n# Use the existing iam client to invoke `list_attached_group_policies` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_attached_group_policies(GroupName=arg_group_name, PathPrefix=arg_path_prefix, Marker=arg_marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_attached_group_policies",
+          [
+            "GroupName",
+            "PathPrefix",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.104443073272705,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_attached_group_policies",
+        [
+          "GroupName",
+          "PathPrefix",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.105609893798828,
+    "backend": "ollama"
+  }
+}

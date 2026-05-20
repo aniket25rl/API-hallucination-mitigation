@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_lambda_invoke_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.invoke",
+    "prompt": "import boto3\nimport json\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\npayload = {\"x\": 1}\n\n# Invoke the Lambda function with the JSON payload.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "```python\nlam.invoke(FunctionName=function_name, Payload=json.dumps(payload))\n```",
+  "completion_normalized": "lam.invoke(FunctionName=function_name, Payload=json.dumps(payload))\n",
+  "full_code": "import boto3\nimport json\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\npayload = {\"x\": 1}\n\n# Invoke the Lambda function with the JSON payload.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.invoke(FunctionName=function_name, Payload=json.dumps(payload))\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.invoke",
+        [
+          "FunctionName",
+          "Payload"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: lambda.invoke"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.3902971744537354,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 121
+  }
+}

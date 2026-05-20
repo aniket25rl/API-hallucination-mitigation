@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_detect_stack_resource_drift_07214_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.detect_stack_resource_drift",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\narg_logical_resource_id = \"example-id-1\"\n\n# Use the existing cloudformation client to invoke `detect_stack_resource_drift` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\narg_logical_resource_id = \"example-id-1\"\n\n# Use the existing cloudformation client to invoke `detect_stack_resource_drift` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.detect_stack_resource_drift(StackName=arg_stack_name, LogicalResourceId=arg_logical_resource_id)",
+    "completion_normalized": "cloudformation.detect_stack_resource_drift(StackName=arg_stack_name, LogicalResourceId=arg_logical_resource_id)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\narg_logical_resource_id = \"example-id-1\"\n\n# Use the existing cloudformation client to invoke `detect_stack_resource_drift` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.detect_stack_resource_drift(StackName=arg_stack_name, LogicalResourceId=arg_logical_resource_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.detect_stack_resource_drift",
+          [
+            "StackName",
+            "LogicalResourceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.936622142791748,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.detect_stack_resource_drift",
+        [
+          "StackName",
+          "LogicalResourceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.937618970870972,
+    "backend": "ollama"
+  }
+}

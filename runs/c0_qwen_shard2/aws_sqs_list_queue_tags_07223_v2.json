@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sqs_list_queue_tags_07223_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.list_queue_tags",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\n\n# Write the boto3 client call for `list_queue_tags` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\n\n# Write the boto3 client call for `list_queue_tags` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.list_queue_tags(QueueUrl=queue_url_val)",
+    "completion_normalized": "sqs.list_queue_tags(QueueUrl=queue_url_val)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\n\n# Write the boto3 client call for `list_queue_tags` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.list_queue_tags(QueueUrl=queue_url_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.list_queue_tags",
+          [
+            "QueueUrl"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.45057702064514,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.list_queue_tags",
+        [
+          "QueueUrl"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.45151710510254,
+    "backend": "ollama"
+  }
+}

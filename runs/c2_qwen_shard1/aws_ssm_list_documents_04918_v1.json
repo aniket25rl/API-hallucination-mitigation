@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_list_documents_04918_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.list_documents",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_document_filter_list = \"example-document-content\"\narg_filters = \"example-1\"\n\n# Use the existing ssm client to invoke `list_documents` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.list_documents\nRequired parameters:\n- None\nOptional parameters:\n- DocumentFilterList\n- Filters\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_document_filter_list = \"example-document-content\"\narg_filters = \"example-1\"\n\n# Use the existing ssm client to invoke `list_documents` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.list_documents(DocumentFilterList=[arg_document_filter_list], Filters=[arg_filters])",
+    "completion_normalized": "ssm.list_documents(DocumentFilterList=[arg_document_filter_list], Filters=[arg_filters])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_document_filter_list = \"example-document-content\"\narg_filters = \"example-1\"\n\n# Use the existing ssm client to invoke `list_documents` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_documents(DocumentFilterList=[arg_document_filter_list], Filters=[arg_filters])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.list_documents",
+          [
+            "DocumentFilterList",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.443042755126953,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 226
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.list_documents",
+        [
+          "DocumentFilterList",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.44438600540161,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_clusters_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_clusters",
+    "prompt": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.describe_clusters\nRequired parameters:\n- None\nOptional parameters:\n- ClusterIdentifier\n- MaxRecords\n- Marker\n- TagKeys\n- TagValues\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"redshift.describe_clusters\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"redshift.describe_clusters\", \"kwargs\": {}}",
+    "completion_normalized": "redshift.describe_clusters()\n",
+    "full_code": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.describe_clusters()\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API redshift.describe_clusters not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.958073139190674,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 265
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API redshift.describe_clusters not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.577327251434326,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "{\"api\": \"redshift.describe_clusters\", \"kwargs\": {}}",
+    "completion_normalized": "redshift.describe_clusters()\n",
+    "full_code": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.describe_clusters()\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API redshift.describe_clusters not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.6178491115570068,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 321
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpn_gateway_05493_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpn_gateway",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntype = \"example-0\"\navailability_zone = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ec2 API to perform `create_vpn_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntype = \"example-0\"\navailability_zone = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ec2 API to perform `create_vpn_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_vpn_gateway(Type=type, AvailabilityZone=availability_zone, TagSpecifications=[{\"ResourceType\": \"vpn-gateway\", \"Tags\": [{\"Key\": \"env\", \"Value\": \"dev\"}]}])",
+    "completion_normalized": "ec2.create_vpn_gateway(Type=type, AvailabilityZone=availability_zone, TagSpecifications=[{\"ResourceType\": \"vpn-gateway\", \"Tags\": [{\"Key\": \"env\", \"Value\": \"dev\"}]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntype = \"example-0\"\navailability_zone = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ec2 API to perform `create_vpn_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpn_gateway(Type=type, AvailabilityZone=availability_zone, TagSpecifications=[{\"ResourceType\": \"vpn-gateway\", \"Tags\": [{\"Key\": \"env\", \"Value\": \"dev\"}]}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpn_gateway",
+          [
+            "Type",
+            "AvailabilityZone",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.39252209663391,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpn_gateway",
+        [
+          "Type",
+          "AvailabilityZone",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.393884897232056,
+    "backend": "ollama"
+  }
+}

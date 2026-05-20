@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_maintenance_window_task_07129_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_maintenance_window_task",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id = \"example-id-0\"\nwindow_task_id = \"example-id-0\"\ntargets = \"example-0\"\ntask_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_maintenance_window_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.update_maintenance_window_task\nRequired parameters:\n- WindowId\n- WindowTaskId\nOptional parameters:\n- Targets\n- TaskArn\n- ServiceRoleArn\n- TaskParameters\n- TaskInvocationParameters\n- Priority\n- MaxConcurrency\n- MaxErrors\n- LoggingInfo\n- Name\n- Description\n- Replace\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id = \"example-id-0\"\nwindow_task_id = \"example-id-0\"\ntargets = \"example-0\"\ntask_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_maintenance_window_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.update_maintenance_window_task(WindowId=window_id, WindowTaskId=window_task_id, Targets=[targets], TaskArn=task_arn)",
+    "completion_normalized": "ssm.update_maintenance_window_task(WindowId=window_id, WindowTaskId=window_task_id, Targets=[targets], TaskArn=task_arn)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id = \"example-id-0\"\nwindow_task_id = \"example-id-0\"\ntargets = \"example-0\"\ntask_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_maintenance_window_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_maintenance_window_task(WindowId=window_id, WindowTaskId=window_task_id, Targets=[targets], TaskArn=task_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_maintenance_window_task",
+          [
+            "WindowId",
+            "WindowTaskId",
+            "Targets",
+            "TaskArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.29419994354248,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 306
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_maintenance_window_task",
+        [
+          "WindowId",
+          "WindowTaskId",
+          "Targets",
+          "TaskArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.295535802841187,
+    "backend": "ollama"
+  }
+}

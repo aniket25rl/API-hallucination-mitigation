@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_vpc_link_156",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_vpc_link",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nvpc_link_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `get_vpc_link` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "apigateway.get_vpc_link(VpcLinkId=vpc_link_id)",
+    "completion_normalized": "apigateway.get_vpc_link(VpcLinkId=vpc_link_id)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nvpc_link_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `get_vpc_link` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_vpc_link(VpcLinkId=vpc_link_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.get_vpc_link",
+          [
+            "VpcLinkId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.get_vpc_link: {'vpcLinkId'}",
+        "Invalid params for apigateway.get_vpc_link: {'VpcLinkId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.289344072341919,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_vpc_link",
+        [
+          "VpcLinkId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.get_vpc_link: {'vpcLinkId'}",
+      "Invalid params for apigateway.get_vpc_link: {'VpcLinkId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.2900660037994385,
+    "backend": "ollama"
+  }
+}

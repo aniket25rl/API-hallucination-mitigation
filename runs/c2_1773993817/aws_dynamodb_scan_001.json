@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_scan_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.scan",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.scan\nRequired parameters:\n- TableName\nOptional parameters:\n- IndexName\n- AttributesToGet\n- Limit\n- Select\n- ScanFilter\n- ConditionalOperator\n- ExclusiveStartKey\n- ReturnConsumedCapacity\n- TotalSegments\n- Segment\n- ProjectionExpression\n- FilterExpression\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = dynamodb.scan(TableName=table)\n",
+    "completion_normalized": "dynamodb.scan(TableName=table)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.scan(TableName=table)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.scan",
+          [
+            "TableName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.6480369567871094,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 294
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.scan",
+        [
+          "TableName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.6488890647888184,
+    "backend": "ollama"
+  }
+}

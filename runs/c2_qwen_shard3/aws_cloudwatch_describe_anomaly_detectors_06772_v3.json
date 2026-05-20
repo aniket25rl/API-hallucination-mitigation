@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_describe_anomaly_detectors_06772_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.describe_anomaly_detectors",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_anomaly_detectors` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.describe_anomaly_detectors\nRequired parameters:\n- None\nOptional parameters:\n- NextToken\n- MaxResults\n- Namespace\n- MetricName\n- Dimensions\n- AnomalyDetectorTypes\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_anomaly_detectors` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.describe_anomaly_detectors(NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "cloudwatch.describe_anomaly_detectors(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_anomaly_detectors` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.describe_anomaly_detectors(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.describe_anomaly_detectors",
+          [
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.30059814453125,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 242
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.describe_anomaly_detectors",
+        [
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.30180287361145,
+    "backend": "ollama"
+  }
+}

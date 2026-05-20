@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_get_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.get_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Get the DynamoDB item with id=123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "dynamodb.get_item(TableName=table, Key={\"id\": {\"N\": \"123\"}})",
+  "completion_normalized": "dynamodb.get_item(TableName=table, Key={\"id\": {\"N\": \"123\"}})\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Get the DynamoDB item with id=123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.get_item(TableName=table, Key={\"id\": {\"N\": \"123\"}})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.get_item",
+        [
+          "TableName",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: dynamodb.get_item"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.538287878036499,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 23,
+    "prompt_eval_count": 99
+  }
+}

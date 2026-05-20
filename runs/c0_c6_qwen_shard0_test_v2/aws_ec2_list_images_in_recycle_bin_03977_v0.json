@@ -1,0 +1,116 @@
+{
+  "task": {
+    "task_id": "aws_ec2_list_images_in_recycle_bin_03977_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.list_images_in_recycle_bin",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `list_images_in_recycle_bin` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `list_images_in_recycle_bin` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_images(Owners=['self'], Filters=[{'Name': 'image-id', 'Values': [image_ids]}])",
+    "completion_normalized": "ec2.describe_images(Owners=['self'], Filters=[{'Name': 'image-id', 'Values': [image_ids]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `list_images_in_recycle_bin` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_images(Owners=['self'], Filters=[{'Name': 'image-id', 'Values': [image_ids]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_images",
+          [
+            "Owners",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API ec2.list_images_in_recycle_bin not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.031477928161621,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.list_images_in_recycle_bin",
+        [
+          "ImageIds",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.58386516571045,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.describe_images(Owners=['self'], Filters=[{'Name': 'image-id', 'Values': [image_ids]}], NextToken=next_token)",
+    "completion_normalized": "ec2.describe_images(Owners=['self'], Filters=[{'Name': 'image-id', 'Values': [image_ids]}], NextToken=next_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `list_images_in_recycle_bin` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_images(Owners=['self'], Filters=[{'Name': 'image-id', 'Values': [image_ids]}], NextToken=next_token)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_images",
+          [
+            "Owners",
+            "Filters",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API ec2.list_images_in_recycle_bin not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.4319610595703125,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 205
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.list_images_in_recycle_bin(ImageIds=[image_ids], NextToken=next_token)",
+    "completion_normalized": "ec2.list_images_in_recycle_bin(ImageIds=[image_ids], NextToken=next_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `list_images_in_recycle_bin` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.list_images_in_recycle_bin(ImageIds=[image_ids], NextToken=next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.list_images_in_recycle_bin",
+          [
+            "ImageIds",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.116908073425293,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 341
+    }
+  }
+}

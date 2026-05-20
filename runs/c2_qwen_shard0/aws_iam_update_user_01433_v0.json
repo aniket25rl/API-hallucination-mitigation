@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_user_01433_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_user",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_user_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_user` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.update_user\nRequired parameters:\n- UserName\nOptional parameters:\n- NewPath\n- NewUserName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_user_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_user` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.update_user(UserName=user_name, NewPath=new_path, NewUserName=new_user_name)\n```",
+    "completion_normalized": "iam.update_user(UserName=user_name, NewPath=new_path, NewUserName=new_user_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_user_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_user` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_user(UserName=user_name, NewPath=new_path, NewUserName=new_user_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_user",
+          [
+            "UserName",
+            "NewPath",
+            "NewUserName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.075467824935913,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_user",
+        [
+          "UserName",
+          "NewPath",
+          "NewUserName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.076638221740723,
+    "backend": "ollama"
+  }
+}

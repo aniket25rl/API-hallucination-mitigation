@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_bucket_tagging_148",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_bucket_tagging",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `delete_bucket_tagging` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "s3.delete_bucket_tagging(Bucket=bucket)\n",
+    "completion_normalized": "s3.delete_bucket_tagging(Bucket=bucket)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `delete_bucket_tagging` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.delete_bucket_tagging(Bucket=bucket)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_bucket_tagging",
+          [
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.059175968170166,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_bucket_tagging",
+        [
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.05989670753479,
+    "backend": "ollama"
+  }
+}

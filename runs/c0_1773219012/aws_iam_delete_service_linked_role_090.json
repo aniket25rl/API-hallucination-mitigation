@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_service_linked_role_090",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_service_linked_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `delete_service_linked_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "iam.delete_service_linked_role(RoleName=role_name)",
+    "completion_normalized": "iam.delete_service_linked_role(RoleName=role_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `delete_service_linked_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_service_linked_role(RoleName=role_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_service_linked_role",
+          [
+            "RoleName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9628350734710693,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_service_linked_role",
+        [
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9635217189788818,
+    "backend": "ollama"
+  }
+}

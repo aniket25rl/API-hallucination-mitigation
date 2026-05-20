@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_sms_attributes_066",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_sms_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = sns.set_sms_attributes(\n    attributes=[\n        {\n            'name': 'DefaultSMSType',\n            'value': attributes,\n        },\n    ]\n)\n",
+  "completion_normalized": "sns.set_sms_attributes(\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.set_sms_attributes(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.8646419048309326,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 48,
+    "prompt_eval_count": 172
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_data_protection_policy_02442_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_data_protection_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_identifier = \"example-1\"\n\n# Use the existing logs client to invoke `get_data_protection_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_identifier = \"example-1\"\n\n# Use the existing logs client to invoke `get_data_protection_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_data_protection_policy(logGroupIdentifier=arg_log_group_identifier)",
+    "completion_normalized": "logs.get_data_protection_policy(logGroupIdentifier=arg_log_group_identifier)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_identifier = \"example-1\"\n\n# Use the existing logs client to invoke `get_data_protection_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_data_protection_policy(logGroupIdentifier=arg_log_group_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.get_data_protection_policy",
+          [
+            "logGroupIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.03379511833191,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.get_data_protection_policy",
+        [
+          "logGroupIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 11.034854888916016,
+    "backend": "ollama"
+  }
+}

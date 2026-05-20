@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_events_create_archive_06849_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.create_archive",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndescription = \"example description 0\"\nevent_pattern = \"example-0\"\n\n# Call the AWS events API to perform `create_archive` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndescription = \"example description 0\"\nevent_pattern = \"example-0\"\n\n# Call the AWS events API to perform `create_archive` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.create_archive(ArchiveName=archive_name, EventSourceArn=event_source_arn, Description=description, EventPattern=event_pattern)",
+    "completion_normalized": "events.create_archive(ArchiveName=archive_name, EventSourceArn=event_source_arn, Description=description, EventPattern=event_pattern)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndescription = \"example description 0\"\nevent_pattern = \"example-0\"\n\n# Call the AWS events API to perform `create_archive` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.create_archive(ArchiveName=archive_name, EventSourceArn=event_source_arn, Description=description, EventPattern=event_pattern)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.create_archive",
+          [
+            "ArchiveName",
+            "EventSourceArn",
+            "Description",
+            "EventPattern"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.739104986190796,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.create_archive",
+        [
+          "ArchiveName",
+          "EventSourceArn",
+          "Description",
+          "EventPattern"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 3.740391969680786,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_increase_stream_retention_period_02461_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.increase_stream_retention_period",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nretention_period_hours = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `increase_stream_retention_period` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nretention_period_hours = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `increase_stream_retention_period` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.increase_stream_retention_period(StreamName=stream_name, RetentionPeriodHours=int(retention_period_hours))",
+    "completion_normalized": "kinesis.increase_stream_retention_period(StreamName=stream_name, RetentionPeriodHours=int(retention_period_hours))\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nretention_period_hours = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `increase_stream_retention_period` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.increase_stream_retention_period(StreamName=stream_name, RetentionPeriodHours=int(retention_period_hours))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.increase_stream_retention_period",
+          [
+            "StreamName",
+            "RetentionPeriodHours"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.66470980644226,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.increase_stream_retention_period",
+        [
+          "StreamName",
+          "RetentionPeriodHours"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 11.665354013442993,
+    "backend": "ollama"
+  }
+}

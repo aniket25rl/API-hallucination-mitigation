@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_regions_00022_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_regions",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_region_names = \"example-1\"\narg_all_regions = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_regions` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_regions\nRequired parameters:\n- None\nOptional parameters:\n- RegionNames\n- AllRegions\n- DryRun\n- Filters\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_region_names = \"example-1\"\narg_all_regions = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_regions` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_regions(RegionNames=[arg_region_names], AllRegions=arg_all_regions)",
+    "completion_normalized": "ec2.describe_regions(RegionNames=[arg_region_names], AllRegions=arg_all_regions)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_region_names = \"example-1\"\narg_all_regions = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_regions` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_regions(RegionNames=[arg_region_names], AllRegions=arg_all_regions)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_regions",
+          [
+            "RegionNames",
+            "AllRegions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.414309740066528,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 225
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_regions",
+        [
+          "RegionNames",
+          "AllRegions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.415581941604614,
+    "backend": "ollama"
+  }
+}

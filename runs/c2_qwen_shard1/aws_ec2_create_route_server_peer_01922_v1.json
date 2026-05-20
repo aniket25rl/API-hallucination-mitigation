@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_peer_01922_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_peer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_bgp_options = \"example-1\"\narg_dry_run = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_route_server_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_route_server_peer\nRequired parameters:\n- RouteServerEndpointId\n- PeerAddress\n- BgpOptions\nOptional parameters:\n- DryRun\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_bgp_options = \"example-1\"\narg_dry_run = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_route_server_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_route_server_peer(RouteServerEndpointId=arg_route_server_endpoint_id, PeerAddress=arg_peer_address, BgpOptions=arg_bgp_options, DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)",
+    "completion_normalized": "ec2.create_route_server_peer(RouteServerEndpointId=arg_route_server_endpoint_id, PeerAddress=arg_peer_address, BgpOptions=arg_bgp_options, DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_bgp_options = \"example-1\"\narg_dry_run = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_route_server_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_server_peer(RouteServerEndpointId=arg_route_server_endpoint_id, PeerAddress=arg_peer_address, BgpOptions=arg_bgp_options, DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_route_server_peer",
+          [
+            "RouteServerEndpointId",
+            "PeerAddress",
+            "BgpOptions",
+            "DryRun",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.934154272079468,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_server_peer",
+        [
+          "RouteServerEndpointId",
+          "PeerAddress",
+          "BgpOptions",
+          "DryRun",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 28.935014963150024,
+    "backend": "ollama"
+  }
+}

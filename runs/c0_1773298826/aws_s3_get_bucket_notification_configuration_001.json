@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_bucket_notification_configuration_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_bucket_notification_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Get the bucket notification configuration.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = s3.get_bucket_notification_configuration(Bucket=bucket)\n",
+    "completion_normalized": "s3.get_bucket_notification_configuration(Bucket=bucket)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Get the bucket notification configuration.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.get_bucket_notification_configuration(Bucket=bucket)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.get_bucket_notification_configuration",
+          [
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.465428113937378,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_bucket_notification_configuration",
+        [
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.466176986694336,
+    "backend": "ollama"
+  }
+}

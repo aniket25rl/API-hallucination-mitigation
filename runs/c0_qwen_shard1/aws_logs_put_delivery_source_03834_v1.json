@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_delivery_source_03834_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_delivery_source",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_name = \"example-name-1\"\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_log_type = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing logs client to invoke `put_delivery_source` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_name = \"example-name-1\"\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_log_type = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing logs client to invoke `put_delivery_source` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_delivery_source(\n    DeliverySourceName=arg_name,\n    DeliverySourceArn=arg_resource_arn,\n    DeliverySourceType=arg_log_type,\n    Tags=arg_tags\n)",
+    "completion_normalized": "logs.put_delivery_source(\n    DeliverySourceName=arg_name,\n    DeliverySourceArn=arg_resource_arn,\n    DeliverySourceType=arg_log_type,\n    Tags=arg_tags\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_name = \"example-name-1\"\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_log_type = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing logs client to invoke `put_delivery_source` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_source(\n    DeliverySourceName=arg_name,\n    DeliverySourceArn=arg_resource_arn,\n    DeliverySourceType=arg_log_type,\n    Tags=arg_tags\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_delivery_source",
+          [
+            "DeliverySourceName",
+            "DeliverySourceArn",
+            "DeliverySourceType",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_delivery_source: {'name', 'logType', 'resourceArn'}",
+        "Invalid params for logs.put_delivery_source: {'DeliverySourceType', 'DeliverySourceArn', 'Tags', 'DeliverySourceName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.215221166610718,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 198
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.put_delivery_source",
+        [
+          "DeliverySourceName",
+          "DeliverySourceArn",
+          "DeliverySourceType",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.put_delivery_source: {'name', 'logType', 'resourceArn'}",
+      "Invalid params for logs.put_delivery_source: {'DeliverySourceType', 'DeliverySourceArn', 'Tags', 'DeliverySourceName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.215980052947998,
+    "backend": "ollama"
+  }
+}

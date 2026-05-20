@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_transit_gateway_policy_tables_02368_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_transit_gateway_policy_tables",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_policy_table_ids = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_transit_gateway_policy_tables` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_policy_table_ids = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_transit_gateway_policy_tables` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_transit_gateway_policy_tables(TransitGatewayPolicyTableIds=input_transit_gateway_policy_table_ids, Filters=[{'Name': 'example-3', 'Values': []}])",
+    "completion_normalized": "ec2.describe_transit_gateway_policy_tables(TransitGatewayPolicyTableIds=input_transit_gateway_policy_table_ids, Filters=[{'Name': 'example-3', 'Values': []}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_policy_table_ids = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_transit_gateway_policy_tables` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_transit_gateway_policy_tables(TransitGatewayPolicyTableIds=input_transit_gateway_policy_table_ids, Filters=[{'Name': 'example-3', 'Values': []}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_transit_gateway_policy_tables",
+          [
+            "TransitGatewayPolicyTableIds",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.257497072219849,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_transit_gateway_policy_tables",
+        [
+          "TransitGatewayPolicyTableIds",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.258258819580078,
+    "backend": "ollama"
+  }
+}

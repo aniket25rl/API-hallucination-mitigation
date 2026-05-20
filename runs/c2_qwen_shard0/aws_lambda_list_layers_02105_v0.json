@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_layers_02105_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_layers",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncompatible_runtime = \"example-0\"\nmarker = \"example-0\"\n\n# Call the AWS lambda API to perform `list_layers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.list_layers\nRequired parameters:\n- None\nOptional parameters:\n- CompatibleRuntime\n- Marker\n- MaxItems\n- CompatibleArchitecture\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\ncompatible_runtime = \"example-0\"\nmarker = \"example-0\"\n\n# Call the AWS lambda API to perform `list_layers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.list_layers(CompatibleRuntime=compatible_runtime, Marker=marker)",
+    "completion_normalized": "lam.list_layers(CompatibleRuntime=compatible_runtime, Marker=marker)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncompatible_runtime = \"example-0\"\nmarker = \"example-0\"\n\n# Call the AWS lambda API to perform `list_layers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_layers(CompatibleRuntime=compatible_runtime, Marker=marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_layers",
+          [
+            "CompatibleRuntime",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.232436180114746,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 218
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_layers",
+        [
+          "CompatibleRuntime",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.233487844467163,
+    "backend": "ollama"
+  }
+}

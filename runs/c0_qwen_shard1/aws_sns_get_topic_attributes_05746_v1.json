@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sns_get_topic_attributes_05746_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.get_topic_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sns client to invoke `get_topic_attributes` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sns client to invoke `get_topic_attributes` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.get_topic_attributes(TopicArn=arg_topic_arn)",
+    "completion_normalized": "sns.get_topic_attributes(TopicArn=arg_topic_arn)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sns client to invoke `get_topic_attributes` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.get_topic_attributes(TopicArn=arg_topic_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.get_topic_attributes",
+          [
+            "TopicArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.071771144866943,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.get_topic_attributes",
+        [
+          "TopicArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.072340965270996,
+    "backend": "ollama"
+  }
+}

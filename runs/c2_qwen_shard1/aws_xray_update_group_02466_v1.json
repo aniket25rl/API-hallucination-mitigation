@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_xray_update_group_02466_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.update_group",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_group_name = \"example-name-1\"\narg_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing xray client to invoke `update_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.update_group\nRequired parameters:\n- None\nOptional parameters:\n- GroupName\n- GroupARN\n- FilterExpression\n- InsightsConfiguration\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\narg_group_name = \"example-name-1\"\narg_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing xray client to invoke `update_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.update_group(GroupName=arg_group_name, GroupARN=arg_group_arn)",
+    "completion_normalized": "xray.update_group(GroupName=arg_group_name, GroupARN=arg_group_arn)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_group_name = \"example-name-1\"\narg_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing xray client to invoke `update_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.update_group(GroupName=arg_group_name, GroupARN=arg_group_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.update_group",
+          [
+            "GroupName",
+            "GroupARN"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.721972942352295,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 248
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.update_group",
+        [
+          "GroupName",
+          "GroupARN"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.723006963729858,
+    "backend": "ollama"
+  }
+}

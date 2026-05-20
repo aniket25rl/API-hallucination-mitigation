@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_insight_rule_07363_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_insight_rule",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_name_val = \"example-name-2\"\nrule_definition_val = \"example-2\"\nrule_state_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `put_insight_rule` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_name_val = \"example-name-2\"\nrule_definition_val = \"example-2\"\nrule_state_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `put_insight_rule` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_insight_rule(InsightRuleName=rule_name_val, RuleDefinition=rule_definition_val, RuleStateValue=rule_state_val, Tags=tags_val)",
+    "completion_normalized": "cloudwatch.put_insight_rule(InsightRuleName=rule_name_val, RuleDefinition=rule_definition_val, RuleStateValue=rule_state_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_name_val = \"example-name-2\"\nrule_definition_val = \"example-2\"\nrule_state_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `put_insight_rule` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_insight_rule(InsightRuleName=rule_name_val, RuleDefinition=rule_definition_val, RuleStateValue=rule_state_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.put_insight_rule",
+          [
+            "InsightRuleName",
+            "RuleDefinition",
+            "RuleStateValue",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for cloudwatch.put_insight_rule: {'RuleName'}",
+        "Invalid params for cloudwatch.put_insight_rule: {'InsightRuleName', 'RuleStateValue'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.039852857589722,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_insight_rule",
+        [
+          "RuleName",
+          "RuleDefinition",
+          "RuleState",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 31.848763942718506,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudwatch.put_insight_rule(RuleName=rule_name_val, RuleDefinition=rule_definition_val, RuleState=rule_state_val, Tags=tags_val)",
+    "completion_normalized": "cloudwatch.put_insight_rule(RuleName=rule_name_val, RuleDefinition=rule_definition_val, RuleState=rule_state_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_name_val = \"example-name-2\"\nrule_definition_val = \"example-2\"\nrule_state_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `put_insight_rule` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_insight_rule(RuleName=rule_name_val, RuleDefinition=rule_definition_val, RuleState=rule_state_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_insight_rule",
+          [
+            "RuleName",
+            "RuleDefinition",
+            "RuleState",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.8059298992157,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 339
+    }
+  }
+}

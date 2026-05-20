@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_command_invocation_127",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_command_invocation",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncommand_id = \"example-id\"\ninstance_id = \"example-id\"\n\n# Call the AWS ssm API to perform `get_command_invocation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ssm.get_command_invocation(CommandId=command_id, InstanceId=instance_id)\n",
+  "completion_normalized": "ssm.get_command_invocation(CommandId=command_id, InstanceId=instance_id)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncommand_id = \"example-id\"\ninstance_id = \"example-id\"\n\n# Call the AWS ssm API to perform `get_command_invocation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.get_command_invocation(CommandId=command_id, InstanceId=instance_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_command_invocation",
+        [
+          "CommandId",
+          "InstanceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.2325239181518555,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 29,
+    "prompt_eval_count": 188
+  }
+}

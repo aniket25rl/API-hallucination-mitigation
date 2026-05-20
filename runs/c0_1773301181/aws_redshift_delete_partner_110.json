@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_partner_110",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_partner",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\naccount_id = \"example-id\"\ncluster_identifier = \"example\"\ndatabase_name = \"example-name\"\npartner_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_partner` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = redshift.delete_partner_with_auth(\n    AccountId=account_id,\n    ClusterIdentifier=cluster_identifier,\n    DatabaseName=database_name,\n    PartnerName=partner_name\n)\n",
+    "completion_normalized": "redshift.delete_partner_with_auth(\n    AccountId=account_id,\n    ClusterIdentifier=cluster_identifier,\n    DatabaseName=database_name,\n    PartnerName=partner_name\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\naccount_id = \"example-id\"\ncluster_identifier = \"example\"\ndatabase_name = \"example-name\"\npartner_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_partner` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_partner_with_auth(\n    AccountId=account_id,\n    ClusterIdentifier=cluster_identifier,\n    DatabaseName=database_name,\n    PartnerName=partner_name\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.delete_partner_with_auth",
+          [
+            "AccountId",
+            "ClusterIdentifier",
+            "DatabaseName",
+            "PartnerName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: redshift.delete_partner_with_auth",
+        "Target API redshift.delete_partner not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.383794069290161,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 270
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.delete_partner_input_statements",
+        [
+          "accountId",
+          "clusterIdentifier",
+          "databaseName",
+          "partnerName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: redshift.delete_partner_input_statements",
+      "Target API redshift.delete_partner not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.478004932403564,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = redshift.delete_partner_input_statements(\n    accountId=account_id,\n    clusterIdentifier=cluster_identifier,\n    databaseName=database_name,\n    partnerName=partner_name\n)\n",
+    "completion_normalized": "redshift.delete_partner_input_statements(\n    accountId=account_id,\n    clusterIdentifier=cluster_identifier,\n    databaseName=database_name,\n    partnerName=partner_name\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\naccount_id = \"example-id\"\ncluster_identifier = \"example\"\ndatabase_name = \"example-name\"\npartner_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_partner` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_partner_input_statements(\n    accountId=account_id,\n    clusterIdentifier=cluster_identifier,\n    databaseName=database_name,\n    partnerName=partner_name\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.delete_partner_input_statements",
+          [
+            "accountId",
+            "clusterIdentifier",
+            "databaseName",
+            "partnerName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: redshift.delete_partner_input_statements",
+        "Target API redshift.delete_partner not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.092381000518799,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 339
+    }
+  }
+}

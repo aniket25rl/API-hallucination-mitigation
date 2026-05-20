@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_integration_05545_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_integration",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name-0\"\nresource_config = \"example-0\"\nintegration_type = \"example-0\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name-0\"\nresource_config = \"example-0\"\nintegration_type = \"example-0\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_integration(\n    IntegrationName=integration_name,\n    ResourceConfig=resource_config,\n    IntegrationType=integration_type\n)",
+    "completion_normalized": "logs.put_integration(\n    IntegrationName=integration_name,\n    ResourceConfig=resource_config,\n    IntegrationType=integration_type\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name-0\"\nresource_config = \"example-0\"\nintegration_type = \"example-0\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_integration(\n    IntegrationName=integration_name,\n    ResourceConfig=resource_config,\n    IntegrationType=integration_type\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_integration",
+          [
+            "IntegrationName",
+            "ResourceConfig",
+            "IntegrationType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_integration: {'integrationName', 'integrationType', 'resourceConfig'}",
+        "Invalid params for logs.put_integration: {'IntegrationName', 'IntegrationType', 'ResourceConfig'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.902212142944336,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.put_integration",
+        [
+          "IntegrationName",
+          "ResourceConfig",
+          "IntegrationType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.put_integration: {'integrationName', 'integrationType', 'resourceConfig'}",
+      "Invalid params for logs.put_integration: {'IntegrationName', 'IntegrationType', 'ResourceConfig'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 29.457240104675293,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.put_integration(IntegrationName=integration_name, ResourceConfig=resource_config, IntegrationType=integration_type)",
+    "completion_normalized": "logs.put_integration(IntegrationName=integration_name, ResourceConfig=resource_config, IntegrationType=integration_type)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name-0\"\nresource_config = \"example-0\"\nintegration_type = \"example-0\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_integration(IntegrationName=integration_name, ResourceConfig=resource_config, IntegrationType=integration_type)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_integration",
+          [
+            "IntegrationName",
+            "ResourceConfig",
+            "IntegrationType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_integration: {'integrationName', 'integrationType', 'resourceConfig'}",
+        "Invalid params for logs.put_integration: {'IntegrationName', 'IntegrationType', 'ResourceConfig'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.552613973617554,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 293
+    }
+  }
+}

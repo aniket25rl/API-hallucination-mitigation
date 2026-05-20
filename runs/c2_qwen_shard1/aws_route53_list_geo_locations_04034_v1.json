@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_geo_locations_04034_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_geo_locations",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_start_continent_code = \"example-1\"\narg_start_country_code = 1\n\n# Use the existing route53 client to invoke `list_geo_locations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.list_geo_locations\nRequired parameters:\n- None\nOptional parameters:\n- StartContinentCode\n- StartCountryCode\n- StartSubdivisionCode\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_start_continent_code = \"example-1\"\narg_start_country_code = 1\n\n# Use the existing route53 client to invoke `list_geo_locations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.list_geo_locations(StartContinentCode=arg_start_continent_code, StartCountryCode=arg_start_country_code)",
+    "completion_normalized": "route53.list_geo_locations(StartContinentCode=arg_start_continent_code, StartCountryCode=arg_start_country_code)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_start_continent_code = \"example-1\"\narg_start_country_code = 1\n\n# Use the existing route53 client to invoke `list_geo_locations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.list_geo_locations(StartContinentCode=arg_start_continent_code, StartCountryCode=arg_start_country_code)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.list_geo_locations",
+          [
+            "StartContinentCode",
+            "StartCountryCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.41920280456543,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 238
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.list_geo_locations",
+        [
+          "StartContinentCode",
+          "StartCountryCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.42026114463806,
+    "backend": "ollama"
+  }
+}

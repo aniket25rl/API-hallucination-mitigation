@@ -1,0 +1,94 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_resource_policy_06615_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\npolicy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nexpected_revision_id_val = \"example-id-2\"\nconfirm_remove_self_resource_access_val = \"example-2\"\n\n# Write the boto3 client call for `put_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\npolicy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nexpected_revision_id_val = \"example-id-2\"\nconfirm_remove_self_resource_access_val = \"example-2\"\n\n# Write the boto3 client call for `put_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.put_resource_policy(TableName=\"example\", Policy=policy_val, ExpectedRevisionId=expected_revision_id_val, ConfirmRemoveSelfResourceAccess=confirm_remove_self_resource_access_val)",
+    "completion_normalized": "dynamodb.put_resource_policy(TableName=\"example\", Policy=policy_val, ExpectedRevisionId=expected_revision_id_val, ConfirmRemoveSelfResourceAccess=confirm_remove_self_resource_access_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\npolicy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nexpected_revision_id_val = \"example-id-2\"\nconfirm_remove_self_resource_access_val = \"example-2\"\n\n# Write the boto3 client call for `put_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.put_resource_policy(TableName=\"example\", Policy=policy_val, ExpectedRevisionId=expected_revision_id_val, ConfirmRemoveSelfResourceAccess=confirm_remove_self_resource_access_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.put_resource_policy",
+          [
+            "TableName",
+            "Policy",
+            "ExpectedRevisionId",
+            "ConfirmRemoveSelfResourceAccess"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for dynamodb.put_resource_policy: {'ResourceArn'}",
+        "Invalid params for dynamodb.put_resource_policy: {'TableName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.349890947341919,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 218
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.put_resource_policy",
+        [
+          "ResourceArn",
+          "Policy",
+          "ExpectedRevisionId",
+          "ConfirmRemoveSelfResourceAccess"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 31.885565280914307,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.put_resource_policy(ResourceArn=resource_arn_val, Policy=policy_val, ExpectedRevisionId=expected_revision_id_val, ConfirmRemoveSelfResourceAccess=confirm_remove_self_resource_access_val)",
+    "completion_normalized": "dynamodb.put_resource_policy(ResourceArn=resource_arn_val, Policy=policy_val, ExpectedRevisionId=expected_revision_id_val, ConfirmRemoveSelfResourceAccess=confirm_remove_self_resource_access_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\npolicy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nexpected_revision_id_val = \"example-id-2\"\nconfirm_remove_self_resource_access_val = \"example-2\"\n\n# Write the boto3 client call for `put_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.put_resource_policy(ResourceArn=resource_arn_val, Policy=policy_val, ExpectedRevisionId=expected_revision_id_val, ConfirmRemoveSelfResourceAccess=confirm_remove_self_resource_access_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.put_resource_policy",
+          [
+            "ResourceArn",
+            "Policy",
+            "ExpectedRevisionId",
+            "ConfirmRemoveSelfResourceAccess"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.53404688835144,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 408
+    }
+  }
+}

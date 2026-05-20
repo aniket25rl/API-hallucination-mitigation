@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_to_point_in_time_463",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_to_point_in_time",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `restore_db_instance_to_point_in_time` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.restore_db_instance_to_point_in_time(\n    SourceDBInstanceIdentifier=target_dbinstance_identifier,\n    TargetDBInstanceIdentifier=target_dbinstance_identifier + \"_restored\",\n    RestoreTime=datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1),\n    UseLatestRestorableTime=False\n)",
+  "completion_normalized": "rds.restore_db_instance_to_point_in_time(\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `restore_db_instance_to_point_in_time` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.restore_db_instance_to_point_in_time(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 5.026824951171875,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 61,
+    "prompt_eval_count": 112
+  }
+}

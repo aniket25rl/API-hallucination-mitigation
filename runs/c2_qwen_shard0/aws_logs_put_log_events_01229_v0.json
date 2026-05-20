@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_log_events_01229_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nlog_stream_name = \"example-name-0\"\nlog_events = \"example-0\"\nsequence_token = \"example-0\"\nentity = \"example-0\"\n\n# Call the AWS logs API to perform `put_log_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_log_events\nRequired parameters:\n- logGroupName\n- logStreamName\n- logEvents\nOptional parameters:\n- sequenceToken\n- entity\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nlog_stream_name = \"example-name-0\"\nlog_events = \"example-0\"\nsequence_token = \"example-0\"\nentity = \"example-0\"\n\n# Call the AWS logs API to perform `put_log_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_log_events(logGroupName=log_group_name, logStreamName=log_stream_name, logEvents=log_events, sequenceToken=sequence_token, entity=entity)",
+    "completion_normalized": "logs.put_log_events(logGroupName=log_group_name, logStreamName=log_stream_name, logEvents=log_events, sequenceToken=sequence_token, entity=entity)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nlog_stream_name = \"example-name-0\"\nlog_events = \"example-0\"\nsequence_token = \"example-0\"\nentity = \"example-0\"\n\n# Call the AWS logs API to perform `put_log_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_log_events(logGroupName=log_group_name, logStreamName=log_stream_name, logEvents=log_events, sequenceToken=sequence_token, entity=entity)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_log_events",
+          [
+            "logGroupName",
+            "logStreamName",
+            "logEvents",
+            "sequenceToken",
+            "entity"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.655035972595215,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 253
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_log_events",
+        [
+          "logGroupName",
+          "logStreamName",
+          "logEvents",
+          "sequenceToken",
+          "entity"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.656309127807617,
+    "backend": "ollama"
+  }
+}

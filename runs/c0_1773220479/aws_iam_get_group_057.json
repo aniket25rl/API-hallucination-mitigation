@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_group_057",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_group",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\n\n# Call the AWS iam API to perform `get_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "iam.get_group(GroupName=group_name)\n",
+    "completion_normalized": "iam.get_group(GroupName=group_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\n\n# Call the AWS iam API to perform `get_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.get_group(GroupName=group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_group",
+          [
+            "GroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.8927080631256104,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_group",
+        [
+          "GroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.8931348323822021,
+    "backend": "ollama"
+  }
+}

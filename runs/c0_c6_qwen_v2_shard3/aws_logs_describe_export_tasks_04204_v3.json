@@ -1,0 +1,86 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_export_tasks_04204_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_export_tasks",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_task_id = \"example-id-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `describe_export_tasks` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_task_id = \"example-id-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `describe_export_tasks` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_export_tasks(exportTaskIds=[input_task_id])",
+    "completion_normalized": "logs.describe_export_tasks(exportTaskIds=[input_task_id])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_task_id = \"example-id-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `describe_export_tasks` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_export_tasks(exportTaskIds=[input_task_id])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.describe_export_tasks",
+          [
+            "exportTaskIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.describe_export_tasks: {'exportTaskIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.348900079727173,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_export_tasks",
+        [
+          "taskId",
+          "statusCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 30.479858875274658,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.describe_export_tasks(taskId=input_task_id, statusCode=input_status_code)",
+    "completion_normalized": "logs.describe_export_tasks(taskId=input_task_id, statusCode=input_status_code)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_task_id = \"example-id-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `describe_export_tasks` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_export_tasks(taskId=input_task_id, statusCode=input_status_code)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_export_tasks",
+          [
+            "taskId",
+            "statusCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.12853217124939,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 315
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_disable_enhanced_monitoring_096",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.disable_enhanced_monitoring",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_level_metrics = \"example\"\n\n# Call the AWS kinesis API to perform `disable_enhanced_monitoring` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kinesis.disable_enhanced_monitoring(StreamName=\"example\", ShardLevelMetrics=[shard_level_metrics])",
+  "completion_normalized": "kinesis.disable_enhanced_monitoring(StreamName=\"example\", ShardLevelMetrics=[shard_level_metrics])\n",
+  "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_level_metrics = \"example\"\n\n# Call the AWS kinesis API to perform `disable_enhanced_monitoring` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kinesis.disable_enhanced_monitoring(StreamName=\"example\", ShardLevelMetrics=[shard_level_metrics])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.disable_enhanced_monitoring",
+        [
+          "StreamName",
+          "ShardLevelMetrics"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.824295997619629,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 23,
+    "prompt_eval_count": 111
+  }
+}

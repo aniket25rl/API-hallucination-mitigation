@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_ssm_send_command_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.send_command",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Send a command to run 'echo hello'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nssm.send_command(InstanceIds=instance_ids, DocumentName=\"AWS-RunShellScript\", Parameters={\"commands\": [\"echo hello\"]})\n```",
+  "completion_normalized": "ssm.send_command(InstanceIds=instance_ids, DocumentName=\"AWS-RunShellScript\", Parameters={\"commands\": [\"echo hello\"]})\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Send a command to run 'echo hello'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.send_command(InstanceIds=instance_ids, DocumentName=\"AWS-RunShellScript\", Parameters={\"commands\": [\"echo hello\"]})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.send_command",
+        [
+          "InstanceIds",
+          "DocumentName",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: ssm.send_command"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.2463808059692383,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 34,
+    "prompt_eval_count": 110
+  }
+}

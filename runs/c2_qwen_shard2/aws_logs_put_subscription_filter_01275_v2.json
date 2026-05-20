@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_subscription_filter_01275_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_subscription_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfilter_name_val = \"example-name-2\"\nfilter_pattern_val = \"example-2\"\ndestination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndistribution_val = \"example-2\"\n\n# Write the boto3 client call for `put_subscription_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_subscription_filter\nRequired parameters:\n- logGroupName\n- filterName\n- filterPattern\n- destinationArn\nOptional parameters:\n- roleArn\n- distribution\n- applyOnTransformedLogs\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfilter_name_val = \"example-name-2\"\nfilter_pattern_val = \"example-2\"\ndestination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndistribution_val = \"example-2\"\n\n# Write the boto3 client call for `put_subscription_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_subscription_filter(\n    logGroupName=log_group_name_val,\n    filterName=filter_name_val,\n    filterPattern=filter_pattern_val,\n    destinationArn=destination_arn_val,\n    roleArn=role_arn_val,\n    distribution=distribution_val,\n    applyOnTransformedLogs=True\n)",
+    "completion_normalized": "logs.put_subscription_filter(\n    logGroupName=log_group_name_val,\n    filterName=filter_name_val,\n    filterPattern=filter_pattern_val,\n    destinationArn=destination_arn_val,\n    roleArn=role_arn_val,\n    distribution=distribution_val,\n    applyOnTransformedLogs=True\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfilter_name_val = \"example-name-2\"\nfilter_pattern_val = \"example-2\"\ndestination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndistribution_val = \"example-2\"\n\n# Write the boto3 client call for `put_subscription_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_subscription_filter(\n    logGroupName=log_group_name_val,\n    filterName=filter_name_val,\n    filterPattern=filter_pattern_val,\n    destinationArn=destination_arn_val,\n    roleArn=role_arn_val,\n    distribution=distribution_val,\n    applyOnTransformedLogs=True\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_subscription_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "destinationArn",
+            "roleArn",
+            "distribution",
+            "applyOnTransformedLogs"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 32.431442975997925,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 323
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_subscription_filter",
+        [
+          "logGroupName",
+          "filterName",
+          "filterPattern",
+          "destinationArn",
+          "roleArn",
+          "distribution",
+          "applyOnTransformedLogs"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 32.4323570728302,
+    "backend": "ollama"
+  }
+}

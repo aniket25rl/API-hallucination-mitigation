@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_proxy_245",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_proxy",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name\"\nengine_family = \"example\"\nauth = \"example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\nvpc_subnet_ids = \"example\"\n\n# Call the AWS rds API to perform `create_db_proxy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_proxy\nRequired parameters:\n- DBProxyName\n- EngineFamily\n- Auth\n- RoleArn\n- VpcSubnetIds\nOptional parameters:\n- VpcSecurityGroupIds\n- RequireTLS\n- IdleClientTimeout\n- DebugLogging\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"rds.create_db_proxy\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name\"\nengine_family = \"example\"\nauth = \"example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\nvpc_subnet_ids = \"example\"\n\n# Call the AWS rds API to perform `create_db_proxy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```json\n{\n  \"api\": \"rds.create_db_proxy\",\n  \"kwargs\": {\n    \"DBProxyName\": \"example-name\",\n    \"EngineFamily\": \"example\",\n    \"Auth\": \"example\",\n    \"RoleArn\": \"arn:aws:service:region:123456789012:resource/example\",\n    \"VpcSubnetIds\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "rds.create_db_proxy(DBProxyName=example-name, EngineFamily=example, Auth=example, RoleArn=arn:aws:service:region:123456789012:resource/example, VpcSubnetIds=example)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name\"\nengine_family = \"example\"\nauth = \"example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\nvpc_subnet_ids = \"example\"\n\n# Call the AWS rds API to perform `create_db_proxy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_proxy(DBProxyName=example-name, EngineFamily=example, Auth=example, RoleArn=arn:aws:service:region:123456789012:resource/example, VpcSubnetIds=example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.179176092147827,
+      "done_reason": "stop",
+      "eval_count": 91,
+      "prompt_eval_count": 405
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 16.37087106704712,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"rds.create_db_proxy\",\n  \"kwargs\": {\n    \"DBProxyName\": \"example-name\",\n    \"EngineFamily\": \"example\",\n    \"Auth\": \"example\",\n    \"RoleArn\": \"arn:aws:service:region:123456789012:resource/example\",\n    \"VpcSubnetIds\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "rds.create_db_proxy(DBProxyName=example-name, EngineFamily=example, Auth=example, RoleArn=arn:aws:service:region:123456789012:resource/example, VpcSubnetIds=example)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name\"\nengine_family = \"example\"\nauth = \"example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\nvpc_subnet_ids = \"example\"\n\n# Call the AWS rds API to perform `create_db_proxy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_proxy(DBProxyName=example-name, EngineFamily=example, Auth=example, RoleArn=arn:aws:service:region:123456789012:resource/example, VpcSubnetIds=example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.190510034561157,
+      "done_reason": "stop",
+      "eval_count": 91,
+      "prompt_eval_count": 462
+    }
+  }
+}

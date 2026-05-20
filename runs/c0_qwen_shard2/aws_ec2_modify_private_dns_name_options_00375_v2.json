@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_private_dns_name_options_00375_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_private_dns_name_options",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id_val = \"i-0123456789abc002\"\ndry_run_val = \"example-2\"\nprivate_dns_hostname_type_val = \"example-2\"\n\n# Write the boto3 client call for `modify_private_dns_name_options` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id_val = \"i-0123456789abc002\"\ndry_run_val = \"example-2\"\nprivate_dns_hostname_type_val = \"example-2\"\n\n# Write the boto3 client call for `modify_private_dns_name_options` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_private_dns_name_options(InstanceId=instance_id_val, DryRun=dry_run_val, PrivateDnsHostnameType=private_dns_hostname_type_val)",
+    "completion_normalized": "ec2.modify_private_dns_name_options(InstanceId=instance_id_val, DryRun=dry_run_val, PrivateDnsHostnameType=private_dns_hostname_type_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id_val = \"i-0123456789abc002\"\ndry_run_val = \"example-2\"\nprivate_dns_hostname_type_val = \"example-2\"\n\n# Write the boto3 client call for `modify_private_dns_name_options` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_private_dns_name_options(InstanceId=instance_id_val, DryRun=dry_run_val, PrivateDnsHostnameType=private_dns_hostname_type_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_private_dns_name_options",
+          [
+            "InstanceId",
+            "DryRun",
+            "PrivateDnsHostnameType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.596374988555908,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_private_dns_name_options",
+        [
+          "InstanceId",
+          "DryRun",
+          "PrivateDnsHostnameType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.59763193130493,
+    "backend": "ollama"
+  }
+}

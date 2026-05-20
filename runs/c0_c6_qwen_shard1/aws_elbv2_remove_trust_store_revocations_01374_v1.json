@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_remove_trust_store_revocations_01374_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.remove_trust_store_revocations",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_trust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_revocation_ids = \"example-1\"\n\n# Use the existing elbv2 client to invoke `remove_trust_store_revocations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_trust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_revocation_ids = \"example-1\"\n\n# Use the existing elbv2 client to invoke `remove_trust_store_revocations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.remove_trust_store_revocations(TrustStoreArn=arg_trust_store_arn, RevocationIds=[arg_revocation_ids])",
+    "completion_normalized": "elbv2.remove_trust_store_revocations(TrustStoreArn=arg_trust_store_arn, RevocationIds=[arg_revocation_ids])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_trust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_revocation_ids = \"example-1\"\n\n# Use the existing elbv2 client to invoke `remove_trust_store_revocations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.remove_trust_store_revocations(TrustStoreArn=arg_trust_store_arn, RevocationIds=[arg_revocation_ids])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.remove_trust_store_revocations",
+          [
+            "TrustStoreArn",
+            "RevocationIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.413553237915039,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.remove_trust_store_revocations",
+        [
+          "TrustStoreArn",
+          "RevocationIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.414465188980103,
+    "backend": "ollama"
+  }
+}

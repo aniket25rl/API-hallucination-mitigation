@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_assign_private_ip_addresses_092",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.assign_private_ip_addresses",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `assign_private_ip_addresses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.assign_private_ip_addresses\nRequired parameters:\n- NetworkInterfaceId\nOptional parameters:\n- Ipv4Prefixes\n- Ipv4PrefixCount\n- PrivateIpAddresses\n- SecondaryPrivateIpAddressCount\n- AllowReassignment\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `assign_private_ip_addresses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.assign_private_ip_addresses(NetworkInterfaceId=network_interface_id)\n",
+    "completion_normalized": "ec2.assign_private_ip_addresses(NetworkInterfaceId=network_interface_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `assign_private_ip_addresses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.assign_private_ip_addresses(NetworkInterfaceId=network_interface_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.assign_private_ip_addresses",
+          [
+            "NetworkInterfaceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.3092041015625,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 359
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.assign_private_ip_addresses",
+        [
+          "NetworkInterfaceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.3099851608276367,
+    "backend": "ollama"
+  }
+}

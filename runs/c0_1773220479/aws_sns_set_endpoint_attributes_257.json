@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_endpoint_attributes_257",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_endpoint_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nendpoint_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_endpoint_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "sns.set_endpoint_attributes(EndpointArn=endpoint_arn, Attributes=attributes)\n",
+    "completion_normalized": "sns.set_endpoint_attributes(EndpointArn=endpoint_arn, Attributes=attributes)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nendpoint_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_endpoint_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.set_endpoint_attributes(EndpointArn=endpoint_arn, Attributes=attributes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.set_endpoint_attributes",
+          [
+            "EndpointArn",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.6548449993133545,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 268
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.set_endpoint_attributes",
+        [
+          "EndpointArn",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.655654191970825,
+    "backend": "ollama"
+  }
+}

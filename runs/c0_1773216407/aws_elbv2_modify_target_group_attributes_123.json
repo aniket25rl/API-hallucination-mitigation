@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_target_group_attributes_123",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_target_group_attributes",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS elbv2 API to perform `modify_target_group_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = elbv2.modify_target_group_attributes(\n    TargetGroupArn = target_group_arn,\n    Attributes = attributes\n)\n",
+  "completion_normalized": "elbv2.modify_target_group_attributes(\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS elbv2 API to perform `modify_target_group_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.modify_target_group_attributes(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.910768985748291,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 39,
+    "prompt_eval_count": 215
+  }
+}

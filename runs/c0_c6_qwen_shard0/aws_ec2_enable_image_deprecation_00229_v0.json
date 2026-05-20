@@ -1,0 +1,120 @@
+{
+  "task": {
+    "task_id": "aws_ec2_enable_image_deprecation_00229_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.enable_image_deprecation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndeprecate_at = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `enable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndeprecate_at = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `enable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.deprecate_image(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)",
+    "completion_normalized": "ec2.deprecate_image(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndeprecate_at = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `enable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.deprecate_image(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.deprecate_image",
+          [
+            "ImageId",
+            "DeprecateAt",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: ec2.deprecate_image",
+        "Target API ec2.enable_image_deprecation not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.881819009780884,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.enable_image_deprecation",
+        [
+          "ImageId",
+          "DeprecateAt",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 58.898515939712524,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.deprecate_image(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)",
+    "completion_normalized": "ec2.deprecate_image(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndeprecate_at = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `enable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.deprecate_image(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.deprecate_image",
+          [
+            "ImageId",
+            "DeprecateAt",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: ec2.deprecate_image",
+        "Target API ec2.enable_image_deprecation not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.83532404899597,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 214
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.enable_image_deprecation(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)",
+    "completion_normalized": "ec2.enable_image_deprecation(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndeprecate_at = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `enable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.enable_image_deprecation(ImageId=image_id, DeprecateAt=deprecate_at, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.enable_image_deprecation",
+          [
+            "ImageId",
+            "DeprecateAt",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.176682949066162,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 307
+    }
+  }
+}

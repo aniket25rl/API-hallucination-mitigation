@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_type_versions_377",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_type_versions",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.list_type_versions\nRequired parameters:\n- None\nOptional parameters:\n- Type\n- TypeName\n- Arn\n- MaxResults\n- NextToken\n- DeprecatedStatus\n- PublisherId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = cloudformation.list_type_versions(Type='AWS::CloudFormation::CustomResource::Type', TypeName='CustomResourceTypeName', Arn='arn:aws:cloudformation:us-east-1:123456789012:",
+    "completion_normalized": "cloudformation.list_type_versions(Type='AWS::CloudFormation::CustomResource::Type', TypeName='CustomResourceTypeName', Arn='arn:aws:cloudformation:us-east-1:123456789012:\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_type_versions(Type='AWS::CloudFormation::CustomResource::Type', TypeName='CustomResourceTypeName', Arn='arn:aws:cloudformation:us-east-1:123456789012:\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.250312089920044,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 327
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_type_versions",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.819695234298706,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.list_type_versions(\n)\n",
+    "completion_normalized": "cloudformation.list_type_versions(\n)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_type_versions(\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_type_versions",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.568577766418457,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 396
+    }
+  }
+}

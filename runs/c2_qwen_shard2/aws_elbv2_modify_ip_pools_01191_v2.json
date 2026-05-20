@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_ip_pools_01191_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_ip_pools",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nipam_pools_val = \"example-2\"\nremove_ipam_pools_val = \"example-2\"\n\n# Write the boto3 client call for `modify_ip_pools` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.modify_ip_pools\nRequired parameters:\n- LoadBalancerArn\nOptional parameters:\n- IpamPools\n- RemoveIpamPools\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nipam_pools_val = \"example-2\"\nremove_ipam_pools_val = \"example-2\"\n\n# Write the boto3 client call for `modify_ip_pools` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_ip_pools(LoadBalancerArn=load_balancer_arn_val, IpamPools=[ipam_pools_val], RemoveIpamPools=[remove_ipam_pools_val])",
+    "completion_normalized": "elbv2.modify_ip_pools(LoadBalancerArn=load_balancer_arn_val, IpamPools=[ipam_pools_val], RemoveIpamPools=[remove_ipam_pools_val])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nipam_pools_val = \"example-2\"\nremove_ipam_pools_val = \"example-2\"\n\n# Write the boto3 client call for `modify_ip_pools` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_ip_pools(LoadBalancerArn=load_balancer_arn_val, IpamPools=[ipam_pools_val], RemoveIpamPools=[remove_ipam_pools_val])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.modify_ip_pools",
+          [
+            "LoadBalancerArn",
+            "IpamPools",
+            "RemoveIpamPools"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.389904022216797,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_ip_pools",
+        [
+          "LoadBalancerArn",
+          "IpamPools",
+          "RemoveIpamPools"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.391127109527588,
+    "backend": "ollama"
+  }
+}

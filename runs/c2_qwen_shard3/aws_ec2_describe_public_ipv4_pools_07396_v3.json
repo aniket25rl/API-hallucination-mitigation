@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_public_ipv4_pools_07396_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_public_ipv4_pools",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_pool_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_public_ipv4_pools` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_public_ipv4_pools\nRequired parameters:\n- None\nOptional parameters:\n- PoolIds\n- NextToken\n- MaxResults\n- Filters\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_pool_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_public_ipv4_pools` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_public_ipv4_pools(PoolIds=[input_pool_ids], NextToken=input_next_token)",
+    "completion_normalized": "ec2.describe_public_ipv4_pools(PoolIds=[input_pool_ids], NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_pool_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_public_ipv4_pools` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_public_ipv4_pools(PoolIds=[input_pool_ids], NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_public_ipv4_pools",
+          [
+            "PoolIds",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.602073907852173,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_public_ipv4_pools",
+        [
+          "PoolIds",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.603284120559692,
+    "backend": "ollama"
+  }
+}

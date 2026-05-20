@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_function_recursion_config_261",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_function_recursion_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = lam.put_function_concurrency(FunctionName=function_name, ReservedConcurrentExecutions=recursive_loop)\n",
+    "completion_normalized": "lam.put_function_concurrency(FunctionName=function_name, ReservedConcurrentExecutions=recursive_loop)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.put_function_concurrency(FunctionName=function_name, ReservedConcurrentExecutions=recursive_loop)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.put_function_concurrency",
+          [
+            "FunctionName",
+            "ReservedConcurrentExecutions"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API lambda.put_function_recursion_config not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.3346781730651855,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 251
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.put_function_concurrency",
+        [
+          "FunctionName",
+          "ReservedConcurrentExecutions"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API lambda.put_function_recursion_config not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.429218053817749,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = lam.put_function_concurrency(FunctionName=function_name, ReservedConcurrentExecutions=recursive_loop)\n",
+    "completion_normalized": "lam.put_function_concurrency(FunctionName=function_name, ReservedConcurrentExecutions=recursive_loop)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.put_function_concurrency(FunctionName=function_name, ReservedConcurrentExecutions=recursive_loop)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.put_function_concurrency",
+          [
+            "FunctionName",
+            "ReservedConcurrentExecutions"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API lambda.put_function_recursion_config not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.0930399894714355,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 320
+    }
+  }
+}

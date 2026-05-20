@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disable_image_deprecation_06941_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disable_image_deprecation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.disable_image_deprecation(InstanceId=image_id, DryRun=dry_run)",
+    "completion_normalized": "ec2.disable_image_deprecation(InstanceId=image_id, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `disable_image_deprecation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disable_image_deprecation(InstanceId=image_id, DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.disable_image_deprecation",
+          [
+            "InstanceId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.disable_image_deprecation: {'ImageId'}",
+        "Invalid params for ec2.disable_image_deprecation: {'InstanceId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.315320014953613,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.disable_image_deprecation",
+        [
+          "InstanceId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.disable_image_deprecation: {'ImageId'}",
+      "Invalid params for ec2.disable_image_deprecation: {'InstanceId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.316044092178345,
+    "backend": "ollama"
+  }
+}

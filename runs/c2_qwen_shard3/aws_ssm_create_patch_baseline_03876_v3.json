@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_patch_baseline_03876_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_patch_baseline",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_operating_system = \"example-3\"\ninput_global_filters = \"example-3\"\n\n# Return the response from calling `create_patch_baseline` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.create_patch_baseline\nRequired parameters:\n- Name\nOptional parameters:\n- OperatingSystem\n- GlobalFilters\n- ApprovalRules\n- ApprovedPatches\n- ApprovedPatchesComplianceLevel\n- ApprovedPatchesEnableNonSecurity\n- RejectedPatches\n- RejectedPatchesAction\n- Description\n- Sources\n- AvailableSecurityUpdatesComplianceStatus\n- ClientToken\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_operating_system = \"example-3\"\ninput_global_filters = \"example-3\"\n\n# Return the response from calling `create_patch_baseline` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_patch_baseline(Name=input_name, OperatingSystem=input_operating_system, GlobalFilters=input_global_filters)",
+    "completion_normalized": "ssm.create_patch_baseline(Name=input_name, OperatingSystem=input_operating_system, GlobalFilters=input_global_filters)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_operating_system = \"example-3\"\ninput_global_filters = \"example-3\"\n\n# Return the response from calling `create_patch_baseline` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_patch_baseline(Name=input_name, OperatingSystem=input_operating_system, GlobalFilters=input_global_filters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_patch_baseline",
+          [
+            "Name",
+            "OperatingSystem",
+            "GlobalFilters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.103239059448242,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 291
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_patch_baseline",
+        [
+          "Name",
+          "OperatingSystem",
+          "GlobalFilters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.104455947875977,
+    "backend": "ollama"
+  }
+}

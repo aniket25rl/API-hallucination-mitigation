@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disassociate_nat_gateway_address_01563_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disassociate_nat_gateway_address",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nassociation_ids_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `disassociate_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nassociation_ids_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `disassociate_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.disassociate_nat_gateway_address(NatGatewayId=nat_gateway_id_val, AssociationId=association_ids_val, MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.disassociate_nat_gateway_address(NatGatewayId=nat_gateway_id_val, AssociationId=association_ids_val, MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nassociation_ids_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `disassociate_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disassociate_nat_gateway_address(NatGatewayId=nat_gateway_id_val, AssociationId=association_ids_val, MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.disassociate_nat_gateway_address",
+          [
+            "NatGatewayId",
+            "AssociationId",
+            "MaxDrainDurationSeconds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.disassociate_nat_gateway_address: {'AssociationIds'}",
+        "Invalid params for ec2.disassociate_nat_gateway_address: {'AssociationId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.824960947036743,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.disassociate_nat_gateway_address",
+        [
+          "NatGatewayId",
+          "AssociationIds",
+          "MaxDrainDurationSeconds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 44.07466101646423,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.disassociate_nat_gateway_address(NatGatewayId=nat_gateway_id_val, AssociationIds=[association_ids_val], MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.disassociate_nat_gateway_address(NatGatewayId=nat_gateway_id_val, AssociationIds=[association_ids_val], MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nassociation_ids_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `disassociate_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disassociate_nat_gateway_address(NatGatewayId=nat_gateway_id_val, AssociationIds=[association_ids_val], MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.disassociate_nat_gateway_address",
+          [
+            "NatGatewayId",
+            "AssociationIds",
+            "MaxDrainDurationSeconds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.24740505218506,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 348
+    }
+  }
+}

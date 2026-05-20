@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_tags_188",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_tags",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource = \"example\"\n\n# Call the AWS lambda API to perform `list_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = lam.list_tags(Resource=resource)\n",
+    "completion_normalized": "lam.list_tags(Resource=resource)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource = \"example\"\n\n# Call the AWS lambda API to perform `list_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_tags(Resource=resource)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_tags",
+          [
+            "Resource"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.127887010574341,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 229
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_tags",
+        [
+          "Resource"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.128739833831787,
+    "backend": "ollama"
+  }
+}

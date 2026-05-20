@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_ownership_controls_03775_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_ownership_controls",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nownership_controls_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `put_bucket_ownership_controls` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nownership_controls_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `put_bucket_ownership_controls` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_ownership_controls(Bucket=bucket_val, OwnershipControls={'Rules': [{'ObjectOwnership': ownership_controls_val}]})",
+    "completion_normalized": "s3.put_bucket_ownership_controls(Bucket=bucket_val, OwnershipControls={'Rules': [{'ObjectOwnership': ownership_controls_val}]})\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nownership_controls_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `put_bucket_ownership_controls` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_ownership_controls(Bucket=bucket_val, OwnershipControls={'Rules': [{'ObjectOwnership': ownership_controls_val}]})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_ownership_controls",
+          [
+            "Bucket",
+            "OwnershipControls"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.626333951950073,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_ownership_controls",
+        [
+          "Bucket",
+          "OwnershipControls"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.627633094787598,
+    "backend": "ollama"
+  }
+}

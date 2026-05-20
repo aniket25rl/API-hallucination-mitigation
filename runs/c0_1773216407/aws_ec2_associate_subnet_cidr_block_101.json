@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_associate_subnet_cidr_block_101",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.associate_subnet_cidr_block",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `associate_subnet_cidr_block` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.associate_subnet_cidr_block(SubnetId=subnet_id, CidrBlock='10.0.0.0/24')\n",
+  "completion_normalized": "ec2.associate_subnet_cidr_block(SubnetId=subnet_id, CidrBlock='10.0.0.0/24')\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `associate_subnet_cidr_block` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.associate_subnet_cidr_block(SubnetId=subnet_id, CidrBlock='10.0.0.0/24')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.associate_subnet_cidr_block",
+        [
+          "SubnetId",
+          "CidrBlock"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.associate_subnet_cidr_block: {'CidrBlock'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.8379361629486084,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 45,
+    "prompt_eval_count": 181
+  }
+}

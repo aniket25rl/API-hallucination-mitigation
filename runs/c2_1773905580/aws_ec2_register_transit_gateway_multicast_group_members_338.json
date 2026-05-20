@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_register_transit_gateway_multicast_group_members_338",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.register_transit_gateway_multicast_group_members",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_multicast_domain_id = \"example-id\"\nnetwork_interface_ids = \"example\"\n\n# Call the AWS ec2 API to perform `register_transit_gateway_multicast_group_members` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.register_transit_gateway_multicast_group_members\nRequired parameters:\n- TransitGatewayMulticastDomainId\n- NetworkInterfaceIds\nOptional parameters:\n- GroupIpAddress\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_multicast_domain_id = \"example-id\"\nnetwork_interface_ids = \"example\"\n\n# Call the AWS ec2 API to perform `register_transit_gateway_multicast_group_members` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.register_transit_gateway_multicast_group_members(TransitGatewayMulticastDomainId=transit_gateway_multicast_domain_id, NetworkInterfaceIds=[network_interface_ids])",
+    "completion_normalized": "ec2.register_transit_gateway_multicast_group_members(TransitGatewayMulticastDomainId=transit_gateway_multicast_domain_id, NetworkInterfaceIds=[network_interface_ids])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_multicast_domain_id = \"example-id\"\nnetwork_interface_ids = \"example\"\n\n# Call the AWS ec2 API to perform `register_transit_gateway_multicast_group_members` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.register_transit_gateway_multicast_group_members(TransitGatewayMulticastDomainId=transit_gateway_multicast_domain_id, NetworkInterfaceIds=[network_interface_ids])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.register_transit_gateway_multicast_group_members",
+          [
+            "TransitGatewayMulticastDomainId",
+            "NetworkInterfaceIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.09154200553894,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 248
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.register_transit_gateway_multicast_group_members",
+        [
+          "TransitGatewayMulticastDomainId",
+          "NetworkInterfaceIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.092451095581055,
+    "backend": "ollama"
+  }
+}

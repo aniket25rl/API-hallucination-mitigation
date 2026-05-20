@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_create_global_table_03648_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.create_global_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_global_table_name = \"Users3\"\ninput_replication_group = \"example-3\"\n\n# Return the response from calling `create_global_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_global_table_name = \"Users3\"\ninput_replication_group = \"example-3\"\n\n# Return the response from calling `create_global_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.create_global_table(GlobalTableName=input_global_table_name, ReplicationGroup=[{'RegionName': input_replication_group}])",
+    "completion_normalized": "dynamodb.create_global_table(GlobalTableName=input_global_table_name, ReplicationGroup=[{'RegionName': input_replication_group}])\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_global_table_name = \"Users3\"\ninput_replication_group = \"example-3\"\n\n# Return the response from calling `create_global_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.create_global_table(GlobalTableName=input_global_table_name, ReplicationGroup=[{'RegionName': input_replication_group}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.create_global_table",
+          [
+            "GlobalTableName",
+            "ReplicationGroup"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.397626876831055,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.create_global_table",
+        [
+          "GlobalTableName",
+          "ReplicationGroup"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.398240804672241,
+    "backend": "ollama"
+  }
+}

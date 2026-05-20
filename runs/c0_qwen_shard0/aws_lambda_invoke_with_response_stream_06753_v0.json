@@ -1,0 +1,92 @@
+{
+  "task": {
+    "task_id": "aws_lambda_invoke_with_response_stream_06753_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.invoke_with_response_stream",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvocation_type = \"example-0\"\nlog_type = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_with_response_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvocation_type = \"example-0\"\nlog_type = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_with_response_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nlam.invoke(FunctionName=function_name, InvocationType=invocation_type, LogType=log_type)\n```",
+    "completion_normalized": "lam.invoke(FunctionName=function_name, InvocationType=invocation_type, LogType=log_type)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvocation_type = \"example-0\"\nlog_type = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_with_response_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.invoke(FunctionName=function_name, InvocationType=invocation_type, LogType=log_type)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.invoke",
+          [
+            "FunctionName",
+            "InvocationType",
+            "LogType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API lambda.invoke_with_response_stream not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.324513912200928,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.invoke",
+        [
+          "FunctionName",
+          "InvocationType",
+          "LogType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API lambda.invoke_with_response_stream not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 29.858254194259644,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = lam.invoke(FunctionName=function_name, InvocationType=invocation_type, LogType=log_type)",
+    "completion_normalized": "lam.invoke(FunctionName=function_name, InvocationType=invocation_type, LogType=log_type)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvocation_type = \"example-0\"\nlog_type = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_with_response_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.invoke(FunctionName=function_name, InvocationType=invocation_type, LogType=log_type)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.invoke",
+          [
+            "FunctionName",
+            "InvocationType",
+            "LogType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API lambda.invoke_with_response_stream not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.531691074371338,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 210
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sqs_send_message_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.send_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.send_message\nRequired parameters:\n- QueueUrl\n- MessageBody\nOptional parameters:\n- DelaySeconds\n- MessageAttributes\n- MessageSystemAttributes\n- MessageDeduplicationId\n- MessageGroupId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = sqs.send_message(QueueUrl=queue_url, MessageBody=message_body)\n",
+    "completion_normalized": "sqs.send_message(QueueUrl=queue_url, MessageBody=message_body)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.send_message(QueueUrl=queue_url, MessageBody=message_body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.send_message",
+          [
+            "QueueUrl",
+            "MessageBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.2934911251068115,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 310
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.send_message",
+        [
+          "QueueUrl",
+          "MessageBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.2944467067718506,
+    "backend": "ollama"
+  }
+}

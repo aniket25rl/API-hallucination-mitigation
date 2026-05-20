@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_register_stream_consumer_06507_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.register_stream_consumer",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nstream_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconsumer_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `register_stream_consumer` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nstream_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconsumer_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `register_stream_consumer` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.register_stream_consumer(StreamARN=stream_arn_val, ConsumerName=consumer_name_val)",
+    "completion_normalized": "kinesis.register_stream_consumer(StreamARN=stream_arn_val, ConsumerName=consumer_name_val)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nstream_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconsumer_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `register_stream_consumer` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.register_stream_consumer(StreamARN=stream_arn_val, ConsumerName=consumer_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.register_stream_consumer",
+          [
+            "StreamARN",
+            "ConsumerName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.306459188461304,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.register_stream_consumer",
+        [
+          "StreamARN",
+          "ConsumerName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.307710886001587,
+    "backend": "ollama"
+  }
+}

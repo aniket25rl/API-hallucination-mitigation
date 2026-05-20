@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_association_batch_07739_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_association_batch",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `create_association_batch` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `create_association_batch` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_association_batch(\n    Documents=[\n        {\n            \"Name\": entries_val\n        }\n    ]\n)",
+    "completion_normalized": "ssm.create_association_batch(\n    Documents=[\n        {\n            \"Name\": entries_val\n        }\n    ]\n)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `create_association_batch` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_association_batch(\n    Documents=[\n        {\n            \"Name\": entries_val\n        }\n    ]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.create_association_batch",
+          [
+            "Documents"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.create_association_batch: {'Entries'}",
+        "Invalid params for ssm.create_association_batch: {'Documents'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.474576711654663,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_association_batch",
+        [
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 16.252981901168823,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.create_association_batch(Entries=[{\"Name\": entries_val}])",
+    "completion_normalized": "ssm.create_association_batch(Entries=[{\"Name\": entries_val}])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `create_association_batch` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_association_batch(Entries=[{\"Name\": entries_val}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_association_batch",
+          [
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.776576995849609,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 278
+    }
+  }
+}

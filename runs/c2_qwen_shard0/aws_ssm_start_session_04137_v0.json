@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_session_04137_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_session",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example-0\"\ndocument_name = \"example-name-0\"\nreason = \"example-0\"\n\n# Call the AWS ssm API to perform `start_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.start_session\nRequired parameters:\n- Target\nOptional parameters:\n- DocumentName\n- Reason\n- Parameters\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example-0\"\ndocument_name = \"example-name-0\"\nreason = \"example-0\"\n\n# Call the AWS ssm API to perform `start_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_session(Target=target, DocumentName=document_name, Reason=reason)",
+    "completion_normalized": "ssm.start_session(Target=target, DocumentName=document_name, Reason=reason)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example-0\"\ndocument_name = \"example-name-0\"\nreason = \"example-0\"\n\n# Call the AWS ssm API to perform `start_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_session(Target=target, DocumentName=document_name, Reason=reason)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_session",
+          [
+            "Target",
+            "DocumentName",
+            "Reason"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.076984167099,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 225
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_session",
+        [
+          "Target",
+          "DocumentName",
+          "Reason"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.07873296737671,
+    "backend": "ollama"
+  }
+}

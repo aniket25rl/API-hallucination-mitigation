@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_redshift_idc_application_331",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_redshift_idc_application",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_redshift_idc_application\nRequired parameters:\n- IdcInstanceArn\n- RedshiftIdcApplicationName\n- IdcDisplayName\n- IamRoleArn\nOptional parameters:\n- IdentityNamespace\n- AuthorizedTokenIssuerList\n- ServiceIntegrations\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"redshift.create_redshift_idc_application\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nredshift.create_redshift_idc_application(IdcInstanceArn=idc_instance_arn, RedshiftIdcApplicationName=redshift_idc_application_name, IdcDisplayName=idc_display_name, IamRoleArn=iam_role_arn)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.198584794998169,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 434
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 17.72673511505127,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"redshift.create_redshift_idc_application\",\n  \"kwargs\": {\n    \"IdcInstanceArn\": \"arn:aws:service:region:123456789012:resource/example\",\n    \"RedshiftIdcApplicationName\": \"example-name\",\n    \"IdcDisplayName\": \"example-name\",\n    \"IamRoleArn\": \"arn:aws:service:region:123456789012:resource/example\"\n  }\n}\n```",
+    "completion_normalized": "redshift.create_redshift_idc_application(IdcInstanceArn=arn:aws:service:region:123456789012:resource/example, RedshiftIdcApplicationName=example-name, IdcDisplayName=example-name, IamRoleArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_redshift_idc_application(IdcInstanceArn=arn:aws:service:region:123456789012:resource/example, RedshiftIdcApplicationName=example-name, IdcDisplayName=example-name, IamRoleArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.527491807937622,
+      "done_reason": "stop",
+      "eval_count": 115,
+      "prompt_eval_count": 494
+    }
+  }
+}

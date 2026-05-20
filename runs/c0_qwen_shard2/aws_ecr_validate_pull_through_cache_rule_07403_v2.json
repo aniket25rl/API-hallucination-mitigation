@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ecr_validate_pull_through_cache_rule_07403_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.validate_pull_through_cache_rule",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix_val = \"logs/2/\"\nregistry_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `validate_pull_through_cache_rule` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix_val = \"logs/2/\"\nregistry_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `validate_pull_through_cache_rule` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.validate_pull_through_cache_rule(registryId=registry_id_val, repositoryPrefix=ecr_repository_prefix_val)",
+    "completion_normalized": "ecr.validate_pull_through_cache_rule(registryId=registry_id_val, repositoryPrefix=ecr_repository_prefix_val)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix_val = \"logs/2/\"\nregistry_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `validate_pull_through_cache_rule` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.validate_pull_through_cache_rule(registryId=registry_id_val, repositoryPrefix=ecr_repository_prefix_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.validate_pull_through_cache_rule",
+          [
+            "registryId",
+            "repositoryPrefix"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.validate_pull_through_cache_rule: {'ecrRepositoryPrefix'}",
+        "Invalid params for ecr.validate_pull_through_cache_rule: {'repositoryPrefix'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.90972900390625,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.validate_pull_through_cache_rule",
+        [
+          "registryId",
+          "repositoryPrefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ecr.validate_pull_through_cache_rule: {'ecrRepositoryPrefix'}",
+      "Invalid params for ecr.validate_pull_through_cache_rule: {'repositoryPrefix'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.910723209381104,
+    "backend": "ollama"
+  }
+}

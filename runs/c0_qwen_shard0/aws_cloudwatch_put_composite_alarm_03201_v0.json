@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_composite_alarm_03201_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_composite_alarm",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name-0\"\nalarm_rule = \"example-0\"\nactions_enabled = \"example-0\"\nalarm_actions = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `put_composite_alarm` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name-0\"\nalarm_rule = \"example-0\"\nactions_enabled = \"example-0\"\nalarm_actions = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `put_composite_alarm` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_composite_alarm(AlarmName=alarm_name, AlarmRule=alarm_rule, ActionsEnabled=actions_enabled, AlarmActions=alarm_actions)",
+    "completion_normalized": "cloudwatch.put_composite_alarm(AlarmName=alarm_name, AlarmRule=alarm_rule, ActionsEnabled=actions_enabled, AlarmActions=alarm_actions)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name-0\"\nalarm_rule = \"example-0\"\nactions_enabled = \"example-0\"\nalarm_actions = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `put_composite_alarm` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_composite_alarm(AlarmName=alarm_name, AlarmRule=alarm_rule, ActionsEnabled=actions_enabled, AlarmActions=alarm_actions)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_composite_alarm",
+          [
+            "AlarmName",
+            "AlarmRule",
+            "ActionsEnabled",
+            "AlarmActions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.59995198249817,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_composite_alarm",
+        [
+          "AlarmName",
+          "AlarmRule",
+          "ActionsEnabled",
+          "AlarmActions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.601277828216553,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_associations_once_279",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_associations_once",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_ids = \"example\"\n\n# Call the AWS ssm API to perform `start_associations_once` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.start_associations_once(InstanceIds=[association_ids])",
+    "completion_normalized": "ssm.start_associations_once(InstanceIds=[association_ids])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_ids = \"example\"\n\n# Call the AWS ssm API to perform `start_associations_once` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_associations_once(InstanceIds=[association_ids])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.start_associations_once",
+          [
+            "InstanceIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.start_associations_once: {'AssociationIds'}",
+        "Invalid params for ssm.start_associations_once: {'InstanceIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9909842014312744,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.start_associations_once",
+        [
+          "InstanceIds"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ssm.start_associations_once: {'AssociationIds'}",
+      "Invalid params for ssm.start_associations_once: {'InstanceIds'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9917850494384766,
+    "backend": "ollama"
+  }
+}

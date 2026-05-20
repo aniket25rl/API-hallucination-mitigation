@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_aws_network_performance_metric_subscriptions_02220_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_aws_network_performance_metric_subscriptions",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_max_results = 10\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_aws_network_performance_metric_subscriptions` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_aws_network_performance_metric_subscriptions\nRequired parameters:\n- None\nOptional parameters:\n- MaxResults\n- NextToken\n- Filters\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_max_results = 10\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_aws_network_performance_metric_subscriptions` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_aws_network_performance_metric_subscriptions(MaxResults=input_max_results, NextToken=input_next_token)",
+    "completion_normalized": "ec2.describe_aws_network_performance_metric_subscriptions(MaxResults=input_max_results, NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_max_results = 10\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_aws_network_performance_metric_subscriptions` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_aws_network_performance_metric_subscriptions(MaxResults=input_max_results, NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_aws_network_performance_metric_subscriptions",
+          [
+            "MaxResults",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.16533899307251,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_aws_network_performance_metric_subscriptions",
+        [
+          "MaxResults",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.166385889053345,
+    "backend": "ollama"
+  }
+}

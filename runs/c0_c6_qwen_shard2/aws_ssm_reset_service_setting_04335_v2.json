@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_ssm_reset_service_setting_04335_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.reset_service_setting",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `reset_service_setting` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `reset_service_setting` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.reset_service_setting(ServiceSettingId=setting_id_val)",
+    "completion_normalized": "ssm.reset_service_setting(ServiceSettingId=setting_id_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `reset_service_setting` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.reset_service_setting(ServiceSettingId=setting_id_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.reset_service_setting",
+          [
+            "ServiceSettingId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.reset_service_setting: {'SettingId'}",
+        "Invalid params for ssm.reset_service_setting: {'ServiceSettingId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.936976194381714,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.reset_service_setting",
+        [
+          "SettingId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 27.447211027145386,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.reset_service_setting(SettingId=setting_id_val)",
+    "completion_normalized": "ssm.reset_service_setting(SettingId=setting_id_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `reset_service_setting` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.reset_service_setting(SettingId=setting_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.reset_service_setting",
+          [
+            "SettingId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.50866413116455,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 269
+    }
+  }
+}

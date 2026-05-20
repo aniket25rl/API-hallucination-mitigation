@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_events_describe_archive_175",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.describe_archive",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name\"\n\n# Call the AWS events API to perform `describe_archive` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = events.describe_archive(archiveName=archive_name)\n",
+    "completion_normalized": "events.describe_archive(archiveName=archive_name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name\"\n\n# Call the AWS events API to perform `describe_archive` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.describe_archive(archiveName=archive_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.describe_archive",
+          [
+            "archiveName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.describe_archive: {'ArchiveName'}",
+        "Invalid params for events.describe_archive: {'archiveName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.111354112625122,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "events.describe_archive",
+        [
+          "archiveName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for events.describe_archive: {'ArchiveName'}",
+      "Invalid params for events.describe_archive: {'archiveName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.112112045288086,
+    "backend": "ollama"
+  }
+}

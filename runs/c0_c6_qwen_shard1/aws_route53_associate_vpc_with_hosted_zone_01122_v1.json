@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_route53_associate_vpc_with_hosted_zone_01122_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.associate_vpc_with_hosted_zone",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_hosted_zone_id = \"example-id-1\"\narg_vpc = \"example-1\"\narg_comment = \"example-1\"\n\n# Use the existing route53 client to invoke `associate_vpc_with_hosted_zone` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_hosted_zone_id = \"example-id-1\"\narg_vpc = \"example-1\"\narg_comment = \"example-1\"\n\n# Use the existing route53 client to invoke `associate_vpc_with_hosted_zone` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.associate_vpc_with_hosted_zone(HostedZoneId=arg_hosted_zone_id, VPC={'VPCRegion': arg_vpc, 'VPCId': arg_vpc}, Comment=arg_comment)",
+    "completion_normalized": "route53.associate_vpc_with_hosted_zone(HostedZoneId=arg_hosted_zone_id, VPC={'VPCRegion': arg_vpc, 'VPCId': arg_vpc}, Comment=arg_comment)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_hosted_zone_id = \"example-id-1\"\narg_vpc = \"example-1\"\narg_comment = \"example-1\"\n\n# Use the existing route53 client to invoke `associate_vpc_with_hosted_zone` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.associate_vpc_with_hosted_zone(HostedZoneId=arg_hosted_zone_id, VPC={'VPCRegion': arg_vpc, 'VPCId': arg_vpc}, Comment=arg_comment)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.associate_vpc_with_hosted_zone",
+          [
+            "HostedZoneId",
+            "VPC",
+            "Comment"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.353357076644897,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.associate_vpc_with_hosted_zone",
+        [
+          "HostedZoneId",
+          "VPC",
+          "Comment"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 19.354581117630005,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_instances_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_instances",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\n# Describe RDS DB instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_instances\nRequired parameters:\n- None\nOptional parameters:\n- DBInstanceIdentifier\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\n# Describe RDS DB instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nrds.describe_db_instances()\n```",
+    "completion_normalized": "rds.describe_db_instances()\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\n# Describe RDS DB instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.describe_db_instances()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_instances",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.657680034637451,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_instances",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.6583728790283203,
+    "backend": "ollama"
+  }
+}

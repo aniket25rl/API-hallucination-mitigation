@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_mfa_device_tags_186",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_mfa_device_tags",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nserial_number = \"example\"\n\n# Call the AWS iam API to perform `list_mfa_device_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\niam.list_mfa_device_tags(SerialNumber=serial_number)\n```",
+  "completion_normalized": "iam.list_mfa_device_tags(SerialNumber=serial_number)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nserial_number = \"example\"\n\n# Call the AWS iam API to perform `list_mfa_device_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.list_mfa_device_tags(SerialNumber=serial_number)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_mfa_device_tags",
+        [
+          "SerialNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8293302059173584,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 105
+  }
+}

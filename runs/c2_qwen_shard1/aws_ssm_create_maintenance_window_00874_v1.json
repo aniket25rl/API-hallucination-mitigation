@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_maintenance_window_00874_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_schedule = \"example-1\"\narg_duration = 1\narg_cutoff = \"example-1\"\narg_allow_unassociated_targets = \"example-1\"\narg_description = \"example description 1\"\narg_start_date = \"example-1\"\n\n# Use the existing ssm client to invoke `create_maintenance_window` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.create_maintenance_window\nRequired parameters:\n- Name\n- Schedule\n- Duration\n- Cutoff\n- AllowUnassociatedTargets\nOptional parameters:\n- Description\n- StartDate\n- EndDate\n- ScheduleTimezone\n- ScheduleOffset\n- ClientToken\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_schedule = \"example-1\"\narg_duration = 1\narg_cutoff = \"example-1\"\narg_allow_unassociated_targets = \"example-1\"\narg_description = \"example description 1\"\narg_start_date = \"example-1\"\n\n# Use the existing ssm client to invoke `create_maintenance_window` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_maintenance_window(Name=arg_name, Schedule=arg_schedule, Duration=arg_duration, Cutoff=arg_cutoff, AllowUnassociatedTargets=arg_allow_unassociated_targets, Description=arg_description, StartDate=arg_start_date)",
+    "completion_normalized": "ssm.create_maintenance_window(Name=arg_name, Schedule=arg_schedule, Duration=arg_duration, Cutoff=arg_cutoff, AllowUnassociatedTargets=arg_allow_unassociated_targets, Description=arg_description, StartDate=arg_start_date)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_schedule = \"example-1\"\narg_duration = 1\narg_cutoff = \"example-1\"\narg_allow_unassociated_targets = \"example-1\"\narg_description = \"example description 1\"\narg_start_date = \"example-1\"\n\n# Use the existing ssm client to invoke `create_maintenance_window` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_maintenance_window(Name=arg_name, Schedule=arg_schedule, Duration=arg_duration, Cutoff=arg_cutoff, AllowUnassociatedTargets=arg_allow_unassociated_targets, Description=arg_description, StartDate=arg_start_date)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_maintenance_window",
+          [
+            "Name",
+            "Schedule",
+            "Duration",
+            "Cutoff",
+            "AllowUnassociatedTargets",
+            "Description",
+            "StartDate"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.465139865875244,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 299
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_maintenance_window",
+        [
+          "Name",
+          "Schedule",
+          "Duration",
+          "Cutoff",
+          "AllowUnassociatedTargets",
+          "Description",
+          "StartDate"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 26.466991901397705,
+    "backend": "ollama"
+  }
+}

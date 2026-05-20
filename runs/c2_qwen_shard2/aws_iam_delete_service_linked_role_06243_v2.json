@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_service_linked_role_06243_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_service_linked_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_service_linked_role` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.delete_service_linked_role\nRequired parameters:\n- RoleName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_service_linked_role` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_service_linked_role(RoleName=role_name_val)",
+    "completion_normalized": "iam.delete_service_linked_role(RoleName=role_name_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_service_linked_role` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_service_linked_role(RoleName=role_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_service_linked_role",
+          [
+            "RoleName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.809529066085815,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 211
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_service_linked_role",
+        [
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.810420036315918,
+    "backend": "ollama"
+  }
+}

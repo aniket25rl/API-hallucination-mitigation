@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_rds_remove_tags_from_resource_149",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.remove_tags_from_resource",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS rds API to perform `remove_tags_from_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.remove_tags_from_resource(ResourceName=resource_name, TagKeys=[tag_keys])",
+  "completion_normalized": "rds.remove_tags_from_resource(ResourceName=resource_name, TagKeys=[tag_keys])\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS rds API to perform `remove_tags_from_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.remove_tags_from_resource(ResourceName=resource_name, TagKeys=[tag_keys])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.remove_tags_from_resource",
+        [
+          "ResourceName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7680981159210205,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 114
+  }
+}

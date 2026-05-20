@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_write_get_object_response_03396_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.write_get_object_response",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_request_route = \"example-3\"\ninput_request_token = \"example-3\"\ninput_body = b\"hello-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `write_get_object_response` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.write_get_object_response\nRequired parameters:\n- RequestRoute\n- RequestToken\nOptional parameters:\n- Body\n- StatusCode\n- ErrorCode\n- ErrorMessage\n- AcceptRanges\n- CacheControl\n- ContentDisposition\n- ContentEncoding\n- ContentLanguage\n- ContentLength\n- ContentRange\n- ContentType\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_request_route = \"example-3\"\ninput_request_token = \"example-3\"\ninput_body = b\"hello-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `write_get_object_response` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.write_get_object_response(RequestRoute=input_request_route, RequestToken=input_request_token, Body=input_body, StatusCode=input_status_code)",
+    "completion_normalized": "s3.write_get_object_response(RequestRoute=input_request_route, RequestToken=input_request_token, Body=input_body, StatusCode=input_status_code)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_request_route = \"example-3\"\ninput_request_token = \"example-3\"\ninput_body = b\"hello-3\"\ninput_status_code = \"example-3\"\n\n# Return the response from calling `write_get_object_response` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.write_get_object_response(RequestRoute=input_request_route, RequestToken=input_request_token, Body=input_body, StatusCode=input_status_code)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.write_get_object_response",
+          [
+            "RequestRoute",
+            "RequestToken",
+            "Body",
+            "StatusCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.00088882446289,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 285
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.write_get_object_response",
+        [
+          "RequestRoute",
+          "RequestToken",
+          "Body",
+          "StatusCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.001917362213135,
+    "backend": "ollama"
+  }
+}

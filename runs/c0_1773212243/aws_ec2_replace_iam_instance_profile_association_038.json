@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_replace_iam_instance_profile_association_038",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.replace_iam_instance_profile_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\niam_instance_profile = \"example\"\nassociation_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `replace_iam_instance_profile_association` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.replace_iam_instance_profile_association(IamInstanceProfile={'Name': iam_instance_profile}, AssociationId=association_id)",
+  "completion_normalized": "ec2.replace_iam_instance_profile_association(IamInstanceProfile={'Name': iam_instance_profile}, AssociationId=association_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\niam_instance_profile = \"example\"\nassociation_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `replace_iam_instance_profile_association` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.replace_iam_instance_profile_association(IamInstanceProfile={'Name': iam_instance_profile}, AssociationId=association_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.replace_iam_instance_profile_association",
+        [
+          "IamInstanceProfile",
+          "AssociationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.0430822372436523,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 118
+  }
+}

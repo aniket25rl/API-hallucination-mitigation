@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_function_code_04674_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_function_code",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_zip_file = \"example-1\"\narg_s3_bucket = \"my-bucket-1\"\n\n# Use the existing lambda client to invoke `update_function_code` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_zip_file = \"example-1\"\narg_s3_bucket = \"my-bucket-1\"\n\n# Use the existing lambda client to invoke `update_function_code` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_function_code(FunctionName=arg_function_name, ZipFile=arg_zip_file, S3Bucket=arg_s3_bucket)",
+    "completion_normalized": "lam.update_function_code(FunctionName=arg_function_name, ZipFile=arg_zip_file, S3Bucket=arg_s3_bucket)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_zip_file = \"example-1\"\narg_s3_bucket = \"my-bucket-1\"\n\n# Use the existing lambda client to invoke `update_function_code` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_function_code(FunctionName=arg_function_name, ZipFile=arg_zip_file, S3Bucket=arg_s3_bucket)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_function_code",
+          [
+            "FunctionName",
+            "ZipFile",
+            "S3Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.189289093017578,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_function_code",
+        [
+          "FunctionName",
+          "ZipFile",
+          "S3Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.19038724899292,
+    "backend": "ollama"
+  }
+}

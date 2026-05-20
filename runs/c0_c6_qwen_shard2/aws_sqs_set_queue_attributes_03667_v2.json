@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_sqs_set_queue_attributes_03667_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.set_queue_attributes",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `set_queue_attributes` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `set_queue_attributes` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.set_queue_attributes(QueueUrl=queue_url_val, Attributes={'VisibilityTimeout': attributes_val})",
+    "completion_normalized": "sqs.set_queue_attributes(QueueUrl=queue_url_val, Attributes={'VisibilityTimeout': attributes_val})\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `set_queue_attributes` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.set_queue_attributes(QueueUrl=queue_url_val, Attributes={'VisibilityTimeout': attributes_val})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.set_queue_attributes",
+          [
+            "QueueUrl",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.000006914138794,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.set_queue_attributes",
+        [
+          "QueueUrl",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.00085186958313,
+    "backend": "ollama"
+  }
+}

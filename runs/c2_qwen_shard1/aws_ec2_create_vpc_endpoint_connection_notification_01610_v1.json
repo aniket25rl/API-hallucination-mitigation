@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_endpoint_connection_notification_01610_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_endpoint_connection_notification",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_connection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_connection_events = \"example-1\"\narg_dry_run = \"example-1\"\narg_service_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_endpoint_connection_notification` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_vpc_endpoint_connection_notification\nRequired parameters:\n- ConnectionNotificationArn\n- ConnectionEvents\nOptional parameters:\n- DryRun\n- ServiceId\n- VpcEndpointId\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_connection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_connection_events = \"example-1\"\narg_dry_run = \"example-1\"\narg_service_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_endpoint_connection_notification` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_vpc_endpoint_connection_notification(ConnectionNotificationArn=arg_connection_notification_arn, ConnectionEvents=[arg_connection_events], DryRun=arg_dry_run, ServiceId=arg_service_id)",
+    "completion_normalized": "ec2.create_vpc_endpoint_connection_notification(ConnectionNotificationArn=arg_connection_notification_arn, ConnectionEvents=[arg_connection_events], DryRun=arg_dry_run, ServiceId=arg_service_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_connection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_connection_events = \"example-1\"\narg_dry_run = \"example-1\"\narg_service_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_endpoint_connection_notification` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_endpoint_connection_notification(ConnectionNotificationArn=arg_connection_notification_arn, ConnectionEvents=[arg_connection_events], DryRun=arg_dry_run, ServiceId=arg_service_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpc_endpoint_connection_notification",
+          [
+            "ConnectionNotificationArn",
+            "ConnectionEvents",
+            "DryRun",
+            "ServiceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.312758922576904,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 284
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpc_endpoint_connection_notification",
+        [
+          "ConnectionNotificationArn",
+          "ConnectionEvents",
+          "DryRun",
+          "ServiceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 26.313721179962158,
+    "backend": "ollama"
+  }
+}

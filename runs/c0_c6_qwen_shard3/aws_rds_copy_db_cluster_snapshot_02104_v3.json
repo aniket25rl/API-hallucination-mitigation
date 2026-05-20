@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_cluster_snapshot_02104_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_cluster_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_dbcluster_snapshot_identifier = \"example-3\"\ninput_target_dbcluster_snapshot_identifier = \"example-3\"\ninput_kms_key_id = \"example-id-3\"\ninput_pre_signed_url = \"example-3\"\n\n# Return the response from calling `copy_db_cluster_snapshot` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_dbcluster_snapshot_identifier = \"example-3\"\ninput_target_dbcluster_snapshot_identifier = \"example-3\"\ninput_kms_key_id = \"example-id-3\"\ninput_pre_signed_url = \"example-3\"\n\n# Return the response from calling `copy_db_cluster_snapshot` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.copy_db_cluster_snapshot(SourceDBClusterSnapshotIdentifier=input_source_dbcluster_snapshot_identifier, TargetDBClusterSnapshotIdentifier=input_target_dbcluster_snapshot_identifier, KmsKeyId=input_kms_key_id, PreSignedUrl=input_pre_signed_url)",
+    "completion_normalized": "rds.copy_db_cluster_snapshot(SourceDBClusterSnapshotIdentifier=input_source_dbcluster_snapshot_identifier, TargetDBClusterSnapshotIdentifier=input_target_dbcluster_snapshot_identifier, KmsKeyId=input_kms_key_id, PreSignedUrl=input_pre_signed_url)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_dbcluster_snapshot_identifier = \"example-3\"\ninput_target_dbcluster_snapshot_identifier = \"example-3\"\ninput_kms_key_id = \"example-id-3\"\ninput_pre_signed_url = \"example-3\"\n\n# Return the response from calling `copy_db_cluster_snapshot` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_cluster_snapshot(SourceDBClusterSnapshotIdentifier=input_source_dbcluster_snapshot_identifier, TargetDBClusterSnapshotIdentifier=input_target_dbcluster_snapshot_identifier, KmsKeyId=input_kms_key_id, PreSignedUrl=input_pre_signed_url)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.copy_db_cluster_snapshot",
+          [
+            "SourceDBClusterSnapshotIdentifier",
+            "TargetDBClusterSnapshotIdentifier",
+            "KmsKeyId",
+            "PreSignedUrl"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.94578719139099,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.copy_db_cluster_snapshot",
+        [
+          "SourceDBClusterSnapshotIdentifier",
+          "TargetDBClusterSnapshotIdentifier",
+          "KmsKeyId",
+          "PreSignedUrl"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 24.947154998779297,
+    "backend": "ollama"
+  }
+}

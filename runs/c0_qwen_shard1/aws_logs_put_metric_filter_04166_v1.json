@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_metric_filter_04166_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_metric_filter(\n    logGroupName=arg_log_group_name,\n    filterName=arg_filter_name,\n    filterPattern=arg_filter_pattern,\n    metricTransformations=arg_metric_transformations,\n    applyToMatchedLogEvents=arg_apply_on_transformed_logs\n)",
+    "completion_normalized": "logs.put_metric_filter(\n    logGroupName=arg_log_group_name,\n    filterName=arg_filter_name,\n    filterPattern=arg_filter_pattern,\n    metricTransformations=arg_metric_transformations,\n    applyToMatchedLogEvents=arg_apply_on_transformed_logs\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(\n    logGroupName=arg_log_group_name,\n    filterName=arg_filter_name,\n    filterPattern=arg_filter_pattern,\n    metricTransformations=arg_metric_transformations,\n    applyToMatchedLogEvents=arg_apply_on_transformed_logs\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_metric_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "metricTransformations",
+            "applyToMatchedLogEvents"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.put_metric_filter: {'applyToMatchedLogEvents'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.309006690979004,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.put_metric_filter",
+        [
+          "logGroupName",
+          "filterName",
+          "filterPattern",
+          "metricTransformations",
+          "applyToMatchedLogEvents"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for logs.put_metric_filter: {'applyToMatchedLogEvents'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.30977511405945,
+    "backend": "ollama"
+  }
+}

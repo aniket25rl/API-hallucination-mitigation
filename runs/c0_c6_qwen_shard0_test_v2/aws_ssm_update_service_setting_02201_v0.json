@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_service_setting_02201_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_service_setting",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id = \"example-id-0\"\nsetting_value = \"example-0\"\n\n# Call the AWS ssm API to perform `update_service_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id = \"example-id-0\"\nsetting_value = \"example-0\"\n\n# Call the AWS ssm API to perform `update_service_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.update_service_setting(ServiceSettingId=setting_id, SettingValue=setting_value)",
+    "completion_normalized": "ssm.update_service_setting(ServiceSettingId=setting_id, SettingValue=setting_value)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id = \"example-id-0\"\nsetting_value = \"example-0\"\n\n# Call the AWS ssm API to perform `update_service_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_service_setting(ServiceSettingId=setting_id, SettingValue=setting_value)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.update_service_setting",
+          [
+            "ServiceSettingId",
+            "SettingValue"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.update_service_setting: {'SettingId'}",
+        "Invalid params for ssm.update_service_setting: {'ServiceSettingId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9640400409698486,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_service_setting",
+        [
+          "SettingId",
+          "SettingValue"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 6.96070122718811,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.update_service_setting(SettingId=setting_id, SettingValue=setting_value)",
+    "completion_normalized": "ssm.update_service_setting(SettingId=setting_id, SettingValue=setting_value)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsetting_id = \"example-id-0\"\nsetting_value = \"example-0\"\n\n# Call the AWS ssm API to perform `update_service_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_service_setting(SettingId=setting_id, SettingValue=setting_value)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_service_setting",
+          [
+            "SettingId",
+            "SettingValue"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.994633913040161,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 314
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_parameters_04488_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_parameters",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_names = \"example-3\"\n\n# Return the response from calling `delete_parameters` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.delete_parameters\nRequired parameters:\n- Names\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_names = \"example-3\"\n\n# Return the response from calling `delete_parameters` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_parameters(Names=[input_names])",
+    "completion_normalized": "ssm.delete_parameters(Names=[input_names])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_names = \"example-3\"\n\n# Return the response from calling `delete_parameters` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_parameters(Names=[input_names])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_parameters",
+          [
+            "Names"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.35741901397705,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_parameters",
+        [
+          "Names"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.358411073684692,
+    "backend": "ollama"
+  }
+}

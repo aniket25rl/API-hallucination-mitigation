@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_policy_02262_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_policy_name = \"example-name-1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_path = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing iam client to invoke `create_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.create_policy\nRequired parameters:\n- PolicyName\n- PolicyDocument\nOptional parameters:\n- Path\n- Description\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\narg_policy_name = \"example-name-1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_path = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing iam client to invoke `create_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_policy(PolicyName=arg_policy_name, PolicyDocument=arg_policy_document, Path=arg_path, Description=arg_description)",
+    "completion_normalized": "iam.create_policy(PolicyName=arg_policy_name, PolicyDocument=arg_policy_document, Path=arg_path, Description=arg_description)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_policy_name = \"example-name-1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_path = \"example-1\"\narg_description = \"example description 1\"\n\n# Use the existing iam client to invoke `create_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_policy(PolicyName=arg_policy_name, PolicyDocument=arg_policy_document, Path=arg_path, Description=arg_description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_policy",
+          [
+            "PolicyName",
+            "PolicyDocument",
+            "Path",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.33649730682373,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 253
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_policy",
+        [
+          "PolicyName",
+          "PolicyDocument",
+          "Path",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.337897062301636,
+    "backend": "ollama"
+  }
+}

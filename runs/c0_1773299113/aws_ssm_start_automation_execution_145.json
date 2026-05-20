@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_automation_execution_145",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_automation_execution",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name\"\n\n# Call the AWS ssm API to perform `start_automation_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.start_automation_execution(DocumentName=document_name)",
+    "completion_normalized": "ssm.start_automation_execution(DocumentName=document_name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name\"\n\n# Call the AWS ssm API to perform `start_automation_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_automation_execution(DocumentName=document_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_automation_execution",
+          [
+            "DocumentName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9511680603027344,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_automation_execution",
+        [
+          "DocumentName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9519147872924805,
+    "backend": "ollama"
+  }
+}

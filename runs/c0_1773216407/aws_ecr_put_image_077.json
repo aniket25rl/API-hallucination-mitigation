@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ecr_put_image_077",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.put_image",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_manifest = \"example\"\n\n# Call the AWS ecr API to perform `put_image` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ecr.put_image(repositoryName=repository_name, imageManifest=image_manifest)\n",
+  "completion_normalized": "ecr.put_image(repositoryName=repository_name, imageManifest=image_manifest)\n",
+  "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_manifest = \"example\"\n\n# Call the AWS ecr API to perform `put_image` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ecr.put_image(repositoryName=repository_name, imageManifest=image_manifest)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.put_image",
+        [
+          "repositoryName",
+          "imageManifest"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8672809600830078,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 183
+  }
+}

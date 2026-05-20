@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ecr_update_pull_through_cache_rule_02396_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.update_pull_through_cache_rule",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_ecr_repository_prefix = \"logs/3/\"\ninput_registry_id = \"example-id-3\"\ninput_credential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `update_pull_through_cache_rule` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_ecr_repository_prefix = \"logs/3/\"\ninput_registry_id = \"example-id-3\"\ninput_credential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `update_pull_through_cache_rule` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.update_pull_through_cache_rule(\n    registryId=input_registry_id,\n    repositoryPrefix=input_ecr_repository_prefix,\n    ecrRepositoryPrefix=input_ecr_repository_prefix,\n    targetRepository=input_credential_arn\n)",
+    "completion_normalized": "ecr.update_pull_through_cache_rule(\n    registryId=input_registry_id,\n    repositoryPrefix=input_ecr_repository_prefix,\n    ecrRepositoryPrefix=input_ecr_repository_prefix,\n    targetRepository=input_credential_arn\n)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_ecr_repository_prefix = \"logs/3/\"\ninput_registry_id = \"example-id-3\"\ninput_credential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `update_pull_through_cache_rule` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.update_pull_through_cache_rule(\n    registryId=input_registry_id,\n    repositoryPrefix=input_ecr_repository_prefix,\n    ecrRepositoryPrefix=input_ecr_repository_prefix,\n    targetRepository=input_credential_arn\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.update_pull_through_cache_rule",
+          [
+            "registryId",
+            "repositoryPrefix",
+            "ecrRepositoryPrefix",
+            "targetRepository"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ecr.update_pull_through_cache_rule: {'targetRepository', 'repositoryPrefix'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.147929906845093,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.update_pull_through_cache_rule",
+        [
+          "registryId",
+          "repositoryPrefix",
+          "ecrRepositoryPrefix",
+          "targetRepository"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ecr.update_pull_through_cache_rule: {'targetRepository', 'repositoryPrefix'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.148824214935303,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_events_list_endpoints_06513_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.list_endpoints",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname_prefix = \"logs/0/\"\nhome_region = \"example-0\"\n\n# Call the AWS events API to perform `list_endpoints` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.list_endpoints\nRequired parameters:\n- None\nOptional parameters:\n- NamePrefix\n- HomeRegion\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nname_prefix = \"logs/0/\"\nhome_region = \"example-0\"\n\n# Call the AWS events API to perform `list_endpoints` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.list_endpoints(NamePrefix=name_prefix, HomeRegion=home_region)",
+    "completion_normalized": "events.list_endpoints(NamePrefix=name_prefix, HomeRegion=home_region)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname_prefix = \"logs/0/\"\nhome_region = \"example-0\"\n\n# Call the AWS events API to perform `list_endpoints` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.list_endpoints(NamePrefix=name_prefix, HomeRegion=home_region)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.list_endpoints",
+          [
+            "NamePrefix",
+            "HomeRegion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.105705976486206,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 222
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.list_endpoints",
+        [
+          "NamePrefix",
+          "HomeRegion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.106359004974365,
+    "backend": "ollama"
+  }
+}

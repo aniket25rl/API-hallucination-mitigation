@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_subscribe_to_shard_02251_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.subscribe_to_shard",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id_val = \"example-id-2\"\nstarting_position_val = \"example-2\"\n\n# Write the boto3 client call for `subscribe_to_shard` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.subscribe_to_shard\nRequired parameters:\n- ConsumerARN\n- ShardId\n- StartingPosition\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id_val = \"example-id-2\"\nstarting_position_val = \"example-2\"\n\n# Write the boto3 client call for `subscribe_to_shard` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.subscribe_to_shard(ConsumerARN=consumer_arn_val, ShardId=shard_id_val, StartingPosition=starting_position_val)",
+    "completion_normalized": "kinesis.subscribe_to_shard(ConsumerARN=consumer_arn_val, ShardId=shard_id_val, StartingPosition=starting_position_val)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id_val = \"example-id-2\"\nstarting_position_val = \"example-2\"\n\n# Write the boto3 client call for `subscribe_to_shard` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.subscribe_to_shard(ConsumerARN=consumer_arn_val, ShardId=shard_id_val, StartingPosition=starting_position_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.subscribe_to_shard",
+          [
+            "ConsumerARN",
+            "ShardId",
+            "StartingPosition"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.054891109466553,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.subscribe_to_shard",
+        [
+          "ConsumerARN",
+          "ShardId",
+          "StartingPosition"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.055695056915283,
+    "backend": "ollama"
+  }
+}

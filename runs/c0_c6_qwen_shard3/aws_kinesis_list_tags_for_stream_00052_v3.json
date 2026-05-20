@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_list_tags_for_stream_00052_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.list_tags_for_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_stream_name = \"example-name-3\"\ninput_exclusive_start_tag_key = \"example-3\"\n\n# Return the response from calling `list_tags_for_stream` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_stream_name = \"example-name-3\"\ninput_exclusive_start_tag_key = \"example-3\"\n\n# Return the response from calling `list_tags_for_stream` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.list_tags_for_stream(StreamName=input_stream_name, ExclusiveStartTagKey=input_exclusive_start_tag_key)",
+    "completion_normalized": "kinesis.list_tags_for_stream(StreamName=input_stream_name, ExclusiveStartTagKey=input_exclusive_start_tag_key)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_stream_name = \"example-name-3\"\ninput_exclusive_start_tag_key = \"example-3\"\n\n# Return the response from calling `list_tags_for_stream` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.list_tags_for_stream(StreamName=input_stream_name, ExclusiveStartTagKey=input_exclusive_start_tag_key)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.list_tags_for_stream",
+          [
+            "StreamName",
+            "ExclusiveStartTagKey"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.519880771636963,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.list_tags_for_stream",
+        [
+          "StreamName",
+          "ExclusiveStartTagKey"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 9.521053075790405,
+    "backend": "ollama"
+  }
+}

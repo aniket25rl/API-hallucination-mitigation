@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_authentication_profile_236",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_authentication_profile",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nauthentication_profile_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_authentication_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = redshift.delete_authentication_profile(AuthenticationProfileName=authentication_profile_name)\n",
+    "completion_normalized": "redshift.delete_authentication_profile(AuthenticationProfileName=authentication_profile_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nauthentication_profile_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_authentication_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_authentication_profile(AuthenticationProfileName=authentication_profile_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_authentication_profile",
+          [
+            "AuthenticationProfileName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.869662046432495,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 240
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_authentication_profile",
+        [
+          "AuthenticationProfileName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.8705010414123535,
+    "backend": "ollama"
+  }
+}

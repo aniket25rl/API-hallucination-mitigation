@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_custom_policy_07201_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_custom_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\naction_names = \"example-0\"\npermissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nresource_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `simulate_custom_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\naction_names = \"example-0\"\npermissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nresource_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `simulate_custom_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.simulate_custom_policy(PolicyInputList=policy_input_list, ActionNames=[action_names], PermissionsBoundaryPolicyInputList=permissions_boundary_policy_input_list, ResourceArns=[resource_arns])",
+    "completion_normalized": "iam.simulate_custom_policy(PolicyInputList=policy_input_list, ActionNames=[action_names], PermissionsBoundaryPolicyInputList=permissions_boundary_policy_input_list, ResourceArns=[resource_arns])\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\naction_names = \"example-0\"\npermissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nresource_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `simulate_custom_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.simulate_custom_policy(PolicyInputList=policy_input_list, ActionNames=[action_names], PermissionsBoundaryPolicyInputList=permissions_boundary_policy_input_list, ResourceArns=[resource_arns])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.simulate_custom_policy",
+          [
+            "PolicyInputList",
+            "ActionNames",
+            "PermissionsBoundaryPolicyInputList",
+            "ResourceArns"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.3357460498809814,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 222
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.simulate_custom_policy",
+        [
+          "PolicyInputList",
+          "ActionNames",
+          "PermissionsBoundaryPolicyInputList",
+          "ResourceArns"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 7.336884021759033,
+    "backend": "ollama"
+  }
+}

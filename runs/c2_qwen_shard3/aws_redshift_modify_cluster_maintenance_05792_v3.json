@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_cluster_maintenance_05792_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_cluster_maintenance",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_defer_maintenance = \"example-3\"\ninput_defer_maintenance_identifier = \"example-3\"\n\n# Return the response from calling `modify_cluster_maintenance` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.modify_cluster_maintenance\nRequired parameters:\n- ClusterIdentifier\nOptional parameters:\n- DeferMaintenance\n- DeferMaintenanceIdentifier\n- DeferMaintenanceStartTime\n- DeferMaintenanceEndTime\n- DeferMaintenanceDuration\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_defer_maintenance = \"example-3\"\ninput_defer_maintenance_identifier = \"example-3\"\n\n# Return the response from calling `modify_cluster_maintenance` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_cluster_maintenance(ClusterIdentifier=input_cluster_identifier, DeferMaintenance=input_defer_maintenance, DeferMaintenanceIdentifier=input_defer_maintenance_identifier)",
+    "completion_normalized": "redshift.modify_cluster_maintenance(ClusterIdentifier=input_cluster_identifier, DeferMaintenance=input_defer_maintenance, DeferMaintenanceIdentifier=input_defer_maintenance_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_defer_maintenance = \"example-3\"\ninput_defer_maintenance_identifier = \"example-3\"\n\n# Return the response from calling `modify_cluster_maintenance` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_cluster_maintenance(ClusterIdentifier=input_cluster_identifier, DeferMaintenance=input_defer_maintenance, DeferMaintenanceIdentifier=input_defer_maintenance_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_cluster_maintenance",
+          [
+            "ClusterIdentifier",
+            "DeferMaintenance",
+            "DeferMaintenanceIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.108747005462646,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_cluster_maintenance",
+        [
+          "ClusterIdentifier",
+          "DeferMaintenance",
+          "DeferMaintenanceIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.109782695770264,
+    "backend": "ollama"
+  }
+}

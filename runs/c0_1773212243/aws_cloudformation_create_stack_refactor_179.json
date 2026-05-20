@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_stack_refactor_179",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_stack_refactor",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.create_stack(StackName=stack_definitions)",
+  "completion_normalized": "cloudformation.create_stack(StackName=stack_definitions)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.create_stack(StackName=stack_definitions)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.create_stack",
+        [
+          "StackName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API cloudformation.create_stack_refactor not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.3793010711669922,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 107
+  }
+}

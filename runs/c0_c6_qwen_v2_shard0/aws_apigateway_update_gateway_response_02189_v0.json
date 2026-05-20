@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_gateway_response_02189_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_gateway_response",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresponse_type = \"example-0\"\npatch_operations = \"example-0\"\n\n# Call the AWS apigateway API to perform `update_gateway_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresponse_type = \"example-0\"\npatch_operations = \"example-0\"\n\n# Call the AWS apigateway API to perform `update_gateway_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.update_gateway_response(RestApiId=rest_api_id, ResponseType=response_type, PatchOperations=patch_operations)",
+    "completion_normalized": "apigateway.update_gateway_response(RestApiId=rest_api_id, ResponseType=response_type, PatchOperations=patch_operations)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresponse_type = \"example-0\"\npatch_operations = \"example-0\"\n\n# Call the AWS apigateway API to perform `update_gateway_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_gateway_response(RestApiId=rest_api_id, ResponseType=response_type, PatchOperations=patch_operations)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.update_gateway_response",
+          [
+            "RestApiId",
+            "ResponseType",
+            "PatchOperations"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.update_gateway_response: {'restApiId', 'responseType'}",
+        "Invalid params for apigateway.update_gateway_response: {'PatchOperations', 'ResponseType', 'RestApiId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.788966178894043,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.update_gateway_response",
+        [
+          "restApiId",
+          "responseType",
+          "patchOperations"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 34.48640012741089,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "apigateway.update_gateway_response(restApiId=rest_api_id, responseType=response_type, patchOperations=patch_operations)",
+    "completion_normalized": "apigateway.update_gateway_response(restApiId=rest_api_id, responseType=response_type, patchOperations=patch_operations)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresponse_type = \"example-0\"\npatch_operations = \"example-0\"\n\n# Call the AWS apigateway API to perform `update_gateway_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_gateway_response(restApiId=rest_api_id, responseType=response_type, patchOperations=patch_operations)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.update_gateway_response",
+          [
+            "restApiId",
+            "responseType",
+            "patchOperations"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.695425987243652,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 340
+    }
+  }
+}

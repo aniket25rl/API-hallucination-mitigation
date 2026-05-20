@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_sts_get_caller_identity_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.get_caller_identity",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\n# Get the AWS account/ARN of the current caller identity.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "sts.get_caller_identity()['Account']",
+  "completion_normalized": "sts.get_caller_identity()['Account']\n",
+  "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\n# Get the AWS account/ARN of the current caller identity.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sts.get_caller_identity()['Account']\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "sts.get_caller_identity",
+        []
+      ]
+    ],
+    "issues": [
+      "Non-existent API: sts.get_caller_identity"
+    ]
+  },
+  "meta": {
+    "latency_s": 0.8333961963653564,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 9,
+    "prompt_eval_count": 92
+  }
+}

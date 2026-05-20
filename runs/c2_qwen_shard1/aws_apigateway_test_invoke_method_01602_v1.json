@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_test_invoke_method_01602_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.test_invoke_method",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\narg_path_with_query_string = \"example-1\"\narg_body = b\"hello-1\"\n\n# Use the existing apigateway client to invoke `test_invoke_method` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.test_invoke_method\nRequired parameters:\n- restApiId\n- resourceId\n- httpMethod\nOptional parameters:\n- pathWithQueryString\n- body\n- headers\n- multiValueHeaders\n- clientCertificateId\n- stageVariables\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\narg_path_with_query_string = \"example-1\"\narg_body = b\"hello-1\"\n\n# Use the existing apigateway client to invoke `test_invoke_method` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.test_invoke_method(RestApiId=arg_rest_api_id, ResourceId=arg_resource_id, HttpMethod=arg_http_method, PathWithQueryString=arg_path_with_query_string, Body=arg_body)",
+    "completion_normalized": "apigateway.test_invoke_method(RestApiId=arg_rest_api_id, ResourceId=arg_resource_id, HttpMethod=arg_http_method, PathWithQueryString=arg_path_with_query_string, Body=arg_body)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\narg_path_with_query_string = \"example-1\"\narg_body = b\"hello-1\"\n\n# Use the existing apigateway client to invoke `test_invoke_method` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.test_invoke_method(RestApiId=arg_rest_api_id, ResourceId=arg_resource_id, HttpMethod=arg_http_method, PathWithQueryString=arg_path_with_query_string, Body=arg_body)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.test_invoke_method",
+          [
+            "RestApiId",
+            "ResourceId",
+            "HttpMethod",
+            "PathWithQueryString",
+            "Body"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.test_invoke_method: {'restApiId', 'resourceId', 'httpMethod'}",
+        "Invalid params for apigateway.test_invoke_method: {'ResourceId', 'PathWithQueryString', 'RestApiId', 'Body', 'HttpMethod'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.314195156097412,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 282
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.test_invoke_method",
+        [
+          "RestApiId",
+          "ResourceId",
+          "HttpMethod",
+          "PathWithQueryString",
+          "Body"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.test_invoke_method: {'restApiId', 'resourceId', 'httpMethod'}",
+      "Invalid params for apigateway.test_invoke_method: {'ResourceId', 'PathWithQueryString', 'RestApiId', 'Body', 'HttpMethod'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.315610885620117,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_sqs_send_message_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.send_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = sqs.send_message(\n    QueueUrl=queue_url,\n    MessageBody=message_body\n)\n",
+  "completion_normalized": "sqs.send_message(\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.send_message(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.10325288772583,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 31,
+    "prompt_eval_count": 204
+  }
+}

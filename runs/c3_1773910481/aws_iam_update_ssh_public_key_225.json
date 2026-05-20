@@ -1,0 +1,45 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_ssh_public_key_225",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_ssh_public_key",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nsshpublic_key_id = \"example-id\"\nstatus = \"example\"\n\n# Call the AWS iam API to perform `update_ssh_public_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.update_ssh_public_key\nRequired parameters:\n- UserName\n- SSHPublicKeyId\n- Status\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"iam.update_ssh_public_key\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nsshpublic_key_id = \"example-id\"\nstatus = \"example\"\n\n# Call the AWS iam API to perform `update_ssh_public_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"iam.update_ssh_public_key\", \"kwargs\": {\"UserName\": user_name, \"SSHPublicKeyId\": sshpublic_key_id, \"Status\": status}}",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nsshpublic_key_id = \"example-id\"\nstatus = \"example\"\n\n# Call the AWS iam API to perform `update_ssh_public_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Expecting value: line 1 column 61 (char 60)"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.5680091381073,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 337
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Expecting value: line 1 column 61 (char 60)"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.568389892578125,
+    "backend": "ollama"
+  }
+}

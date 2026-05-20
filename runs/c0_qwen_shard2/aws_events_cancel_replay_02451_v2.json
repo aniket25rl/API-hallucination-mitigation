@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_events_cancel_replay_02451_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.cancel_replay",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `cancel_replay` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `cancel_replay` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.cancel_replay(Name=replay_name_val)",
+    "completion_normalized": "events.cancel_replay(Name=replay_name_val)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `cancel_replay` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.cancel_replay(Name=replay_name_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.cancel_replay",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.cancel_replay: {'ReplayName'}",
+        "Invalid params for events.cancel_replay: {'Name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.378654956817627,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "events.cancel_replay",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for events.cancel_replay: {'ReplayName'}",
+      "Invalid params for events.cancel_replay: {'Name'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.379621028900146,
+    "backend": "ollama"
+  }
+}

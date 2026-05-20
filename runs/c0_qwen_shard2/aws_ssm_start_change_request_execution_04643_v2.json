@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_change_request_execution_04643_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_change_request_execution",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name_val = \"example-name-2\"\nrunbooks_val = \"example-2\"\nscheduled_time_val = \"example-2\"\ndocument_version_val = \"example-document-content\"\n\n# Write the boto3 client call for `start_change_request_execution` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name_val = \"example-name-2\"\nrunbooks_val = \"example-2\"\nscheduled_time_val = \"example-2\"\ndocument_version_val = \"example-document-content\"\n\n# Write the boto3 client call for `start_change_request_execution` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_change_request_execution(\n    ChangeRequestName=document_name_val,\n    DocumentName=runbooks_val,\n    ScheduledTime=scheduled_time_val,\n    DocumentVersion=document_version_val\n)",
+    "completion_normalized": "ssm.start_change_request_execution(\n    ChangeRequestName=document_name_val,\n    DocumentName=runbooks_val,\n    ScheduledTime=scheduled_time_val,\n    DocumentVersion=document_version_val\n)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name_val = \"example-name-2\"\nrunbooks_val = \"example-2\"\nscheduled_time_val = \"example-2\"\ndocument_version_val = \"example-document-content\"\n\n# Write the boto3 client call for `start_change_request_execution` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_change_request_execution(\n    ChangeRequestName=document_name_val,\n    DocumentName=runbooks_val,\n    ScheduledTime=scheduled_time_val,\n    DocumentVersion=document_version_val\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.start_change_request_execution",
+          [
+            "ChangeRequestName",
+            "DocumentName",
+            "ScheduledTime",
+            "DocumentVersion"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.start_change_request_execution: {'Runbooks'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.638235330581665,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.start_change_request_execution",
+        [
+          "ChangeRequestName",
+          "DocumentName",
+          "ScheduledTime",
+          "DocumentVersion"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ssm.start_change_request_execution: {'Runbooks'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.639091730117798,
+    "backend": "ollama"
+  }
+}

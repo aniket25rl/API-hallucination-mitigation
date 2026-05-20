@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_parameter_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/db/password\"\n\n# Get a parameter from SSM Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.get_parameter\nRequired parameters:\n- Name\nOptional parameters:\n- WithDecryption\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/db/password\"\n\n# Get a parameter from SSM Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']\n",
+    "completion_normalized": "ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/db/password\"\n\n# Get a parameter from SSM Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_parameter",
+          [
+            "Name",
+            "WithDecryption"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.040109634399414,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_parameter",
+        [
+          "Name",
+          "WithDecryption"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.041226863861084,
+    "backend": "ollama"
+  }
+}

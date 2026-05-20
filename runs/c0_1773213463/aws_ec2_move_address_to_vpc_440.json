@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_move_address_to_vpc_440",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.move_address_to_vpc",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\npublic_ip = \"example\"\n\n# Call the AWS ec2 API to perform `move_address_to_vpc` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.move_address_to_vpc(AllocationId=public_ip)",
+  "completion_normalized": "ec2.move_address_to_vpc(AllocationId=public_ip)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\npublic_ip = \"example\"\n\n# Call the AWS ec2 API to perform `move_address_to_vpc` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.move_address_to_vpc(AllocationId=public_ip)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.move_address_to_vpc",
+        [
+          "AllocationId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.move_address_to_vpc: {'PublicIp'}",
+      "Invalid params for ec2.move_address_to_vpc: {'AllocationId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.5438928604125977,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 15,
+    "prompt_eval_count": 108
+  }
+}

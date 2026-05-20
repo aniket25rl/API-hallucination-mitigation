@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_tenant_database_00519_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\ntenant_dbname_val = \"example-name-2\"\nmaster_user_password_val = \"example-2\"\nnew_tenant_dbname_val = \"example-name-2\"\n\n# Write the boto3 client call for `modify_tenant_database` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.modify_tenant_database\nRequired parameters:\n- DBInstanceIdentifier\n- TenantDBName\nOptional parameters:\n- MasterUserPassword\n- NewTenantDBName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\ntenant_dbname_val = \"example-name-2\"\nmaster_user_password_val = \"example-2\"\nnew_tenant_dbname_val = \"example-name-2\"\n\n# Write the boto3 client call for `modify_tenant_database` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_tenant_database(DBInstanceIdentifier=dbinstance_identifier_val, TenantDBName=tenant_dbname_val, MasterUserPassword=master_user_password_val, NewTenantDBName=new_tenant_dbname_val)",
+    "completion_normalized": "rds.modify_tenant_database(DBInstanceIdentifier=dbinstance_identifier_val, TenantDBName=tenant_dbname_val, MasterUserPassword=master_user_password_val, NewTenantDBName=new_tenant_dbname_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\ntenant_dbname_val = \"example-name-2\"\nmaster_user_password_val = \"example-2\"\nnew_tenant_dbname_val = \"example-name-2\"\n\n# Write the boto3 client call for `modify_tenant_database` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_tenant_database(DBInstanceIdentifier=dbinstance_identifier_val, TenantDBName=tenant_dbname_val, MasterUserPassword=master_user_password_val, NewTenantDBName=new_tenant_dbname_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_tenant_database",
+          [
+            "DBInstanceIdentifier",
+            "TenantDBName",
+            "MasterUserPassword",
+            "NewTenantDBName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.040019989013672,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 276
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_tenant_database",
+        [
+          "DBInstanceIdentifier",
+          "TenantDBName",
+          "MasterUserPassword",
+          "NewTenantDBName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.04127264022827,
+    "backend": "ollama"
+  }
+}

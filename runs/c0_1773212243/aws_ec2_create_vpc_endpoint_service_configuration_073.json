@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_endpoint_service_configuration_073",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_endpoint_service_configuration",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint_service_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_vpc_endpoint_service_configuration(ServiceName='my-service-name', AcceptanceRequired=True)",
+  "completion_normalized": "ec2.create_vpc_endpoint_service_configuration(ServiceName='my-service-name', AcceptanceRequired=True)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint_service_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_vpc_endpoint_service_configuration(ServiceName='my-service-name', AcceptanceRequired=True)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_vpc_endpoint_service_configuration",
+        [
+          "ServiceName",
+          "AcceptanceRequired"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.create_vpc_endpoint_service_configuration: {'ServiceName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.675839900970459,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 103
+  }
+}

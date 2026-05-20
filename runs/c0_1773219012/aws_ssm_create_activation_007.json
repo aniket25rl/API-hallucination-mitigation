@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_activation_007",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_activation",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.create_activation(Name=iam_role, Description=\"Example Activation\", DefaultInstanceName=\"ExampleInstance\")",
+    "completion_normalized": "ssm.create_activation(Name=iam_role, Description=\"Example Activation\", DefaultInstanceName=\"ExampleInstance\")\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_activation(Name=iam_role, Description=\"Example Activation\", DefaultInstanceName=\"ExampleInstance\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.create_activation",
+          [
+            "Name",
+            "Description",
+            "DefaultInstanceName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.create_activation: {'IamRole'}",
+        "Invalid params for ssm.create_activation: {'Name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.89422607421875,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.create_activation",
+        [
+          "Name",
+          "Description",
+          "DefaultInstanceName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ssm.create_activation: {'IamRole'}",
+      "Invalid params for ssm.create_activation: {'Name'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.8948380947113037,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_directory_buckets_06446_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_directory_buckets",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.list_directory_buckets\nRequired parameters:\n- None\nOptional parameters:\n- ContinuationToken\n- MaxDirectoryBuckets\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.list_directory_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=arg_max_directory_buckets)",
+    "completion_normalized": "s3.list_directory_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=arg_max_directory_buckets)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_directory_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=arg_max_directory_buckets)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.list_directory_buckets",
+          [
+            "ContinuationToken",
+            "MaxDirectoryBuckets"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.950827598571777,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_directory_buckets",
+        [
+          "ContinuationToken",
+          "MaxDirectoryBuckets"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.951831102371216,
+    "backend": "ollama"
+  }
+}

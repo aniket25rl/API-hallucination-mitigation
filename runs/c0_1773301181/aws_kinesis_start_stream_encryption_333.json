@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_start_stream_encryption_333",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.start_stream_encryption",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example\"\nkey_id = \"example-id\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = kinesis.start_stream_encryption(StreamName='example', EncryptionType=encryption_type, KeyId=key_id)\n",
+    "completion_normalized": "kinesis.start_stream_encryption(StreamName='example', EncryptionType=encryption_type, KeyId=key_id)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example\"\nkey_id = \"example-id\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.start_stream_encryption(StreamName='example', EncryptionType=encryption_type, KeyId=key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.start_stream_encryption",
+          [
+            "StreamName",
+            "EncryptionType",
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.647197008132935,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 252
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.start_stream_encryption",
+        [
+          "StreamName",
+          "EncryptionType",
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.647864103317261,
+    "backend": "ollama"
+  }
+}

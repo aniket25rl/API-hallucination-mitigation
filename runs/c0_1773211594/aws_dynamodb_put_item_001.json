@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Put a DynamoDB item with id=123 and name='Alice'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "dynamodb.put_item(TableName=table, Item={\"id\": {\"N\": \"123\"}, \"name\": {\"S\": \"Alice\"}})",
+  "completion_normalized": "dynamodb.put_item(TableName=table, Item={\"id\": {\"N\": \"123\"}, \"name\": {\"S\": \"Alice\"}})\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Put a DynamoDB item with id=123 and name='Alice'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.put_item(TableName=table, Item={\"id\": {\"N\": \"123\"}, \"name\": {\"S\": \"Alice\"}})\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.put_item",
+        [
+          "TableName",
+          "Item"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.3228118419647217,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 32,
+    "prompt_eval_count": 103
+  }
+}

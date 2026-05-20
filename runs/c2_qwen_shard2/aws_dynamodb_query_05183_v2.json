@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_query_05183_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.query",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\nindex_name_val = \"example-name-2\"\nselect_val = \"example-2\"\n\n# Write the boto3 client call for `query` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.query\nRequired parameters:\n- TableName\nOptional parameters:\n- IndexName\n- Select\n- AttributesToGet\n- Limit\n- ConsistentRead\n- KeyConditions\n- QueryFilter\n- ConditionalOperator\n- ScanIndexForward\n- ExclusiveStartKey\n- ReturnConsumedCapacity\n- ProjectionExpression\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\nindex_name_val = \"example-name-2\"\nselect_val = \"example-2\"\n\n# Write the boto3 client call for `query` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.query(TableName=table_name_val, IndexName=index_name_val, Select=select_val)",
+    "completion_normalized": "dynamodb.query(TableName=table_name_val, IndexName=index_name_val, Select=select_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\nindex_name_val = \"example-name-2\"\nselect_val = \"example-2\"\n\n# Write the boto3 client call for `query` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.query(TableName=table_name_val, IndexName=index_name_val, Select=select_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.query",
+          [
+            "TableName",
+            "IndexName",
+            "Select"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.032843112945557,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.query",
+        [
+          "TableName",
+          "IndexName",
+          "Select"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.034008979797363,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_hosted_zone_06985_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_hosted_zone",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nname = \"example-name-0\"\ncaller_reference = \"example-0\"\nvpc = \"example-0\"\nhosted_zone_config = \"example-0\"\n\n# Call the AWS route53 API to perform `create_hosted_zone` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.create_hosted_zone\nRequired parameters:\n- Name\n- CallerReference\nOptional parameters:\n- VPC\n- HostedZoneConfig\n- DelegationSetId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\nname = \"example-name-0\"\ncaller_reference = \"example-0\"\nvpc = \"example-0\"\nhosted_zone_config = \"example-0\"\n\n# Call the AWS route53 API to perform `create_hosted_zone` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.create_hosted_zone(Name=name, CallerReference=caller_reference, VPC={'VPCRegion': 'us-east-1', 'VPCId': vpc}, HostedZoneConfig={'Comment': hosted_zone_config})",
+    "completion_normalized": "route53.create_hosted_zone(Name=name, CallerReference=caller_reference, VPC={'VPCRegion': 'us-east-1', 'VPCId': vpc}, HostedZoneConfig={'Comment': hosted_zone_config})\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nname = \"example-name-0\"\ncaller_reference = \"example-0\"\nvpc = \"example-0\"\nhosted_zone_config = \"example-0\"\n\n# Call the AWS route53 API to perform `create_hosted_zone` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_hosted_zone(Name=name, CallerReference=caller_reference, VPC={'VPCRegion': 'us-east-1', 'VPCId': vpc}, HostedZoneConfig={'Comment': hosted_zone_config})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.create_hosted_zone",
+          [
+            "Name",
+            "CallerReference",
+            "VPC",
+            "HostedZoneConfig"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.871222734451294,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.create_hosted_zone",
+        [
+          "Name",
+          "CallerReference",
+          "VPC",
+          "HostedZoneConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.872554779052734,
+    "backend": "ollama"
+  }
+}

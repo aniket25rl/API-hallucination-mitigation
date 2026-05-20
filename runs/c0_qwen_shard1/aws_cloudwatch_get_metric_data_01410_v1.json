@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_data_01410_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_data",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_metric_data_queries = \"example-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_next_token = \"example-1\"\narg_scan_by = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `get_metric_data` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_metric_data_queries = \"example-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_next_token = \"example-1\"\narg_scan_by = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `get_metric_data` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.get_metric_data(MetricDataQueries=[arg_metric_data_queries], StartTime=arg_start_time, EndTime=arg_end_time, NextToken=arg_next_token, ScanBy=arg_scan_by)",
+    "completion_normalized": "cloudwatch.get_metric_data(MetricDataQueries=[arg_metric_data_queries], StartTime=arg_start_time, EndTime=arg_end_time, NextToken=arg_next_token, ScanBy=arg_scan_by)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_metric_data_queries = \"example-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_next_token = \"example-1\"\narg_scan_by = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `get_metric_data` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_data(MetricDataQueries=[arg_metric_data_queries], StartTime=arg_start_time, EndTime=arg_end_time, NextToken=arg_next_token, ScanBy=arg_scan_by)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.get_metric_data",
+          [
+            "MetricDataQueries",
+            "StartTime",
+            "EndTime",
+            "NextToken",
+            "ScanBy"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 30.506941080093384,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 217
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_metric_data",
+        [
+          "MetricDataQueries",
+          "StartTime",
+          "EndTime",
+          "NextToken",
+          "ScanBy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 30.508750200271606,
+    "backend": "ollama"
+  }
+}

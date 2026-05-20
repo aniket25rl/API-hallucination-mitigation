@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_add_client_id_to_open_id_connect_provider_04259_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.add_client_id_to_open_id_connect_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nclient_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `add_client_id_to_open_id_connect_provider` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.add_client_id_to_open_id_connect_provider\nRequired parameters:\n- OpenIDConnectProviderArn\n- ClientID\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nclient_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `add_client_id_to_open_id_connect_provider` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.add_client_id_to_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn_val, ClientID=client_id_val)",
+    "completion_normalized": "iam.add_client_id_to_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn_val, ClientID=client_id_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nclient_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `add_client_id_to_open_id_connect_provider` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.add_client_id_to_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn_val, ClientID=client_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.add_client_id_to_open_id_connect_provider",
+          [
+            "OpenIDConnectProviderArn",
+            "ClientID"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 33.059698820114136,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.add_client_id_to_open_id_connect_provider",
+        [
+          "OpenIDConnectProviderArn",
+          "ClientID"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 33.06053876876831,
+    "backend": "ollama"
+  }
+}

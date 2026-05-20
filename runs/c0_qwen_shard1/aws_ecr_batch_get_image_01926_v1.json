@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ecr_batch_get_image_01926_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.batch_get_image",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_ids = \"example-1\"\narg_registry_id = \"example-id-1\"\narg_accepted_media_types = \"example-1\"\n\n# Use the existing ecr client to invoke `batch_get_image` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_ids = \"example-1\"\narg_registry_id = \"example-id-1\"\narg_accepted_media_types = \"example-1\"\n\n# Use the existing ecr client to invoke `batch_get_image` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.batch_get_image(repositoryName=arg_repository_name, imageIds=[{'imageId': {'imageTag': arg_image_ids}}], registryId=arg_registry_id, acceptedMediaTypes=[arg_accepted_media_types])",
+    "completion_normalized": "ecr.batch_get_image(repositoryName=arg_repository_name, imageIds=[{'imageId': {'imageTag': arg_image_ids}}], registryId=arg_registry_id, acceptedMediaTypes=[arg_accepted_media_types])\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_ids = \"example-1\"\narg_registry_id = \"example-id-1\"\narg_accepted_media_types = \"example-1\"\n\n# Use the existing ecr client to invoke `batch_get_image` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.batch_get_image(repositoryName=arg_repository_name, imageIds=[{'imageId': {'imageTag': arg_image_ids}}], registryId=arg_registry_id, acceptedMediaTypes=[arg_accepted_media_types])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.batch_get_image",
+          [
+            "repositoryName",
+            "imageIds",
+            "registryId",
+            "acceptedMediaTypes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.83500576019287,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.batch_get_image",
+        [
+          "repositoryName",
+          "imageIds",
+          "registryId",
+          "acceptedMediaTypes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.836400032043457,
+    "backend": "ollama"
+  }
+}

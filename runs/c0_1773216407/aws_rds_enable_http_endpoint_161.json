@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_rds_enable_http_endpoint_161",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.enable_http_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `enable_http_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.enable_http_endpoint(\n    DBInstanceIdentifier='example',\n    DbInstance=resource_arn\n)\n",
+  "completion_normalized": "rds.enable_http_endpoint(\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `enable_http_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.enable_http_endpoint(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.3925390243530273,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 32,
+    "prompt_eval_count": 197
+  }
+}

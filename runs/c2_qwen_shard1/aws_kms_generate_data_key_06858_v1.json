@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_data_key_06858_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_data_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_encryption_context = \"example-1\"\narg_number_of_bytes = \"example-1\"\n\n# Use the existing kms client to invoke `generate_data_key` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.generate_data_key\nRequired parameters:\n- KeyId\nOptional parameters:\n- EncryptionContext\n- NumberOfBytes\n- KeySpec\n- GrantTokens\n- Recipient\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_encryption_context = \"example-1\"\narg_number_of_bytes = \"example-1\"\n\n# Use the existing kms client to invoke `generate_data_key` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.generate_data_key(KeyId=arg_key_id, EncryptionContext=arg_encryption_context, NumberOfBytes=arg_number_of_bytes)",
+    "completion_normalized": "kms.generate_data_key(KeyId=arg_key_id, EncryptionContext=arg_encryption_context, NumberOfBytes=arg_number_of_bytes)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_encryption_context = \"example-1\"\narg_number_of_bytes = \"example-1\"\n\n# Use the existing kms client to invoke `generate_data_key` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.generate_data_key(KeyId=arg_key_id, EncryptionContext=arg_encryption_context, NumberOfBytes=arg_number_of_bytes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.generate_data_key",
+          [
+            "KeyId",
+            "EncryptionContext",
+            "NumberOfBytes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.55569100379944,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.generate_data_key",
+        [
+          "KeyId",
+          "EncryptionContext",
+          "NumberOfBytes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.557008266448975,
+    "backend": "ollama"
+  }
+}

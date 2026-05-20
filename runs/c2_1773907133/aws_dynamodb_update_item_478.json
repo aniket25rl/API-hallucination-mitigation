@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_478",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.update_item\nRequired parameters:\n- TableName\n- Key\nOptional parameters:\n- AttributeUpdates\n- Expected\n- ConditionalOperator\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- UpdateExpression\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = dynamodb.update_item(\n    TableName=table_name,\n    Key={\n        'file_name': {\n            'S': key\n        }\n    },\n    AttributeUpdates={\n        'file_data': {\n            'Action':",
+    "completion_normalized": "dynamodb.update_item(\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_item(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.543843030929565,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 382
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 11.848418235778809,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = dynamodb.update_item(\n    TableName=table_name,\n    Key={\n        'file': {\n            'S': key\n        }\n    },\n    AttributeUpdates={\n        'data': {\n            'Action': 'PUT',\n",
+    "completion_normalized": "dynamodb.update_item(\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_item(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.303519248962402,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 451
+    }
+  }
+}

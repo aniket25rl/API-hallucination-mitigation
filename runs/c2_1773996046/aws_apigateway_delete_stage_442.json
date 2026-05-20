@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_delete_stage_442",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.delete_stage",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `delete_stage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.delete_stage\nRequired parameters:\n- restApiId\n- stageName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `delete_stage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.delete_stage(restApiId=rest_api_id, stageName=stage_name)",
+    "completion_normalized": "apigateway.delete_stage(restApiId=rest_api_id, stageName=stage_name)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `delete_stage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.delete_stage(restApiId=rest_api_id, stageName=stage_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.delete_stage",
+          [
+            "restApiId",
+            "stageName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.872413158416748,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.delete_stage",
+        [
+          "restApiId",
+          "stageName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.8733108043670654,
+    "backend": "ollama"
+  }
+}

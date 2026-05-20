@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_reject_vpc_endpoint_connections_07227_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.reject_vpc_endpoint_connections",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id_val = \"example-id-2\"\nvpc_endpoint_ids_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `reject_vpc_endpoint_connections` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.reject_vpc_endpoint_connections\nRequired parameters:\n- ServiceId\n- VpcEndpointIds\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id_val = \"example-id-2\"\nvpc_endpoint_ids_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `reject_vpc_endpoint_connections` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.reject_vpc_endpoint_connections(ServiceId=service_id_val, VpcEndpointIds=vpc_endpoint_ids_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.reject_vpc_endpoint_connections(ServiceId=service_id_val, VpcEndpointIds=vpc_endpoint_ids_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id_val = \"example-id-2\"\nvpc_endpoint_ids_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `reject_vpc_endpoint_connections` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.reject_vpc_endpoint_connections(ServiceId=service_id_val, VpcEndpointIds=vpc_endpoint_ids_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.reject_vpc_endpoint_connections",
+          [
+            "ServiceId",
+            "VpcEndpointIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.941290855407715,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.reject_vpc_endpoint_connections",
+        [
+          "ServiceId",
+          "VpcEndpointIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.94279909133911,
+    "backend": "ollama"
+  }
+}

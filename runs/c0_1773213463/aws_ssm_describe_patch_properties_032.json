@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_patch_properties_032",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_patch_properties",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\noperating_system = \"example\"\nproperty = \"example\"\n\n# Call the AWS ssm API to perform `describe_patch_properties` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nssm.describe_patch_properties(PropertyKey=[f\"{operating_system}:{property}\"])\n```",
+  "completion_normalized": "ssm.describe_patch_properties(PropertyKey=[f\"{operating_system}:{property}\"])\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\noperating_system = \"example\"\nproperty = \"example\"\n\n# Call the AWS ssm API to perform `describe_patch_properties` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.describe_patch_properties(PropertyKey=[f\"{operating_system}:{property}\"])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.describe_patch_properties",
+        [
+          "PropertyKey"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ssm.describe_patch_properties: {'Property', 'OperatingSystem'}",
+      "Invalid params for ssm.describe_patch_properties: {'PropertyKey'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.725982904434204,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 112
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_patch_groups_03521_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_patch_groups",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nmax_results = 10\nfilters = \"example-0\"\n\n# Call the AWS ssm API to perform `describe_patch_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nmax_results = 10\nfilters = \"example-0\"\n\n# Call the AWS ssm API to perform `describe_patch_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_patch_groups(MaxResults=max_results, Filters=[{'Key': 'example-0'}])",
+    "completion_normalized": "ssm.describe_patch_groups(MaxResults=max_results, Filters=[{'Key': 'example-0'}])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nmax_results = 10\nfilters = \"example-0\"\n\n# Call the AWS ssm API to perform `describe_patch_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_patch_groups(MaxResults=max_results, Filters=[{'Key': 'example-0'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_patch_groups",
+          [
+            "MaxResults",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.5435209274292,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_patch_groups",
+        [
+          "MaxResults",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.544124126434326,
+    "backend": "ollama"
+  }
+}

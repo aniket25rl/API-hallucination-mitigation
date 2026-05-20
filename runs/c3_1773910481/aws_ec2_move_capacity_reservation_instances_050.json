@@ -1,0 +1,79 @@
+{
+  "task": {
+    "task_id": "aws_ec2_move_capacity_reservation_instances_050",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.move_capacity_reservation_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.move_capacity_reservation_instances\nRequired parameters:\n- SourceCapacityReservationId\n- DestinationCapacityReservationId\n- InstanceCount\nOptional parameters:\n- DryRun\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.move_capacity_reservation_instances\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.move_capacity_reservation_instances(SourceCapacityReservationId=source_capacity_reservation_id, DestinationCapacityReservationId=destination_capacity_reservation_id, InstanceCount=instance_count)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.4335832595825195,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 354
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.move_capacity_reservation_instances",
+        [
+          "SourceCapacityReservationId",
+          "DestinationCapacityReservationId",
+          "InstanceCount"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.911415100097656,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.move_capacity_reservation_instances\",\n  \"kwargs\": {\n    \"SourceCapacityReservationId\": \"example-id\",\n    \"DestinationCapacityReservationId\": \"example-id\",\n    \"InstanceCount\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "ec2.move_capacity_reservation_instances(SourceCapacityReservationId=example-id, DestinationCapacityReservationId=example-id, InstanceCount=example)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.move_capacity_reservation_instances(SourceCapacityReservationId=example-id, DestinationCapacityReservationId=example-id, InstanceCount=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.move_capacity_reservation_instances",
+          [
+            "SourceCapacityReservationId",
+            "DestinationCapacityReservationId",
+            "InstanceCount"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.476514101028442,
+      "done_reason": "stop",
+      "eval_count": 56,
+      "prompt_eval_count": 412
+    }
+  }
+}

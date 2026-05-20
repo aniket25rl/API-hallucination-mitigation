@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_logs_filter_log_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.filter_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.filter_log_events\nRequired parameters:\n- None\nOptional parameters:\n- logGroupName\n- logGroupIdentifier\n- logStreamNames\n- logStreamNamePrefix\n- startTime\n- endTime\n- filterPattern\n- nextToken\n- limit\n- interleaved\n- unmask\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"logs.filter_log_events\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"logs.filter_log_events\", \"kwargs\": {\"logGroupName\": log_group}}",
+    "completion_normalized": "{\"api\": \"logs.filter_log_events\", \"kwargs\": {\"logGroupName\": log_group}}\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"logs.filter_log_events\", \"kwargs\": {\"logGroupName\": log_group}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API logs.filter_log_events not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.48288893699646,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 303
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.325398206710815,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "{\"api\": \"logs.filter_log_events\", \"kwargs\": {\"logGroupName\": \"/aws/lambda/my-function\"}}",
+    "completion_normalized": "logs.filter_log_events(logGroupName=/aws/lambda/my-function)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.filter_log_events(logGroupName=/aws/lambda/my-function)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.8411829471588135,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 359
+    }
+  }
+}

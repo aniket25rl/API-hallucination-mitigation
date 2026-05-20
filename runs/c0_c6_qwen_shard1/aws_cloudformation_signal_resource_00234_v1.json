@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_signal_resource_00234_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.signal_resource",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\narg_logical_resource_id = \"example-id-1\"\narg_unique_id = \"example-id-1\"\narg_status = \"example-1\"\n\n# Use the existing cloudformation client to invoke `signal_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\narg_logical_resource_id = \"example-id-1\"\narg_unique_id = \"example-id-1\"\narg_status = \"example-1\"\n\n# Use the existing cloudformation client to invoke `signal_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.signal_resource(StackName=arg_stack_name, LogicalResourceId=arg_logical_resource_id, UniqueId=arg_unique_id, Status=arg_status)",
+    "completion_normalized": "cloudformation.signal_resource(StackName=arg_stack_name, LogicalResourceId=arg_logical_resource_id, UniqueId=arg_unique_id, Status=arg_status)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\narg_logical_resource_id = \"example-id-1\"\narg_unique_id = \"example-id-1\"\narg_status = \"example-1\"\n\n# Use the existing cloudformation client to invoke `signal_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.signal_resource(StackName=arg_stack_name, LogicalResourceId=arg_logical_resource_id, UniqueId=arg_unique_id, Status=arg_status)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.signal_resource",
+          [
+            "StackName",
+            "LogicalResourceId",
+            "UniqueId",
+            "Status"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.891480207443237,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.signal_resource",
+        [
+          "StackName",
+          "LogicalResourceId",
+          "UniqueId",
+          "Status"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 20.892394065856934,
+    "backend": "ollama"
+  }
+}

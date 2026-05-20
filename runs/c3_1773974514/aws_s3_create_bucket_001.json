@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_s3_create_bucket_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.create_bucket",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-new-bucket-123\"\n\n# Create a new bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.create_bucket\nRequired parameters:\n- Bucket\nOptional parameters:\n- ACL\n- CreateBucketConfiguration\n- GrantFullControl\n- GrantRead\n- GrantReadACP\n- GrantWrite\n- GrantWriteACP\n- ObjectLockEnabledForBucket\n- ObjectOwnership\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"s3.create_bucket\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-new-bucket-123\"\n\n# Create a new bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"s3.create_bucket\", \"kwargs\": {\"Bucket\": \"my-new-bucket-123\"}}",
+    "completion_normalized": "s3.create_bucket(Bucket=my-new-bucket-123)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-new-bucket-123\"\n\n# Create a new bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.create_bucket(Bucket=my-new-bucket-123)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.create_bucket",
+          [
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.765334129333496,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 301
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.create_bucket",
+        [
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.7659599781036377,
+    "backend": "ollama"
+  }
+}

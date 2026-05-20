@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_associate_data_share_consumer_03241_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.associate_data_share_consumer",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\nassociate_entire_account = 1\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `associate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\nassociate_entire_account = 1\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `associate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.associate_data_share_consumer(DataShareArn=data_share_arn, AssociateEntireAccount=associate_entire_account, ConsumerArn=consumer_arn)",
+    "completion_normalized": "redshift.associate_data_share_consumer(DataShareArn=data_share_arn, AssociateEntireAccount=associate_entire_account, ConsumerArn=consumer_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\nassociate_entire_account = 1\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `associate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.associate_data_share_consumer(DataShareArn=data_share_arn, AssociateEntireAccount=associate_entire_account, ConsumerArn=consumer_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.associate_data_share_consumer",
+          [
+            "DataShareArn",
+            "AssociateEntireAccount",
+            "ConsumerArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.297675132751465,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 205
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.associate_data_share_consumer",
+        [
+          "DataShareArn",
+          "AssociateEntireAccount",
+          "ConsumerArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.29859495162964,
+    "backend": "ollama"
+  }
+}

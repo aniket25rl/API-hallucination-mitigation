@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_cancel_key_deletion_05004_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.cancel_key_deletion",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\n\n# Return the response from calling `cancel_key_deletion` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\n\n# Return the response from calling `cancel_key_deletion` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.cancel_key_deletion(KeyId=input_key_id)",
+    "completion_normalized": "kms.cancel_key_deletion(KeyId=input_key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\n\n# Return the response from calling `cancel_key_deletion` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.cancel_key_deletion(KeyId=input_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.cancel_key_deletion",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.995536088943481,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.cancel_key_deletion",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.99609088897705,
+    "backend": "ollama"
+  }
+}

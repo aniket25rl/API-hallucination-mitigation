@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_tag_resource_06151_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.tag_resource",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.tag_resource\nRequired parameters:\n- Resource\n- Tags\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nresource_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.tag_resource(Resource=resource_val, Tags=tags_val)",
+    "completion_normalized": "lam.tag_resource(Resource=resource_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.tag_resource(Resource=resource_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.tag_resource",
+          [
+            "Resource",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.68277621269226,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.tag_resource",
+        [
+          "Resource",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.683905839920044,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_document_134",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example\"\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `update_document` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ssm.update_document(\n    Content=content,\n    Name=name,\n    DocumentVersion='$LATEST',\n    DocumentType='Command',\n    DocumentFormat='JSON'\n)\n",
+  "completion_normalized": "ssm.update_document(\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example\"\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `update_document` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.update_document(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.502087116241455,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 52,
+    "prompt_eval_count": 179
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_client_vpn_routes_202",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_client_vpn_routes",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `describe_client_vpn_routes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.describe_client_vpn_routes(ClientVpnEndpointId=client_vpn_endpoint_id)",
+  "completion_normalized": "ec2.describe_client_vpn_routes(ClientVpnEndpointId=client_vpn_endpoint_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `describe_client_vpn_routes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.describe_client_vpn_routes(ClientVpnEndpointId=client_vpn_endpoint_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_client_vpn_routes",
+        [
+          "ClientVpnEndpointId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.87595796585083,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 112
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_documentation_part_05180_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_documentation_part",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_location = \"example-3\"\ninput_properties = \"example-3\"\n\n# Return the response from calling `create_documentation_part` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.create_documentation_part\nRequired parameters:\n- restApiId\n- location\n- properties\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_location = \"example-3\"\ninput_properties = \"example-3\"\n\n# Return the response from calling `create_documentation_part` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_documentation_part(restApiId=input_rest_api_id, location=input_location, properties=input_properties)",
+    "completion_normalized": "apigateway.create_documentation_part(restApiId=input_rest_api_id, location=input_location, properties=input_properties)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_location = \"example-3\"\ninput_properties = \"example-3\"\n\n# Return the response from calling `create_documentation_part` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_documentation_part(restApiId=input_rest_api_id, location=input_location, properties=input_properties)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_documentation_part",
+          [
+            "restApiId",
+            "location",
+            "properties"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.049407958984375,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_documentation_part",
+        [
+          "restApiId",
+          "location",
+          "properties"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.050732851028442,
+    "backend": "ollama"
+  }
+}

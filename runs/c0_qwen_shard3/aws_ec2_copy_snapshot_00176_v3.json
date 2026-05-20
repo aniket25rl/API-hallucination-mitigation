@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_copy_snapshot_00176_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.copy_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_source_region = \"example-3\"\ninput_source_snapshot_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_destination_outpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `copy_snapshot` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_source_region = \"example-3\"\ninput_source_snapshot_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_destination_outpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `copy_snapshot` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.copy_snapshot(SourceRegion=input_source_region, SourceSnapshotId=input_source_snapshot_id, Description=input_description, DestinationOutpostArn=input_destination_outpost_arn)",
+    "completion_normalized": "ec2.copy_snapshot(SourceRegion=input_source_region, SourceSnapshotId=input_source_snapshot_id, Description=input_description, DestinationOutpostArn=input_destination_outpost_arn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_source_region = \"example-3\"\ninput_source_snapshot_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_destination_outpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `copy_snapshot` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.copy_snapshot(SourceRegion=input_source_region, SourceSnapshotId=input_source_snapshot_id, Description=input_description, DestinationOutpostArn=input_destination_outpost_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.copy_snapshot",
+          [
+            "SourceRegion",
+            "SourceSnapshotId",
+            "Description",
+            "DestinationOutpostArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.518167972564697,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.copy_snapshot",
+        [
+          "SourceRegion",
+          "SourceSnapshotId",
+          "Description",
+          "DestinationOutpostArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.51943826675415,
+    "backend": "ollama"
+  }
+}

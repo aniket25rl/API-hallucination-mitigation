@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_images_00937_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_images",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nimage_ids = \"example-0\"\n\n# Call the AWS ecr API to perform `describe_images` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nimage_ids = \"example-0\"\n\n# Call the AWS ecr API to perform `describe_images` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.describe_images(repositoryName=repository_name, registryId=registry_id, imageIds=[{'imageId': {'imageTag': image_ids}}])",
+    "completion_normalized": "ecr.describe_images(repositoryName=repository_name, registryId=registry_id, imageIds=[{'imageId': {'imageTag': image_ids}}])\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nimage_ids = \"example-0\"\n\n# Call the AWS ecr API to perform `describe_images` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.describe_images(repositoryName=repository_name, registryId=registry_id, imageIds=[{'imageId': {'imageTag': image_ids}}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.describe_images",
+          [
+            "repositoryName",
+            "registryId",
+            "imageIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.395859956741333,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_images",
+        [
+          "repositoryName",
+          "registryId",
+          "imageIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.397073984146118,
+    "backend": "ollama"
+  }
+}

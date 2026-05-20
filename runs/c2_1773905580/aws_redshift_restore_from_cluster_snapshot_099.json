@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_redshift_restore_from_cluster_snapshot_099",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.restore_from_cluster_snapshot",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `restore_from_cluster_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.restore_from_cluster_snapshot\nRequired parameters:\n- ClusterIdentifier\nOptional parameters:\n- SnapshotIdentifier\n- SnapshotArn\n- SnapshotClusterIdentifier\n- Port\n- AvailabilityZone\n- AllowVersionUpgrade\n- ClusterSubnetGroupName\n- PubliclyAccessible\n- OwnerAccount\n- HsmClientCertificateIdentifier\n- HsmConfigurationIdentifier\n- ElasticIp\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `restore_from_cluster_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.restore_from_cluster_snapshot(ClusterIdentifier=cluster_identifier)",
+    "completion_normalized": "redshift.restore_from_cluster_snapshot(ClusterIdentifier=cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `restore_from_cluster_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.restore_from_cluster_snapshot(ClusterIdentifier=cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.restore_from_cluster_snapshot",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.2443771362304688,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 269
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.restore_from_cluster_snapshot",
+        [
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.244931936264038,
+    "backend": "ollama"
+  }
+}

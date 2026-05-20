@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_termination_protection_484",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_termination_protection",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example\"\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=True)",
+  "completion_normalized": "cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=True)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example\"\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=True)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_termination_protection",
+        [
+          "StackName",
+          "EnableTerminationProtection"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7945020198822021,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 118
+  }
+}

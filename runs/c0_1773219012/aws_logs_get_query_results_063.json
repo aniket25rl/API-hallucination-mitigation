@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_query_results_063",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_query_results",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nquery_id = \"example-id\"\n\n# Call the AWS logs API to perform `get_query_results` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "logs.get_query_results(QueryId=query_id)",
+    "completion_normalized": "logs.get_query_results(QueryId=query_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nquery_id = \"example-id\"\n\n# Call the AWS logs API to perform `get_query_results` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_query_results(QueryId=query_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_query_results",
+          [
+            "QueryId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_query_results: {'queryId'}",
+        "Invalid params for logs.get_query_results: {'QueryId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.474320888519287,
+      "done_reason": "stop",
+      "eval_count": 10,
+      "prompt_eval_count": 148
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.get_query_results",
+        [
+          "QueryId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.get_query_results: {'queryId'}",
+      "Invalid params for logs.get_query_results: {'QueryId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.4751639366149902,
+    "backend": "ollama"
+  }
+}

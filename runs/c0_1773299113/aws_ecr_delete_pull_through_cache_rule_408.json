@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ecr_delete_pull_through_cache_rule_408",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.delete_pull_through_cache_rule",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"example\"\n\n# Call the AWS ecr API to perform `delete_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ecr.delete_pull_through_cache_rule(registryId='your-registry-id', repositoryName=ecr_repository_prefix)",
+    "completion_normalized": "ecr.delete_pull_through_cache_rule(registryId='your-registry-id', repositoryName=ecr_repository_prefix)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"example\"\n\n# Call the AWS ecr API to perform `delete_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.delete_pull_through_cache_rule(registryId='your-registry-id', repositoryName=ecr_repository_prefix)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.delete_pull_through_cache_rule",
+          [
+            "registryId",
+            "repositoryName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.delete_pull_through_cache_rule: {'ecrRepositoryPrefix'}",
+        "Invalid params for ecr.delete_pull_through_cache_rule: {'repositoryName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.3842179775238037,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.delete_pull_through_cache_rule",
+        [
+          "registryId",
+          "repositoryName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ecr.delete_pull_through_cache_rule: {'ecrRepositoryPrefix'}",
+      "Invalid params for ecr.delete_pull_through_cache_rule: {'repositoryName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.385091781616211,
+    "backend": "ollama"
+  }
+}

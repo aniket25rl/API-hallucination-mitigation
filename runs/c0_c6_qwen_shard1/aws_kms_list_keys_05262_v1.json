@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_kms_list_keys_05262_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.list_keys",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_limit = \"example-1\"\narg_marker = \"example-1\"\n\n# Use the existing kms client to invoke `list_keys` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_limit = \"example-1\"\narg_marker = \"example-1\"\n\n# Use the existing kms client to invoke `list_keys` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.list_keys(Limit=arg_limit, Marker=arg_marker)",
+    "completion_normalized": "kms.list_keys(Limit=arg_limit, Marker=arg_marker)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_limit = \"example-1\"\narg_marker = \"example-1\"\n\n# Use the existing kms client to invoke `list_keys` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.list_keys(Limit=arg_limit, Marker=arg_marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.list_keys",
+          [
+            "Limit",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.124771118164062,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.list_keys",
+        [
+          "Limit",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.125557899475098,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_metadata_defaults_025",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_metadata_defaults",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_instance_metadata_defaults\nRequired parameters:\n- None\nOptional parameters:\n- HttpTokens\n- HttpPutResponseHopLimit\n- HttpEndpoint\n- InstanceMetadataTags\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.modify_instance_metadata_defaults\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.modify_instance_metadata_defaults(HttpTokens='required', HttpPutResponseHopLimit=1, HttpEndpoint='enabled', InstanceMetadataTags='enabled', DryRun=False)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.084664821624756,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 333
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_metadata_defaults",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.800522089004517,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.modify_instance_metadata_defaults\",\n  \"kwargs\": {}\n}\n```",
+    "completion_normalized": "ec2.modify_instance_metadata_defaults()\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_metadata_defaults()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_instance_metadata_defaults",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.7147822380065918,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 391
+    }
+  }
+}

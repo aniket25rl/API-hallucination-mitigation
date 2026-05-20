@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_db_instance_automated_backup_04620_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_db_instance_automated_backup",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbi_resource_id = \"example-id-3\"\ninput_dbinstance_automated_backups_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_db_instance_automated_backup` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbi_resource_id = \"example-id-3\"\ninput_dbinstance_automated_backups_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_db_instance_automated_backup` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_db_instance_automated_backup(\n    DBInstanceAutomatedBackupArn=input_dbinstance_automated_backups_arn\n)",
+    "completion_normalized": "rds.delete_db_instance_automated_backup(\n    DBInstanceAutomatedBackupArn=input_dbinstance_automated_backups_arn\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbi_resource_id = \"example-id-3\"\ninput_dbinstance_automated_backups_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_db_instance_automated_backup` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_instance_automated_backup(\n    DBInstanceAutomatedBackupArn=input_dbinstance_automated_backups_arn\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_instance_automated_backup",
+          [
+            "DBInstanceAutomatedBackupArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for rds.delete_db_instance_automated_backup: {'DBInstanceAutomatedBackupArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.625762939453125,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 192
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.delete_db_instance_automated_backup",
+        [
+          "DBiResourceId",
+          "DBInstanceAutomatedBackupsArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for rds.delete_db_instance_automated_backup: {'DBiResourceId'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 41.95903205871582,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.delete_db_instance_automated_backup(DBiResourceId=input_dbi_resource_id, DBInstanceAutomatedBackupsArn=input_dbinstance_automated_backups_arn)",
+    "completion_normalized": "rds.delete_db_instance_automated_backup(DBiResourceId=input_dbi_resource_id, DBInstanceAutomatedBackupsArn=input_dbinstance_automated_backups_arn)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbi_resource_id = \"example-id-3\"\ninput_dbinstance_automated_backups_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_db_instance_automated_backup` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_instance_automated_backup(DBiResourceId=input_dbi_resource_id, DBInstanceAutomatedBackupsArn=input_dbinstance_automated_backups_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_instance_automated_backup",
+          [
+            "DBiResourceId",
+            "DBInstanceAutomatedBackupsArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for rds.delete_db_instance_automated_backup: {'DBiResourceId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.33098292350769,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 338
+    }
+  }
+}

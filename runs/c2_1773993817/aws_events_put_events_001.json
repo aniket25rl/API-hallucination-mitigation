@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_put_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.put_events",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.put_events\nRequired parameters:\n- Entries\nOptional parameters:\n- EndpointId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = events.put_events(\n    Entries=[\n        {\n            'Source': 'demo',\n            'DetailType': 'test',\n            'Detail': '{}'\n        },\n    ]\n)\n",
+    "completion_normalized": "events.put_events(\n    Entries=[\n        {\n            'Source': 'demo',\n            'DetailType': 'test',\n            'Detail': '{}'\n        },\n    ]\n)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = events.put_events(\n    Entries=[\n        {\n            'Source': 'demo',\n            'DetailType': 'test',\n            'Detail': '{}'\n        },\n    ]\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.put_events",
+          [
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.2665700912475586,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.put_events",
+        [
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.2676970958709717,
+    "backend": "ollama"
+  }
+}

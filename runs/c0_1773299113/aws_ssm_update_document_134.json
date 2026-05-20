@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_document_134",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example\"\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `update_document` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.update_document(Name=name, Content=content)",
+    "completion_normalized": "ssm.update_document(Name=name, Content=content)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example\"\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `update_document` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_document(Name=name, Content=content)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_document",
+          [
+            "Name",
+            "Content"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.20741605758667,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_document",
+        [
+          "Name",
+          "Content"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.208240032196045,
+    "backend": "ollama"
+  }
+}

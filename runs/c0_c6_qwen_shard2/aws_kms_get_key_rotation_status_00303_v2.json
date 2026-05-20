@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_kms_get_key_rotation_status_00303_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.get_key_rotation_status",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_key_rotation_status` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_key_rotation_status` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.get_key_rotation_status(KeyId=key_id_val)",
+    "completion_normalized": "kms.get_key_rotation_status(KeyId=key_id_val)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_key_rotation_status` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.get_key_rotation_status(KeyId=key_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.get_key_rotation_status",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.700659990310669,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.get_key_rotation_status",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 9.701595067977905,
+    "backend": "ollama"
+  }
+}

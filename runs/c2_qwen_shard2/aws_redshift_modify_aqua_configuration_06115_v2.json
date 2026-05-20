@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_aqua_configuration_06115_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_aqua_configuration",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier_val = \"example-2\"\naqua_configuration_status_val = \"example-2\"\n\n# Write the boto3 client call for `modify_aqua_configuration` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.modify_aqua_configuration\nRequired parameters:\n- ClusterIdentifier\nOptional parameters:\n- AquaConfigurationStatus\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier_val = \"example-2\"\naqua_configuration_status_val = \"example-2\"\n\n# Write the boto3 client call for `modify_aqua_configuration` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_aqua_configuration(ClusterIdentifier=cluster_identifier_val, AquaConfigurationStatus=aqua_configuration_status_val)",
+    "completion_normalized": "redshift.modify_aqua_configuration(ClusterIdentifier=cluster_identifier_val, AquaConfigurationStatus=aqua_configuration_status_val)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier_val = \"example-2\"\naqua_configuration_status_val = \"example-2\"\n\n# Write the boto3 client call for `modify_aqua_configuration` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_aqua_configuration(ClusterIdentifier=cluster_identifier_val, AquaConfigurationStatus=aqua_configuration_status_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_aqua_configuration",
+          [
+            "ClusterIdentifier",
+            "AquaConfigurationStatus"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.055155038833618,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_aqua_configuration",
+        [
+          "ClusterIdentifier",
+          "AquaConfigurationStatus"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.055808067321777,
+    "backend": "ollama"
+  }
+}

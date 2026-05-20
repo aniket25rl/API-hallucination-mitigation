@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_03742_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\narg_detector_name = \"example-name-1\"\narg_evaluation_frequency = \"example-1\"\n\n# Use the existing logs client to invoke `create_log_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\narg_detector_name = \"example-name-1\"\narg_evaluation_frequency = \"example-1\"\n\n# Use the existing logs client to invoke `create_log_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_log_anomaly_detector(\n    LogGroupArnList=[arg_log_group_arn_list],\n    DetectorName=arg_detector_name,\n    EvaluationFrequency=arg_evaluation_frequency\n)",
+    "completion_normalized": "logs.create_log_anomaly_detector(\n    LogGroupArnList=[arg_log_group_arn_list],\n    DetectorName=arg_detector_name,\n    EvaluationFrequency=arg_evaluation_frequency\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\narg_detector_name = \"example-name-1\"\narg_evaluation_frequency = \"example-1\"\n\n# Use the existing logs client to invoke `create_log_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(\n    LogGroupArnList=[arg_log_group_arn_list],\n    DetectorName=arg_detector_name,\n    EvaluationFrequency=arg_evaluation_frequency\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_log_anomaly_detector",
+          [
+            "LogGroupArnList",
+            "DetectorName",
+            "EvaluationFrequency"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+        "Invalid params for logs.create_log_anomaly_detector: {'DetectorName', 'EvaluationFrequency', 'LogGroupArnList'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.24969506263733,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.create_log_anomaly_detector",
+        [
+          "LogGroupArnList",
+          "DetectorName",
+          "EvaluationFrequency"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+      "Invalid params for logs.create_log_anomaly_detector: {'DetectorName', 'EvaluationFrequency', 'LogGroupArnList'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.250450134277344,
+    "backend": "ollama"
+  }
+}

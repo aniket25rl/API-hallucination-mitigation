@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_sqs_list_dead_letter_source_queues_476",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.list_dead_letter_source_queues",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "sqs.list_dead_letter_source_queues(queue_url=queue_url)\n",
+    "completion_normalized": "sqs.list_dead_letter_source_queues(queue_url=queue_url)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.list_dead_letter_source_queues(queue_url=queue_url)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sqs.list_dead_letter_source_queues",
+          [
+            "queue_url"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for sqs.list_dead_letter_source_queues: {'QueueUrl'}",
+        "Invalid params for sqs.list_dead_letter_source_queues: {'queue_url'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.7306418418884277,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 271
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "sqs.list_dead_letter_source_queues",
+        [
+          "queue_url"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sqs.list_dead_letter_source_queues: {'QueueUrl'}",
+      "Invalid params for sqs.list_dead_letter_source_queues: {'queue_url'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.731616973876953,
+    "backend": "ollama"
+  }
+}

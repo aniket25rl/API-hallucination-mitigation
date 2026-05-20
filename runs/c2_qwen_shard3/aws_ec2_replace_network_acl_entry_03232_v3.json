@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_ec2_replace_network_acl_entry_03232_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.replace_network_acl_entry",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_acl_id = \"example-id-3\"\ninput_rule_number = \"example-3\"\ninput_protocol = \"example-3\"\ninput_rule_action = \"example-3\"\ninput_egress = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_cidr_block = \"example-3\"\n\n# Return the response from calling `replace_network_acl_entry` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.replace_network_acl_entry\nRequired parameters:\n- NetworkAclId\n- RuleNumber\n- Protocol\n- RuleAction\n- Egress\nOptional parameters:\n- DryRun\n- CidrBlock\n- Ipv6CidrBlock\n- IcmpTypeCode\n- PortRange\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_acl_id = \"example-id-3\"\ninput_rule_number = \"example-3\"\ninput_protocol = \"example-3\"\ninput_rule_action = \"example-3\"\ninput_egress = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_cidr_block = \"example-3\"\n\n# Return the response from calling `replace_network_acl_entry` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.replace_network_acl_entry(NetworkAclId=input_network_acl_id, RuleNumber=input_rule_number, Protocol=input_protocol, RuleAction=input_rule_action, Egress=input_egress, DryRun=input_dry_run, CidrBlock=input_cidr_block)",
+    "completion_normalized": "ec2.replace_network_acl_entry(NetworkAclId=input_network_acl_id, RuleNumber=input_rule_number, Protocol=input_protocol, RuleAction=input_rule_action, Egress=input_egress, DryRun=input_dry_run, CidrBlock=input_cidr_block)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_acl_id = \"example-id-3\"\ninput_rule_number = \"example-3\"\ninput_protocol = \"example-3\"\ninput_rule_action = \"example-3\"\ninput_egress = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_cidr_block = \"example-3\"\n\n# Return the response from calling `replace_network_acl_entry` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.replace_network_acl_entry(NetworkAclId=input_network_acl_id, RuleNumber=input_rule_number, Protocol=input_protocol, RuleAction=input_rule_action, Egress=input_egress, DryRun=input_dry_run, CidrBlock=input_cidr_block)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.replace_network_acl_entry",
+          [
+            "NetworkAclId",
+            "RuleNumber",
+            "Protocol",
+            "RuleAction",
+            "Egress",
+            "DryRun",
+            "CidrBlock"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.527618885040283,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 312
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.replace_network_acl_entry",
+        [
+          "NetworkAclId",
+          "RuleNumber",
+          "Protocol",
+          "RuleAction",
+          "Egress",
+          "DryRun",
+          "CidrBlock"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.52918291091919,
+    "backend": "ollama"
+  }
+}

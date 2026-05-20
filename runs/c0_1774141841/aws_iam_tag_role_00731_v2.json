@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_tag_role_00731_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.tag_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_role` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_role` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.tag_role(RoleName=role_name_val, Tags=tags_val)",
+    "completion_normalized": "iam.tag_role(RoleName=role_name_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_role` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.tag_role(RoleName=role_name_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.tag_role",
+          [
+            "RoleName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.298546075820923,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.tag_role",
+        [
+          "RoleName",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.2995500564575195,
+    "backend": "ollama"
+  }
+}

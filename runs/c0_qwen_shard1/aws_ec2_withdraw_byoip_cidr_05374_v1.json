@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_withdraw_byoip_cidr_05374_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.withdraw_byoip_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_cidr = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `withdraw_byoip_cidr` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_cidr = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `withdraw_byoip_cidr` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.withdraw_byoip_cidr(CidrBlock=arg_cidr, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.withdraw_byoip_cidr(CidrBlock=arg_cidr, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_cidr = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `withdraw_byoip_cidr` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.withdraw_byoip_cidr(CidrBlock=arg_cidr, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.withdraw_byoip_cidr",
+          [
+            "CidrBlock",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.withdraw_byoip_cidr: {'Cidr'}",
+        "Invalid params for ec2.withdraw_byoip_cidr: {'CidrBlock'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.122220993041992,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.withdraw_byoip_cidr",
+        [
+          "CidrBlock",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.withdraw_byoip_cidr: {'Cidr'}",
+      "Invalid params for ec2.withdraw_byoip_cidr: {'CidrBlock'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.12322211265564,
+    "backend": "ollama"
+  }
+}

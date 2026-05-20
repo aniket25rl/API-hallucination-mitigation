@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_sqs_get_queue_attributes_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.get_queue_attributes",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Get the queue attributes.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "sqs.get_queue_attributes(QueueUrl=queue_url, AttributeNames=['All'])",
+  "completion_normalized": "sqs.get_queue_attributes(QueueUrl=queue_url, AttributeNames=['All'])\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Get the queue attributes.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.get_queue_attributes(QueueUrl=queue_url, AttributeNames=['All'])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.get_queue_attributes",
+        [
+          "QueueUrl",
+          "AttributeNames"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.2827339172363281,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 132
+  }
+}

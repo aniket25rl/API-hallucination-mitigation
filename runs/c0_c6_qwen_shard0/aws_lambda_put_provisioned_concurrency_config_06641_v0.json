@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_provisioned_concurrency_config_06641_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_provisioned_concurrency_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nqualifier = \"example-0\"\nprovisioned_concurrent_executions = \"example-0\"\n\n# Call the AWS lambda API to perform `put_provisioned_concurrency_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nqualifier = \"example-0\"\nprovisioned_concurrent_executions = \"example-0\"\n\n# Call the AWS lambda API to perform `put_provisioned_concurrency_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.put_provisioned_concurrency_config(FunctionName=function_name, Qualifier=qualifier, ProvisionedConcurrentExecutions=int(provisioned_concurrent_executions))",
+    "completion_normalized": "lam.put_provisioned_concurrency_config(FunctionName=function_name, Qualifier=qualifier, ProvisionedConcurrentExecutions=int(provisioned_concurrent_executions))\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nqualifier = \"example-0\"\nprovisioned_concurrent_executions = \"example-0\"\n\n# Call the AWS lambda API to perform `put_provisioned_concurrency_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.put_provisioned_concurrency_config(FunctionName=function_name, Qualifier=qualifier, ProvisionedConcurrentExecutions=int(provisioned_concurrent_executions))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.put_provisioned_concurrency_config",
+          [
+            "FunctionName",
+            "Qualifier",
+            "ProvisionedConcurrentExecutions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.192569971084595,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.put_provisioned_concurrency_config",
+        [
+          "FunctionName",
+          "Qualifier",
+          "ProvisionedConcurrentExecutions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.193610191345215,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_instance_read_replica_01831_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_instance_read_replica",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_instance_read_replica` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_instance_read_replica` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_instance_read_replica(\n    DBInstanceIdentifier=dbinstance_identifier_val,\n    SourceDBInstanceIdentifier=source_dbinstance_identifier_val,\n    DBInstanceClass=dbinstance_class_val\n)",
+    "completion_normalized": "rds.create_db_instance_read_replica(\n    DBInstanceIdentifier=dbinstance_identifier_val,\n    SourceDBInstanceIdentifier=source_dbinstance_identifier_val,\n    DBInstanceClass=dbinstance_class_val\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_instance_read_replica` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance_read_replica(\n    DBInstanceIdentifier=dbinstance_identifier_val,\n    SourceDBInstanceIdentifier=source_dbinstance_identifier_val,\n    DBInstanceClass=dbinstance_class_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_instance_read_replica",
+          [
+            "DBInstanceIdentifier",
+            "SourceDBInstanceIdentifier",
+            "DBInstanceClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.7465558052063,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 202
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_instance_read_replica",
+        [
+          "DBInstanceIdentifier",
+          "SourceDBInstanceIdentifier",
+          "DBInstanceClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 24.747920989990234,
+    "backend": "ollama"
+  }
+}

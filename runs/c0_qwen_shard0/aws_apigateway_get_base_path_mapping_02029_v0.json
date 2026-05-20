@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_base_path_mapping_02029_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_base_path_mapping",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name-0\"\nbase_path = \"example-0\"\ndomain_name_id = \"example-id-0\"\n\n# Call the AWS apigateway API to perform `get_base_path_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name-0\"\nbase_path = \"example-0\"\ndomain_name_id = \"example-id-0\"\n\n# Call the AWS apigateway API to perform `get_base_path_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_base_path_mapping(domainName=domain_name, basePath=base_path)",
+    "completion_normalized": "apigateway.get_base_path_mapping(domainName=domain_name, basePath=base_path)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name-0\"\nbase_path = \"example-0\"\ndomain_name_id = \"example-id-0\"\n\n# Call the AWS apigateway API to perform `get_base_path_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_base_path_mapping(domainName=domain_name, basePath=base_path)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_base_path_mapping",
+          [
+            "domainName",
+            "basePath"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.649855136871338,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_base_path_mapping",
+        [
+          "domainName",
+          "basePath"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.650813817977905,
+    "backend": "ollama"
+  }
+}

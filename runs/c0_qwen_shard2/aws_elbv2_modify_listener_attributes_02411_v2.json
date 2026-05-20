@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_listener_attributes_02411_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_listener_attributes",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `modify_listener_attributes` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `modify_listener_attributes` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_listener_attributes(ListenerArn=listener_arn_val, Attributes=[{'Key': 'example-2', 'Value': 'true'}])",
+    "completion_normalized": "elbv2.modify_listener_attributes(ListenerArn=listener_arn_val, Attributes=[{'Key': 'example-2', 'Value': 'true'}])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `modify_listener_attributes` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_listener_attributes(ListenerArn=listener_arn_val, Attributes=[{'Key': 'example-2', 'Value': 'true'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.modify_listener_attributes",
+          [
+            "ListenerArn",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.036099910736084,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_listener_attributes",
+        [
+          "ListenerArn",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.03677797317505,
+    "backend": "ollama"
+  }
+}

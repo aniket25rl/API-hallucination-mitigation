@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_sns_delete_topic_078",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.delete_topic",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `delete_topic` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sns.delete_topic(TopicArn=topic_arn)",
+  "completion_normalized": "sns.delete_topic(TopicArn=topic_arn)\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `delete_topic` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.delete_topic(TopicArn=topic_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.delete_topic",
+        [
+          "TopicArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.3597571849822998,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 125
+  }
+}

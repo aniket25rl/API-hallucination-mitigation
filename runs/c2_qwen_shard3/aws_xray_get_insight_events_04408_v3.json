@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_insight_events_04408_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_insight_events",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_insight_id = \"example-id-3\"\ninput_max_results = 10\ninput_next_token = \"example-3\"\n\n# Return the response from calling `get_insight_events` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.get_insight_events\nRequired parameters:\n- InsightId\nOptional parameters:\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\ninput_insight_id = \"example-id-3\"\ninput_max_results = 10\ninput_next_token = \"example-3\"\n\n# Return the response from calling `get_insight_events` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.get_insight_events(InsightId=input_insight_id, MaxResults=input_max_results, NextToken=input_next_token)",
+    "completion_normalized": "xray.get_insight_events(InsightId=input_insight_id, MaxResults=input_max_results, NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_insight_id = \"example-id-3\"\ninput_max_results = 10\ninput_next_token = \"example-3\"\n\n# Return the response from calling `get_insight_events` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.get_insight_events(InsightId=input_insight_id, MaxResults=input_max_results, NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.get_insight_events",
+          [
+            "InsightId",
+            "MaxResults",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.911034107208252,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.get_insight_events",
+        [
+          "InsightId",
+          "MaxResults",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.91224217414856,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_server_certificate_03461_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_server_certificate",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nserver_certificate_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_server_certificate_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_server_certificate` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nserver_certificate_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_server_certificate_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_server_certificate` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.update_server_certificate(ServerCertificateName=server_certificate_name, NewPath=new_path, NewServerCertificateName=new_server_certificate_name)",
+    "completion_normalized": "iam.update_server_certificate(ServerCertificateName=server_certificate_name, NewPath=new_path, NewServerCertificateName=new_server_certificate_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nserver_certificate_name = \"example-name-0\"\nnew_path = \"example-0\"\nnew_server_certificate_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `update_server_certificate` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_server_certificate(ServerCertificateName=server_certificate_name, NewPath=new_path, NewServerCertificateName=new_server_certificate_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_server_certificate",
+          [
+            "ServerCertificateName",
+            "NewPath",
+            "NewServerCertificateName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.563376903533936,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_server_certificate",
+        [
+          "ServerCertificateName",
+          "NewPath",
+          "NewServerCertificateName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.564642667770386,
+    "backend": "ollama"
+  }
+}

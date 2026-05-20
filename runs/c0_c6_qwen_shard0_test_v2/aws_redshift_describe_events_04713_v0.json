@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_events_04713_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_events",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsource_identifier = \"example-0\"\nsource_type = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsource_identifier = \"example-0\"\nsource_type = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_events(SourceIdentifier=source_identifier, SourceType=source_type)",
+    "completion_normalized": "redshift.describe_events(SourceIdentifier=source_identifier, SourceType=source_type)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsource_identifier = \"example-0\"\nsource_type = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_events(SourceIdentifier=source_identifier, SourceType=source_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_events",
+          [
+            "SourceIdentifier",
+            "SourceType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.081845998764038,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_events",
+        [
+          "SourceIdentifier",
+          "SourceType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 3.082749843597412,
+    "backend": "ollama"
+  }
+}

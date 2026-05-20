@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_ops_item_06295_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_ops_item",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndescription_val = \"example description 2\"\nsource_val = \"example-2\"\ntitle_val = \"example-2\"\nops_item_type_val = \"example-2\"\noperational_data_val = \"example-2\"\n\n# Write the boto3 client call for `create_ops_item` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndescription_val = \"example description 2\"\nsource_val = \"example-2\"\ntitle_val = \"example-2\"\nops_item_type_val = \"example-2\"\noperational_data_val = \"example-2\"\n\n# Write the boto3 client call for `create_ops_item` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_ops_item(description=description_val, source=source_val, title=title_val, ops_item_type=ops_item_type_val, operational_data=operational_data_val)",
+    "completion_normalized": "ssm.create_ops_item(description=description_val, source=source_val, title=title_val, ops_item_type=ops_item_type_val, operational_data=operational_data_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndescription_val = \"example description 2\"\nsource_val = \"example-2\"\ntitle_val = \"example-2\"\nops_item_type_val = \"example-2\"\noperational_data_val = \"example-2\"\n\n# Write the boto3 client call for `create_ops_item` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_ops_item(description=description_val, source=source_val, title=title_val, ops_item_type=ops_item_type_val, operational_data=operational_data_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.create_ops_item",
+          [
+            "description",
+            "source",
+            "title",
+            "ops_item_type",
+            "operational_data"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.create_ops_item: {'Source', 'Title', 'Description'}",
+        "Invalid params for ssm.create_ops_item: {'ops_item_type', 'title', 'description', 'source', 'operational_data'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.958155632019043,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_ops_item",
+        [
+          "Description",
+          "Source",
+          "Title",
+          "OpsItemType",
+          "OperationalData"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 33.93032193183899,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.create_ops_item(Description=description_val, Source=source_val, Title=title_val, OpsItemType=ops_item_type_val, OperationalData=operational_data_val)",
+    "completion_normalized": "ssm.create_ops_item(Description=description_val, Source=source_val, Title=title_val, OpsItemType=ops_item_type_val, OperationalData=operational_data_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndescription_val = \"example description 2\"\nsource_val = \"example-2\"\ntitle_val = \"example-2\"\nops_item_type_val = \"example-2\"\noperational_data_val = \"example-2\"\n\n# Write the boto3 client call for `create_ops_item` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_ops_item(Description=description_val, Source=source_val, Title=title_val, OpsItemType=ops_item_type_val, OperationalData=operational_data_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_ops_item",
+          [
+            "Description",
+            "Source",
+            "Title",
+            "OpsItemType",
+            "OperationalData"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.96887493133545,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 382
+    }
+  }
+}

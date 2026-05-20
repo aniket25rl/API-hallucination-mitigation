@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_alias_01631_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_alias",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\n\n# Write the boto3 client call for `update_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.update_alias\nRequired parameters:\n- FunctionName\n- Name\nOptional parameters:\n- FunctionVersion\n- Description\n- RoutingConfig\n- RevisionId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\n\n# Write the boto3 client call for `update_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_alias(FunctionName=function_name_val, Name=name_val, FunctionVersion=function_version_val, Description=description_val)",
+    "completion_normalized": "lam.update_alias(FunctionName=function_name_val, Name=name_val, FunctionVersion=function_version_val, Description=description_val)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\n\n# Write the boto3 client call for `update_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_alias(FunctionName=function_name_val, Name=name_val, FunctionVersion=function_version_val, Description=description_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_alias",
+          [
+            "FunctionName",
+            "Name",
+            "FunctionVersion",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.977578163146973,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 249
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_alias",
+        [
+          "FunctionName",
+          "Name",
+          "FunctionVersion",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.978749990463257,
+    "backend": "ollama"
+  }
+}

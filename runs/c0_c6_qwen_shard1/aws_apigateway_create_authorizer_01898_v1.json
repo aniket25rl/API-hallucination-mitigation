@@ -1,0 +1,64 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_authorizer_01898_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_authorizer",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_name = \"example-name-1\"\narg_type = \"example-1\"\narg_provider_arns = \"arn:aws:service:region:123456789012:resource/example\"\narg_auth_type = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_authorizer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_name = \"example-name-1\"\narg_type = \"example-1\"\narg_provider_arns = \"arn:aws:service:region:123456789012:resource/example\"\narg_auth_type = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_authorizer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_authorizer(restApiId=arg_rest_api_id, name=arg_name, type=arg_type, providerARNs=[arg_provider_arns], authType=arg_auth_type)",
+    "completion_normalized": "apigateway.create_authorizer(restApiId=arg_rest_api_id, name=arg_name, type=arg_type, providerARNs=[arg_provider_arns], authType=arg_auth_type)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_name = \"example-name-1\"\narg_type = \"example-1\"\narg_provider_arns = \"arn:aws:service:region:123456789012:resource/example\"\narg_auth_type = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_authorizer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_authorizer(restApiId=arg_rest_api_id, name=arg_name, type=arg_type, providerARNs=[arg_provider_arns], authType=arg_auth_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_authorizer",
+          [
+            "restApiId",
+            "name",
+            "type",
+            "providerARNs",
+            "authType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.857132911682129,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 208
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_authorizer",
+        [
+          "restApiId",
+          "name",
+          "type",
+          "providerARNs",
+          "authType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.85867691040039,
+    "backend": "ollama"
+  }
+}

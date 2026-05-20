@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_stream_02586_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_stream",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_name = \"example-name-1\"\n\n# Use the existing cloudwatch client to invoke `get_metric_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_name = \"example-name-1\"\n\n# Use the existing cloudwatch client to invoke `get_metric_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.get_metric_stream(Name=arg_name)",
+    "completion_normalized": "cloudwatch.get_metric_stream(Name=arg_name)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_name = \"example-name-1\"\n\n# Use the existing cloudwatch client to invoke `get_metric_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_stream(Name=arg_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.get_metric_stream",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.046918153762817,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_metric_stream",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.048074007034302,
+    "backend": "ollama"
+  }
+}

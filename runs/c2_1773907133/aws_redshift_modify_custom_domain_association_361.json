@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_custom_domain_association_361",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_custom_domain_association",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncustom_domain_name = \"example-name\"\ncustom_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `modify_custom_domain_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.modify_custom_domain_association\nRequired parameters:\n- CustomDomainName\n- CustomDomainCertificateArn\n- ClusterIdentifier\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ncustom_domain_name = \"example-name\"\ncustom_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `modify_custom_domain_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = redshift.modify_custom_domain_association(\n    CustomDomainName=custom_domain_name,\n    CustomDomainCertificateArn=custom_domain_certificate_arn,\n    ClusterIdentifier=cluster_identifier\n)\n",
+    "completion_normalized": "redshift.modify_custom_domain_association(\n    CustomDomainName=custom_domain_name,\n    CustomDomainCertificateArn=custom_domain_certificate_arn,\n    ClusterIdentifier=cluster_identifier\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncustom_domain_name = \"example-name\"\ncustom_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `modify_custom_domain_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_custom_domain_association(\n    CustomDomainName=custom_domain_name,\n    CustomDomainCertificateArn=custom_domain_certificate_arn,\n    ClusterIdentifier=cluster_identifier\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_custom_domain_association",
+          [
+            "CustomDomainName",
+            "CustomDomainCertificateArn",
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.058228969573975,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 385
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_custom_domain_association",
+        [
+          "CustomDomainName",
+          "CustomDomainCertificateArn",
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.059114933013916,
+    "backend": "ollama"
+  }
+}

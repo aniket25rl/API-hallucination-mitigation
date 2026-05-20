@@ -1,0 +1,39 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disable_image_deregistration_protection_117",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disable_image_deregistration_protection",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])",
+  "completion_normalized": "ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_image_attribute",
+        [
+          "ImageId",
+          "Attribute",
+          "BlockDeviceMappings"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.modify_image_attribute: {'BlockDeviceMappings'}",
+      "Target API ec2.disable_image_deregistration_protection not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.1812820434570312,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 44,
+    "prompt_eval_count": 111
+  }
+}

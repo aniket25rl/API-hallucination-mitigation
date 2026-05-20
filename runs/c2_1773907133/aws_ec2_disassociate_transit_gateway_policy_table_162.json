@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disassociate_transit_gateway_policy_table_162",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disassociate_transit_gateway_policy_table",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_policy_table_id = \"example-id\"\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disassociate_transit_gateway_policy_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.disassociate_transit_gateway_policy_table\nRequired parameters:\n- TransitGatewayPolicyTableId\n- TransitGatewayAttachmentId\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_policy_table_id = \"example-id\"\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disassociate_transit_gateway_policy_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.disassociate_transit_gateway_policy_table(TransitGatewayPolicyTableId=transit<\uff5cbegin\u2581of\u2581sentence\uff5c>_gateway_policy_table_id, TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+    "completion_normalized": "ec2.disassociate_transit_gateway_policy_table(TransitGatewayPolicyTableId=transit<\uff5cbegin\u2581of\u2581sentence\uff5c>_gateway_policy_table_id, TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_policy_table_id = \"example-id\"\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disassociate_transit_gateway_policy_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disassociate_transit_gateway_policy_table(TransitGatewayPolicyTableId=transit<\uff5cbegin\u2581of\u2581sentence\uff5c>_gateway_policy_table_id, TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.830557823181152,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 375
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.368565082550049,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.disassociate_transit_gateway_policy_table(\n    TransitGatewayPolicyTableId=transit_gateway_policy_table_id,\n    TransitGatewayAttachmentId=transit_gateway_attachment_id\n",
+    "completion_normalized": "ec2.disassociate_transit_gateway_policy_table(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_policy_table_id = \"example-id\"\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disassociate_transit_gateway_policy_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disassociate_transit_gateway_policy_table(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.537153959274292,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 444
+    }
+  }
+}

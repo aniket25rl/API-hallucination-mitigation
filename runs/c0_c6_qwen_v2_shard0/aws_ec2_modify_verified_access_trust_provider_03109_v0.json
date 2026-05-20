@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_verified_access_trust_provider_03109_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_verified_access_trust_provider",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_trust_provider_id = \"example-id-0\"\noidc_options = \"example-0\"\ndevice_options = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_verified_access_trust_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_trust_provider_id = \"example-id-0\"\noidc_options = \"example-0\"\ndevice_options = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_verified_access_trust_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_verified_access_trust_provider(VerifiedAccessTrustProviderId=verified_access_trust_provider_id, OidcOptions=oidc_options, DeviceOptions=device_options)",
+    "completion_normalized": "ec2.modify_verified_access_trust_provider(VerifiedAccessTrustProviderId=verified_access_trust_provider_id, OidcOptions=oidc_options, DeviceOptions=device_options)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_trust_provider_id = \"example-id-0\"\noidc_options = \"example-0\"\ndevice_options = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_verified_access_trust_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_verified_access_trust_provider(VerifiedAccessTrustProviderId=verified_access_trust_provider_id, OidcOptions=oidc_options, DeviceOptions=device_options)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_verified_access_trust_provider",
+          [
+            "VerifiedAccessTrustProviderId",
+            "OidcOptions",
+            "DeviceOptions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.368824005126953,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_verified_access_trust_provider",
+        [
+          "VerifiedAccessTrustProviderId",
+          "OidcOptions",
+          "DeviceOptions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.370157957077026,
+    "backend": "ollama"
+  }
+}

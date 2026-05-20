@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_alarm_04986_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_alarm",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_alarm_name = \"example-name-1\"\narg_evaluation_periods = \"example-1\"\narg_comparison_operator = \"example-1\"\narg_alarm_description = \"example description 1\"\narg_actions_enabled = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_alarm` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.put_metric_alarm\nRequired parameters:\n- AlarmName\n- EvaluationPeriods\n- ComparisonOperator\nOptional parameters:\n- AlarmDescription\n- ActionsEnabled\n- OKActions\n- AlarmActions\n- InsufficientDataActions\n- MetricName\n- Namespace\n- Statistic\n- ExtendedStatistic\n- Dimensions\n- Period\n- Unit\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_alarm_name = \"example-name-1\"\narg_evaluation_periods = \"example-1\"\narg_comparison_operator = \"example-1\"\narg_alarm_description = \"example description 1\"\narg_actions_enabled = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_alarm` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_metric_alarm(AlarmName=arg_alarm_name, EvaluationPeriods=arg_evaluation_periods, ComparisonOperator=arg_comparison_operator, AlarmDescription=arg_alarm_description, ActionsEnabled=arg_actions_enabled)",
+    "completion_normalized": "cloudwatch.put_metric_alarm(AlarmName=arg_alarm_name, EvaluationPeriods=arg_evaluation_periods, ComparisonOperator=arg_comparison_operator, AlarmDescription=arg_alarm_description, ActionsEnabled=arg_actions_enabled)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_alarm_name = \"example-name-1\"\narg_evaluation_periods = \"example-1\"\narg_comparison_operator = \"example-1\"\narg_alarm_description = \"example description 1\"\narg_actions_enabled = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_alarm` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_metric_alarm(AlarmName=arg_alarm_name, EvaluationPeriods=arg_evaluation_periods, ComparisonOperator=arg_comparison_operator, AlarmDescription=arg_alarm_description, ActionsEnabled=arg_actions_enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_metric_alarm",
+          [
+            "AlarmName",
+            "EvaluationPeriods",
+            "ComparisonOperator",
+            "AlarmDescription",
+            "ActionsEnabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.114724159240723,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 299
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_metric_alarm",
+        [
+          "AlarmName",
+          "EvaluationPeriods",
+          "ComparisonOperator",
+          "AlarmDescription",
+          "ActionsEnabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.11800503730774,
+    "backend": "ollama"
+  }
+}

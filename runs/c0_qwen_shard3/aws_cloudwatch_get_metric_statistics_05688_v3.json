@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_statistics_05688_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_statistics",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_namespace = \"example-3\"\ninput_metric_name = \"example-name-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\ninput_end_time = \"2026-03-10T00:00:00Z\"\ninput_period = \"example-3\"\ninput_dimensions = \"example-3\"\ninput_statistics = \"example-3\"\n\n# Return the response from calling `get_metric_statistics` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_namespace = \"example-3\"\ninput_metric_name = \"example-name-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\ninput_end_time = \"2026-03-10T00:00:00Z\"\ninput_period = \"example-3\"\ninput_dimensions = \"example-3\"\ninput_statistics = \"example-3\"\n\n# Return the response from calling `get_metric_statistics` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.get_metric_statistics(Namespace=input_namespace, MetricName=input_metric_name, StartTime=input_start_time, EndTime=input_end_time, Period=int(input_period), Dimensions=[{'Name': input_dimensions}], Statistics=[input_statistics])",
+    "completion_normalized": "cloudwatch.get_metric_statistics(Namespace=input_namespace, MetricName=input_metric_name, StartTime=input_start_time, EndTime=input_end_time, Period=int(input_period), Dimensions=[{'Name': input_dimensions}], Statistics=[input_statistics])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_namespace = \"example-3\"\ninput_metric_name = \"example-name-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\ninput_end_time = \"2026-03-10T00:00:00Z\"\ninput_period = \"example-3\"\ninput_dimensions = \"example-3\"\ninput_statistics = \"example-3\"\n\n# Return the response from calling `get_metric_statistics` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_statistics(Namespace=input_namespace, MetricName=input_metric_name, StartTime=input_start_time, EndTime=input_end_time, Period=int(input_period), Dimensions=[{'Name': input_dimensions}], Statistics=[input_statistics])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.get_metric_statistics",
+          [
+            "Namespace",
+            "MetricName",
+            "StartTime",
+            "EndTime",
+            "Period",
+            "Dimensions",
+            "Statistics"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.014495134353638,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_metric_statistics",
+        [
+          "Namespace",
+          "MetricName",
+          "StartTime",
+          "EndTime",
+          "Period",
+          "Dimensions",
+          "Statistics"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.015484094619751,
+    "backend": "ollama"
+  }
+}

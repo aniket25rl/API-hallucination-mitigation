@@ -1,0 +1,70 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_mac_hosts_069",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_mac_hosts",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `describe_mac_hosts` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.describe_instances(Filters=[{'Name': 'instance-state-name', 'Values': ['running']}])\n",
+    "completion_normalized": "ec2.describe_instances(Filters=[{'Name': 'instance-state-name', 'Values': ['running']}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `describe_mac_hosts` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_instances(Filters=[{'Name': 'instance-state-name', 'Values': ['running']}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_instances",
+          [
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API ec2.describe_mac_hosts not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.7668910026550293,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.365426778793335,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.describe_instances())\n",
+    "completion_normalized": "ec2.describe_instances())\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `describe_mac_hosts` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_instances())\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.597412109375,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 296
+    }
+  }
+}

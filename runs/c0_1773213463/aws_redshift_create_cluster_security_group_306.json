@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_cluster_security_group_306",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_cluster_security_group",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_security_group_name = \"example-name\"\ndescription = \"example\"\n\n# Call the AWS redshift API to perform `create_cluster_security_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.create_cluster_security_group(CluusterSecurityGroupName=cluster_security_group_name, Description=description)",
+  "completion_normalized": "redshift.create_cluster_security_group(CluusterSecurityGroupName=cluster_security_group_name, Description=description)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_security_group_name = \"example-name\"\ndescription = \"example\"\n\n# Call the AWS redshift API to perform `create_cluster_security_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.create_cluster_security_group(CluusterSecurityGroupName=cluster_security_group_name, Description=description)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.create_cluster_security_group",
+        [
+          "CluusterSecurityGroupName",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.create_cluster_security_group: {'ClusterSecurityGroupName'}",
+      "Invalid params for redshift.create_cluster_security_group: {'CluusterSecurityGroupName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.9074759483337402,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 115
+  }
+}

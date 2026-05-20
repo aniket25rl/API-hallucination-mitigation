@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_sns_unsubscribe_270",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.unsubscribe",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `unsubscribe` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = sns.unsubscribe(\n    SubscriptionArn=subscription_arn\n)\n",
+    "completion_normalized": "sns.unsubscribe(\n    SubscriptionArn=subscription_arn\n)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `unsubscribe` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.unsubscribe(\n    SubscriptionArn=subscription_arn\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.unsubscribe",
+          [
+            "SubscriptionArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.0534121990203857,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 256
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.unsubscribe",
+        [
+          "SubscriptionArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.054192066192627,
+    "backend": "ollama"
+  }
+}

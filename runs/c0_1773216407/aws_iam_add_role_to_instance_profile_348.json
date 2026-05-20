@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_add_role_to_instance_profile_348",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.add_role_to_instance_profile",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name\"\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `add_role_to_instance_profile` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = iam.add_role_to_instance_profile(InstanceProfileName=instance_profile_name, RoleName=role_name)\n",
+  "completion_normalized": "iam.add_role_to_instance_profile(InstanceProfileName=instance_profile_name, RoleName=role_name)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name\"\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `add_role_to_instance_profile` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.add_role_to_instance_profile(InstanceProfileName=instance_profile_name, RoleName=role_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.add_role_to_instance_profile",
+        [
+          "InstanceProfileName",
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.520409107208252,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 35,
+    "prompt_eval_count": 191
+  }
+}

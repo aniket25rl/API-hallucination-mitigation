@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_kms_enable_key_01901_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.enable_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\n\n# Call the AWS kms API to perform `enable_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\n\n# Call the AWS kms API to perform `enable_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.enable_key(KeyId=key_id)",
+    "completion_normalized": "kms.enable_key(KeyId=key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\n\n# Call the AWS kms API to perform `enable_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.enable_key(KeyId=key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.enable_key",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.280956983566284,
+      "done_reason": "stop",
+      "eval_count": 10,
+      "prompt_eval_count": 144
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.enable_key",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 10.281920909881592,
+    "backend": "ollama"
+  }
+}

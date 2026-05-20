@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_advertise_byoip_cidr_03388_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.advertise_byoip_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_cidr = \"example-3\"\ninput_asn = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `advertise_byoip_cidr` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_cidr = \"example-3\"\ninput_asn = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `advertise_byoip_cidr` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.advertise_byoip_cidr(CidrBlock=input_cidr, DryRun=input_dry_run, CidrBlockNetworkBorderGroup=input_asn)",
+    "completion_normalized": "ec2.advertise_byoip_cidr(CidrBlock=input_cidr, DryRun=input_dry_run, CidrBlockNetworkBorderGroup=input_asn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_cidr = \"example-3\"\ninput_asn = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `advertise_byoip_cidr` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.advertise_byoip_cidr(CidrBlock=input_cidr, DryRun=input_dry_run, CidrBlockNetworkBorderGroup=input_asn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.advertise_byoip_cidr",
+          [
+            "CidrBlock",
+            "DryRun",
+            "CidrBlockNetworkBorderGroup"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.advertise_byoip_cidr: {'Cidr'}",
+        "Invalid params for ec2.advertise_byoip_cidr: {'CidrBlock', 'CidrBlockNetworkBorderGroup'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.895778179168701,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.advertise_byoip_cidr",
+        [
+          "CidrBlock",
+          "DryRun",
+          "CidrBlockNetworkBorderGroup"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.advertise_byoip_cidr: {'Cidr'}",
+      "Invalid params for ec2.advertise_byoip_cidr: {'CidrBlock', 'CidrBlockNetworkBorderGroup'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.89699411392212,
+    "backend": "ollama"
+  }
+}

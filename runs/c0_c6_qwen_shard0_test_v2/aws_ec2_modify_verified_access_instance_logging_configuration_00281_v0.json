@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_verified_access_instance_logging_configuration_00281_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_verified_access_instance_logging_configuration",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"i-0123456789abc000\"\naccess_logs = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_verified_access_instance_logging_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"i-0123456789abc000\"\naccess_logs = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_verified_access_instance_logging_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_verified_access_instance_logging_configuration(VerifiedAccessInstanceId=verified_access_instance_id, AccessLogs=access_logs, DryRun=dry_run, ClientToken=client_token)",
+    "completion_normalized": "ec2.modify_verified_access_instance_logging_configuration(VerifiedAccessInstanceId=verified_access_instance_id, AccessLogs=access_logs, DryRun=dry_run, ClientToken=client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"i-0123456789abc000\"\naccess_logs = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_verified_access_instance_logging_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_verified_access_instance_logging_configuration(VerifiedAccessInstanceId=verified_access_instance_id, AccessLogs=access_logs, DryRun=dry_run, ClientToken=client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_verified_access_instance_logging_configuration",
+          [
+            "VerifiedAccessInstanceId",
+            "AccessLogs",
+            "DryRun",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.886559009552002,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_verified_access_instance_logging_configuration",
+        [
+          "VerifiedAccessInstanceId",
+          "AccessLogs",
+          "DryRun",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 2.887603998184204,
+    "backend": "ollama"
+  }
+}

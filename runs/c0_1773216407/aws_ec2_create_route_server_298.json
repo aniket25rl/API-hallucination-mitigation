@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_298",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\namazon_side_asn = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ec2.create_route(\n    DestinationCidrBlock='0.0.0.0/0',\n    TransitGatewayRouteTableId='tgw-rtb-080c123456789012",
+  "completion_normalized": "ec2.create_route(\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\namazon_side_asn = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_route(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.4632298946380615,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 176
+  }
+}

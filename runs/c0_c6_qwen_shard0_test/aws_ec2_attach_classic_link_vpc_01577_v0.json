@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ec2_attach_classic_link_vpc_01577_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.attach_classic_link_vpc",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\nvpc_id = \"example-id-0\"\ngroups = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `attach_classic_link_vpc` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\nvpc_id = \"example-id-0\"\ngroups = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `attach_classic_link_vpc` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.attach_classic_link_vpc(InstanceId=instance_id, VPCId=vpc_id, Groups=[groups], DryRun=dry_run)",
+    "completion_normalized": "ec2.attach_classic_link_vpc(InstanceId=instance_id, VPCId=vpc_id, Groups=[groups], DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\nvpc_id = \"example-id-0\"\ngroups = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `attach_classic_link_vpc` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.attach_classic_link_vpc(InstanceId=instance_id, VPCId=vpc_id, Groups=[groups], DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.attach_classic_link_vpc",
+          [
+            "InstanceId",
+            "VPCId",
+            "Groups",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.attach_classic_link_vpc: {'VpcId'}",
+        "Invalid params for ec2.attach_classic_link_vpc: {'VPCId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.0524189472198486,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.attach_classic_link_vpc",
+        [
+          "InstanceId",
+          "VpcId",
+          "Groups",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 7.056788921356201,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.attach_classic_link_vpc(InstanceId=instance_id, VpcId=vpc_id, Groups=[groups], DryRun=dry_run)",
+    "completion_normalized": "ec2.attach_classic_link_vpc(InstanceId=instance_id, VpcId=vpc_id, Groups=[groups], DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\nvpc_id = \"example-id-0\"\ngroups = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `attach_classic_link_vpc` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.attach_classic_link_vpc(InstanceId=instance_id, VpcId=vpc_id, Groups=[groups], DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.attach_classic_link_vpc",
+          [
+            "InstanceId",
+            "VpcId",
+            "Groups",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.001954078674316,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 335
+    }
+  }
+}

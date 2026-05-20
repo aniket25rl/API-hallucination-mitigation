@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_delete_stream_325",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.delete_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `delete_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.delete_stream\nRequired parameters:\n- None\nOptional parameters:\n- StreamName\n- EnforceConsumerDeletion\n- StreamARN\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `delete_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = kinesis.delete_stream(StreamName='your_stream_name', EnforceConsumerDeletion=True)\n",
+    "completion_normalized": "kinesis.delete_stream(StreamName='your_stream_name', EnforceConsumerDeletion=True)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `delete_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.delete_stream(StreamName='your_stream_name', EnforceConsumerDeletion=True)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.delete_stream",
+          [
+            "StreamName",
+            "EnforceConsumerDeletion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.7619829177856445,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 315
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.delete_stream",
+        [
+          "StreamName",
+          "EnforceConsumerDeletion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.7627272605895996,
+    "backend": "ollama"
+  }
+}

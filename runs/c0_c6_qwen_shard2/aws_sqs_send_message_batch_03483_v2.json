@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_sqs_send_message_batch_03483_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.send_message_batch",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `send_message_batch` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `send_message_batch` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.send_message_batch(QueueUrl=queue_url_val, Entries=[{'Id': entries_val, 'MessageBody': 'Hello, World!'}])",
+    "completion_normalized": "sqs.send_message_batch(QueueUrl=queue_url_val, Entries=[{'Id': entries_val, 'MessageBody': 'Hello, World!'}])\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `send_message_batch` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.send_message_batch(QueueUrl=queue_url_val, Entries=[{'Id': entries_val, 'MessageBody': 'Hello, World!'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.send_message_batch",
+          [
+            "QueueUrl",
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.55189085006714,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.send_message_batch",
+        [
+          "QueueUrl",
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 17.553050756454468,
+    "backend": "ollama"
+  }
+}

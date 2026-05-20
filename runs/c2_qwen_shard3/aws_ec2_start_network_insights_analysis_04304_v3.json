@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_start_network_insights_analysis_04304_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.start_network_insights_analysis",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_insights_path_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_additional_accounts = 1\ninput_filter_in_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `start_network_insights_analysis` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.start_network_insights_analysis\nRequired parameters:\n- NetworkInsightsPathId\n- ClientToken\nOptional parameters:\n- AdditionalAccounts\n- FilterInArns\n- DryRun\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_insights_path_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_additional_accounts = 1\ninput_filter_in_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `start_network_insights_analysis` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.start_network_insights_analysis(NetworkInsightsPathId=input_network_insights_path_id, ClientToken=input_client_token, AdditionalAccounts=input_additional_accounts, FilterInArns=input_filter_in_arns)",
+    "completion_normalized": "ec2.start_network_insights_analysis(NetworkInsightsPathId=input_network_insights_path_id, ClientToken=input_client_token, AdditionalAccounts=input_additional_accounts, FilterInArns=input_filter_in_arns)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_insights_path_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_additional_accounts = 1\ninput_filter_in_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `start_network_insights_analysis` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.start_network_insights_analysis(NetworkInsightsPathId=input_network_insights_path_id, ClientToken=input_client_token, AdditionalAccounts=input_additional_accounts, FilterInArns=input_filter_in_arns)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.start_network_insights_analysis",
+          [
+            "NetworkInsightsPathId",
+            "ClientToken",
+            "AdditionalAccounts",
+            "FilterInArns"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 33.44972085952759,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 288
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.start_network_insights_analysis",
+        [
+          "NetworkInsightsPathId",
+          "ClientToken",
+          "AdditionalAccounts",
+          "FilterInArns"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 33.4512197971344,
+    "backend": "ollama"
+  }
+}

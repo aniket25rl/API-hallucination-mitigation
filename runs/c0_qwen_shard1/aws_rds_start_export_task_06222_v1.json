@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_rds_start_export_task_06222_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.start_export_task",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.start_export_task(\n    ExportTaskIdentifier=arg_export_task_identifier,\n    SourceArn=arg_source_arn,\n    S3BucketName=arg_s3_bucket_name,\n    IamRoleArn=arg_iam_role_arn,\n    KmsKeyId=arg_kms_key_id,\n    S3",
+    "completion_normalized": "rds.start_export_task(\n    ExportTaskIdentifier=arg_export_task_identifier,\n    SourceArn=arg_source_arn,\n    S3BucketName=arg_s3_bucket_name,\n    IamRoleArn=arg_iam_role_arn,\n    KmsKeyId=arg_kms_key_id,\n    S3)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_export_task(\n    ExportTaskIdentifier=arg_export_task_identifier,\n    SourceArn=arg_source_arn,\n    S3BucketName=arg_s3_bucket_name,\n    IamRoleArn=arg_iam_role_arn,\n    KmsKeyId=arg_kms_key_id,\n    S3)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.765480041503906,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 253
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.start_export_task",
+        [
+          "ExportTaskIdentifier",
+          "SourceArn",
+          "S3BucketName",
+          "IamRoleArn",
+          "KmsKeyId",
+          "S3Prefix"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 35.953876972198486,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.start_export_task(ExportTaskIdentifier=arg_export_task_identifier, SourceArn=arg_source_arn, S3BucketName=arg_s3_bucket_name, IamRoleArn=arg_iam_role_arn, KmsKeyId=arg_kms_key_id, S3Prefix=arg_s",
+    "completion_normalized": "rds.start_export_task(ExportTaskIdentifier=arg_export_task_identifier, SourceArn=arg_source_arn, S3BucketName=arg_s3_bucket_name, IamRoleArn=arg_iam_role_arn, KmsKeyId=arg_kms_key_id, S3Prefix=arg_s)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_export_task_identifier = \"example-1\"\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_s3_bucket_name = \"my-bucket-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_kms_key_id = \"example-id-1\"\narg_s3_prefix = \"logs/1/\"\narg_export_only = \"example-1\"\n\n# Use the existing rds client to invoke `start_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_export_task(ExportTaskIdentifier=arg_export_task_identifier, SourceArn=arg_source_arn, S3BucketName=arg_s3_bucket_name, IamRoleArn=arg_iam_role_arn, KmsKeyId=arg_kms_key_id, S3Prefix=arg_s)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.start_export_task",
+          [
+            "ExportTaskIdentifier",
+            "SourceArn",
+            "S3BucketName",
+            "IamRoleArn",
+            "KmsKeyId",
+            "S3Prefix"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.186825037002563,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 302
+    }
+  }
+}

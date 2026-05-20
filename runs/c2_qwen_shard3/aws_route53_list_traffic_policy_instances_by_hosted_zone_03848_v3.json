@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_traffic_policy_instances_by_hosted_zone_03848_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_traffic_policy_instances_by_hosted_zone",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ninput_hosted_zone_id = \"example-id-3\"\ninput_traffic_policy_instance_name_marker = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_traffic_policy_instance_type_marker = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `list_traffic_policy_instances_by_hosted_zone` on the AWS route53 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.list_traffic_policy_instances_by_hosted_zone\nRequired parameters:\n- HostedZoneId\nOptional parameters:\n- TrafficPolicyInstanceNameMarker\n- TrafficPolicyInstanceTypeMarker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\ninput_hosted_zone_id = \"example-id-3\"\ninput_traffic_policy_instance_name_marker = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_traffic_policy_instance_type_marker = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `list_traffic_policy_instances_by_hosted_zone` on the AWS route53 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.list_traffic_policy_instances_by_hosted_zone(HostedZoneId=input_hosted_zone_id, TrafficPolicyInstanceNameMarker=input_traffic_policy_instance_name_marker, TrafficPolicyInstanceTypeMarker=input_traffic_policy_instance_type_marker, MaxItems='100')",
+    "completion_normalized": "route53.list_traffic_policy_instances_by_hosted_zone(HostedZoneId=input_hosted_zone_id, TrafficPolicyInstanceNameMarker=input_traffic_policy_instance_name_marker, TrafficPolicyInstanceTypeMarker=input_traffic_policy_instance_type_marker, MaxItems='100')\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ninput_hosted_zone_id = \"example-id-3\"\ninput_traffic_policy_instance_name_marker = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_traffic_policy_instance_type_marker = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `list_traffic_policy_instances_by_hosted_zone` on the AWS route53 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.list_traffic_policy_instances_by_hosted_zone(HostedZoneId=input_hosted_zone_id, TrafficPolicyInstanceNameMarker=input_traffic_policy_instance_name_marker, TrafficPolicyInstanceTypeMarker=input_traffic_policy_instance_type_marker, MaxItems='100')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.list_traffic_policy_instances_by_hosted_zone",
+          [
+            "HostedZoneId",
+            "TrafficPolicyInstanceNameMarker",
+            "TrafficPolicyInstanceTypeMarker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.088004112243652,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 298
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.list_traffic_policy_instances_by_hosted_zone",
+        [
+          "HostedZoneId",
+          "TrafficPolicyInstanceNameMarker",
+          "TrafficPolicyInstanceTypeMarker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.089435815811157,
+    "backend": "ollama"
+  }
+}

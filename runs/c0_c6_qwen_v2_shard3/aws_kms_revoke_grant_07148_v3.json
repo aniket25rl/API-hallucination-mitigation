@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_kms_revoke_grant_07148_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.revoke_grant",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_grant_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `revoke_grant` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_grant_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `revoke_grant` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.revoke_grant(KeyId=input_key_id, GrantId=input_grant_id, DryRun=input_dry_run)",
+    "completion_normalized": "kms.revoke_grant(KeyId=input_key_id, GrantId=input_grant_id, DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_grant_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `revoke_grant` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.revoke_grant(KeyId=input_key_id, GrantId=input_grant_id, DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.revoke_grant",
+          [
+            "KeyId",
+            "GrantId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.060858964920044,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.revoke_grant",
+        [
+          "KeyId",
+          "GrantId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.06184196472168,
+    "backend": "ollama"
+  }
+}

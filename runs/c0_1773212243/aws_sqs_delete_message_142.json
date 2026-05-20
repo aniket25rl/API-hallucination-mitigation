@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_sqs_delete_message_142",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.delete_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\n\n# Call the AWS sqs API to perform `delete_message` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=receipt_handle)",
+  "completion_normalized": "sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=receipt_handle)\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\n\n# Call the AWS sqs API to perform `delete_message` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=receipt_handle)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.delete_message",
+        [
+          "QueueUrl",
+          "ReceiptHandle"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8806231021881104,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 137
+  }
+}

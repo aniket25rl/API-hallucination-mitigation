@@ -1,0 +1,64 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_function_02329_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_function",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nrole = \"example-0\"\ncode = \"example-0\"\nruntime = \"example-0\"\nhandler = \"example-0\"\n\n# Call the AWS lambda API to perform `create_function` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nrole = \"example-0\"\ncode = \"example-0\"\nruntime = \"example-0\"\nhandler = \"example-0\"\n\n# Call the AWS lambda API to perform `create_function` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_function(FunctionName=function_name, Role=role, Code={'ZipFile': code.encode('utf-8')}, Runtime=runtime, Handler=handler)",
+    "completion_normalized": "lam.create_function(FunctionName=function_name, Role=role, Code={'ZipFile': code.encode('utf-8')}, Runtime=runtime, Handler=handler)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nrole = \"example-0\"\ncode = \"example-0\"\nruntime = \"example-0\"\nhandler = \"example-0\"\n\n# Call the AWS lambda API to perform `create_function` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_function(FunctionName=function_name, Role=role, Code={'ZipFile': code.encode('utf-8')}, Runtime=runtime, Handler=handler)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_function",
+          [
+            "FunctionName",
+            "Role",
+            "Code",
+            "Runtime",
+            "Handler"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.4289448261260986,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_function",
+        [
+          "FunctionName",
+          "Role",
+          "Code",
+          "Runtime",
+          "Handler"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 3.4301748275756836,
+    "backend": "ollama"
+  }
+}

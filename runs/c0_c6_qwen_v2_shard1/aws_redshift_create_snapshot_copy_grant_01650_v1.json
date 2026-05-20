@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_snapshot_copy_grant_01650_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_snapshot_copy_grant",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_snapshot_copy_grant_name = \"example-name-1\"\narg_kms_key_id = \"example-id-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing redshift client to invoke `create_snapshot_copy_grant` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_snapshot_copy_grant_name = \"example-name-1\"\narg_kms_key_id = \"example-id-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing redshift client to invoke `create_snapshot_copy_grant` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_snapshot_copy_grant(SnapshotCopyGrantName=arg_snapshot_copy_grant_name, KmsKeyId=arg_kms_key_id, Tags=arg_tags)",
+    "completion_normalized": "redshift.create_snapshot_copy_grant(SnapshotCopyGrantName=arg_snapshot_copy_grant_name, KmsKeyId=arg_kms_key_id, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_snapshot_copy_grant_name = \"example-name-1\"\narg_kms_key_id = \"example-id-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing redshift client to invoke `create_snapshot_copy_grant` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_snapshot_copy_grant(SnapshotCopyGrantName=arg_snapshot_copy_grant_name, KmsKeyId=arg_kms_key_id, Tags=arg_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_snapshot_copy_grant",
+          [
+            "SnapshotCopyGrantName",
+            "KmsKeyId",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.442538976669312,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_snapshot_copy_grant",
+        [
+          "SnapshotCopyGrantName",
+          "KmsKeyId",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.44390606880188,
+    "backend": "ollama"
+  }
+}

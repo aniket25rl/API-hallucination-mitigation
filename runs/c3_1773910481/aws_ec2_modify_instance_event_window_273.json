@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_event_window_273",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_event_window",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_instance_event_window\nRequired parameters:\n- InstanceEventWindowId\nOptional parameters:\n- DryRun\n- Name\n- TimeRanges\n- CronExpression\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.modify_instance_event_window\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.799875020980835,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 336
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_event_window",
+        [
+          "InstanceEventWindowId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.368716716766357,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.modify_instance_event_window\",\n  \"kwargs\": {\n    \"InstanceEventWindowId\": \"example-id\"\n  }\n}\n```",
+    "completion_normalized": "ec2.modify_instance_event_window(InstanceEventWindowId=example-id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_event_window(InstanceEventWindowId=example-id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_instance_event_window",
+          [
+            "InstanceEventWindowId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.567734956741333,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 394
+    }
+  }
+}

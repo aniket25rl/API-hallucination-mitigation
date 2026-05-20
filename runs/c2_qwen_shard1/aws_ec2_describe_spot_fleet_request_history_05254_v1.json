@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_spot_fleet_request_history_05254_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_spot_fleet_request_history",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_spot_fleet_request_id = \"example-id-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_dry_run = \"example-1\"\narg_event_type = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_spot_fleet_request_history` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_spot_fleet_request_history\nRequired parameters:\n- SpotFleetRequestId\n- StartTime\nOptional parameters:\n- DryRun\n- EventType\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_spot_fleet_request_id = \"example-id-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_dry_run = \"example-1\"\narg_event_type = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_spot_fleet_request_history` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_spot_fleet_request_history(SpotFleetRequestId=arg_spot_fleet_request_id, StartTime=arg_start_time, DryRun=arg_dry_run, EventType=arg_event_type)",
+    "completion_normalized": "ec2.describe_spot_fleet_request_history(SpotFleetRequestId=arg_spot_fleet_request_id, StartTime=arg_start_time, DryRun=arg_dry_run, EventType=arg_event_type)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_spot_fleet_request_id = \"example-id-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_dry_run = \"example-1\"\narg_event_type = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_spot_fleet_request_history` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_spot_fleet_request_history(SpotFleetRequestId=arg_spot_fleet_request_id, StartTime=arg_start_time, DryRun=arg_dry_run, EventType=arg_event_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_spot_fleet_request_history",
+          [
+            "SpotFleetRequestId",
+            "StartTime",
+            "DryRun",
+            "EventType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.408787965774536,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 279
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_spot_fleet_request_history",
+        [
+          "SpotFleetRequestId",
+          "StartTime",
+          "DryRun",
+          "EventType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.40997004508972,
+    "backend": "ollama"
+  }
+}

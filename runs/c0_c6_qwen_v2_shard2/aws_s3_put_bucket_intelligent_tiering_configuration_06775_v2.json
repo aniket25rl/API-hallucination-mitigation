@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_intelligent_tiering_configuration_06775_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_intelligent_tiering_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nid_val = \"example-id-2\"\nintelligent_tiering_configuration_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_intelligent_tiering_configuration` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nid_val = \"example-id-2\"\nintelligent_tiering_configuration_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_intelligent_tiering_configuration` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_intelligent_tiering_configuration(Bucket=bucket_val, IntelligentTieringConfiguration=intelligent_tiering_configuration_val)",
+    "completion_normalized": "s3.put_bucket_intelligent_tiering_configuration(Bucket=bucket_val, IntelligentTieringConfiguration=intelligent_tiering_configuration_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nid_val = \"example-id-2\"\nintelligent_tiering_configuration_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_intelligent_tiering_configuration` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_intelligent_tiering_configuration(Bucket=bucket_val, IntelligentTieringConfiguration=intelligent_tiering_configuration_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_bucket_intelligent_tiering_configuration",
+          [
+            "Bucket",
+            "IntelligentTieringConfiguration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for s3.put_bucket_intelligent_tiering_configuration: {'Id'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.70246720314026,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_intelligent_tiering_configuration",
+        [
+          "Bucket",
+          "Id",
+          "IntelligentTieringConfiguration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 40.39644193649292,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "s3.put_bucket_intelligent_tiering_configuration(Bucket=bucket_val, Id=id_val, IntelligentTieringConfiguration=intelligent_tiering_configuration_val)",
+    "completion_normalized": "s3.put_bucket_intelligent_tiering_configuration(Bucket=bucket_val, Id=id_val, IntelligentTieringConfiguration=intelligent_tiering_configuration_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nid_val = \"example-id-2\"\nintelligent_tiering_configuration_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_intelligent_tiering_configuration` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_intelligent_tiering_configuration(Bucket=bucket_val, Id=id_val, IntelligentTieringConfiguration=intelligent_tiering_configuration_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_intelligent_tiering_configuration",
+          [
+            "Bucket",
+            "Id",
+            "IntelligentTieringConfiguration"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.691646099090576,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 359
+    }
+  }
+}

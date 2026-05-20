@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ecr_list_images_260",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.list_images",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\n\n# Call the AWS ecr API to perform `list_images` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ecr.list_images(repositoryName=repository_name)\n",
+  "completion_normalized": "ecr.list_images(repositoryName=repository_name)\n",
+  "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\n\n# Call the AWS ecr API to perform `list_images` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ecr.list_images(repositoryName=repository_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.list_images",
+        [
+          "repositoryName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.522428274154663,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 173
+  }
+}

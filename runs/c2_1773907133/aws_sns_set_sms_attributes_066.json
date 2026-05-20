@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_sms_attributes_066",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_sms_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.set_sms_attributes\nRequired parameters:\n- attributes\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = sns.set_sms_attributes(attributes=attributes)\n",
+    "completion_normalized": "sns.set_sms_attributes(attributes=attributes)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.set_sms_attributes(attributes=attributes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.set_sms_attributes",
+          [
+            "attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.9175639152526855,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 312
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.set_sms_attributes",
+        [
+          "attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9183170795440674,
+    "backend": "ollama"
+  }
+}

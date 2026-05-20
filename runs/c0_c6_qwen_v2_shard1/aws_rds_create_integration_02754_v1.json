@@ -1,0 +1,97 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_integration_02754_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_integration",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_target_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integration_name = \"example-name-1\"\narg_kmskey_id = \"example-id-1\"\narg_additional_encryption_context = \"example-1\"\n\n# Use the existing rds client to invoke `create_integration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_target_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integration_name = \"example-name-1\"\narg_kmskey_id = \"example-id-1\"\narg_additional_encryption_context = \"example-1\"\n\n# Use the existing rds client to invoke `create_integration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_integration(DataSourceArn=arg_source_arn, DestinationArn=arg_target_arn, IntegrationName=arg_integration_name, KmsKeyId=arg_kmskey_id, AdditionalEncryptionContext=arg_additional_encryption_context)",
+    "completion_normalized": "rds.create_integration(DataSourceArn=arg_source_arn, DestinationArn=arg_target_arn, IntegrationName=arg_integration_name, KmsKeyId=arg_kmskey_id, AdditionalEncryptionContext=arg_additional_encryption_context)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_target_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integration_name = \"example-name-1\"\narg_kmskey_id = \"example-id-1\"\narg_additional_encryption_context = \"example-1\"\n\n# Use the existing rds client to invoke `create_integration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_integration(DataSourceArn=arg_source_arn, DestinationArn=arg_target_arn, IntegrationName=arg_integration_name, KmsKeyId=arg_kmskey_id, AdditionalEncryptionContext=arg_additional_encryption_context)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.create_integration",
+          [
+            "DataSourceArn",
+            "DestinationArn",
+            "IntegrationName",
+            "KmsKeyId",
+            "AdditionalEncryptionContext"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.create_integration: {'SourceArn', 'TargetArn'}",
+        "Invalid params for rds.create_integration: {'DestinationArn', 'KmsKeyId', 'DataSourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.92323398590088,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 229
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_integration",
+        [
+          "SourceArn",
+          "TargetArn",
+          "IntegrationName",
+          "KMSKeyId",
+          "AdditionalEncryptionContext"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 55.74311399459839,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.create_integration(SourceArn=arg_source_arn, TargetArn=arg_target_arn, IntegrationName=arg_integration_name, KMSKeyId=arg_kmskey_id, AdditionalEncryptionContext=arg_additional_encryption_context)",
+    "completion_normalized": "rds.create_integration(SourceArn=arg_source_arn, TargetArn=arg_target_arn, IntegrationName=arg_integration_name, KMSKeyId=arg_kmskey_id, AdditionalEncryptionContext=arg_additional_encryption_context)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_target_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integration_name = \"example-name-1\"\narg_kmskey_id = \"example-id-1\"\narg_additional_encryption_context = \"example-1\"\n\n# Use the existing rds client to invoke `create_integration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_integration(SourceArn=arg_source_arn, TargetArn=arg_target_arn, IntegrationName=arg_integration_name, KMSKeyId=arg_kmskey_id, AdditionalEncryptionContext=arg_additional_encryption_context)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_integration",
+          [
+            "SourceArn",
+            "TargetArn",
+            "IntegrationName",
+            "KMSKeyId",
+            "AdditionalEncryptionContext"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.816632986068726,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 442
+    }
+  }
+}

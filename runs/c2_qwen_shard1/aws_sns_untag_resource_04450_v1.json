@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sns_untag_resource_04450_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.untag_resource",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing sns client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.untag_resource\nRequired parameters:\n- ResourceArn\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing sns client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.untag_resource(ResourceArn=arg_resource_arn, TagKeys=arg_tag_keys)",
+    "completion_normalized": "sns.untag_resource(ResourceArn=arg_resource_arn, TagKeys=arg_tag_keys)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing sns client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.untag_resource(ResourceArn=arg_resource_arn, TagKeys=arg_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.untag_resource",
+          [
+            "ResourceArn",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.570438861846924,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.untag_resource",
+        [
+          "ResourceArn",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.571563959121704,
+    "backend": "ollama"
+  }
+}

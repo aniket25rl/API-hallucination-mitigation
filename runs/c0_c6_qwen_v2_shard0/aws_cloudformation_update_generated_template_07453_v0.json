@@ -1,0 +1,117 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_generated_template_07453_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_generated_template",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_stack(StackName=generated_template_name, TemplateBody=add_resources)",
+    "completion_normalized": "cloudformation.update_stack(StackName=generated_template_name, TemplateBody=add_resources)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack(StackName=generated_template_name, TemplateBody=add_resources)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.update_stack",
+          [
+            "StackName",
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.update_generated_template not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.34453797340393,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_generated_template",
+        [
+          "GeneratedTemplateName",
+          "NewGeneratedTemplateName",
+          "AddResources"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 48.75284194946289,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.update_stack(StackName=generated_template_name, TemplateBody=add_resources)",
+    "completion_normalized": "cloudformation.update_stack(StackName=generated_template_name, TemplateBody=add_resources)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack(StackName=generated_template_name, TemplateBody=add_resources)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.update_stack",
+          [
+            "StackName",
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.update_generated_template not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.265114068984985,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 215
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudformation.update_generated_template(GeneratedTemplateName=generated_template_name, NewGeneratedTemplateName=new_generated_template_name, AddResources=add_resources)",
+    "completion_normalized": "cloudformation.update_generated_template(GeneratedTemplateName=generated_template_name, NewGeneratedTemplateName=new_generated_template_name, AddResources=add_resources)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_generated_template(GeneratedTemplateName=generated_template_name, NewGeneratedTemplateName=new_generated_template_name, AddResources=add_resources)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_generated_template",
+          [
+            "GeneratedTemplateName",
+            "NewGeneratedTemplateName",
+            "AddResources"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.1394259929657,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 342
+    }
+  }
+}

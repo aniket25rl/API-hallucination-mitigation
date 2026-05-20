@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_snapshot_326",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsnapshot_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.modify_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier, DBSnapshotIdentifier=dbsnapshot_identifier)",
+    "completion_normalized": "rds.modify_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier, DBSnapshotIdentifier=dbsnapshot_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsnapshot_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier, DBSnapshotIdentifier=dbsnapshot_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.5053601264953613,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_snapshot",
+        [
+          "DBSnapshotIdentifier",
+          "EngineVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.223639011383057,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.modify_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier, EngineVersion=\"13.2.4\")",
+    "completion_normalized": "rds.modify_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier, EngineVersion=\"13.2.4\")\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsnapshot_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier, EngineVersion=\"13.2.4\")\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_snapshot",
+          [
+            "DBSnapshotIdentifier",
+            "EngineVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.7168660163879395,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 204
+    }
+  }
+}

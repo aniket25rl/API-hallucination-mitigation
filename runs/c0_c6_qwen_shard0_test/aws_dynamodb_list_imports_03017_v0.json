@@ -1,0 +1,86 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_imports_03017_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_imports",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_arn = \"arn:aws:service:region:123456789012:resource/example\"\npage_size = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_imports` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_arn = \"arn:aws:service:region:123456789012:resource/example\"\npage_size = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_imports` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.list_imports(TableName=table_arn, PaginationToken=page_size)",
+    "completion_normalized": "dynamodb.list_imports(TableName=table_arn, PaginationToken=page_size)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_arn = \"arn:aws:service:region:123456789012:resource/example\"\npage_size = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_imports` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_imports(TableName=table_arn, PaginationToken=page_size)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.list_imports",
+          [
+            "TableName",
+            "PaginationToken"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for dynamodb.list_imports: {'TableName', 'PaginationToken'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.297907829284668,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.list_imports",
+        [
+          "TableArn",
+          "PageSize"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 5.478944778442383,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.list_imports(TableArn=table_arn, PageSize=int(page_size))",
+    "completion_normalized": "dynamodb.list_imports(TableArn=table_arn, PageSize=int(page_size))\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_arn = \"arn:aws:service:region:123456789012:resource/example\"\npage_size = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_imports` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_imports(TableArn=table_arn, PageSize=int(page_size))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.list_imports",
+          [
+            "TableArn",
+            "PageSize"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.1791670322418213,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 303
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_stacks_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_stacks",
+    "prompt": "import boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.describe_stacks\nRequired parameters:\n- None\nOptional parameters:\n- StackName\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cfn.describe_stacks()",
+    "completion_normalized": "cfn.describe_stacks()\n",
+    "full_code": "import boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cfn.describe_stacks()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.describe_stacks",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9100801944732666,
+      "done_reason": "stop",
+      "eval_count": 7,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_stacks",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9107649326324463,
+    "backend": "ollama"
+  }
+}

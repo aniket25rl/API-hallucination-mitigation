@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_xray_update_sampling_rule_07668_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.update_sampling_rule",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_sampling_rule_update = \"example-3\"\n\n# Return the response from calling `update_sampling_rule` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_sampling_rule_update = \"example-3\"\n\n# Return the response from calling `update_sampling_rule` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.update_sampling_rule(SamplingRuleName=input_sampling_rule_update)",
+    "completion_normalized": "xray.update_sampling_rule(SamplingRuleName=input_sampling_rule_update)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_sampling_rule_update = \"example-3\"\n\n# Return the response from calling `update_sampling_rule` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.update_sampling_rule(SamplingRuleName=input_sampling_rule_update)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "xray.update_sampling_rule",
+          [
+            "SamplingRuleName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for xray.update_sampling_rule: {'SamplingRuleUpdate'}",
+        "Invalid params for xray.update_sampling_rule: {'SamplingRuleName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.982825994491577,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.update_sampling_rule",
+        [
+          "SamplingRuleUpdate"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 26.426240921020508,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "xray.update_sampling_rule(SamplingRuleUpdate={'SamplingRuleName': input_sampling_rule_update})",
+    "completion_normalized": "xray.update_sampling_rule(SamplingRuleUpdate={'SamplingRuleName': input_sampling_rule_update})\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_sampling_rule_update = \"example-3\"\n\n# Return the response from calling `update_sampling_rule` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.update_sampling_rule(SamplingRuleUpdate={'SamplingRuleName': input_sampling_rule_update})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.update_sampling_rule",
+          [
+            "SamplingRuleUpdate"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.441474914550781,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 303
+    }
+  }
+}

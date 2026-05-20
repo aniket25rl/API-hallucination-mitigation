@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_cluster_07650_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_cluster",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_node_type = \"example-1\"\narg_master_username = \"example-name-1\"\narg_dbname = \"example-name-1\"\narg_cluster_type = \"example-1\"\n\n# Use the existing redshift client to invoke `create_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_node_type = \"example-1\"\narg_master_username = \"example-name-1\"\narg_dbname = \"example-name-1\"\narg_cluster_type = \"example-1\"\n\n# Use the existing redshift client to invoke `create_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_cluster(\n    ClusterIdentifier=arg_cluster_identifier,\n    NodeType=arg_node_type,\n    MasterUsername=arg_master_username,\n    DBName=arg_dbname,\n    ClusterType=arg_cluster_type\n)",
+    "completion_normalized": "redshift.create_cluster(\n    ClusterIdentifier=arg_cluster_identifier,\n    NodeType=arg_node_type,\n    MasterUsername=arg_master_username,\n    DBName=arg_dbname,\n    ClusterType=arg_cluster_type\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_node_type = \"example-1\"\narg_master_username = \"example-name-1\"\narg_dbname = \"example-name-1\"\narg_cluster_type = \"example-1\"\n\n# Use the existing redshift client to invoke `create_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_cluster(\n    ClusterIdentifier=arg_cluster_identifier,\n    NodeType=arg_node_type,\n    MasterUsername=arg_master_username,\n    DBName=arg_dbname,\n    ClusterType=arg_cluster_type\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_cluster",
+          [
+            "ClusterIdentifier",
+            "NodeType",
+            "MasterUsername",
+            "DBName",
+            "ClusterType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.998602151870728,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_cluster",
+        [
+          "ClusterIdentifier",
+          "NodeType",
+          "MasterUsername",
+          "DBName",
+          "ClusterType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.00054669380188,
+    "backend": "ollama"
+  }
+}

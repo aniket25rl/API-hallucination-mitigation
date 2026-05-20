@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_traffic_mirror_session_381",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_traffic_mirror_session",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\ntraffic_mirror_target_id = \"example-id\"\ntraffic_mirror_filter_id = \"example-id\"\nsession_number = \"example\"\n\n# Call the AWS ec2 API to perform `create_traffic_mirror_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_traffic_mirror_session\nRequired parameters:\n- NetworkInterfaceId\n- TrafficMirrorTargetId\n- TrafficMirrorFilterId\n- SessionNumber\nOptional parameters:\n- PacketLength\n- VirtualNetworkId\n- Description\n- TagSpecifications\n- DryRun\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.create_traffic_mirror_session\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\ntraffic_mirror_target_id = \"example-id\"\ntraffic_mirror_filter_id = \"example-id\"\nsession_number = \"example\"\n\n# Call the AWS ec2 API to perform `create_traffic_mirror_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.create_traffic_mirror_session(NetworkInterfaceId=network_interface_id, TrafficMirrorTargetId=traffic_mirror_target_id, TrafficMirrorFilterId=traffic_mirror_filter_id, SessionNumber=session_number)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\ntraffic_mirror_target_id = \"example-id\"\ntraffic_mirror_filter_id = \"example-id\"\nsession_number = \"example\"\n\n# Call the AWS ec2 API to perform `create_traffic_mirror_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.679433345794678,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 383
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_traffic_mirror_session",
+        [
+          "NetworkInterfaceId",
+          "TrafficMirrorTargetId",
+          "TrafficMirrorFilterId",
+          "SessionNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 19.19616174697876,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.create_traffic_mirror_session\",\n  \"kwargs\": {\n    \"NetworkInterfaceId\": \"example-id\",\n    \"TrafficMirrorTargetId\": \"example-id\",\n    \"TrafficMirrorFilterId\": \"example-id\",\n    \"SessionNumber\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "ec2.create_traffic_mirror_session(NetworkInterfaceId=example-id, TrafficMirrorTargetId=example-id, TrafficMirrorFilterId=example-id, SessionNumber=example)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\ntraffic_mirror_target_id = \"example-id\"\ntraffic_mirror_filter_id = \"example-id\"\nsession_number = \"example\"\n\n# Call the AWS ec2 API to perform `create_traffic_mirror_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_traffic_mirror_session(NetworkInterfaceId=example-id, TrafficMirrorTargetId=example-id, TrafficMirrorFilterId=example-id, SessionNumber=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_traffic_mirror_session",
+          [
+            "NetworkInterfaceId",
+            "TrafficMirrorTargetId",
+            "TrafficMirrorFilterId",
+            "SessionNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.515258073806763,
+      "done_reason": "stop",
+      "eval_count": 66,
+      "prompt_eval_count": 441
+    }
+  }
+}

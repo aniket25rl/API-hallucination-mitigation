@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_request_validator_494",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_request_validator",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nrequest_validator_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `update_request_validator` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "apigateway.update_request_validator(restApiId=rest_api_id, requestValidatorId=request_validator_id)",
+    "completion_normalized": "apigateway.update_request_validator(restApiId=rest_api_id, requestValidatorId=request_validator_id)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nrequest_validator_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `update_request_validator` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_request_validator(restApiId=rest_api_id, requestValidatorId=request_validator_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.update_request_validator",
+          [
+            "restApiId",
+            "requestValidatorId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.480003833770752,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.update_request_validator",
+        [
+          "restApiId",
+          "requestValidatorId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.480970144271851,
+    "backend": "ollama"
+  }
+}

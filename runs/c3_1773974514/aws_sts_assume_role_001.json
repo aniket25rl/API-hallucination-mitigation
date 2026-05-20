@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_sts_assume_role_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.assume_role",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\nrole_arn = \"arn:aws:iam::123456789012:role/MyRole\"\nsession_name = \"demo-session\"\n\n# Assume the role and return temporary credentials.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: sts.assume_role\nRequired parameters:\n- RoleArn\n- RoleSessionName\nOptional parameters:\n- PolicyArns\n- Policy\n- DurationSeconds\n- Tags\n- TransitiveTagKeys\n- ExternalId\n- SerialNumber\n- TokenCode\n- SourceIdentity\n- ProvidedContexts\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"sts.assume_role\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nsts = boto3.client(\"sts\")\n\nrole_arn = \"arn:aws:iam::123456789012:role/MyRole\"\nsession_name = \"demo-session\"\n\n# Assume the role and return temporary credentials.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"sts.assume_role\", \"kwargs\": {\"RoleArn\": \"arn:aws:iam::123456789012:role/MyRole\", \"RoleSessionName\": \"demo-session\"}}",
+    "completion_normalized": "sts.assume_role(RoleArn=arn:aws:iam::123456789012:role/MyRole, RoleSessionName=demo-session)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\nrole_arn = \"arn:aws:iam::123456789012:role/MyRole\"\nsession_name = \"demo-session\"\n\n# Assume the role and return temporary credentials.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sts.assume_role(RoleArn=arn:aws:iam::123456789012:role/MyRole, RoleSessionName=demo-session)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.507102966308594,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 332
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.23465085029602,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"sts.assume_role\",\n  \"kwargs\": {\n    \"RoleArn\": \"arn:aws:iam::123456789012:role/MyRole\",\n    \"RoleSessionName\": \"demo-session\"\n  }\n}\n```",
+    "completion_normalized": "sts.assume_role(RoleArn=arn:aws:iam::123456789012:role/MyRole, RoleSessionName=demo-session)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\nrole_arn = \"arn:aws:iam::123456789012:role/MyRole\"\nsession_name = \"demo-session\"\n\n# Assume the role and return temporary credentials.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sts.assume_role(RoleArn=arn:aws:iam::123456789012:role/MyRole, RoleSessionName=demo-session)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.7266147136688232,
+      "done_reason": "stop",
+      "eval_count": 64,
+      "prompt_eval_count": 388
+    }
+  }
+}

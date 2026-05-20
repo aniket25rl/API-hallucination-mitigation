@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_tag_resource_335",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.tag_resource",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS events API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = events.tag_resource(ResourceARN=resource_arn, Tags=tags)\n",
+    "completion_normalized": "events.tag_resource(ResourceARN=resource_arn, Tags=tags)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS events API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.tag_resource(ResourceARN=resource_arn, Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.tag_resource",
+          [
+            "ResourceARN",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.457503080368042,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.tag_resource",
+        [
+          "ResourceARN",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.4584031105041504,
+    "backend": "ollama"
+  }
+}

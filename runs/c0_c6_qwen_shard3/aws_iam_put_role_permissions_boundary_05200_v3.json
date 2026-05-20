@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_role_permissions_boundary_05200_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_role_permissions_boundary",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_role_name = \"example-name-3\"\ninput_permissions_boundary = \"example-3\"\n\n# Return the response from calling `put_role_permissions_boundary` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_role_name = \"example-name-3\"\ninput_permissions_boundary = \"example-3\"\n\n# Return the response from calling `put_role_permissions_boundary` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.put_role_permissions_boundary(RoleName=input_role_name, PermissionsBoundary=input_permissions_boundary)",
+    "completion_normalized": "iam.put_role_permissions_boundary(RoleName=input_role_name, PermissionsBoundary=input_permissions_boundary)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_role_name = \"example-name-3\"\ninput_permissions_boundary = \"example-3\"\n\n# Return the response from calling `put_role_permissions_boundary` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.put_role_permissions_boundary(RoleName=input_role_name, PermissionsBoundary=input_permissions_boundary)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.put_role_permissions_boundary",
+          [
+            "RoleName",
+            "PermissionsBoundary"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.284387111663818,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_role_permissions_boundary",
+        [
+          "RoleName",
+          "PermissionsBoundary"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.285252809524536,
+    "backend": "ollama"
+  }
+}

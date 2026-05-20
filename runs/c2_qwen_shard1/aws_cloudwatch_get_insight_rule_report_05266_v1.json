@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_insight_rule_report_05266_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_insight_rule_report",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_rule_name = \"example-name-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_period = \"example-1\"\narg_max_contributor_count = 1\narg_metrics = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `get_insight_rule_report` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.get_insight_rule_report\nRequired parameters:\n- RuleName\n- StartTime\n- EndTime\n- Period\nOptional parameters:\n- MaxContributorCount\n- Metrics\n- OrderBy\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_rule_name = \"example-name-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_period = \"example-1\"\narg_max_contributor_count = 1\narg_metrics = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `get_insight_rule_report` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.get_insight_rule_report(RuleName=arg_rule_name, StartTime=arg_start_time, EndTime=arg_end_time, Period=arg_period, MaxContributorCount=arg_max_contributor_count, Metrics=arg_metrics)",
+    "completion_normalized": "cloudwatch.get_insight_rule_report(RuleName=arg_rule_name, StartTime=arg_start_time, EndTime=arg_end_time, Period=arg_period, MaxContributorCount=arg_max_contributor_count, Metrics=arg_metrics)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_rule_name = \"example-name-1\"\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_period = \"example-1\"\narg_max_contributor_count = 1\narg_metrics = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `get_insight_rule_report` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_insight_rule_report(RuleName=arg_rule_name, StartTime=arg_start_time, EndTime=arg_end_time, Period=arg_period, MaxContributorCount=arg_max_contributor_count, Metrics=arg_metrics)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.get_insight_rule_report",
+          [
+            "RuleName",
+            "StartTime",
+            "EndTime",
+            "Period",
+            "MaxContributorCount",
+            "Metrics"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.48205304145813,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 309
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_insight_rule_report",
+        [
+          "RuleName",
+          "StartTime",
+          "EndTime",
+          "Period",
+          "MaxContributorCount",
+          "Metrics"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.483537912368774,
+    "backend": "ollama"
+  }
+}

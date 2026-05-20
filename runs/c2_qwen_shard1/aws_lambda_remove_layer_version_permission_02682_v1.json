@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_remove_layer_version_permission_02682_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.remove_layer_version_permission",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_layer_name = \"example-name-1\"\narg_version_number = \"example-1\"\narg_statement_id = \"example-id-1\"\narg_revision_id = \"example-id-1\"\n\n# Use the existing lambda client to invoke `remove_layer_version_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.remove_layer_version_permission\nRequired parameters:\n- LayerName\n- VersionNumber\n- StatementId\nOptional parameters:\n- RevisionId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\narg_layer_name = \"example-name-1\"\narg_version_number = \"example-1\"\narg_statement_id = \"example-id-1\"\narg_revision_id = \"example-id-1\"\n\n# Use the existing lambda client to invoke `remove_layer_version_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.remove_layer_version_permission(LayerName=arg_layer_name, VersionNumber=arg_version_number, StatementId=arg_statement_id, RevisionId=arg_revision_id)",
+    "completion_normalized": "lam.remove_layer_version_permission(LayerName=arg_layer_name, VersionNumber=arg_version_number, StatementId=arg_statement_id, RevisionId=arg_revision_id)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_layer_name = \"example-name-1\"\narg_version_number = \"example-1\"\narg_statement_id = \"example-id-1\"\narg_revision_id = \"example-id-1\"\n\n# Use the existing lambda client to invoke `remove_layer_version_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.remove_layer_version_permission(LayerName=arg_layer_name, VersionNumber=arg_version_number, StatementId=arg_statement_id, RevisionId=arg_revision_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.remove_layer_version_permission",
+          [
+            "LayerName",
+            "VersionNumber",
+            "StatementId",
+            "RevisionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.041882038116455,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.remove_layer_version_permission",
+        [
+          "LayerName",
+          "VersionNumber",
+          "StatementId",
+          "RevisionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.042619943618774,
+    "backend": "ollama"
+  }
+}

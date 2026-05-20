@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_kms_list_grants_378",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.list_grants",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\n\n# Call the AWS kms API to perform `list_grants` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "kms.list_grants(KeyId=key_id)",
+    "completion_normalized": "kms.list_grants(KeyId=key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\n\n# Call the AWS kms API to perform `list_grants` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.list_grants(KeyId=key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.list_grants",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.8622958660125732,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.list_grants",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.8630881309509277,
+    "backend": "ollama"
+  }
+}

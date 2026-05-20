@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_get_lifecycle_policy_06365_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.get_lifecycle_policy",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `get_lifecycle_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `get_lifecycle_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.get_lifecycle_policy(registryId=registry_id, repositoryName=repository_name)",
+    "completion_normalized": "ecr.get_lifecycle_policy(registryId=registry_id, repositoryName=repository_name)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `get_lifecycle_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_lifecycle_policy(registryId=registry_id, repositoryName=repository_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.get_lifecycle_policy",
+          [
+            "registryId",
+            "repositoryName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.924293041229248,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.get_lifecycle_policy",
+        [
+          "registryId",
+          "repositoryName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.925302982330322,
+    "backend": "ollama"
+  }
+}

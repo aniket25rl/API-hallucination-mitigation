@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_stack_instances_06765_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_stack_instances",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name-0\"\nregions = \"example-0\"\naccounts = 1\ndeployment_targets = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_stack_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name-0\"\nregions = \"example-0\"\naccounts = 1\ndeployment_targets = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_stack_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_stack_instances(StackSetName=stack_set_name, Regions=[regions], Accounts=[accounts], DeploymentTargets={'Accounts': [accounts]}, OperationPreferences={'FailureToleranceCount': 0, 'MaxConcurrentCount': 1})",
+    "completion_normalized": "cloudformation.update_stack_instances(StackSetName=stack_set_name, Regions=[regions], Accounts=[accounts], DeploymentTargets={'Accounts': [accounts]}, OperationPreferences={'FailureToleranceCount': 0, 'MaxConcurrentCount': 1})\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name-0\"\nregions = \"example-0\"\naccounts = 1\ndeployment_targets = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_stack_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack_instances(StackSetName=stack_set_name, Regions=[regions], Accounts=[accounts], DeploymentTargets={'Accounts': [accounts]}, OperationPreferences={'FailureToleranceCount': 0, 'MaxConcurrentCount': 1})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_stack_instances",
+          [
+            "StackSetName",
+            "Regions",
+            "Accounts",
+            "DeploymentTargets",
+            "OperationPreferences"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.9478759765625,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_stack_instances",
+        [
+          "StackSetName",
+          "Regions",
+          "Accounts",
+          "DeploymentTargets",
+          "OperationPreferences"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 16.949415922164917,
+    "backend": "ollama"
+  }
+}

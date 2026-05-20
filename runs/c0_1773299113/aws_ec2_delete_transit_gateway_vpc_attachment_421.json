@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_transit_gateway_vpc_attachment_421",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_transit_gateway_vpc_attachment",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_transit_gateway_vpc_attachment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)",
+    "completion_normalized": "ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_transit_gateway_vpc_attachment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_transit_gateway_vpc_attachment",
+          [
+            "TransitGatewayAttachmentId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.110838890075684,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_transit_gateway_vpc_attachment",
+        [
+          "TransitGatewayAttachmentId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.111613988876343,
+    "backend": "ollama"
+  }
+}

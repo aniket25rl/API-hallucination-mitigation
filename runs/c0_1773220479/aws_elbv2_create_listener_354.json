@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_listener_354",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "elbv2.create_listener(\n    LoadBalancerArn=load_balancer_arn,\n    Protocol='HTTPS',\n    Port=443,\n    DefaultActions=[\n        {\n            'Type': 'forward',\n            'Target",
+    "completion_normalized": "elbv2.create_listener(\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_listener(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.051421880722046,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 276
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.456660985946655,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = elbv2.create_listener(\n    LoadBalancerArn=load_balancer_arn,\n    Port=80,\n    Protocol='HTTP',\n    DefaultActions=[\n        {\n            'Type': 'forward',\n            'TargetGroup",
+    "completion_normalized": "elbv2.create_listener(\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_listener(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.4044270515441895,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 345
+    }
+  }
+}

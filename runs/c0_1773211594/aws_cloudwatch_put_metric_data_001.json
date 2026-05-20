@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_data_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_data",
+    "prompt": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\nnamespace = \"Demo\"\n\n# Put one metric data point (MetricName='Requests', Value=1).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cw.put_metric_data(\n    Namespace=namespace,\n    MetricData=[\n        {\n            'MetricName': 'Requests',\n            'Value': 1,\n            'Unit': 'None'\n        }\n    ]\n)",
+  "completion_normalized": "cw.put_metric_data(\n",
+  "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\nnamespace = \"Demo\"\n\n# Put one metric data point (MetricName='Requests', Value=1).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.put_metric_data(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.0358901023864746,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 44,
+    "prompt_eval_count": 101
+  }
+}

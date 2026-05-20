@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_start_network_insights_analysis_04302_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.start_network_insights_analysis",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_insights_path_id = \"example-id-1\"\narg_client_token = \"example-1\"\narg_additional_accounts = 1\narg_filter_in_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing ec2 client to invoke `start_network_insights_analysis` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_insights_path_id = \"example-id-1\"\narg_client_token = \"example-1\"\narg_additional_accounts = 1\narg_filter_in_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing ec2 client to invoke `start_network_insights_analysis` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.start_network_insights_analysis(NetworkInsightsPathId=arg_network_insights_path_id, ClientToken=arg_client_token, AdditionalAccounts=[arg_additional_accounts], FilterInArns=[arg_filter_in_arns])",
+    "completion_normalized": "ec2.start_network_insights_analysis(NetworkInsightsPathId=arg_network_insights_path_id, ClientToken=arg_client_token, AdditionalAccounts=[arg_additional_accounts], FilterInArns=[arg_filter_in_arns])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_insights_path_id = \"example-id-1\"\narg_client_token = \"example-1\"\narg_additional_accounts = 1\narg_filter_in_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing ec2 client to invoke `start_network_insights_analysis` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.start_network_insights_analysis(NetworkInsightsPathId=arg_network_insights_path_id, ClientToken=arg_client_token, AdditionalAccounts=[arg_additional_accounts], FilterInArns=[arg_filter_in_arns])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.start_network_insights_analysis",
+          [
+            "NetworkInsightsPathId",
+            "ClientToken",
+            "AdditionalAccounts",
+            "FilterInArns"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.493868112564087,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.start_network_insights_analysis",
+        [
+          "NetworkInsightsPathId",
+          "ClientToken",
+          "AdditionalAccounts",
+          "FilterInArns"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.495036125183105,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_spot_fleet_requests_193",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_spot_fleet_requests",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `describe_spot_fleet_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_spot_fleet_requests\nRequired parameters:\n- None\nOptional parameters:\n- DryRun\n- SpotFleetRequestIds\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `describe_spot_fleet_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_spot_fleet_requests()",
+    "completion_normalized": "ec2.describe_spot_fleet_requests()\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `describe_spot_fleet_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_spot_fleet_requests()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_spot_fleet_requests",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.0802688598632812,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 224
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_spot_fleet_requests",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.0810141563415527,
+    "backend": "ollama"
+  }
+}

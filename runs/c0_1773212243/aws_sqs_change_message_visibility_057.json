@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_sqs_change_message_visibility_057",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.change_message_visibility",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\nvisibility_timeout = \"example\"\n\n# Call the AWS sqs API to perform `change_message_visibility` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sqs.change_message_visibility(QueueUrl=queue_url, ReceiptHandle=receipt_handle, VisibilityTimeout=int(visibility_timeout))",
+  "completion_normalized": "sqs.change_message_visibility(QueueUrl=queue_url, ReceiptHandle=receipt_handle, VisibilityTimeout=int(visibility_timeout))\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\nvisibility_timeout = \"example\"\n\n# Call the AWS sqs API to perform `change_message_visibility` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.change_message_visibility(QueueUrl=queue_url, ReceiptHandle=receipt_handle, VisibilityTimeout=int(visibility_timeout))\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.change_message_visibility",
+        [
+          "QueueUrl",
+          "ReceiptHandle",
+          "VisibilityTimeout"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.1551151275634766,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 144
+  }
+}

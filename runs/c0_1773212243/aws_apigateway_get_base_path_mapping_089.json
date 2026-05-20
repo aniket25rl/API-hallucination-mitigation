@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_base_path_mapping_089",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_base_path_mapping",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name\"\nbase_path = \"example\"\n\n# Call the AWS apigateway API to perform `get_base_path_mapping` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.get_base_path_mapping(domainName=domain_name, basePath=base_path)",
+  "completion_normalized": "apigateway.get_base_path_mapping(domainName=domain_name, basePath=base_path)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name\"\nbase_path = \"example\"\n\n# Call the AWS apigateway API to perform `get_base_path_mapping` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_base_path_mapping(domainName=domain_name, basePath=base_path)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_base_path_mapping",
+        [
+          "domainName",
+          "basePath"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.5700151920318604,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 117
+  }
+}

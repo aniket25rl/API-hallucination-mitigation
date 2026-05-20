@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_associate_data_share_consumer_435",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.associate_data_share_consumer",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `associate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = redshift.associate_data_share_consumer(\n    dataShareArn=data_share_arn,\n    consumerArn='string',\n    consumerRegion='string',\n    consumerIdentityType='string'\n)\n",
+    "completion_normalized": "redshift.associate_data_share_consumer(\n    dataShareArn=data_share_arn,\n    consumerArn='string',\n    consumerRegion='string',\n    consumerIdentityType='string'\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `associate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.associate_data_share_consumer(\n    dataShareArn=data_share_arn,\n    consumerArn='string',\n    consumerRegion='string',\n    consumerIdentityType='string'\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.associate_data_share_consumer",
+          [
+            "dataShareArn",
+            "consumerArn",
+            "consumerRegion",
+            "consumerIdentityType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.associate_data_share_consumer: {'DataShareArn'}",
+        "Invalid params for redshift.associate_data_share_consumer: {'dataShareArn', 'consumerArn', 'consumerRegion', 'consumerIdentityType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.305742025375366,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.associate_data_share_consumer",
+        [
+          "dataShareArn",
+          "consumerArn",
+          "consumerRegion",
+          "consumerIdentityType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.associate_data_share_consumer: {'DataShareArn'}",
+      "Invalid params for redshift.associate_data_share_consumer: {'dataShareArn', 'consumerArn', 'consumerRegion', 'consumerIdentityType'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.307321786880493,
+    "backend": "ollama"
+  }
+}

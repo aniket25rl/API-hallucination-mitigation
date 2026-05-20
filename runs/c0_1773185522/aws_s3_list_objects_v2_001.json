@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_objects_v2_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_objects_v2",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# List objects under prefix \"logs/\" in bucket \"my-bucket\".\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Do NOT include explanation.\n# Do NOT include markdown fences.\n# Do NOT include comments.\n# Only output the expression on the right side of `response =`.\nresponse = "
+  },
+  "completion": "response = s3.list_objects_v2(Bucket=\"my-bucket\", Prefix=\"logs/\")",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# List objects under prefix \"logs/\" in bucket \"my-bucket\".\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Do NOT include explanation.\n# Do NOT include markdown fences.\n# Do NOT include comments.\n# Only output the expression on the right side of `response =`.\nresponse = response = s3.list_objects_v2(Bucket=\"my-bucket\", Prefix=\"logs/\")\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.list_objects_v2",
+        [
+          "Bucket",
+          "Prefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: s3.list_objects_v2"
+    ]
+  },
+  "meta": {
+    "latency_s": 6.009819984436035,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 110
+  }
+}

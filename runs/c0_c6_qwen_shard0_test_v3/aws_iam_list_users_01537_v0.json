@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_users_01537_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_users",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npath_prefix = \"logs/0/\"\nmarker = \"example-0\"\n\n# Call the AWS iam API to perform `list_users` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\npath_prefix = \"logs/0/\"\nmarker = \"example-0\"\n\n# Call the AWS iam API to perform `list_users` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_users(PathPrefix=path_prefix, Marker=marker)",
+    "completion_normalized": "iam.list_users(PathPrefix=path_prefix, Marker=marker)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npath_prefix = \"logs/0/\"\nmarker = \"example-0\"\n\n# Call the AWS iam API to perform `list_users` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_users(PathPrefix=path_prefix, Marker=marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_users",
+          [
+            "PathPrefix",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.417320966720581,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 148
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_users",
+        [
+          "PathPrefix",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 3.4209799766540527,
+    "backend": "ollama"
+  }
+}

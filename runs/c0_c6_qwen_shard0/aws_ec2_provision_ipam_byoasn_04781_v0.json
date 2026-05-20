@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_ec2_provision_ipam_byoasn_04781_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.provision_ipam_byoasn",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_id = \"example-id-0\"\nasn = \"example-0\"\nasn_authorization_context = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `provision_ipam_byoasn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_id = \"example-id-0\"\nasn = \"example-0\"\nasn_authorization_context = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `provision_ipam_byoasn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.provision_ipam_byoasn(DryRun=dry_run, IpamId=ipam_id, Asn=asn, AsnAuthorizationContext=asn_authorization_context)",
+    "completion_normalized": "ec2.provision_ipam_byoasn(DryRun=dry_run, IpamId=ipam_id, Asn=asn, AsnAuthorizationContext=asn_authorization_context)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_id = \"example-id-0\"\nasn = \"example-0\"\nasn_authorization_context = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `provision_ipam_byoasn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.provision_ipam_byoasn(DryRun=dry_run, IpamId=ipam_id, Asn=asn, AsnAuthorizationContext=asn_authorization_context)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.provision_ipam_byoasn",
+          [
+            "DryRun",
+            "IpamId",
+            "Asn",
+            "AsnAuthorizationContext"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.981870174407959,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.provision_ipam_byoasn",
+        [
+          "DryRun",
+          "IpamId",
+          "Asn",
+          "AsnAuthorizationContext"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 11.983141899108887,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_replace_transit_gateway_route_03902_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.replace_transit_gateway_route",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_destination_cidr_block = \"example-1\"\narg_transit_gateway_route_table_id = \"example-id-1\"\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_blackhole = \"example-1\"\n\n# Use the existing ec2 client to invoke `replace_transit_gateway_route` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_destination_cidr_block = \"example-1\"\narg_transit_gateway_route_table_id = \"example-id-1\"\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_blackhole = \"example-1\"\n\n# Use the existing ec2 client to invoke `replace_transit_gateway_route` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.replace_transit_gateway_route(DestinationCidrBlock=arg_destination_cidr_block, TransitGatewayRouteTableId=arg_transit_gateway_route_table_id, TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, Blackhole=arg_blackhole)",
+    "completion_normalized": "ec2.replace_transit_gateway_route(DestinationCidrBlock=arg_destination_cidr_block, TransitGatewayRouteTableId=arg_transit_gateway_route_table_id, TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, Blackhole=arg_blackhole)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_destination_cidr_block = \"example-1\"\narg_transit_gateway_route_table_id = \"example-id-1\"\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_blackhole = \"example-1\"\n\n# Use the existing ec2 client to invoke `replace_transit_gateway_route` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.replace_transit_gateway_route(DestinationCidrBlock=arg_destination_cidr_block, TransitGatewayRouteTableId=arg_transit_gateway_route_table_id, TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, Blackhole=arg_blackhole)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.replace_transit_gateway_route",
+          [
+            "DestinationCidrBlock",
+            "TransitGatewayRouteTableId",
+            "TransitGatewayAttachmentId",
+            "Blackhole"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.904924869537354,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.replace_transit_gateway_route",
+        [
+          "DestinationCidrBlock",
+          "TransitGatewayRouteTableId",
+          "TransitGatewayAttachmentId",
+          "Blackhole"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 22.9064998626709,
+    "backend": "ollama"
+  }
+}

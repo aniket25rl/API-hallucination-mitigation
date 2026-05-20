@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_queries_06153_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_queries",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nstatus = \"example-0\"\n\n# Call the AWS logs API to perform `describe_queries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nstatus = \"example-0\"\n\n# Call the AWS logs API to perform `describe_queries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_queries(logGroupName=log_group_name, status=status)",
+    "completion_normalized": "logs.describe_queries(logGroupName=log_group_name, status=status)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nstatus = \"example-0\"\n\n# Call the AWS logs API to perform `describe_queries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_queries(logGroupName=log_group_name, status=status)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_queries",
+          [
+            "logGroupName",
+            "status"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.608780860900879,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_queries",
+        [
+          "logGroupName",
+          "status"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 2.6097981929779053,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_add_tags_to_stream_107",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.add_tags_to_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "kinesis.add_tags_to_stream(StreamName=\"example\", Tags={\"example\": \"example\"})",
+    "completion_normalized": "kinesis.add_tags_to_stream(StreamName=\"example\", Tags={\"example\": \"example\"})\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.add_tags_to_stream(StreamName=\"example\", Tags={\"example\": \"example\"})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.add_tags_to_stream",
+          [
+            "StreamName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.1959691047668457,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.add_tags_to_stream",
+        [
+          "StreamName",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.196798086166382,
+    "backend": "ollama"
+  }
+}

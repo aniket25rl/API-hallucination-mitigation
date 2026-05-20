@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_sqs_send_message_04845_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.send_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-0\"\nmessage_body = \"hello-0\"\ndelay_seconds = \"example-0\"\nmessage_attributes = \"hello-0\"\n\n# Call the AWS sqs API to perform `send_message` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-0\"\nmessage_body = \"hello-0\"\ndelay_seconds = \"example-0\"\nmessage_attributes = \"hello-0\"\n\n# Call the AWS sqs API to perform `send_message` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.send_message(QueueUrl=queue_url, MessageBody=message_body, DelaySeconds=int(delay_seconds), MessageAttributes={\"default\": {\"DataType\": \"String\", \"StringValue\": message_attributes}})",
+    "completion_normalized": "sqs.send_message(QueueUrl=queue_url, MessageBody=message_body, DelaySeconds=int(delay_seconds), MessageAttributes={\"default\": {\"DataType\": \"String\", \"StringValue\": message_attributes}})\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-0\"\nmessage_body = \"hello-0\"\ndelay_seconds = \"example-0\"\nmessage_attributes = \"hello-0\"\n\n# Call the AWS sqs API to perform `send_message` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.send_message(QueueUrl=queue_url, MessageBody=message_body, DelaySeconds=int(delay_seconds), MessageAttributes={\"default\": {\"DataType\": \"String\", \"StringValue\": message_attributes}})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.send_message",
+          [
+            "QueueUrl",
+            "MessageBody",
+            "DelaySeconds",
+            "MessageAttributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.03130316734314,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 193
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.send_message",
+        [
+          "QueueUrl",
+          "MessageBody",
+          "DelaySeconds",
+          "MessageAttributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.03269910812378,
+    "backend": "ollama"
+  }
+}

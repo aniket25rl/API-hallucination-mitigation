@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_rds_authorize_db_security_group_ingress_017",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.authorize_db_security_group_ingress",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `authorize_db_security_group_ingress` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.authorize_db_security_group_ingress(DBSecurityGroupName=dbsecurity_group_name, CIDRIP=\"0.0.0.0/0\")",
+  "completion_normalized": "rds.authorize_db_security_group_ingress(DBSecurityGroupName=dbsecurity_group_name, CIDRIP=\"0.0.0.0/0\")\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `authorize_db_security_group_ingress` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.authorize_db_security_group_ingress(DBSecurityGroupName=dbsecurity_group_name, CIDRIP=\"0.0.0.0/0\")\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.authorize_db_security_group_ingress",
+        [
+          "DBSecurityGroupName",
+          "CIDRIP"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.1247103214263916,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 32,
+    "prompt_eval_count": 112
+  }
+}

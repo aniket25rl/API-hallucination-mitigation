@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_sqs_list_dead_letter_source_queues_476",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.list_dead_letter_source_queues",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.list_dead_letter_source_queues\nRequired parameters:\n- QueueUrl\nOptional parameters:\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"sqs.list_dead_letter_source_queues\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"sqs.list_dead_letter_source_queues\", \"kwargs\": {\"QueueUrl\": \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"}}",
+    "completion_normalized": "sqs.list_dead_letter_source_queues(QueueUrl=https://sqs.us-east-1.amazonaws.com/123456789012/my-queue)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.list_dead_letter_source_queues(QueueUrl=https://sqs.us-east-1.amazonaws.com/123456789012/my-queue)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.981412649154663,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 352
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 16.797690868377686,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"sqs.list_dead_letter_source_queues\",\n  \"kwargs\": {\n    \"QueueUrl\": \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n  }\n}\n```",
+    "completion_normalized": "sqs.list_dead_letter_source_queues(QueueUrl=https://sqs.us-east-1.amazonaws.com/123456789012/my-queue)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.list_dead_letter_source_queues(QueueUrl=https://sqs.us-east-1.amazonaws.com/123456789012/my-queue)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.815290927886963,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 411
+    }
+  }
+}

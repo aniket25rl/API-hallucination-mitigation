@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_connection_status_315",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_connection_status",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example\"\n\n# Call the AWS ssm API to perform `get_connection_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.get_connection_status\nRequired parameters:\n- Target\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example\"\n\n# Call the AWS ssm API to perform `get_connection_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_connection_status(Target=target)\n",
+    "completion_normalized": "ssm.get_connection_status(Target=target)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example\"\n\n# Call the AWS ssm API to perform `get_connection_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_connection_status(Target=target)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_connection_status",
+          [
+            "Target"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.2636830806732178,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 310
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_connection_status",
+        [
+          "Target"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.26442813873291,
+    "backend": "ollama"
+  }
+}

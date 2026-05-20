@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_from_backup_04763_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_from_backup",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name_val = \"Users2\"\nbackup_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nbilling_mode_override_val = \"example-2\"\nglobal_secondary_index_override_val = \"example-2\"\n\n# Write the boto3 client call for `restore_table_from_backup` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name_val = \"Users2\"\nbackup_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nbilling_mode_override_val = \"example-2\"\nglobal_secondary_index_override_val = \"example-2\"\n\n# Write the boto3 client call for `restore_table_from_backup` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.restore_table_from_backup(BackupArn=backup_arn_val, TargetTableName=target_table_name_val, BillingModeOverride=billing_mode_override_val, GlobalSecondaryIndexOverride=global_secondary_index_override_val)",
+    "completion_normalized": "dynamodb.restore_table_from_backup(BackupArn=backup_arn_val, TargetTableName=target_table_name_val, BillingModeOverride=billing_mode_override_val, GlobalSecondaryIndexOverride=global_secondary_index_override_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name_val = \"Users2\"\nbackup_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nbilling_mode_override_val = \"example-2\"\nglobal_secondary_index_override_val = \"example-2\"\n\n# Write the boto3 client call for `restore_table_from_backup` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_from_backup(BackupArn=backup_arn_val, TargetTableName=target_table_name_val, BillingModeOverride=billing_mode_override_val, GlobalSecondaryIndexOverride=global_secondary_index_override_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.restore_table_from_backup",
+          [
+            "BackupArn",
+            "TargetTableName",
+            "BillingModeOverride",
+            "GlobalSecondaryIndexOverride"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.498212814331055,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 203
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.restore_table_from_backup",
+        [
+          "BackupArn",
+          "TargetTableName",
+          "BillingModeOverride",
+          "GlobalSecondaryIndexOverride"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.499073028564453,
+    "backend": "ollama"
+  }
+}

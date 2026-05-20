@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_sns_create_sms_sandbox_phone_number_01730_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.create_sms_sandbox_phone_number",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_phone_number = \"example-1\"\narg_language_code = \"example-1\"\n\n# Use the existing sns client to invoke `create_sms_sandbox_phone_number` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_phone_number = \"example-1\"\narg_language_code = \"example-1\"\n\n# Use the existing sns client to invoke `create_sms_sandbox_phone_number` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.create_sms_sandbox_phone_number(PhoneNumber=arg_phone_number, LanguageCode=arg_language_code)",
+    "completion_normalized": "sns.create_sms_sandbox_phone_number(PhoneNumber=arg_phone_number, LanguageCode=arg_language_code)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_phone_number = \"example-1\"\narg_language_code = \"example-1\"\n\n# Use the existing sns client to invoke `create_sms_sandbox_phone_number` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.create_sms_sandbox_phone_number(PhoneNumber=arg_phone_number, LanguageCode=arg_language_code)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.create_sms_sandbox_phone_number",
+          [
+            "PhoneNumber",
+            "LanguageCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.81224799156189,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.create_sms_sandbox_phone_number",
+        [
+          "PhoneNumber",
+          "LanguageCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 11.813400030136108,
+    "backend": "ollama"
+  }
+}

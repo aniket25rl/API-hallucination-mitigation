@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_stage_02910_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_stage",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_stage_name = \"example-name-1\"\narg_deployment_id = \"example-id-1\"\narg_description = \"example description 1\"\narg_cache_cluster_enabled = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_stage` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_stage_name = \"example-name-1\"\narg_deployment_id = \"example-id-1\"\narg_description = \"example description 1\"\narg_cache_cluster_enabled = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_stage` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_stage(restApiId=arg_rest_api_id, stageName=arg_stage_name, deploymentId=arg_deployment_id, description=arg_description, cacheClusterEnabled=arg_cache_cluster_enabled)",
+    "completion_normalized": "apigateway.create_stage(restApiId=arg_rest_api_id, stageName=arg_stage_name, deploymentId=arg_deployment_id, description=arg_description, cacheClusterEnabled=arg_cache_cluster_enabled)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_stage_name = \"example-name-1\"\narg_deployment_id = \"example-id-1\"\narg_description = \"example description 1\"\narg_cache_cluster_enabled = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_stage` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_stage(restApiId=arg_rest_api_id, stageName=arg_stage_name, deploymentId=arg_deployment_id, description=arg_description, cacheClusterEnabled=arg_cache_cluster_enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_stage",
+          [
+            "restApiId",
+            "stageName",
+            "deploymentId",
+            "description",
+            "cacheClusterEnabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.42782688140869,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_stage",
+        [
+          "restApiId",
+          "stageName",
+          "deploymentId",
+          "description",
+          "cacheClusterEnabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.42915987968445,
+    "backend": "ollama"
+  }
+}

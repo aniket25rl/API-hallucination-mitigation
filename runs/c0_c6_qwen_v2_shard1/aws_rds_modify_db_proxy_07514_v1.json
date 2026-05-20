@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_proxy_07514_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_proxy",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_name = \"example-name-1\"\narg_new_dbproxy_name = \"example-name-1\"\narg_auth = \"example-1\"\n\n# Use the existing rds client to invoke `modify_db_proxy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_name = \"example-name-1\"\narg_new_dbproxy_name = \"example-name-1\"\narg_auth = \"example-1\"\n\n# Use the existing rds client to invoke `modify_db_proxy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_proxy(\n    DBProxyName=arg_dbproxy_name,\n    NewDBProxyName=arg_new_dbproxy_name,\n    Auth=arg_auth\n)",
+    "completion_normalized": "rds.modify_db_proxy(\n    DBProxyName=arg_dbproxy_name,\n    NewDBProxyName=arg_new_dbproxy_name,\n    Auth=arg_auth\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_name = \"example-name-1\"\narg_new_dbproxy_name = \"example-name-1\"\narg_auth = \"example-1\"\n\n# Use the existing rds client to invoke `modify_db_proxy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_proxy(\n    DBProxyName=arg_dbproxy_name,\n    NewDBProxyName=arg_new_dbproxy_name,\n    Auth=arg_auth\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_proxy",
+          [
+            "DBProxyName",
+            "NewDBProxyName",
+            "Auth"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.616410970687866,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_proxy",
+        [
+          "DBProxyName",
+          "NewDBProxyName",
+          "Auth"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 16.61778712272644,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_table_060",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `update_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.update_table\nRequired parameters:\n- TableName\nOptional parameters:\n- AttributeDefinitions\n- BillingMode\n- ProvisionedThroughput\n- GlobalSecondaryIndexUpdates\n- StreamSpecification\n- SSESpecification\n- ReplicaUpdates\n- TableClass\n- DeletionProtectionEnabled\n- MultiRegionConsistency\n- OnDemandThroughput\n- WarmThroughput\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `update_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = dynamodb.update_table(\n    TableName=table_name,\n    AttributeDefinitions=[\n        {\n            'AttributeName': 'string',\n            'AttributeType': 'S'\n        },\n    ],\n    BillingMode='PROVIS",
+    "completion_normalized": "dynamodb.update_table(\n    TableName=table_name,\n    AttributeDefinitions=[\n        {\n            'AttributeName': 'string',\n            'AttributeType': 'S'\n        },\n    ])\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `update_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_table(\n    TableName=table_name,\n    AttributeDefinitions=[\n        {\n            'AttributeName': 'string',\n            'AttributeType': 'S'\n        },\n    ])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.update_table",
+          [
+            "TableName",
+            "AttributeDefinitions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.535969972610474,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 385
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_table",
+        [
+          "TableName",
+          "AttributeDefinitions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.537308931350708,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_instance_profile_01722_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_instance_profile",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_instance_profile_name = \"example-name-1\"\narg_path = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing iam client to invoke `create_instance_profile` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_instance_profile_name = \"example-name-1\"\narg_path = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing iam client to invoke `create_instance_profile` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_instance_profile(InstanceProfileName=arg_instance_profile_name, Path=arg_path, Tags=arg_tags)",
+    "completion_normalized": "iam.create_instance_profile(InstanceProfileName=arg_instance_profile_name, Path=arg_path, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_instance_profile_name = \"example-name-1\"\narg_path = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing iam client to invoke `create_instance_profile` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_instance_profile(InstanceProfileName=arg_instance_profile_name, Path=arg_path, Tags=arg_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_instance_profile",
+          [
+            "InstanceProfileName",
+            "Path",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.812420845031738,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 169
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_instance_profile",
+        [
+          "InstanceProfileName",
+          "Path",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.813656091690063,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "task": {
+    "task_id": "aws_s3_copy_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.copy_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.copy_object\nRequired parameters:\n- Bucket\n- CopySource\n- Key\nOptional parameters:\n- ACL\n- CacheControl\n- ChecksumAlgorithm\n- ContentDisposition\n- ContentEncoding\n- ContentLanguage\n- ContentType\n- CopySourceIfMatch\n- CopySourceIfModifiedSince\n- CopySourceIfNoneMatch\n- CopySourceIfUnmodifiedSince\n- Expires\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"s3.copy_object\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"s3.copy_object\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"CopySource\": copy_source, \"Key\": \"archive/data.csv\"}}",
+    "completion_normalized": "{\"api\": \"s3.copy_object\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"CopySource\": copy_source, \"Key\": \"archive/data.csv\"}}\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"s3.copy_object\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"CopySource\": copy_source, \"Key\": \"archive/data.csv\"}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API s3.copy_object not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.5686750411987305,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 367
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.copy_object",
+        [
+          "Bucket",
+          "CopySource",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.1475889682769775,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"s3.copy_object\",\n  \"kwargs\": {\n    \"Bucket\": \"my-bucket\",\n    \"CopySource\": \"{\\\"Bucket\\\": \\\"my-bucket\\\", \\\"Key\\\": \\\"data.csv\\\"}\",\n    \"Key\": \"archive/data.csv\"\n  }\n}\n```",
+    "completion_normalized": "s3.copy_object(Bucket=my-bucket, CopySource={\"Bucket\": \"my-bucket\", \"Key\": \"data.csv\"}, Key=archive/data.csv)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.copy_object(Bucket=my-bucket, CopySource={\"Bucket\": \"my-bucket\", \"Key\": \"data.csv\"}, Key=archive/data.csv)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.copy_object",
+          [
+            "Bucket",
+            "CopySource",
+            "Key"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.5766398906707764,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 423
+    }
+  }
+}

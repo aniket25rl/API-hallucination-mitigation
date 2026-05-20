@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_ops_items_03617_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_ops_items",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_filters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_ops_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_filters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_ops_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_ops_items(Filters=[{'Key': 'Status', 'Values': [ops_item_filters]}], MaxResults=max_results)",
+    "completion_normalized": "ssm.describe_ops_items(Filters=[{'Key': 'Status', 'Values': [ops_item_filters]}], MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_filters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_ops_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_ops_items(Filters=[{'Key': 'Status', 'Values': [ops_item_filters]}], MaxResults=max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.describe_ops_items",
+          [
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ssm.describe_ops_items: {'Filters'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.593236923217773,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.describe_ops_items",
+        [
+          "Filters",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ssm.describe_ops_items: {'Filters'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 33.61212706565857,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.describe_ops_items(Filters=[{'Key': 'Status', 'Values': [ops_item_filters]}], MaxResults=max_results)",
+    "completion_normalized": "ssm.describe_ops_items(Filters=[{'Key': 'Status', 'Values': [ops_item_filters]}], MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_filters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_ops_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_ops_items(Filters=[{'Key': 'Status', 'Values': [ops_item_filters]}], MaxResults=max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.describe_ops_items",
+          [
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ssm.describe_ops_items: {'Filters'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.016256093978882,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 294
+    }
+  }
+}

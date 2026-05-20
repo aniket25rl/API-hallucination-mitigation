@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_scan_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.scan",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = dynamodb.scan(TableName=table)\n",
+    "completion_normalized": "dynamodb.scan(TableName=table)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.scan(TableName=table)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.scan",
+          [
+            "TableName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 0.9139740467071533,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.scan",
+        [
+          "TableName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 0.9146881103515625,
+    "backend": "ollama"
+  }
+}

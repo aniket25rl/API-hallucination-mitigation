@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_describe_replay_02334_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.describe_replay",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\n\n# Use the existing events client to invoke `describe_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.describe_replay\nRequired parameters:\n- ReplayName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\n\n# Use the existing events client to invoke `describe_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.describe_replay(ReplayName=arg_replay_name)",
+    "completion_normalized": "events.describe_replay(ReplayName=arg_replay_name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_replay_name = \"example-name-1\"\n\n# Use the existing events client to invoke `describe_replay` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.describe_replay(ReplayName=arg_replay_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.describe_replay",
+          [
+            "ReplayName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.23412823677063,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 205
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.describe_replay",
+        [
+          "ReplayName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.23468804359436,
+    "backend": "ollama"
+  }
+}

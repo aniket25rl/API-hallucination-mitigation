@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_security_group_03137_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_security_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name-0\"\ndbsecurity_group_description = \"example description 0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS rds API to perform `create_db_security_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name-0\"\ndbsecurity_group_description = \"example description 0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS rds API to perform `create_db_security_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_security_group(DBSecurityGroupName=dbsecurity_group_name, DBSecurityGroupDescription=dbsecurity_group_description, Tags=tags)",
+    "completion_normalized": "rds.create_db_security_group(DBSecurityGroupName=dbsecurity_group_name, DBSecurityGroupDescription=dbsecurity_group_description, Tags=tags)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name-0\"\ndbsecurity_group_description = \"example description 0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS rds API to perform `create_db_security_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_security_group(DBSecurityGroupName=dbsecurity_group_name, DBSecurityGroupDescription=dbsecurity_group_description, Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_security_group",
+          [
+            "DBSecurityGroupName",
+            "DBSecurityGroupDescription",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6710729598999023,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_security_group",
+        [
+          "DBSecurityGroupName",
+          "DBSecurityGroupDescription",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 2.672280788421631,
+    "backend": "ollama"
+  }
+}

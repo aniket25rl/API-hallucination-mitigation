@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_method_05398_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_method",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_method` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_method` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_method(restApiId=arg_rest_api_id, resourceId=arg_resource_id, httpMethod=arg_http_method)",
+    "completion_normalized": "apigateway.get_method(restApiId=arg_rest_api_id, resourceId=arg_resource_id, httpMethod=arg_http_method)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_method` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_method(restApiId=arg_rest_api_id, resourceId=arg_resource_id, httpMethod=arg_http_method)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_method",
+          [
+            "restApiId",
+            "resourceId",
+            "httpMethod"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.01680302619934,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 169
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_method",
+        [
+          "restApiId",
+          "resourceId",
+          "httpMethod"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.017879962921143,
+    "backend": "ollama"
+  }
+}

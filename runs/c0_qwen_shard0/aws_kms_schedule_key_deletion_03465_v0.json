@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kms_schedule_key_deletion_03465_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.schedule_key_deletion",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\npending_window_in_days = \"example-0\"\n\n# Call the AWS kms API to perform `schedule_key_deletion` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\npending_window_in_days = \"example-0\"\n\n# Call the AWS kms API to perform `schedule_key_deletion` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.schedule_key_deletion(KeyId=key_id, PendingWindowInDays=int(pending_window_in_days))",
+    "completion_normalized": "kms.schedule_key_deletion(KeyId=key_id, PendingWindowInDays=int(pending_window_in_days))\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\npending_window_in_days = \"example-0\"\n\n# Call the AWS kms API to perform `schedule_key_deletion` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.schedule_key_deletion(KeyId=key_id, PendingWindowInDays=int(pending_window_in_days))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.schedule_key_deletion",
+          [
+            "KeyId",
+            "PendingWindowInDays"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.951945066452026,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.schedule_key_deletion",
+        [
+          "KeyId",
+          "PendingWindowInDays"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.952314853668213,
+    "backend": "ollama"
+  }
+}

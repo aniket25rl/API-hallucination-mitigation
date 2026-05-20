@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_integration_05548_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_integration",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_integration_name = \"example-name-3\"\ninput_resource_config = \"example-3\"\ninput_integration_type = \"example-3\"\n\n# Return the response from calling `put_integration` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_integration_name = \"example-name-3\"\ninput_resource_config = \"example-3\"\ninput_integration_type = \"example-3\"\n\n# Return the response from calling `put_integration` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_integration(\n    name=input_integration_name,\n    resourceConfig=input_resource_config,\n    type=input_integration_type\n)",
+    "completion_normalized": "logs.put_integration(\n    name=input_integration_name,\n    resourceConfig=input_resource_config,\n    type=input_integration_type\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_integration_name = \"example-name-3\"\ninput_resource_config = \"example-3\"\ninput_integration_type = \"example-3\"\n\n# Return the response from calling `put_integration` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_integration(\n    name=input_integration_name,\n    resourceConfig=input_resource_config,\n    type=input_integration_type\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_integration",
+          [
+            "name",
+            "resourceConfig",
+            "type"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_integration: {'integrationType', 'integrationName'}",
+        "Invalid params for logs.put_integration: {'type', 'name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.68211793899536,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_integration",
+        [
+          "integrationName",
+          "resourceConfig",
+          "integrationType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 38.70901393890381,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.put_integration(integrationName=input_integration_name, resourceConfig=input_resource_config, integrationType=input_integration_type)",
+    "completion_normalized": "logs.put_integration(integrationName=input_integration_name, resourceConfig=input_resource_config, integrationType=input_integration_type)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_integration_name = \"example-name-3\"\ninput_resource_config = \"example-3\"\ninput_integration_type = \"example-3\"\n\n# Return the response from calling `put_integration` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_integration(integrationName=input_integration_name, resourceConfig=input_resource_config, integrationType=input_integration_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_integration",
+          [
+            "integrationName",
+            "resourceConfig",
+            "integrationType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.024160146713257,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 331
+    }
+  }
+}

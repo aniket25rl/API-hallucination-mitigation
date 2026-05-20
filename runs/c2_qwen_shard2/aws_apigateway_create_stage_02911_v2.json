@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_stage_02911_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_stage",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nstage_name_val = \"example-name-2\"\ndeployment_id_val = \"example-id-2\"\ndescription_val = \"example description 2\"\ncache_cluster_enabled_val = \"example-2\"\n\n# Write the boto3 client call for `create_stage` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.create_stage\nRequired parameters:\n- restApiId\n- stageName\n- deploymentId\nOptional parameters:\n- description\n- cacheClusterEnabled\n- cacheClusterSize\n- variables\n- documentationVersion\n- canarySettings\n- tracingEnabled\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nstage_name_val = \"example-name-2\"\ndeployment_id_val = \"example-id-2\"\ndescription_val = \"example description 2\"\ncache_cluster_enabled_val = \"example-2\"\n\n# Write the boto3 client call for `create_stage` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_stage(restApiId=rest_api_id_val, stageName=stage_name_val, deploymentId=deployment_id_val, description=description_val, cacheClusterEnabled=cache_cluster_enabled_val)",
+    "completion_normalized": "apigateway.create_stage(restApiId=rest_api_id_val, stageName=stage_name_val, deploymentId=deployment_id_val, description=description_val, cacheClusterEnabled=cache_cluster_enabled_val)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nstage_name_val = \"example-name-2\"\ndeployment_id_val = \"example-id-2\"\ndescription_val = \"example description 2\"\ncache_cluster_enabled_val = \"example-2\"\n\n# Write the boto3 client call for `create_stage` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_stage(restApiId=rest_api_id_val, stageName=stage_name_val, deploymentId=deployment_id_val, description=description_val, cacheClusterEnabled=cache_cluster_enabled_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_stage",
+          [
+            "restApiId",
+            "stageName",
+            "deploymentId",
+            "description",
+            "cacheClusterEnabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.45926785469055,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 293
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_stage",
+        [
+          "restApiId",
+          "stageName",
+          "deploymentId",
+          "description",
+          "cacheClusterEnabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.460227012634277,
+    "backend": "ollama"
+  }
+}

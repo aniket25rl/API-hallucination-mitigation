@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"notes/hello.txt\"\nbody = b\"hello world\"\n\n# Upload bytes to S3 as an object.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.put_object(Bucket=bucket, Key=key, Body=body)",
+  "completion_normalized": "s3.put_object(Bucket=bucket, Key=key, Body=body)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"notes/hello.txt\"\nbody = b\"hello world\"\n\n# Upload bytes to S3 as an object.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_object(Bucket=bucket, Key=key, Body=body)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_object",
+        [
+          "Bucket",
+          "Key",
+          "Body"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.49330472946167,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 113
+  }
+}

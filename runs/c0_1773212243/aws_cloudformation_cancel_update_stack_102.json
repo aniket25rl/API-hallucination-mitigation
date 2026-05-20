@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_cancel_update_stack_102",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.cancel_update_stack",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `cancel_update_stack` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.cancel_update_stack(StackName=stack_name)",
+  "completion_normalized": "cloudformation.cancel_update_stack(StackName=stack_name)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `cancel_update_stack` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.cancel_update_stack(StackName=stack_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.cancel_update_stack",
+        [
+          "StackName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.4457793235778809,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 107
+  }
+}

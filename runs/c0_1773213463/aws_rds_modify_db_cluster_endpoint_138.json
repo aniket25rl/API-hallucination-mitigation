@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_cluster_endpoint_138",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_cluster_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.modify_db_cluster_endpoint(DBClusterEndpointIdentifier=dbcluster_endpoint_identifier, EndpointType='READER')",
+  "completion_normalized": "rds.modify_db_cluster_endpoint(DBClusterEndpointIdentifier=dbcluster_endpoint_identifier, EndpointType='READER')\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.modify_db_cluster_endpoint(DBClusterEndpointIdentifier=dbcluster_endpoint_identifier, EndpointType='READER')\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_cluster_endpoint",
+        [
+          "DBClusterEndpointIdentifier",
+          "EndpointType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.08500599861145,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 109
+  }
+}

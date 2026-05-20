@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_tags_02841_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_tags",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nposition = \"example-0\"\nlimit = \"example-0\"\n\n# Call the AWS apigateway API to perform `get_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_tags\nRequired parameters:\n- resourceArn\nOptional parameters:\n- position\n- limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nposition = \"example-0\"\nlimit = \"example-0\"\n\n# Call the AWS apigateway API to perform `get_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_tags(ResourceArn=resource_arn, Position=position, Limit=limit)",
+    "completion_normalized": "apigateway.get_tags(ResourceArn=resource_arn, Position=position, Limit=limit)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nposition = \"example-0\"\nlimit = \"example-0\"\n\n# Call the AWS apigateway API to perform `get_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_tags(ResourceArn=resource_arn, Position=position, Limit=limit)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.get_tags",
+          [
+            "ResourceArn",
+            "Position",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.get_tags: {'resourceArn'}",
+        "Invalid params for apigateway.get_tags: {'Limit', 'Position', 'ResourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.449425220489502,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 246
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_tags",
+        [
+          "ResourceArn",
+          "Position",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.get_tags: {'resourceArn'}",
+      "Invalid params for apigateway.get_tags: {'Limit', 'Position', 'ResourceArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.450196981430054,
+    "backend": "ollama"
+  }
+}

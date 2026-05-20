@@ -1,0 +1,40 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_activation_007",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_activation",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nssm.create_activation(Name=\"example\", Description=\"example\", DefaultInstanceName=\"example\", IamRole=iam_role, RegistrationLimit=1)\n```",
+  "completion_normalized": "ssm.create_activation(Name=\"example\", Description=\"example\", DefaultInstanceName=\"example\", IamRole=iam_role, RegistrationLimit=1)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.create_activation(Name=\"example\", Description=\"example\", DefaultInstanceName=\"example\", IamRole=iam_role, RegistrationLimit=1)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.create_activation",
+        [
+          "Name",
+          "Description",
+          "DefaultInstanceName",
+          "IamRole",
+          "RegistrationLimit"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ssm.create_activation: {'Name'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.3693606853485107,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 35,
+    "prompt_eval_count": 105
+  }
+}

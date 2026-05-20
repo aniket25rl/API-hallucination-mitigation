@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_ops_metadata_05378_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_ops_metadata",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_resource_id = \"example-id-1\"\narg_metadata = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ssm client to invoke `create_ops_metadata` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.create_ops_metadata\nRequired parameters:\n- ResourceId\nOptional parameters:\n- Metadata\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_resource_id = \"example-id-1\"\narg_metadata = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ssm client to invoke `create_ops_metadata` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_ops_metadata(ResourceId=arg_resource_id, Metadata=arg_metadata, Tags=arg_tags)",
+    "completion_normalized": "ssm.create_ops_metadata(ResourceId=arg_resource_id, Metadata=arg_metadata, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_resource_id = \"example-id-1\"\narg_metadata = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ssm client to invoke `create_ops_metadata` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_ops_metadata(ResourceId=arg_resource_id, Metadata=arg_metadata, Tags=arg_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_ops_metadata",
+          [
+            "ResourceId",
+            "Metadata",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.584974765777588,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_ops_metadata",
+        [
+          "ResourceId",
+          "Metadata",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.586530923843384,
+    "backend": "ollama"
+  }
+}

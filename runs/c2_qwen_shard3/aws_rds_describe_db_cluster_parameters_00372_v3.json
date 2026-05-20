@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_cluster_parameters_00372_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_cluster_parameters",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbcluster_parameter_group_name = \"example-name-3\"\ninput_source = \"example-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_cluster_parameters` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_cluster_parameters\nRequired parameters:\n- DBClusterParameterGroupName\nOptional parameters:\n- Source\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbcluster_parameter_group_name = \"example-name-3\"\ninput_source = \"example-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_cluster_parameters` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_cluster_parameters(DBClusterParameterGroupName=input_dbcluster_parameter_group_name, Source=input_source, Filters=input_filters)",
+    "completion_normalized": "rds.describe_db_cluster_parameters(DBClusterParameterGroupName=input_dbcluster_parameter_group_name, Source=input_source, Filters=input_filters)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbcluster_parameter_group_name = \"example-name-3\"\ninput_source = \"example-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_cluster_parameters` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_cluster_parameters(DBClusterParameterGroupName=input_dbcluster_parameter_group_name, Source=input_source, Filters=input_filters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_cluster_parameters",
+          [
+            "DBClusterParameterGroupName",
+            "Source",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.831833839416504,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 246
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_cluster_parameters",
+        [
+          "DBClusterParameterGroupName",
+          "Source",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.833033084869385,
+    "backend": "ollama"
+  }
+}

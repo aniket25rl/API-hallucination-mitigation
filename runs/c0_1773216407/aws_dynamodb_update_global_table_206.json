@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_global_table_206",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_global_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nglobal_table_name = \"Users\"\nreplica_updates = \"example\"\n\n# Call the AWS dynamodb API to perform `update_global_table` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = dynamodb.update_global_table(\n    GlobalTableName=global_table_name,\n    ReplicaUpdates=[\n        {\n            'RegionName': 'example'\n        },\n    ]\n)\n",
+  "completion_normalized": "dynamodb.update_global_table(\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nglobal_table_name = \"Users\"\nreplica_updates = \"example\"\n\n# Call the AWS dynamodb API to perform `update_global_table` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_global_table(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.611409902572632,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 53,
+    "prompt_eval_count": 188
+  }
+}

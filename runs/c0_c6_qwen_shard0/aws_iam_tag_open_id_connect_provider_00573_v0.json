@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_iam_tag_open_id_connect_provider_00573_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.tag_open_id_connect_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `tag_open_id_connect_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `tag_open_id_connect_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.tag_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn, Tags=tags)",
+    "completion_normalized": "iam.tag_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn, Tags=tags)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `tag_open_id_connect_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.tag_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn, Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.tag_open_id_connect_provider",
+          [
+            "OpenIDConnectProviderArn",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.43921685218811,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.tag_open_id_connect_provider",
+        [
+          "OpenIDConnectProviderArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.439986228942871,
+    "backend": "ollama"
+  }
+}

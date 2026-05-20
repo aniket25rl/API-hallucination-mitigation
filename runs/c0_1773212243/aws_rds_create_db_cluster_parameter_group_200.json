@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_cluster_parameter_group_200",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_cluster_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name\"\ndbparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster_parameter_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.create_db_cluster_parameter_group(\n    DBClusterParameterGroupName=dbcluster_parameter_group_name,\n    DBParameterGroupFamily=dbparameter_group_family,\n    Description=description\n)",
+  "completion_normalized": "rds.create_db_cluster_parameter_group(\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name\"\ndbparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster_parameter_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.create_db_cluster_parameter_group(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.148939847946167,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 38,
+    "prompt_eval_count": 125
+  }
+}

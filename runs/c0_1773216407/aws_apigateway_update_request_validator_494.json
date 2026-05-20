@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_request_validator_494",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_request_validator",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nrequest_validator_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `update_request_validator` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigateway.update_request_validator(\n    restApiId=rest_api_id,\n    requestValidatorId=request_validator_id,\n    patchOperations=[\n        {\n            'op': 'replace',\n            'path': '/validateRequest",
+  "completion_normalized": "apigateway.update_request_validator(\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nrequest_validator_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `update_request_validator` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.update_request_validator(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 6.472942113876343,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 196
+  }
+}

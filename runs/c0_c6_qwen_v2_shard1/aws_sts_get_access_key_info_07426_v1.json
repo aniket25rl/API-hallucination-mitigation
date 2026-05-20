@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sts_get_access_key_info_07426_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.get_access_key_info",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\narg_access_key_id = \"example-id-1\"\n\n# Use the existing sts client to invoke `get_access_key_info` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsts = boto3.client(\"sts\")\n\narg_access_key_id = \"example-id-1\"\n\n# Use the existing sts client to invoke `get_access_key_info` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sts.get_access_key_info(AccessKeyId=arg_access_key_id)",
+    "completion_normalized": "sts.get_access_key_info(AccessKeyId=arg_access_key_id)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\narg_access_key_id = \"example-id-1\"\n\n# Use the existing sts client to invoke `get_access_key_info` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.get_access_key_info(AccessKeyId=arg_access_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sts.get_access_key_info",
+          [
+            "AccessKeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.489258050918579,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sts.get_access_key_info",
+        [
+          "AccessKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 10.490268230438232,
+    "backend": "ollama"
+  }
+}

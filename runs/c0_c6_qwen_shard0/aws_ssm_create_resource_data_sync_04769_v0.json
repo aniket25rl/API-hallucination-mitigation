@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_resource_data_sync_04769_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_resource_data_sync",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsync_name = \"example-name-0\"\ns3_destination = \"example-0\"\nsync_type = \"example-0\"\n\n# Call the AWS ssm API to perform `create_resource_data_sync` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsync_name = \"example-name-0\"\ns3_destination = \"example-0\"\nsync_type = \"example-0\"\n\n# Call the AWS ssm API to perform `create_resource_data_sync` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_resource_data_sync(SyncName=sync_name, S3Destination=s3_destination, SyncType=sync_type)",
+    "completion_normalized": "ssm.create_resource_data_sync(SyncName=sync_name, S3Destination=s3_destination, SyncType=sync_type)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nsync_name = \"example-name-0\"\ns3_destination = \"example-0\"\nsync_type = \"example-0\"\n\n# Call the AWS ssm API to perform `create_resource_data_sync` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_resource_data_sync(SyncName=sync_name, S3Destination=s3_destination, SyncType=sync_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_resource_data_sync",
+          [
+            "SyncName",
+            "S3Destination",
+            "SyncType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.592811822891235,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_resource_data_sync",
+        [
+          "SyncName",
+          "S3Destination",
+          "SyncType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.593865156173706,
+    "backend": "ollama"
+  }
+}

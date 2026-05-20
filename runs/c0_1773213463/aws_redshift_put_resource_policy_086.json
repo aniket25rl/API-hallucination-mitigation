@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_redshift_put_resource_policy_086",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.put_resource_policy",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"example\"\n\n# Call the AWS redshift API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.put_resource_policy(ResourceName=resource_arn, Policy=policy)",
+  "completion_normalized": "redshift.put_resource_policy(ResourceName=resource_arn, Policy=policy)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"example\"\n\n# Call the AWS redshift API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.put_resource_policy(ResourceName=resource_arn, Policy=policy)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.put_resource_policy",
+        [
+          "ResourceName",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.put_resource_policy: {'ResourceArn'}",
+      "Invalid params for redshift.put_resource_policy: {'ResourceName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.6437127590179443,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 134
+  }
+}

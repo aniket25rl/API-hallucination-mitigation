@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_confirm_product_instance_142",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.confirm_product_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\nproduct_code = \"example\"\n\n# Call the AWS ec2 API to perform `confirm_product_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.confirm_product_instance(InstanceId=instance_id, ProductCode=product_code)\n",
+  "completion_normalized": "ec2.confirm_product_instance(InstanceId=instance_id, ProductCode=product_code)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\nproduct_code = \"example\"\n\n# Call the AWS ec2 API to perform `confirm_product_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.confirm_product_instance(InstanceId=instance_id, ProductCode=product_code)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.confirm_product_instance",
+        [
+          "InstanceId",
+          "ProductCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.543788194656372,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 186
+  }
+}

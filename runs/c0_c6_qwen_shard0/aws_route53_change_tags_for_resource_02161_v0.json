@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_route53_change_tags_for_resource_02161_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.change_tags_for_resource",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nresource_type = \"example-0\"\nresource_id = \"example-id-0\"\nadd_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nremove_tag_keys = [\"env\", \"team\"]\n\n# Call the AWS route53 API to perform `change_tags_for_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nresource_type = \"example-0\"\nresource_id = \"example-id-0\"\nadd_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nremove_tag_keys = [\"env\", \"team\"]\n\n# Call the AWS route53 API to perform `change_tags_for_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.change_tags_for_resource(\n    ResourceType=resource_type,\n    ResourceId=resource_id,\n    AddTags=add_tags,\n    RemoveTagKeys=remove_tag_keys\n)",
+    "completion_normalized": "route53.change_tags_for_resource(\n    ResourceType=resource_type,\n    ResourceId=resource_id,\n    AddTags=add_tags,\n    RemoveTagKeys=remove_tag_keys\n)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nresource_type = \"example-0\"\nresource_id = \"example-id-0\"\nadd_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nremove_tag_keys = [\"env\", \"team\"]\n\n# Call the AWS route53 API to perform `change_tags_for_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.change_tags_for_resource(\n    ResourceType=resource_type,\n    ResourceId=resource_id,\n    AddTags=add_tags,\n    RemoveTagKeys=remove_tag_keys\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.change_tags_for_resource",
+          [
+            "ResourceType",
+            "ResourceId",
+            "AddTags",
+            "RemoveTagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.46587896347046,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.change_tags_for_resource",
+        [
+          "ResourceType",
+          "ResourceId",
+          "AddTags",
+          "RemoveTagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.467198133468628,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_associate_dhcp_options_00960_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.associate_dhcp_options",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dhcp_options_id = \"example-id-3\"\ninput_vpc_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `associate_dhcp_options` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dhcp_options_id = \"example-id-3\"\ninput_vpc_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `associate_dhcp_options` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.associate_dhcp_options(DhcpOptionsId=input_dhcp_options_id, VpcId=input_vpc_id, DryRun=input_dry_run)",
+    "completion_normalized": "ec2.associate_dhcp_options(DhcpOptionsId=input_dhcp_options_id, VpcId=input_vpc_id, DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dhcp_options_id = \"example-id-3\"\ninput_vpc_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `associate_dhcp_options` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.associate_dhcp_options(DhcpOptionsId=input_dhcp_options_id, VpcId=input_vpc_id, DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.associate_dhcp_options",
+          [
+            "DhcpOptionsId",
+            "VpcId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.33900213241577,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.associate_dhcp_options",
+        [
+          "DhcpOptionsId",
+          "VpcId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.34044599533081,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_domain_name_access_association_00341_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_domain_name_access_association",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_arn = \"arn:aws:service:region:123456789012:resource/example\"\naccess_association_source_type = \"example-0\"\naccess_association_source = \"example-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `create_domain_name_access_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_arn = \"arn:aws:service:region:123456789012:resource/example\"\naccess_association_source_type = \"example-0\"\naccess_association_source = \"example-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `create_domain_name_access_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_domain_name_access_association(\n    DomainName=\"example\",\n    BasePath=\"example\",\n    AccessLoggingEnabled=True,\n    CacheTtlInSeconds=300,\n    ClientCertificateId=\"example\",\n    DomainNameConfigurations=[\n        {\n            \"DomainName\": \"example\",\n            \"Endpoint",
+    "completion_normalized": "apigateway.create_domain_name_access_association(\n    DomainName=\"example\",\n    BasePath=\"example\",\n    AccessLoggingEnabled=True,\n    CacheTtlInSeconds=300,\n    ClientCertificateId=\"example\")\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_arn = \"arn:aws:service:region:123456789012:resource/example\"\naccess_association_source_type = \"example-0\"\naccess_association_source = \"example-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `create_domain_name_access_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_domain_name_access_association(\n    DomainName=\"example\",\n    BasePath=\"example\",\n    AccessLoggingEnabled=True,\n    CacheTtlInSeconds=300,\n    ClientCertificateId=\"example\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.create_domain_name_access_association",
+          [
+            "DomainName",
+            "BasePath",
+            "AccessLoggingEnabled",
+            "CacheTtlInSeconds",
+            "ClientCertificateId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.create_domain_name_access_association: {'domainNameArn', 'accessAssociationSourceType', 'accessAssociationSource'}",
+        "Invalid params for apigateway.create_domain_name_access_association: {'AccessLoggingEnabled', 'BasePath', 'DomainName', 'CacheTtlInSeconds', 'ClientCertificateId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.78415060043335,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 209
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.create_domain_name_access_association",
+        [
+          "DomainName",
+          "BasePath",
+          "AccessLoggingEnabled",
+          "CacheTtlInSeconds",
+          "ClientCertificateId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.create_domain_name_access_association: {'domainNameArn', 'accessAssociationSourceType', 'accessAssociationSource'}",
+      "Invalid params for apigateway.create_domain_name_access_association: {'AccessLoggingEnabled', 'BasePath', 'DomainName', 'CacheTtlInSeconds', 'ClientCertificateId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.785773992538452,
+    "backend": "ollama"
+  }
+}

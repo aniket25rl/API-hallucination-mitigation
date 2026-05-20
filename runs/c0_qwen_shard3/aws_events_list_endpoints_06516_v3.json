@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_events_list_endpoints_06516_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.list_endpoints",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name_prefix = \"logs/3/\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `list_endpoints` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name_prefix = \"logs/3/\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `list_endpoints` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.list_endpoints(EndpointTypes=['EventBus'], EventBusArn=f'arn:aws:events:{input_home_region}:123456789012:event-bus/{input_name_prefix}')",
+    "completion_normalized": "events.list_endpoints(EndpointTypes=['EventBus'], EventBusArn=f'arn:aws:events:{input_home_region}:123456789012:event-bus/{input_name_prefix}')\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name_prefix = \"logs/3/\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `list_endpoints` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.list_endpoints(EndpointTypes=['EventBus'], EventBusArn=f'arn:aws:events:{input_home_region}:123456789012:event-bus/{input_name_prefix}')\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.list_endpoints",
+          [
+            "EndpointTypes",
+            "EventBusArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for events.list_endpoints: {'EndpointTypes', 'EventBusArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.0020010471344,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "events.list_endpoints",
+        [
+          "EndpointTypes",
+          "EventBusArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for events.list_endpoints: {'EndpointTypes', 'EventBusArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.0031418800354,
+    "backend": "ollama"
+  }
+}

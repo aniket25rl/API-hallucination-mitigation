@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_query_05182_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.query",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_index_name = \"example-name-1\"\narg_select = \"example-1\"\n\n# Use the existing dynamodb client to invoke `query` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_index_name = \"example-name-1\"\narg_select = \"example-1\"\n\n# Use the existing dynamodb client to invoke `query` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.query(TableName=arg_table_name, IndexName=arg_index_name, Select=arg_select)",
+    "completion_normalized": "dynamodb.query(TableName=arg_table_name, IndexName=arg_index_name, Select=arg_select)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_index_name = \"example-name-1\"\narg_select = \"example-1\"\n\n# Use the existing dynamodb client to invoke `query` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.query(TableName=arg_table_name, IndexName=arg_index_name, Select=arg_select)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.query",
+          [
+            "TableName",
+            "IndexName",
+            "Select"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.093302965164185,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.query",
+        [
+          "TableName",
+          "IndexName",
+          "Select"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.094137191772461,
+    "backend": "ollama"
+  }
+}

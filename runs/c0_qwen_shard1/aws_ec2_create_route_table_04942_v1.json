@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_table_04942_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_table",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_vpc_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_route_table` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_vpc_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_route_table` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_route_table(VpcId=arg_vpc_id, TagSpecifications=[{\"ResourceType\": \"route-table\", \"Tags\": arg_tag_specifications}], ClientToken=arg_client_token)",
+    "completion_normalized": "ec2.create_route_table(VpcId=arg_vpc_id, TagSpecifications=[{\"ResourceType\": \"route-table\", \"Tags\": arg_tag_specifications}], ClientToken=arg_client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_vpc_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_route_table` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_table(VpcId=arg_vpc_id, TagSpecifications=[{\"ResourceType\": \"route-table\", \"Tags\": arg_tag_specifications}], ClientToken=arg_client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_route_table",
+          [
+            "VpcId",
+            "TagSpecifications",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.80331015586853,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_table",
+        [
+          "VpcId",
+          "TagSpecifications",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.80470323562622,
+    "backend": "ollama"
+  }
+}

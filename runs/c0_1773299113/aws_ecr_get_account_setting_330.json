@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "aws_ecr_get_account_setting_330",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.get_account_setting",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name\"\n\n# Call the AWS ecr API to perform `get_account_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ecr.get_account_settings()",
+    "completion_normalized": "ecr.get_account_settings()\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name\"\n\n# Call the AWS ecr API to perform `get_account_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_account_settings()\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.get_account_settings",
+          []
+        ]
+      ],
+      "issues": [
+        "Non-existent API: ecr.get_account_settings",
+        "Target API ecr.get_account_setting not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.618048906326294,
+      "done_reason": "stop",
+      "eval_count": 7,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.get_account_settings",
+        []
+      ]
+    ],
+    "issues": [
+      "Non-existent API: ecr.get_account_settings",
+      "Target API ecr.get_account_setting not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 2.812087059020996,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ecr.get_account_settings()",
+    "completion_normalized": "ecr.get_account_settings()\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name\"\n\n# Call the AWS ecr API to perform `get_account_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_account_settings()\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.get_account_settings",
+          []
+        ]
+      ],
+      "issues": [
+        "Non-existent API: ecr.get_account_settings",
+        "Target API ecr.get_account_setting not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.1927249431610107,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 202
+    }
+  }
+}

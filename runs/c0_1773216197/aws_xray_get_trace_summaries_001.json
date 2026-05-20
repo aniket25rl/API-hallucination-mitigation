@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_trace_summaries_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_trace_summaries",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\n# Get X-Ray trace summaries.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = xray.get_trace_summaries(\n    StartTime=datetime.datetime.now() - datetime.timedelta(hours=1),\n    EndTime=datetime.datetime.now(),\n    Sampling=False,\n    FilterExpression=\"service('app')\",",
+  "completion_normalized": "xray.get_trace_summaries(\n",
+  "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\n# Get X-Ray trace summaries.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = xray.get_trace_summaries(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.560321092605591,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 151
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_log_groups_130",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_log_groups",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.describe_log_groups\nRequired parameters:\n- None\nOptional parameters:\n- accountIdentifiers\n- logGroupNamePrefix\n- logGroupNamePattern\n- nextToken\n- limit\n- includeLinkedAccounts\n- logGroupClass\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = logs.describe_log_groups())\n",
+    "completion_normalized": "logs.describe_log_groups())\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_log_groups())\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.530535936355591,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 333
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_log_groups",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 3.6739389896392822,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = logs.describe_log_groups(\n)\n",
+    "completion_normalized": "logs.describe_log_groups(\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_log_groups(\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_log_groups",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.1423299312591553,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 402
+    }
+  }
+}

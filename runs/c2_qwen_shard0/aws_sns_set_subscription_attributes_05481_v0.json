@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_subscription_attributes_05481_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_subscription_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattribute_name = \"example-name-0\"\nattribute_value = \"example-0\"\n\n# Call the AWS sns API to perform `set_subscription_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.set_subscription_attributes\nRequired parameters:\n- SubscriptionArn\n- AttributeName\nOptional parameters:\n- AttributeValue\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattribute_name = \"example-name-0\"\nattribute_value = \"example-0\"\n\n# Call the AWS sns API to perform `set_subscription_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.set_subscription_attributes(SubscriptionArn=subscription_arn, AttributeName=attribute_name, AttributeValue=attribute_value)",
+    "completion_normalized": "sns.set_subscription_attributes(SubscriptionArn=subscription_arn, AttributeName=attribute_name, AttributeValue=attribute_value)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattribute_name = \"example-name-0\"\nattribute_value = \"example-0\"\n\n# Call the AWS sns API to perform `set_subscription_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.set_subscription_attributes(SubscriptionArn=subscription_arn, AttributeName=attribute_name, AttributeValue=attribute_value)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.set_subscription_attributes",
+          [
+            "SubscriptionArn",
+            "AttributeName",
+            "AttributeValue"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.86745524406433,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 245
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.set_subscription_attributes",
+        [
+          "SubscriptionArn",
+          "AttributeName",
+          "AttributeValue"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.86825704574585,
+    "backend": "ollama"
+  }
+}

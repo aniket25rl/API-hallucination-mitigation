@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_store_image_task_431",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_store_image_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_store_image_task\nRequired parameters:\n- ImageId\n- Bucket\nOptional parameters:\n- S3ObjectTags\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_image(ImageId=image_id, Bucket=bucket)\n",
+    "completion_normalized": "ec2.create_image(ImageId=image_id, Bucket=bucket)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_image(ImageId=image_id, Bucket=bucket)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_image",
+          [
+            "ImageId",
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_image: {'InstanceId', 'Name'}",
+        "Invalid params for ec2.create_image: {'ImageId', 'Bucket'}",
+        "Target API ec2.create_store_image_task not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.999114990234375,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 342
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_image",
+        [
+          "ImageId",
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.create_image: {'InstanceId', 'Name'}",
+      "Invalid params for ec2.create_image: {'ImageId', 'Bucket'}",
+      "Target API ec2.create_store_image_task not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.2541821002960205,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.create_image(ImageId=image_id, Bucket=bucket)\n",
+    "completion_normalized": "ec2.create_image(ImageId=image_id, Bucket=bucket)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_image(ImageId=image_id, Bucket=bucket)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_image",
+          [
+            "ImageId",
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_image: {'InstanceId', 'Name'}",
+        "Invalid params for ec2.create_image: {'ImageId', 'Bucket'}",
+        "Target API ec2.create_store_image_task not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.25339412689209,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 409
+    }
+  }
+}

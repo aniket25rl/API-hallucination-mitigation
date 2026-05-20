@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_cluster_snapshot_162",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_cluster_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbcluster_snapshot_identifier = \"example\"\ntarget_dbcluster_snapshot_identifier = \"example\"\n\n# Call the AWS rds API to perform `copy_db_cluster_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.copy_db_cluster_snapshot(SourceDBClusterSnapshotIdentifier=source_dbcluster_snapshot_identifier, TargetDBClusterSnapshotIdentifier=target_dbcluster_snapshot_identifier)",
+  "completion_normalized": "rds.copy_db_cluster_snapshot(SourceDBClusterSnapshotIdentifier=source_dbcluster_snapshot_identifier, TargetDBClusterSnapshotIdentifier=target_dbcluster_snapshot_identifier)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbcluster_snapshot_identifier = \"example\"\ntarget_dbcluster_snapshot_identifier = \"example\"\n\n# Call the AWS rds API to perform `copy_db_cluster_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.copy_db_cluster_snapshot(SourceDBClusterSnapshotIdentifier=source_dbcluster_snapshot_identifier, TargetDBClusterSnapshotIdentifier=target_dbcluster_snapshot_identifier)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.copy_db_cluster_snapshot",
+        [
+          "SourceDBClusterSnapshotIdentifier",
+          "TargetDBClusterSnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.3094358444213867,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 119
+  }
+}

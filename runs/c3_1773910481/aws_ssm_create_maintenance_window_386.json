@@ -1,0 +1,83 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_maintenance_window_386",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.create_maintenance_window\nRequired parameters:\n- Name\n- Schedule\n- Duration\n- Cutoff\n- AllowUnassociatedTargets\nOptional parameters:\n- Description\n- StartDate\n- EndDate\n- ScheduleTimezone\n- ScheduleOffset\n- ClientToken\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ssm.create_maintenance_window\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nssm.create_maintenance_window(Name=name, Schedule=schedule, Duration=duration, Cutoff=cutoff, AllowUnassociatedTargets=allow_unassociated_targets)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.422373294830322,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 382
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_maintenance_window",
+        [
+          "Name",
+          "Schedule",
+          "Duration",
+          "Cutoff",
+          "AllowUnassociatedTargets"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 16.008694887161255,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ssm.create_maintenance_window\",\n  \"kwargs\": {\n    \"Name\": \"example-name\",\n    \"Schedule\": \"example\",\n    \"Duration\": \"example\",\n    \"Cutoff\": \"example\",\n    \"AllowUnassociatedTargets\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "ssm.create_maintenance_window(Name=example-name, Schedule=example, Duration=example, Cutoff=example, AllowUnassociatedTargets=example)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_maintenance_window(Name=example-name, Schedule=example, Duration=example, Cutoff=example, AllowUnassociatedTargets=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_maintenance_window",
+          [
+            "Name",
+            "Schedule",
+            "Duration",
+            "Cutoff",
+            "AllowUnassociatedTargets"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.584973812103271,
+      "done_reason": "stop",
+      "eval_count": 66,
+      "prompt_eval_count": 440
+    }
+  }
+}

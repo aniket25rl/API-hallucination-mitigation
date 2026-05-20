@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_bucket_cors_05591_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_bucket_cors",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `delete_bucket_cors` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `delete_bucket_cors` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.delete_bucket_cors(Bucket=bucket_val)",
+    "completion_normalized": "s3.delete_bucket_cors(Bucket=bucket_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `delete_bucket_cors` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.delete_bucket_cors(Bucket=bucket_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_bucket_cors",
+          [
+            "Bucket"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.979502201080322,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_bucket_cors",
+        [
+          "Bucket"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.980263948440552,
+    "backend": "ollama"
+  }
+}

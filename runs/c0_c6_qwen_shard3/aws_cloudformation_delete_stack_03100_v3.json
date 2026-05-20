@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_delete_stack_03100_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.delete_stack",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_retain_resources = \"example-3\"\ninput_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_stack` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_retain_resources = \"example-3\"\ninput_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_stack` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.delete_stack(StackName=input_stack_name, RetainResources=[input_retain_resources], RoleARN=input_role_arn)",
+    "completion_normalized": "cloudformation.delete_stack(StackName=input_stack_name, RetainResources=[input_retain_resources], RoleARN=input_role_arn)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_retain_resources = \"example-3\"\ninput_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_stack` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.delete_stack(StackName=input_stack_name, RetainResources=[input_retain_resources], RoleARN=input_role_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.delete_stack",
+          [
+            "StackName",
+            "RetainResources",
+            "RoleARN"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.59541368484497,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.delete_stack",
+        [
+          "StackName",
+          "RetainResources",
+          "RoleARN"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 17.596779108047485,
+    "backend": "ollama"
+  }
+}

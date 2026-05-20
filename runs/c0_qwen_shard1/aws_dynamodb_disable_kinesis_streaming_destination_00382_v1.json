@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_disable_kinesis_streaming_destination_00382_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.disable_kinesis_streaming_destination",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_enable_kinesis_streaming_configuration = \"example-1\"\n\n# Use the existing dynamodb client to invoke `disable_kinesis_streaming_destination` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_enable_kinesis_streaming_configuration = \"example-1\"\n\n# Use the existing dynamodb client to invoke `disable_kinesis_streaming_destination` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.disable_kinesis_streaming_destination(TableName=arg_table_name, StreamArn=arg_stream_arn, DestinationId=arg_enable_kinesis_streaming_configuration)",
+    "completion_normalized": "dynamodb.disable_kinesis_streaming_destination(TableName=arg_table_name, StreamArn=arg_stream_arn, DestinationId=arg_enable_kinesis_streaming_configuration)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_enable_kinesis_streaming_configuration = \"example-1\"\n\n# Use the existing dynamodb client to invoke `disable_kinesis_streaming_destination` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.disable_kinesis_streaming_destination(TableName=arg_table_name, StreamArn=arg_stream_arn, DestinationId=arg_enable_kinesis_streaming_configuration)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.disable_kinesis_streaming_destination",
+          [
+            "TableName",
+            "StreamArn",
+            "DestinationId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for dynamodb.disable_kinesis_streaming_destination: {'DestinationId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.442646026611328,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 191
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.disable_kinesis_streaming_destination",
+        [
+          "TableName",
+          "StreamArn",
+          "DestinationId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for dynamodb.disable_kinesis_streaming_destination: {'DestinationId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.443901777267456,
+    "backend": "ollama"
+  }
+}

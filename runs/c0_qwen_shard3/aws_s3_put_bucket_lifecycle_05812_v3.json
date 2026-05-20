@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_lifecycle_05812_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_lifecycle",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_content_md5 = \"example-3\"\ninput_checksum_algorithm = \"example-3\"\n\n# Return the response from calling `put_bucket_lifecycle` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_content_md5 = \"example-3\"\ninput_checksum_algorithm = \"example-3\"\n\n# Return the response from calling `put_bucket_lifecycle` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_lifecycle(Bucket=input_bucket, LifecycleConfiguration={})",
+    "completion_normalized": "s3.put_bucket_lifecycle(Bucket=input_bucket, LifecycleConfiguration={})\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_content_md5 = \"example-3\"\ninput_checksum_algorithm = \"example-3\"\n\n# Return the response from calling `put_bucket_lifecycle` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_lifecycle(Bucket=input_bucket, LifecycleConfiguration={})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_lifecycle",
+          [
+            "Bucket",
+            "LifecycleConfiguration"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.677417993545532,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_lifecycle",
+        [
+          "Bucket",
+          "LifecycleConfiguration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.678522109985352,
+    "backend": "ollama"
+  }
+}

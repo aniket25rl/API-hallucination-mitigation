@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_layer_version_policy_370",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_layer_version_policy",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name\"\nversion_number = \"example\"\n\n# Call the AWS lambda API to perform `get_layer_version_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = lam.get_layer_version_policy(layerName=layer_name, versionNumber=version_number)\n",
+  "completion_normalized": "lam.get_layer_version_policy(layerName=layer_name, versionNumber=version_number)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name\"\nversion_number = \"example\"\n\n# Call the AWS lambda API to perform `get_layer_version_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.get_layer_version_policy(layerName=layer_name, versionNumber=version_number)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.get_layer_version_policy",
+        [
+          "layerName",
+          "versionNumber"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for lambda.get_layer_version_policy: {'LayerName', 'VersionNumber'}",
+      "Invalid params for lambda.get_layer_version_policy: {'versionNumber', 'layerName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.260993003845215,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 29,
+    "prompt_eval_count": 185
+  }
+}

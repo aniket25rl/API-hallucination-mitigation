@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_cluster_endpoint_138",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_cluster_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.modify_db_cluster_endpoint(\n    DBClusterEndpointIdentifier=dbcluster_endpoint_identifier,\n    ApplyImmediately=True\n)\n",
+    "completion_normalized": "rds.modify_db_cluster_endpoint(\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_cluster_endpoint(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.191265821456909,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.648803949356079,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.modify_db_cluster_endpoints(\n    DBClusterEndpointIdentifier=dbcluster_endpoint_identifier,\n    ApplyImmediately=True,\n    DBClusterEndpointType='readwrite',\n    StaticMembers=[\n        {\n            'DBInstance",
+    "completion_normalized": "rds.modify_db_cluster_endpoints(\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_cluster_endpoints(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.456766128540039,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 312
+    }
+  }
+}

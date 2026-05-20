@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_redshift_list_recommendations_02838_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.list_recommendations",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_namespace_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `list_recommendations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_namespace_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `list_recommendations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.list_recommendations(ClusterIdentifier=arg_cluster_identifier, NamespaceArn=arg_namespace_arn)",
+    "completion_normalized": "redshift.list_recommendations(ClusterIdentifier=arg_cluster_identifier, NamespaceArn=arg_namespace_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_namespace_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `list_recommendations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.list_recommendations(ClusterIdentifier=arg_cluster_identifier, NamespaceArn=arg_namespace_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.list_recommendations",
+          [
+            "ClusterIdentifier",
+            "NamespaceArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.339699268341064,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.list_recommendations",
+        [
+          "ClusterIdentifier",
+          "NamespaceArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.34070897102356,
+    "backend": "ollama"
+  }
+}

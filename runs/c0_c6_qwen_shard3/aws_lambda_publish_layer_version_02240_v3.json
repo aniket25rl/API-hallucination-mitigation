@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_lambda_publish_layer_version_02240_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.publish_layer_version",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_layer_name = \"example-name-3\"\ninput_content = \"example-3\"\ninput_description = \"example description 3\"\ninput_compatible_runtimes = \"example-3\"\n\n# Return the response from calling `publish_layer_version` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_layer_name = \"example-name-3\"\ninput_content = \"example-3\"\ninput_description = \"example description 3\"\ninput_compatible_runtimes = \"example-3\"\n\n# Return the response from calling `publish_layer_version` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nlam.publish_layer_version(\n    LayerName=input_layer_name,\n    Content={'ZipFile': input_content.encode()},\n    Description=input_description,\n    CompatibleRuntimes=[input_compatible_runtimes]\n)\n```",
+    "completion_normalized": "lam.publish_layer_version(\n    LayerName=input_layer_name,\n    Content={'ZipFile': input_content.encode()},\n    Description=input_description,\n    CompatibleRuntimes=[input_compatible_runtimes]\n)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_layer_name = \"example-name-3\"\ninput_content = \"example-3\"\ninput_description = \"example description 3\"\ninput_compatible_runtimes = \"example-3\"\n\n# Return the response from calling `publish_layer_version` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.publish_layer_version(\n    LayerName=input_layer_name,\n    Content={'ZipFile': input_content.encode()},\n    Description=input_description,\n    CompatibleRuntimes=[input_compatible_runtimes]\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.publish_layer_version",
+          [
+            "LayerName",
+            "Content",
+            "Description",
+            "CompatibleRuntimes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.41384506225586,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.publish_layer_version",
+        [
+          "LayerName",
+          "Content",
+          "Description",
+          "CompatibleRuntimes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.415807008743286,
+    "backend": "ollama"
+  }
+}

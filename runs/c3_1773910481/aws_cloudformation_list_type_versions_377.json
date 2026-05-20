@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_type_versions_377",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_type_versions",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.list_type_versions\nRequired parameters:\n- None\nOptional parameters:\n- Type\n- TypeName\n- Arn\n- MaxResults\n- NextToken\n- DeprecatedStatus\n- PublisherId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"cloudformation.list_type_versions\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\ncloudformation.list_type_versions()\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.172852993011475,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 331
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_type_versions",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.12913703918457,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"cloudformation.list_type_versions\",\n  \"kwargs\": {}\n}\n```",
+    "completion_normalized": "cloudformation.list_type_versions()\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_type_versions()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_type_versions",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.9556028842926025,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 388
+    }
+  }
+}

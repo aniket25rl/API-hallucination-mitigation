@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_usage_limit_00944_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_usage_limit",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_feature_type = \"example-3\"\ninput_limit_type = \"example-3\"\ninput_amount = \"example-3\"\ninput_period = \"example-3\"\ninput_breach_action = \"example-3\"\n\n# Return the response from calling `create_usage_limit` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_usage_limit\nRequired parameters:\n- ClusterIdentifier\n- FeatureType\n- LimitType\n- Amount\nOptional parameters:\n- Period\n- BreachAction\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_feature_type = \"example-3\"\ninput_limit_type = \"example-3\"\ninput_amount = \"example-3\"\ninput_period = \"example-3\"\ninput_breach_action = \"example-3\"\n\n# Return the response from calling `create_usage_limit` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_usage_limit(ClusterIdentifier=input_cluster_identifier, FeatureType=input_feature_type, LimitType=input_limit_type, Amount=input_amount, Period=input_period, BreachAction=input_breach_action)",
+    "completion_normalized": "redshift.create_usage_limit(ClusterIdentifier=input_cluster_identifier, FeatureType=input_feature_type, LimitType=input_limit_type, Amount=input_amount, Period=input_period, BreachAction=input_breach_action)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_feature_type = \"example-3\"\ninput_limit_type = \"example-3\"\ninput_amount = \"example-3\"\ninput_period = \"example-3\"\ninput_breach_action = \"example-3\"\n\n# Return the response from calling `create_usage_limit` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_usage_limit(ClusterIdentifier=input_cluster_identifier, FeatureType=input_feature_type, LimitType=input_limit_type, Amount=input_amount, Period=input_period, BreachAction=input_breach_action)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_usage_limit",
+          [
+            "ClusterIdentifier",
+            "FeatureType",
+            "LimitType",
+            "Amount",
+            "Period",
+            "BreachAction"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.65371823310852,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 273
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_usage_limit",
+        [
+          "ClusterIdentifier",
+          "FeatureType",
+          "LimitType",
+          "Amount",
+          "Period",
+          "BreachAction"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.65524911880493,
+    "backend": "ollama"
+  }
+}

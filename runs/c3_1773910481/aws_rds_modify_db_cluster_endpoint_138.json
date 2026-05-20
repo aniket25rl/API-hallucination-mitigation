@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_cluster_endpoint_138",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_cluster_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.modify_db_cluster_endpoint\nRequired parameters:\n- DBClusterEndpointIdentifier\nOptional parameters:\n- EndpointType\n- StaticMembers\n- ExcludedMembers\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"rds.modify_db_cluster_endpoint\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nrds.modify_db_cluster_endpoint(DBClusterEndpointIdentifier=dbcluster_endpoint_identifier)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.420970916748047,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 335
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_cluster_endpoint",
+        [
+          "DBClusterEndpointIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.361486196517944,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"rds.modify_db_cluster_endpoint\",\n  \"kwargs\": {\n    \"DBClusterEndpointIdentifier\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "rds.modify_db_cluster_endpoint(DBClusterEndpointIdentifier=example)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_endpoint_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_cluster_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_cluster_endpoint(DBClusterEndpointIdentifier=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_cluster_endpoint",
+          [
+            "DBClusterEndpointIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.9392127990722656,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 393
+    }
+  }
+}

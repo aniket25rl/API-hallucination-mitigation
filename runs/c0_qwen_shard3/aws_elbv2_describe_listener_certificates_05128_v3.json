@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_listener_certificates_05128_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_listener_certificates",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_listener_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_marker = \"example-3\"\ninput_page_size = \"example-3\"\n\n# Return the response from calling `describe_listener_certificates` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_listener_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_marker = \"example-3\"\ninput_page_size = \"example-3\"\n\n# Return the response from calling `describe_listener_certificates` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.describe_listener_certificates(ListenerArn=input_listener_arn, Marker=input_marker, PageSize=input_page_size)",
+    "completion_normalized": "elbv2.describe_listener_certificates(ListenerArn=input_listener_arn, Marker=input_marker, PageSize=input_page_size)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_listener_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_marker = \"example-3\"\ninput_page_size = \"example-3\"\n\n# Return the response from calling `describe_listener_certificates` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_listener_certificates(ListenerArn=input_listener_arn, Marker=input_marker, PageSize=input_page_size)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.describe_listener_certificates",
+          [
+            "ListenerArn",
+            "Marker",
+            "PageSize"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.821020126342773,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 191
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.describe_listener_certificates",
+        [
+          "ListenerArn",
+          "Marker",
+          "PageSize"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.821989059448242,
+    "backend": "ollama"
+  }
+}

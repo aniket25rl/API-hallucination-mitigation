@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_vpc_endpoint_service_permissions_034",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_vpc_endpoint_service_permissions",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `describe_vpc_endpoint_service_permissions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_vpc_endpoint_service_permissions\nRequired parameters:\n- ServiceId\nOptional parameters:\n- DryRun\n- Filters\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `describe_vpc_endpoint_service_permissions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_vpc_endpoint_service_permissions(ServiceId=service_id)",
+    "completion_normalized": "ec2.describe_vpc_endpoint_service_permissions(ServiceId=service_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `describe_vpc_endpoint_service_permissions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_vpc_endpoint_service_permissions(ServiceId=service_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_vpc_endpoint_service_permissions",
+          [
+            "ServiceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.0229601860046387,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_vpc_endpoint_service_permissions",
+        [
+          "ServiceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.023963212966919,
+    "backend": "ollama"
+  }
+}

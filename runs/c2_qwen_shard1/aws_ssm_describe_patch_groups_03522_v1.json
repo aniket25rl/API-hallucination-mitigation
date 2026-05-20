@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_patch_groups_03522_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_patch_groups",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_max_results = 10\narg_filters = \"example-1\"\n\n# Use the existing ssm client to invoke `describe_patch_groups` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.describe_patch_groups\nRequired parameters:\n- None\nOptional parameters:\n- MaxResults\n- Filters\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_max_results = 10\narg_filters = \"example-1\"\n\n# Use the existing ssm client to invoke `describe_patch_groups` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_patch_groups(MaxResults=arg_max_results, Filters=[{'Key': 'example-1'}])",
+    "completion_normalized": "ssm.describe_patch_groups(MaxResults=arg_max_results, Filters=[{'Key': 'example-1'}])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_max_results = 10\narg_filters = \"example-1\"\n\n# Use the existing ssm client to invoke `describe_patch_groups` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_patch_groups(MaxResults=arg_max_results, Filters=[{'Key': 'example-1'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_patch_groups",
+          [
+            "MaxResults",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.313604831695557,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 221
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_patch_groups",
+        [
+          "MaxResults",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.314817905426025,
+    "backend": "ollama"
+  }
+}

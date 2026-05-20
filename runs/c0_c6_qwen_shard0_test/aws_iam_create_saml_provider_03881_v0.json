@@ -1,0 +1,92 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_saml_provider_03881_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_saml_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlmetadata_document = \"example-document-content\"\nname = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nassertion_encryption_mode = \"example-0\"\n\n# Call the AWS iam API to perform `create_saml_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlmetadata_document = \"example-document-content\"\nname = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nassertion_encryption_mode = \"example-0\"\n\n# Call the AWS iam API to perform `create_saml_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_saml_provider(SAMLMetadataDocument=samlmetadata_document, Name=name, Tags=tags, AssertionEncryptionRequired=assertion_encryption_mode)",
+    "completion_normalized": "iam.create_saml_provider(SAMLMetadataDocument=samlmetadata_document, Name=name, Tags=tags, AssertionEncryptionRequired=assertion_encryption_mode)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlmetadata_document = \"example-document-content\"\nname = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nassertion_encryption_mode = \"example-0\"\n\n# Call the AWS iam API to perform `create_saml_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_saml_provider(SAMLMetadataDocument=samlmetadata_document, Name=name, Tags=tags, AssertionEncryptionRequired=assertion_encryption_mode)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.create_saml_provider",
+          [
+            "SAMLMetadataDocument",
+            "Name",
+            "Tags",
+            "AssertionEncryptionRequired"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for iam.create_saml_provider: {'AssertionEncryptionRequired'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.193394899368286,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_saml_provider",
+        [
+          "SAMLMetadataDocument",
+          "Name",
+          "Tags",
+          "AssertionEncryptionMode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 8.27554988861084,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "iam.create_saml_provider(SAMLMetadataDocument=samlmetadata_document, Name=name, Tags=tags, AssertionEncryptionMode=assertion_encryption_mode)",
+    "completion_normalized": "iam.create_saml_provider(SAMLMetadataDocument=samlmetadata_document, Name=name, Tags=tags, AssertionEncryptionMode=assertion_encryption_mode)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlmetadata_document = \"example-document-content\"\nname = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nassertion_encryption_mode = \"example-0\"\n\n# Call the AWS iam API to perform `create_saml_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_saml_provider(SAMLMetadataDocument=samlmetadata_document, Name=name, Tags=tags, AssertionEncryptionMode=assertion_encryption_mode)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_saml_provider",
+          [
+            "SAMLMetadataDocument",
+            "Name",
+            "Tags",
+            "AssertionEncryptionMode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.079850912094116,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 332
+    }
+  }
+}

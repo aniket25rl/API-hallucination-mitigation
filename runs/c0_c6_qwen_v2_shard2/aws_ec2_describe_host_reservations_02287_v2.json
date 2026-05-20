@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_host_reservations_02287_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_host_reservations",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilter_val = \"example-2\"\nhost_reservation_id_set_val = \"example-2\"\n\n# Write the boto3 client call for `describe_host_reservations` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilter_val = \"example-2\"\nhost_reservation_id_set_val = \"example-2\"\n\n# Write the boto3 client call for `describe_host_reservations` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_host_reservations(Filters=[{'Name': 'tag:Name', 'Values': [filter_val]}], HostReservationIds=[host_reservation_id_set_val])",
+    "completion_normalized": "ec2.describe_host_reservations(Filters=[{'Name': 'tag:Name', 'Values': [filter_val]}], HostReservationIds=[host_reservation_id_set_val])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilter_val = \"example-2\"\nhost_reservation_id_set_val = \"example-2\"\n\n# Write the boto3 client call for `describe_host_reservations` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_host_reservations(Filters=[{'Name': 'tag:Name', 'Values': [filter_val]}], HostReservationIds=[host_reservation_id_set_val])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_host_reservations",
+          [
+            "Filters",
+            "HostReservationIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_host_reservations: {'HostReservationIds', 'Filters'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.502774000167847,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_host_reservations",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 33.71163606643677,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.describe_host_reservations()",
+    "completion_normalized": "ec2.describe_host_reservations()\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilter_val = \"example-2\"\nhost_reservation_id_set_val = \"example-2\"\n\n# Write the boto3 client call for `describe_host_reservations` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_host_reservations()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_host_reservations",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.207181692123413,
+      "done_reason": "stop",
+      "eval_count": 8,
+      "prompt_eval_count": 349
+    }
+  }
+}

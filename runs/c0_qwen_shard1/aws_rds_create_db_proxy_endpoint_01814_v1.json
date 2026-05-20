@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_proxy_endpoint_01814_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_proxy_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_name = \"example-name-1\"\narg_dbproxy_endpoint_name = \"example-name-1\"\narg_vpc_subnet_ids = \"example-1\"\narg_vpc_security_group_ids = \"example-1\"\narg_target_role = \"example-1\"\n\n# Use the existing rds client to invoke `create_db_proxy_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_name = \"example-name-1\"\narg_dbproxy_endpoint_name = \"example-name-1\"\narg_vpc_subnet_ids = \"example-1\"\narg_vpc_security_group_ids = \"example-1\"\narg_target_role = \"example-1\"\n\n# Use the existing rds client to invoke `create_db_proxy_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_proxy_endpoint(\n    DBProxyName=arg_dbproxy_name,\n    DBProxyEndpointName=arg_dbproxy_endpoint_name,\n    VpcSubnetIds=[arg_vpc_subnet_ids],\n    VpcSecurityGroupIds=[arg_vpc_security_group_ids],\n    TargetRole=arg_target_role\n",
+    "completion_normalized": "rds.create_db_proxy_endpoint(\n    DBProxyName=arg_dbproxy_name,\n    DBProxyEndpointName=arg_dbproxy_endpoint_name,\n    VpcSubnetIds=[arg_vpc_subnet_ids],\n    VpcSecurityGroupIds=[arg_vpc_security_group_ids],\n    TargetRole=arg_target_role)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_name = \"example-name-1\"\narg_dbproxy_endpoint_name = \"example-name-1\"\narg_vpc_subnet_ids = \"example-1\"\narg_vpc_security_group_ids = \"example-1\"\narg_target_role = \"example-1\"\n\n# Use the existing rds client to invoke `create_db_proxy_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_proxy_endpoint(\n    DBProxyName=arg_dbproxy_name,\n    DBProxyEndpointName=arg_dbproxy_endpoint_name,\n    VpcSubnetIds=[arg_vpc_subnet_ids],\n    VpcSecurityGroupIds=[arg_vpc_security_group_ids],\n    TargetRole=arg_target_role)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_proxy_endpoint",
+          [
+            "DBProxyName",
+            "DBProxyEndpointName",
+            "VpcSubnetIds",
+            "VpcSecurityGroupIds",
+            "TargetRole"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.773632049560547,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 193
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_proxy_endpoint",
+        [
+          "DBProxyName",
+          "DBProxyEndpointName",
+          "VpcSubnetIds",
+          "VpcSecurityGroupIds",
+          "TargetRole"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.774961948394775,
+    "backend": "ollama"
+  }
+}

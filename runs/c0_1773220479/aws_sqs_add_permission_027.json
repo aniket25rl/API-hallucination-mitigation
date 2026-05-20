@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_sqs_add_permission_027",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.add_permission",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nlabel = \"example\"\nawsaccount_ids = \"example\"\nactions = \"example\"\n\n# Call the AWS sqs API to perform `add_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = sqs.add_permission(\n    QueueUrl=queue_url,\n    Label=label,\n    AWSAccountIds=[awsaccount_ids],\n    Actions=[actions]\n)\n",
+    "completion_normalized": "sqs.add_permission(\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nlabel = \"example\"\nawsaccount_ids = \"example\"\nactions = \"example\"\n\n# Call the AWS sqs API to perform `add_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.add_permission(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.380633115768433,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 291
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.467306852340698,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = sqs.add_permission(\n    QueueUrl=queue_url,\n    Label=label,\n    AWSAccountIds=awsaccount_ids,\n    Actions=actions\n)\n",
+    "completion_normalized": "sqs.add_permission(\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nlabel = \"example\"\nawsaccount_ids = \"example\"\nactions = \"example\"\n\n# Call the AWS sqs API to perform `add_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.add_permission(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.085484743118286,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 360
+    }
+  }
+}

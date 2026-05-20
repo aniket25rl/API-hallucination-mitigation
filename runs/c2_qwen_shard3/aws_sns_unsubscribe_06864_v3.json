@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sns_unsubscribe_06864_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.unsubscribe",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_subscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `unsubscribe` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.unsubscribe\nRequired parameters:\n- SubscriptionArn\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\ninput_subscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `unsubscribe` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.unsubscribe(SubscriptionArn=input_subscription_arn)",
+    "completion_normalized": "sns.unsubscribe(SubscriptionArn=input_subscription_arn)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_subscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `unsubscribe` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.unsubscribe(SubscriptionArn=input_subscription_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.unsubscribe",
+          [
+            "SubscriptionArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.49897027015686,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.unsubscribe",
+        [
+          "SubscriptionArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.499897003173828,
+    "backend": "ollama"
+  }
+}

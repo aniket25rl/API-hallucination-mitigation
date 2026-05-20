@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ec2_cancel_bundle_task_448",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.cancel_bundle_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nbundle_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `cancel_bundle_task` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.cancel_bundle_task(BundleId=bundle_id)\n",
+  "completion_normalized": "ec2.cancel_bundle_task(BundleId=bundle_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nbundle_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `cancel_bundle_task` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.cancel_bundle_task(BundleId=bundle_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.cancel_bundle_task",
+        [
+          "BundleId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.6256980895996094,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 175
+  }
+}

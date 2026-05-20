@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_capacity_reservation_attributes_02957_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_capacity_reservation_attributes",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\ncapacity_reservation_specification = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_instance_capacity_reservation_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_instance_capacity_reservation_attributes\nRequired parameters:\n- InstanceId\n- CapacityReservationSpecification\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\ncapacity_reservation_specification = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_instance_capacity_reservation_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_capacity_reservation_attributes(InstanceId=instance_id, CapacityReservationSpecification=capacity_reservation_specification, DryRun=dry_run)",
+    "completion_normalized": "ec2.modify_instance_capacity_reservation_attributes(InstanceId=instance_id, CapacityReservationSpecification=capacity_reservation_specification, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\ncapacity_reservation_specification = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_instance_capacity_reservation_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_capacity_reservation_attributes(InstanceId=instance_id, CapacityReservationSpecification=capacity_reservation_specification, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_instance_capacity_reservation_attributes",
+          [
+            "InstanceId",
+            "CapacityReservationSpecification",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.648346185684204,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_capacity_reservation_attributes",
+        [
+          "InstanceId",
+          "CapacityReservationSpecification",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.64966869354248,
+    "backend": "ollama"
+  }
+}

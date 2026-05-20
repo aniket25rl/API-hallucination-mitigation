@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sns_list_origination_numbers_03941_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.list_origination_numbers",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS sns API to perform `list_origination_numbers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS sns API to perform `list_origination_numbers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.list_origination_numbers(NextToken=next_token, MaxResults=max_results)",
+    "completion_normalized": "sns.list_origination_numbers(NextToken=next_token, MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS sns API to perform `list_origination_numbers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.list_origination_numbers(NextToken=next_token, MaxResults=max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.list_origination_numbers",
+          [
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.455214023590088,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.list_origination_numbers",
+        [
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.45631980895996,
+    "backend": "ollama"
+  }
+}

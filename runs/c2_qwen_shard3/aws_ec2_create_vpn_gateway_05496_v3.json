@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpn_gateway_05496_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpn_gateway",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_type = \"example-3\"\ninput_availability_zone = \"example-3\"\ninput_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_vpn_gateway` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_vpn_gateway\nRequired parameters:\n- Type\nOptional parameters:\n- AvailabilityZone\n- TagSpecifications\n- AmazonSideAsn\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_type = \"example-3\"\ninput_availability_zone = \"example-3\"\ninput_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_vpn_gateway` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_vpn_gateway(Type=input_type, AvailabilityZone=input_availability_zone, TagSpecifications=input_tag_specifications)",
+    "completion_normalized": "ec2.create_vpn_gateway(Type=input_type, AvailabilityZone=input_availability_zone, TagSpecifications=input_tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_type = \"example-3\"\ninput_availability_zone = \"example-3\"\ninput_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_vpn_gateway` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpn_gateway(Type=input_type, AvailabilityZone=input_availability_zone, TagSpecifications=input_tag_specifications)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpn_gateway",
+          [
+            "Type",
+            "AvailabilityZone",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.995753049850464,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 253
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpn_gateway",
+        [
+          "Type",
+          "AvailabilityZone",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.99689817428589,
+    "backend": "ollama"
+  }
+}

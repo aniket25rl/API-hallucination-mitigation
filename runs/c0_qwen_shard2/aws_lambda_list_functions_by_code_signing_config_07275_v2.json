@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_functions_by_code_signing_config_07275_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_functions_by_code_signing_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_functions_by_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_functions_by_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn_val, Marker=marker_val, MaxItems=max_items_val)",
+    "completion_normalized": "lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn_val, Marker=marker_val, MaxItems=max_items_val)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_functions_by_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn_val, Marker=marker_val, MaxItems=max_items_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_functions_by_code_signing_config",
+          [
+            "CodeSigningConfigArn",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.384315252304077,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 193
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_functions_by_code_signing_config",
+        [
+          "CodeSigningConfigArn",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.385456800460815,
+    "backend": "ollama"
+  }
+}

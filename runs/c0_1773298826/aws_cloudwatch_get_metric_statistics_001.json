@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_statistics_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_statistics",
+    "prompt": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    Dimensions=[\n        {\n            'Name': 'InstanceId',\n            'Value': 'YOUR_INSTANCE",
+    "completion_normalized": "cw.get_metric_statistics(\n",
+    "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.get_metric_statistics(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.4660749435424805,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.849734306335449,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cw.get_metric_statistics(\n    Namespace='AWS/EC2',\n    MetricName='CPUUtilization',\n    Dimensions=[\n        {\n            'Name': 'InstanceId',\n            'Value': 'YOUR_INSTANCE",
+    "completion_normalized": "cw.get_metric_statistics(\n",
+    "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.get_metric_statistics(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.382845878601074,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 223
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_add_tags_to_resource_00832_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.add_tags_to_resource",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_name = \"example-name-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `add_tags_to_resource` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_name = \"example-name-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `add_tags_to_resource` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.add_tags_to_resource(ResourceName=input_resource_name, Tags=input_tags)",
+    "completion_normalized": "rds.add_tags_to_resource(ResourceName=input_resource_name, Tags=input_tags)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_name = \"example-name-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `add_tags_to_resource` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.add_tags_to_resource(ResourceName=input_resource_name, Tags=input_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.add_tags_to_resource",
+          [
+            "ResourceName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.73047685623169,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.add_tags_to_resource",
+        [
+          "ResourceName",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.731724977493286,
+    "backend": "ollama"
+  }
+}

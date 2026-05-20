@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_engine_default_cluster_parameters_061",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_engine_default_cluster_parameters",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_engine_default_cluster_parameters\nRequired parameters:\n- DBParameterGroupFamily\nOptional parameters:\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_engine_default_cluster_parameters(DBParameterGroupFamily=dbparameter_group_family)\n",
+    "completion_normalized": "rds.describe_engine_default_cluster_parameters(DBParameterGroupFamily=dbparameter_group_family)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_engine_default_cluster_parameters(DBParameterGroupFamily=dbparameter_group_family)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_engine_default_cluster_parameters",
+          [
+            "DBParameterGroupFamily"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.721572160720825,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 338
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_engine_default_cluster_parameters",
+        [
+          "DBParameterGroupFamily"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.7222437858581543,
+    "backend": "ollama"
+  }
+}

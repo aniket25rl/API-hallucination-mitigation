@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_cluster_from_snapshot_03014_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_cluster_from_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_snapshot_identifier = \"example-1\"\narg_engine = \"example-1\"\narg_availability_zones = \"example-1\"\narg_engine_version = \"example-1\"\n\n# Use the existing rds client to invoke `restore_db_cluster_from_snapshot` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_snapshot_identifier = \"example-1\"\narg_engine = \"example-1\"\narg_availability_zones = \"example-1\"\narg_engine_version = \"example-1\"\n\n# Use the existing rds client to invoke `restore_db_cluster_from_snapshot` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_cluster_from_snapshot(\n    DBClusterIdentifier=arg_dbcluster_identifier,\n    SnapshotIdentifier=arg_snapshot_identifier,\n    Engine=arg_engine,\n    AvailabilityZones=[arg_availability_zones],\n    EngineVersion=arg_engine_version\n)",
+    "completion_normalized": "rds.restore_db_cluster_from_snapshot(\n    DBClusterIdentifier=arg_dbcluster_identifier,\n    SnapshotIdentifier=arg_snapshot_identifier,\n    Engine=arg_engine,\n    AvailabilityZones=[arg_availability_zones],\n    EngineVersion=arg_engine_version\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_snapshot_identifier = \"example-1\"\narg_engine = \"example-1\"\narg_availability_zones = \"example-1\"\narg_engine_version = \"example-1\"\n\n# Use the existing rds client to invoke `restore_db_cluster_from_snapshot` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_cluster_from_snapshot(\n    DBClusterIdentifier=arg_dbcluster_identifier,\n    SnapshotIdentifier=arg_snapshot_identifier,\n    Engine=arg_engine,\n    AvailabilityZones=[arg_availability_zones],\n    EngineVersion=arg_engine_version\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_cluster_from_snapshot",
+          [
+            "DBClusterIdentifier",
+            "SnapshotIdentifier",
+            "Engine",
+            "AvailabilityZones",
+            "EngineVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.015034198760986,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_cluster_from_snapshot",
+        [
+          "DBClusterIdentifier",
+          "SnapshotIdentifier",
+          "Engine",
+          "AvailabilityZones",
+          "EngineVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.01668405532837,
+    "backend": "ollama"
+  }
+}

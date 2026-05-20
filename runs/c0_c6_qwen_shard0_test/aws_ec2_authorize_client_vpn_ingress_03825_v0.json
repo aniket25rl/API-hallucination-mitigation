@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_ec2_authorize_client_vpn_ingress_03825_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.authorize_client_vpn_ingress",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id-0\"\ntarget_network_cidr = \"example-0\"\naccess_group_id = \"example-id-0\"\nauthorize_all_groups = \"example-0\"\n\n# Call the AWS ec2 API to perform `authorize_client_vpn_ingress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id-0\"\ntarget_network_cidr = \"example-0\"\naccess_group_id = \"example-id-0\"\nauthorize_all_groups = \"example-0\"\n\n# Call the AWS ec2 API to perform `authorize_client_vpn_ingress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.authorize_client_vpn_ingress(ClientVpnEndpointId=client_vpn_endpoint_id, TargetNetworkCidr=target_network_cidr, AccessGroupId=access_group_id, AuthorizeAllGroups=authorize_all_groups)",
+    "completion_normalized": "ec2.authorize_client_vpn_ingress(ClientVpnEndpointId=client_vpn_endpoint_id, TargetNetworkCidr=target_network_cidr, AccessGroupId=access_group_id, AuthorizeAllGroups=authorize_all_groups)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id-0\"\ntarget_network_cidr = \"example-0\"\naccess_group_id = \"example-id-0\"\nauthorize_all_groups = \"example-0\"\n\n# Call the AWS ec2 API to perform `authorize_client_vpn_ingress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.authorize_client_vpn_ingress(ClientVpnEndpointId=client_vpn_endpoint_id, TargetNetworkCidr=target_network_cidr, AccessGroupId=access_group_id, AuthorizeAllGroups=authorize_all_groups)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.authorize_client_vpn_ingress",
+          [
+            "ClientVpnEndpointId",
+            "TargetNetworkCidr",
+            "AccessGroupId",
+            "AuthorizeAllGroups"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.316301107406616,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 181
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.authorize_client_vpn_ingress",
+        [
+          "ClientVpnEndpointId",
+          "TargetNetworkCidr",
+          "AccessGroupId",
+          "AuthorizeAllGroups"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 4.317411184310913,
+    "backend": "ollama"
+  }
+}

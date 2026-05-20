@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_documentation_parts_02550_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_documentation_parts",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_type = \"example-1\"\narg_name_query = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_documentation_parts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_documentation_parts\nRequired parameters:\n- restApiId\nOptional parameters:\n- type\n- nameQuery\n- path\n- position\n- limit\n- locationStatus\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_type = \"example-1\"\narg_name_query = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_documentation_parts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_documentation_parts(restApiId=arg_rest_api_id, type=arg_type, nameQuery=arg_name_query)",
+    "completion_normalized": "apigateway.get_documentation_parts(restApiId=arg_rest_api_id, type=arg_type, nameQuery=arg_name_query)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_type = \"example-1\"\narg_name_query = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_documentation_parts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_documentation_parts(restApiId=arg_rest_api_id, type=arg_type, nameQuery=arg_name_query)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_documentation_parts",
+          [
+            "restApiId",
+            "type",
+            "nameQuery"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.98946189880371,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 250
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_documentation_parts",
+        [
+          "restApiId",
+          "type",
+          "nameQuery"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.990172863006592,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_cluster_parameter_group_04098_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_cluster_parameter_group",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_parameter_group_name = \"example-name-1\"\narg_parameters = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_cluster_parameter_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_parameter_group_name = \"example-name-1\"\narg_parameters = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_cluster_parameter_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_cluster_parameter_group(ParameterGroupName=arg_parameter_group_name, Parameters=[{'ParameterName': arg_parameters, 'ParameterValue': 'new_value', 'ParameterType': 'string', 'ApplyType': 'dynamic'}])",
+    "completion_normalized": "redshift.modify_cluster_parameter_group(ParameterGroupName=arg_parameter_group_name, Parameters=[{'ParameterName': arg_parameters, 'ParameterValue': 'new_value', 'ParameterType': 'string', 'ApplyType': 'dynamic'}])\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_parameter_group_name = \"example-name-1\"\narg_parameters = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_cluster_parameter_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_cluster_parameter_group(ParameterGroupName=arg_parameter_group_name, Parameters=[{'ParameterName': arg_parameters, 'ParameterValue': 'new_value', 'ParameterType': 'string', 'ApplyType': 'dynamic'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_cluster_parameter_group",
+          [
+            "ParameterGroupName",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.611945867538452,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_cluster_parameter_group",
+        [
+          "ParameterGroupName",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.612805128097534,
+    "backend": "ollama"
+  }
+}

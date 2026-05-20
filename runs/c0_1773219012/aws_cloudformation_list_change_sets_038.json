@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_change_sets_038",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_change_sets",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `list_change_sets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.list_change_sets(StackName=stack_name)",
+    "completion_normalized": "cloudformation.list_change_sets(StackName=stack_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `list_change_sets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_change_sets(StackName=stack_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_change_sets",
+          [
+            "StackName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.360107183456421,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_change_sets",
+        [
+          "StackName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.3606138229370117,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sts_get_session_token_03091_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.get_session_token",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\nduration_seconds_val = 1\nserial_number_val = \"example-2\"\n\n# Write the boto3 client call for `get_session_token` in AWS sts. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sts.get_session_token\nRequired parameters:\n- None\nOptional parameters:\n- DurationSeconds\n- SerialNumber\n- TokenCode\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsts = boto3.client(\"sts\")\n\nduration_seconds_val = 1\nserial_number_val = \"example-2\"\n\n# Write the boto3 client call for `get_session_token` in AWS sts. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sts.get_session_token(DurationSeconds=duration_seconds_val, SerialNumber=serial_number_val)",
+    "completion_normalized": "sts.get_session_token(DurationSeconds=duration_seconds_val, SerialNumber=serial_number_val)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\nduration_seconds_val = 1\nserial_number_val = \"example-2\"\n\n# Write the boto3 client call for `get_session_token` in AWS sts. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.get_session_token(DurationSeconds=duration_seconds_val, SerialNumber=serial_number_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sts.get_session_token",
+          [
+            "DurationSeconds",
+            "SerialNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.144644260406494,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sts.get_session_token",
+        [
+          "DurationSeconds",
+          "SerialNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.145316123962402,
+    "backend": "ollama"
+  }
+}

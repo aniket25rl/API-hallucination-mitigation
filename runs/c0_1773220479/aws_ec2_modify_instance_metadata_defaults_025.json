@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_metadata_defaults_025",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_metadata_defaults",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    Options={\n        'HttpTokens': 'required',\n        'HttpEndpoint': 'enabled',\n        'HttpPutResponseHopLimit': 2\n    }\n)",
+    "completion_normalized": "ec2.modify_instance_metadata_options(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_metadata_options(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.8956637382507324,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 228
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.523583173751831,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    InstanceMetadataTags='enabled'\n)\n",
+    "completion_normalized": "ec2.modify_instance_metadata_options(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_metadata_options(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.6270740032196045,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 297
+    }
+  }
+}

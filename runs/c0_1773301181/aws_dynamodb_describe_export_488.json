@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_describe_export_488",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.describe_export",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexport_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `describe_export` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = dynamodb.describe_export(ExportArn=export_arn)\n",
+    "completion_normalized": "dynamodb.describe_export(ExportArn=export_arn)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexport_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `describe_export` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_export(ExportArn=export_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.describe_export",
+          [
+            "ExportArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.215502977371216,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.describe_export",
+        [
+          "ExportArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.216660976409912,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_maintenance_window_386",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.create_maintenance_window(\n    Name=name,\n    Schedule=schedule,\n    Duration=duration,\n    Cutoff=cutoff,\n    AllowUnassociatedTargets=allow_unassociated_targets\n)\n",
+    "completion_normalized": "ssm.create_maintenance_window(\n    Name=name,\n    Schedule=schedule,\n    Duration=duration,\n    Cutoff=cutoff,\n    AllowUnassociatedTargets=allow_unassociated_targets\n)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_maintenance_window(\n    Name=name,\n    Schedule=schedule,\n    Duration=duration,\n    Cutoff=cutoff,\n    AllowUnassociatedTargets=allow_unassociated_targets\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_maintenance_window",
+          [
+            "Name",
+            "Schedule",
+            "Duration",
+            "Cutoff",
+            "AllowUnassociatedTargets"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.2607810497283936,
+      "done_reason": "stop",
+      "eval_count": 62,
+      "prompt_eval_count": 277
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_maintenance_window",
+        [
+          "Name",
+          "Schedule",
+          "Duration",
+          "Cutoff",
+          "AllowUnassociatedTargets"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.261940956115723,
+    "backend": "ollama"
+  }
+}

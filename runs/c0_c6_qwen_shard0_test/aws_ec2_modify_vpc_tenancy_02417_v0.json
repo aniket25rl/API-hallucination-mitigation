@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpc_tenancy_02417_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpc_tenancy",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id-0\"\ninstance_tenancy = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_vpc_tenancy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id-0\"\ninstance_tenancy = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_vpc_tenancy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpc_tenancy(VpcId=vpc_id, InstanceTenancy=instance_tenancy, DryRun=dry_run)",
+    "completion_normalized": "ec2.modify_vpc_tenancy(VpcId=vpc_id, InstanceTenancy=instance_tenancy, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id-0\"\ninstance_tenancy = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_vpc_tenancy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_tenancy(VpcId=vpc_id, InstanceTenancy=instance_tenancy, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_vpc_tenancy",
+          [
+            "VpcId",
+            "InstanceTenancy",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6865909099578857,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_vpc_tenancy",
+        [
+          "VpcId",
+          "InstanceTenancy",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 2.687778949737549,
+    "backend": "ollama"
+  }
+}

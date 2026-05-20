@@ -1,0 +1,94 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_ipam_discovered_resource_cidrs_01803_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_ipam_discovered_resource_cidrs",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id_val = \"example-id-2\"\nresource_region_val = \"example-2\"\ndry_run_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `get_ipam_discovered_resource_cidrs` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id_val = \"example-id-2\"\nresource_region_val = \"example-2\"\ndry_run_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `get_ipam_discovered_resource_cidrs` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_ipam_discovered_resource_cidrs(DryRun=dry_run_val, Filters=filters_val, IpamResourceDiscoveryId=ipam_resource_discovery_id_val, Region=resource_region_val)",
+    "completion_normalized": "ec2.get_ipam_discovered_resource_cidrs(DryRun=dry_run_val, Filters=filters_val, IpamResourceDiscoveryId=ipam_resource_discovery_id_val, Region=resource_region_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id_val = \"example-id-2\"\nresource_region_val = \"example-2\"\ndry_run_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `get_ipam_discovered_resource_cidrs` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_ipam_discovered_resource_cidrs(DryRun=dry_run_val, Filters=filters_val, IpamResourceDiscoveryId=ipam_resource_discovery_id_val, Region=resource_region_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.get_ipam_discovered_resource_cidrs",
+          [
+            "DryRun",
+            "Filters",
+            "IpamResourceDiscoveryId",
+            "Region"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.get_ipam_discovered_resource_cidrs: {'ResourceRegion'}",
+        "Invalid params for ec2.get_ipam_discovered_resource_cidrs: {'Region'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.096962928771973,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_ipam_discovered_resource_cidrs",
+        [
+          "IpamResourceDiscoveryId",
+          "ResourceRegion",
+          "DryRun",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 42.78253102302551,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.get_ipam_discovered_resource_cidrs(IpamResourceDiscoveryId=ipam_resource_discovery_id_val, ResourceRegion=resource_region_val, DryRun=dry_run_val, Filters=filters_val)",
+    "completion_normalized": "ec2.get_ipam_discovered_resource_cidrs(IpamResourceDiscoveryId=ipam_resource_discovery_id_val, ResourceRegion=resource_region_val, DryRun=dry_run_val, Filters=filters_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_resource_discovery_id_val = \"example-id-2\"\nresource_region_val = \"example-2\"\ndry_run_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `get_ipam_discovered_resource_cidrs` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_ipam_discovered_resource_cidrs(IpamResourceDiscoveryId=ipam_resource_discovery_id_val, ResourceRegion=resource_region_val, DryRun=dry_run_val, Filters=filters_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_ipam_discovered_resource_cidrs",
+          [
+            "IpamResourceDiscoveryId",
+            "ResourceRegion",
+            "DryRun",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.683759212493896,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 395
+    }
+  }
+}

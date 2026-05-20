@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_listeners_00952_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_listeners",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_listener_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_listeners` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_listener_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_listeners` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.describe_listeners(LoadBalancerArns=[input_load_balancer_arn], ListenerArns=input_listener_arns)",
+    "completion_normalized": "elbv2.describe_listeners(LoadBalancerArns=[input_load_balancer_arn], ListenerArns=input_listener_arns)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_listener_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_listeners` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_listeners(LoadBalancerArns=[input_load_balancer_arn], ListenerArns=input_listener_arns)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "elbv2.describe_listeners",
+          [
+            "LoadBalancerArns",
+            "ListenerArns"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for elbv2.describe_listeners: {'LoadBalancerArns'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.532983779907227,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "elbv2.describe_listeners",
+        [
+          "LoadBalancerArns",
+          "ListenerArns"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for elbv2.describe_listeners: {'LoadBalancerArns'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 39.734131813049316,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "elbv2.describe_listeners(LoadBalancerArns=[input_load_balancer_arn], ListenerArns=[input_listener_arns])",
+    "completion_normalized": "elbv2.describe_listeners(LoadBalancerArns=[input_load_balancer_arn], ListenerArns=[input_listener_arns])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_listener_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_listeners` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_listeners(LoadBalancerArns=[input_load_balancer_arn], ListenerArns=[input_listener_arns])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "elbv2.describe_listeners",
+          [
+            "LoadBalancerArns",
+            "ListenerArns"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for elbv2.describe_listeners: {'LoadBalancerArns'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.19918704032898,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 385
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_engine_default_cluster_parameters_061",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_engine_default_cluster_parameters",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.describe_engine_default_cluster_parameters(EngineParameterGroupFamily=dbparameter_group_family)",
+    "completion_normalized": "rds.describe_engine_default_cluster_parameters(EngineParameterGroupFamily=dbparameter_group_family)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_engine_default_cluster_parameters(EngineParameterGroupFamily=dbparameter_group_family)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.describe_engine_default_cluster_parameters",
+          [
+            "EngineParameterGroupFamily"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.describe_engine_default_cluster_parameters: {'DBParameterGroupFamily'}",
+        "Invalid params for rds.describe_engine_default_cluster_parameters: {'EngineParameterGroupFamily'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.5759730339050293,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.describe_engine_default_cluster_parameters",
+        [
+          "EngineParameterGroupFamily"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for rds.describe_engine_default_cluster_parameters: {'DBParameterGroupFamily'}",
+      "Invalid params for rds.describe_engine_default_cluster_parameters: {'EngineParameterGroupFamily'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.5781090259552,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_events_00852_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_events",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_identifier = \"example-3\"\ninput_source_type = \"example-3\"\n\n# Return the response from calling `describe_events` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_identifier = \"example-3\"\ninput_source_type = \"example-3\"\n\n# Return the response from calling `describe_events` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_events(SourceIdentifier=input_source_identifier, SourceType=input_source_type)",
+    "completion_normalized": "rds.describe_events(SourceIdentifier=input_source_identifier, SourceType=input_source_type)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_identifier = \"example-3\"\ninput_source_type = \"example-3\"\n\n# Return the response from calling `describe_events` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_events(SourceIdentifier=input_source_identifier, SourceType=input_source_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_events",
+          [
+            "SourceIdentifier",
+            "SourceType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.419966220855713,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_events",
+        [
+          "SourceIdentifier",
+          "SourceType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.421027183532715,
+    "backend": "ollama"
+  }
+}

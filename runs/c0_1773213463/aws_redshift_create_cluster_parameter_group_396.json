@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_cluster_parameter_group_396",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_cluster_parameter_group",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nparameter_group_name = \"example-name\"\nparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS redshift API to perform `create_cluster_parameter_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.create_cluster_parameter_group(ParameterGroupName=parameter_group_name, ParameterGroupFamily=parameter_group_family, Description=description)",
+  "completion_normalized": "redshift.create_cluster_parameter_group(ParameterGroupName=parameter_group_name, ParameterGroupFamily=parameter_group_family, Description=description)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nparameter_group_name = \"example-name\"\nparameter_group_family = \"example\"\ndescription = \"example\"\n\n# Call the AWS redshift API to perform `create_cluster_parameter_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.create_cluster_parameter_group(ParameterGroupName=parameter_group_name, ParameterGroupFamily=parameter_group_family, Description=description)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_cluster_parameter_group",
+        [
+          "ParameterGroupName",
+          "ParameterGroupFamily",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.2287471294403076,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 121
+  }
+}

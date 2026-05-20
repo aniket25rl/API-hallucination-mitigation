@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_tenant_databases_07172_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_tenant_databases",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_tenant_dbname = \"example-name-3\"\n\n# Return the response from calling `describe_tenant_databases` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_tenant_databases\nRequired parameters:\n- None\nOptional parameters:\n- DBInstanceIdentifier\n- TenantDBName\n- Filters\n- Marker\n- MaxRecords\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_tenant_dbname = \"example-name-3\"\n\n# Return the response from calling `describe_tenant_databases` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_tenant_databases(DBInstanceIdentifier=input_dbinstance_identifier, TenantDBName=input_tenant_dbname)",
+    "completion_normalized": "rds.describe_tenant_databases(DBInstanceIdentifier=input_dbinstance_identifier, TenantDBName=input_tenant_dbname)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_tenant_dbname = \"example-name-3\"\n\n# Return the response from calling `describe_tenant_databases` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_tenant_databases(DBInstanceIdentifier=input_dbinstance_identifier, TenantDBName=input_tenant_dbname)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_tenant_databases",
+          [
+            "DBInstanceIdentifier",
+            "TenantDBName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.05290961265564,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 256
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_tenant_databases",
+        [
+          "DBInstanceIdentifier",
+          "TenantDBName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.05384087562561,
+    "backend": "ollama"
+  }
+}

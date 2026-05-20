@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_policy_03366_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_policy",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_content_md5 = \"example-1\"\narg_checksum_algorithm = \"example-1\"\n\n# Use the existing s3 client to invoke `put_bucket_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_bucket_policy\nRequired parameters:\n- Bucket\n- Policy\nOptional parameters:\n- ContentMD5\n- ChecksumAlgorithm\n- ConfirmRemoveSelfBucketAccess\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_content_md5 = \"example-1\"\narg_checksum_algorithm = \"example-1\"\n\n# Use the existing s3 client to invoke `put_bucket_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_policy(Bucket=arg_bucket, Policy=arg_policy, ContentMD5=arg_content_md5, ChecksumAlgorithm=arg_checksum_algorithm)",
+    "completion_normalized": "s3.put_bucket_policy(Bucket=arg_bucket, Policy=arg_policy, ContentMD5=arg_content_md5, ChecksumAlgorithm=arg_checksum_algorithm)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_content_md5 = \"example-1\"\narg_checksum_algorithm = \"example-1\"\n\n# Use the existing s3 client to invoke `put_bucket_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_policy(Bucket=arg_bucket, Policy=arg_policy, ContentMD5=arg_content_md5, ChecksumAlgorithm=arg_checksum_algorithm)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_policy",
+          [
+            "Bucket",
+            "Policy",
+            "ContentMD5",
+            "ChecksumAlgorithm"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.18190598487854,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 271
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_policy",
+        [
+          "Bucket",
+          "Policy",
+          "ContentMD5",
+          "ChecksumAlgorithm"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.183329105377197,
+    "backend": "ollama"
+  }
+}

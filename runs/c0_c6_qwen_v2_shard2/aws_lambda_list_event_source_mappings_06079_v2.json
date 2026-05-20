@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_event_source_mappings_06079_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_event_source_mappings",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nevent_source_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nfunction_name_val = \"my-function-2\"\n\n# Write the boto3 client call for `list_event_source_mappings` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nevent_source_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nfunction_name_val = \"my-function-2\"\n\n# Write the boto3 client call for `list_event_source_mappings` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.list_event_source_mappings(EventSourceArn=event_source_arn_val, FunctionName=function_name_val)",
+    "completion_normalized": "lam.list_event_source_mappings(EventSourceArn=event_source_arn_val, FunctionName=function_name_val)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nevent_source_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nfunction_name_val = \"my-function-2\"\n\n# Write the boto3 client call for `list_event_source_mappings` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_event_source_mappings(EventSourceArn=event_source_arn_val, FunctionName=function_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_event_source_mappings",
+          [
+            "EventSourceArn",
+            "FunctionName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.447355031967163,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 181
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_event_source_mappings",
+        [
+          "EventSourceArn",
+          "FunctionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.448450088500977,
+    "backend": "ollama"
+  }
+}

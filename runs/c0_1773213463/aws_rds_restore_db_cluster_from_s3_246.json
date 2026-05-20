@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_cluster_from_s3_246",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_cluster_from_s3",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\nengine = \"example\"\nmaster_username = \"example-name\"\nsource_engine = \"example\"\nsource_engine_version = \"example\"\ns3_bucket_name = \"my-bucket\"\ns3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `restore_db_cluster_from_s3` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.restore_db_cluster_from_s3(\n    DBClusterIdentifier=dbcluster_identifier,\n    Engine=engine,\n    MasterUsername=master_username,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3IngestionRole",
+  "completion_normalized": "rds.restore_db_cluster_from_s3(\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\nengine = \"example\"\nmaster_username = \"example-name\"\nsource_engine = \"example\"\nsource_engine_version = \"example\"\ns3_bucket_name = \"my-bucket\"\ns3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `restore_db_cluster_from_s3` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.restore_db_cluster_from_s3(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 5.600133895874023,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 178
+  }
+}

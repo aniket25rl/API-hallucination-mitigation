@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_attribute_104",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_instance_attribute\nRequired parameters:\n- InstanceId\nOptional parameters:\n- SourceDestCheck\n- DisableApiStop\n- DryRun\n- Attribute\n- Value\n- BlockDeviceMappings\n- DisableApiTermination\n- InstanceType\n- Kernel\n- Ramdisk\n- UserData\n- InstanceInitiatedShutdownBehavior\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.modify_instance_attribute(InstanceId=instance_id, SourceDestCheck={'Value': False})\n",
+    "completion_normalized": "ec2.modify_instance_attribute(InstanceId=instance_id, SourceDestCheck={'Value': False})\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_attribute(InstanceId=instance_id, SourceDestCheck={'Value': False})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_instance_attribute",
+          [
+            "InstanceId",
+            "SourceDestCheck"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.9923088550567627,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 380
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_attribute",
+        [
+          "InstanceId",
+          "SourceDestCheck"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.993342399597168,
+    "backend": "ollama"
+  }
+}

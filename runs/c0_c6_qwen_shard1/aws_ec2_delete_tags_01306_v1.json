@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_tags_01306_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_tags",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resources = \"example-1\"\narg_dry_run = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `delete_tags` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resources = \"example-1\"\narg_dry_run = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `delete_tags` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_tags(Resources=[arg_resources], DryRun=arg_dry_run, Tags=arg_tags)",
+    "completion_normalized": "ec2.delete_tags(Resources=[arg_resources], DryRun=arg_dry_run, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resources = \"example-1\"\narg_dry_run = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `delete_tags` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_tags(Resources=[arg_resources], DryRun=arg_dry_run, Tags=arg_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_tags",
+          [
+            "Resources",
+            "DryRun",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.113134145736694,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_tags",
+        [
+          "Resources",
+          "DryRun",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.113810062408447,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_subnet_cidr_reservation_02875_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_subnet_cidr_reservation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\ncidr_val = \"example-2\"\nreservation_type_val = \"example-2\"\ndescription_val = \"example description 2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `create_subnet_cidr_reservation` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\ncidr_val = \"example-2\"\nreservation_type_val = \"example-2\"\ndescription_val = \"example description 2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `create_subnet_cidr_reservation` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_subnet_cidr_reservation(SubnetId=subnet_id_val, CidrBlock=cidr_val, ReservationType=reservation_type_val, Description=description_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.create_subnet_cidr_reservation(SubnetId=subnet_id_val, CidrBlock=cidr_val, ReservationType=reservation_type_val, Description=description_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\ncidr_val = \"example-2\"\nreservation_type_val = \"example-2\"\ndescription_val = \"example description 2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `create_subnet_cidr_reservation` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_subnet_cidr_reservation(SubnetId=subnet_id_val, CidrBlock=cidr_val, ReservationType=reservation_type_val, Description=description_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_subnet_cidr_reservation",
+          [
+            "SubnetId",
+            "CidrBlock",
+            "ReservationType",
+            "Description",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_subnet_cidr_reservation: {'Cidr'}",
+        "Invalid params for ec2.create_subnet_cidr_reservation: {'CidrBlock'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.915109872817993,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_subnet_cidr_reservation",
+        [
+          "SubnetId",
+          "Cidr",
+          "ReservationType",
+          "Description",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 33.812320947647095,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.create_subnet_cidr_reservation(SubnetId=subnet_id_val, Cidr=cidr_val, ReservationType=reservation_type_val, Description=description_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.create_subnet_cidr_reservation(SubnetId=subnet_id_val, Cidr=cidr_val, ReservationType=reservation_type_val, Description=description_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\ncidr_val = \"example-2\"\nreservation_type_val = \"example-2\"\ndescription_val = \"example description 2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `create_subnet_cidr_reservation` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_subnet_cidr_reservation(SubnetId=subnet_id_val, Cidr=cidr_val, ReservationType=reservation_type_val, Description=description_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_subnet_cidr_reservation",
+          [
+            "SubnetId",
+            "Cidr",
+            "ReservationType",
+            "Description",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.89436912536621,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 360
+    }
+  }
+}

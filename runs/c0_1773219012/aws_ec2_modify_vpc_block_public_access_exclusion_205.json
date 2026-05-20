@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpc_block_public_access_exclusion_205",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpc_block_public_access_exclusion",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nexclusion_id = \"example-id\"\ninternet_gateway_exclusion_mode = \"example\"\n\n# Call the AWS ec2 API to perform `modify_vpc_block_public_access_exclusion` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpc_block_public_access_exclusion(VpcBlockPublicAccessExclusionId=exclusion_id, VpcBlockPublicAccessExclusionDescription=internet_gateway_exclusion_mode)",
+    "completion_normalized": "ec2.modify_vpc_block_public_access_exclusion(VpcBlockPublicAccessExclusionId=exclusion_id, VpcBlockPublicAccessExclusionDescription=internet_gateway_exclusion_mode)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nexclusion_id = \"example-id\"\ninternet_gateway_exclusion_mode = \"example\"\n\n# Call the AWS ec2 API to perform `modify_vpc_block_public_access_exclusion` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_block_public_access_exclusion(VpcBlockPublicAccessExclusionId=exclusion_id, VpcBlockPublicAccessExclusionDescription=internet_gateway_exclusion_mode)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_vpc_block_public_access_exclusion",
+          [
+            "VpcBlockPublicAccessExclusionId",
+            "VpcBlockPublicAccessExclusionDescription"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.modify_vpc_block_public_access_exclusion: {'ExclusionId', 'InternetGatewayExclusionMode'}",
+        "Invalid params for ec2.modify_vpc_block_public_access_exclusion: {'VpcBlockPublicAccessExclusionId', 'VpcBlockPublicAccessExclusionDescription'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.494943141937256,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_vpc_block_public_access_exclusion",
+        [
+          "VpcBlockPublicAccessExclusionId",
+          "VpcBlockPublicAccessExclusionDescription"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.modify_vpc_block_public_access_exclusion: {'ExclusionId', 'InternetGatewayExclusionMode'}",
+      "Invalid params for ec2.modify_vpc_block_public_access_exclusion: {'VpcBlockPublicAccessExclusionId', 'VpcBlockPublicAccessExclusionDescription'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.495805978775024,
+    "backend": "ollama"
+  }
+}

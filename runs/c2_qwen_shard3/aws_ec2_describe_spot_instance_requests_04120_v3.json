@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_spot_instance_requests_04120_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_spot_instance_requests",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_spot_instance_requests` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_spot_instance_requests\nRequired parameters:\n- None\nOptional parameters:\n- NextToken\n- MaxResults\n- DryRun\n- SpotInstanceRequestIds\n- Filters\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_spot_instance_requests` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_spot_instance_requests(NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "ec2.describe_spot_instance_requests(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_spot_instance_requests` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_spot_instance_requests(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_spot_instance_requests",
+          [
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.767099142074585,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 237
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_spot_instance_requests",
+        [
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.768036127090454,
+    "backend": "ollama"
+  }
+}

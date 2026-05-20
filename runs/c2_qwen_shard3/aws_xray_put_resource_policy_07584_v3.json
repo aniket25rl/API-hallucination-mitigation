@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_xray_put_resource_policy_07584_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.put_resource_policy",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_policy_name = \"example-name-3\"\ninput_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_revision_id = \"example-id-3\"\ninput_bypass_policy_lockout_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `put_resource_policy` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.put_resource_policy\nRequired parameters:\n- PolicyName\n- PolicyDocument\nOptional parameters:\n- PolicyRevisionId\n- BypassPolicyLockoutCheck\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\ninput_policy_name = \"example-name-3\"\ninput_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_revision_id = \"example-id-3\"\ninput_bypass_policy_lockout_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `put_resource_policy` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.put_resource_policy(PolicyName=input_policy_name, PolicyDocument=input_policy_document, PolicyRevisionId=input_policy_revision_id, BypassPolicyLockoutCheck=input_bypass_policy_lockout_check)",
+    "completion_normalized": "xray.put_resource_policy(PolicyName=input_policy_name, PolicyDocument=input_policy_document, PolicyRevisionId=input_policy_revision_id, BypassPolicyLockoutCheck=input_bypass_policy_lockout_check)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_policy_name = \"example-name-3\"\ninput_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_revision_id = \"example-id-3\"\ninput_bypass_policy_lockout_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `put_resource_policy` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.put_resource_policy(PolicyName=input_policy_name, PolicyDocument=input_policy_document, PolicyRevisionId=input_policy_revision_id, BypassPolicyLockoutCheck=input_bypass_policy_lockout_check)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.put_resource_policy",
+          [
+            "PolicyName",
+            "PolicyDocument",
+            "PolicyRevisionId",
+            "BypassPolicyLockoutCheck"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.49831509590149,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 288
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.put_resource_policy",
+        [
+          "PolicyName",
+          "PolicyDocument",
+          "PolicyRevisionId",
+          "BypassPolicyLockoutCheck"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.49961280822754,
+    "backend": "ollama"
+  }
+}

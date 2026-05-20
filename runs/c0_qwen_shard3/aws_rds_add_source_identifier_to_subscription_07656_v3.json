@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_add_source_identifier_to_subscription_07656_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.add_source_identifier_to_subscription",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_subscription_name = \"example-name-3\"\ninput_source_identifier = \"example-3\"\n\n# Return the response from calling `add_source_identifier_to_subscription` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_subscription_name = \"example-name-3\"\ninput_source_identifier = \"example-3\"\n\n# Return the response from calling `add_source_identifier_to_subscription` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.add_source_identifier_to_subscription(SourceIdentifier=input_source_identifier, SubscriptionName=input_subscription_name)",
+    "completion_normalized": "rds.add_source_identifier_to_subscription(SourceIdentifier=input_source_identifier, SubscriptionName=input_subscription_name)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_subscription_name = \"example-name-3\"\ninput_source_identifier = \"example-3\"\n\n# Return the response from calling `add_source_identifier_to_subscription` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.add_source_identifier_to_subscription(SourceIdentifier=input_source_identifier, SubscriptionName=input_subscription_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.add_source_identifier_to_subscription",
+          [
+            "SourceIdentifier",
+            "SubscriptionName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.890480995178223,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.add_source_identifier_to_subscription",
+        [
+          "SourceIdentifier",
+          "SubscriptionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.891597747802734,
+    "backend": "ollama"
+  }
+}

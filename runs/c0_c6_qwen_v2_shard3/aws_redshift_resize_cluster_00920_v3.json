@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_resize_cluster_00920_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.resize_cluster",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_cluster_type = \"example-3\"\ninput_node_type = \"example-3\"\n\n# Return the response from calling `resize_cluster` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_cluster_type = \"example-3\"\ninput_node_type = \"example-3\"\n\n# Return the response from calling `resize_cluster` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.resize_cluster(ClusterIdentifier=input_cluster_identifier, ClusterType=input_cluster_type, NodeType=input_node_type)",
+    "completion_normalized": "redshift.resize_cluster(ClusterIdentifier=input_cluster_identifier, ClusterType=input_cluster_type, NodeType=input_node_type)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_cluster_type = \"example-3\"\ninput_node_type = \"example-3\"\n\n# Return the response from calling `resize_cluster` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.resize_cluster(ClusterIdentifier=input_cluster_identifier, ClusterType=input_cluster_type, NodeType=input_node_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.resize_cluster",
+          [
+            "ClusterIdentifier",
+            "ClusterType",
+            "NodeType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.322943449020386,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.resize_cluster",
+        [
+          "ClusterIdentifier",
+          "ClusterType",
+          "NodeType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.32419490814209,
+    "backend": "ollama"
+  }
+}

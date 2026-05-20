@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_associate_address_07481_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.associate_address",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nallocation_id = \"example-id-0\"\ninstance_id = \"i-0123456789abc000\"\n\n# Call the AWS ec2 API to perform `associate_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nallocation_id = \"example-id-0\"\ninstance_id = \"i-0123456789abc000\"\n\n# Call the AWS ec2 API to perform `associate_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.associate_address(AllocationId=allocation_id, InstanceId=instance_id)",
+    "completion_normalized": "ec2.associate_address(AllocationId=allocation_id, InstanceId=instance_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nallocation_id = \"example-id-0\"\ninstance_id = \"i-0123456789abc000\"\n\n# Call the AWS ec2 API to perform `associate_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.associate_address(AllocationId=allocation_id, InstanceId=instance_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.associate_address",
+          [
+            "AllocationId",
+            "InstanceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.2684526443481445,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.associate_address",
+        [
+          "AllocationId",
+          "InstanceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 3.269521951675415,
+    "backend": "ollama"
+  }
+}

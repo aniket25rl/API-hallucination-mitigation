@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_network_insights_path_04390_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_network_insights_path",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_source = \"example-1\"\narg_protocol = \"example-1\"\narg_client_token = \"example-1\"\narg_source_ip = \"example-1\"\narg_destination_ip = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_network_insights_path` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_network_insights_path\nRequired parameters:\n- Source\n- Protocol\n- ClientToken\nOptional parameters:\n- SourceIp\n- DestinationIp\n- Destination\n- DestinationPort\n- TagSpecifications\n- DryRun\n- FilterAtSource\n- FilterAtDestination\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_source = \"example-1\"\narg_protocol = \"example-1\"\narg_client_token = \"example-1\"\narg_source_ip = \"example-1\"\narg_destination_ip = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_network_insights_path` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_network_insights_path(Source=arg_source, Protocol=arg_protocol, ClientToken=arg_client_token, SourceIp=arg_source_ip, DestinationIp=arg_destination_ip)",
+    "completion_normalized": "ec2.create_network_insights_path(Source=arg_source, Protocol=arg_protocol, ClientToken=arg_client_token, SourceIp=arg_source_ip, DestinationIp=arg_destination_ip)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_source = \"example-1\"\narg_protocol = \"example-1\"\narg_client_token = \"example-1\"\narg_source_ip = \"example-1\"\narg_destination_ip = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_network_insights_path` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_network_insights_path(Source=arg_source, Protocol=arg_protocol, ClientToken=arg_client_token, SourceIp=arg_source_ip, DestinationIp=arg_destination_ip)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_network_insights_path",
+          [
+            "Source",
+            "Protocol",
+            "ClientToken",
+            "SourceIp",
+            "DestinationIp"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.030140161514282,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 281
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_network_insights_path",
+        [
+          "Source",
+          "Protocol",
+          "ClientToken",
+          "SourceIp",
+          "DestinationIp"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.031433820724487,
+    "backend": "ollama"
+  }
+}

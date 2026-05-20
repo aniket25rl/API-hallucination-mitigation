@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_xray_start_trace_retrieval_237",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.start_trace_retrieval",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ntrace_ids = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS xray API to perform `start_trace_retrieval` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nxray.start_trace_retrieval(TraceIds=[trace_ids], StartTime=start_time, EndTime=end_time)\n```",
+  "completion_normalized": "xray.start_trace_retrieval(TraceIds=[trace_ids], StartTime=start_time, EndTime=end_time)\n",
+  "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ntrace_ids = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS xray API to perform `start_trace_retrieval` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = xray.start_trace_retrieval(TraceIds=[trace_ids], StartTime=start_time, EndTime=end_time)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.start_trace_retrieval",
+        [
+          "TraceIds",
+          "StartTime",
+          "EndTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.744398832321167,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 158
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_cluster_backtracks_415",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_cluster_backtracks",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\n\n# Call the AWS rds API to perform `describe_db_cluster_backtracks` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.describe_db_cluster_backtracks(DBClusterIdentifier=dbcluster_identifier)",
+    "completion_normalized": "rds.describe_db_cluster_backtracks(DBClusterIdentifier=dbcluster_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\n\n# Call the AWS rds API to perform `describe_db_cluster_backtracks` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_cluster_backtracks(DBClusterIdentifier=dbcluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_cluster_backtracks",
+          [
+            "DBClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.3258941173553467,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_cluster_backtracks",
+        [
+          "DBClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.3266642093658447,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_parameter_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/db/password\"\n\n# Get a parameter from SSM Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']\n```",
+  "completion_normalized": "ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/db/password\"\n\n# Get a parameter from SSM Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.get_parameter",
+        [
+          "Name",
+          "WithDecryption"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: ssm.get_parameter"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.589738130569458,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 98
+  }
+}

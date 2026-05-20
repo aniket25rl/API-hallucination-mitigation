@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_logs_test_metric_filter_06901_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.test_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern = \"example-0\"\nlog_event_messages = \"hello-0\"\n\n# Call the AWS logs API to perform `test_metric_filter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern = \"example-0\"\nlog_event_messages = \"hello-0\"\n\n# Call the AWS logs API to perform `test_metric_filter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.test_metric_filter(filterPattern=filter_pattern, logEventMessages=[log_event_messages])",
+    "completion_normalized": "logs.test_metric_filter(filterPattern=filter_pattern, logEventMessages=[log_event_messages])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern = \"example-0\"\nlog_event_messages = \"hello-0\"\n\n# Call the AWS logs API to perform `test_metric_filter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.test_metric_filter(filterPattern=filter_pattern, logEventMessages=[log_event_messages])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.test_metric_filter",
+          [
+            "filterPattern",
+            "logEventMessages"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.269679069519043,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.test_metric_filter",
+        [
+          "filterPattern",
+          "logEventMessages"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.270904064178467,
+    "backend": "ollama"
+  }
+}

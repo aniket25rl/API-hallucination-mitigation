@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_get_resource_policy_04411_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.get_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `get_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `get_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.get_resource_policy(RegionName=\"region\", ResourceArn=resource_arn_val)",
+    "completion_normalized": "dynamodb.get_resource_policy(RegionName=\"region\", ResourceArn=resource_arn_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `get_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.get_resource_policy(RegionName=\"region\", ResourceArn=resource_arn_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.get_resource_policy",
+          [
+            "RegionName",
+            "ResourceArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for dynamodb.get_resource_policy: {'RegionName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.899214744567871,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.get_resource_policy",
+        [
+          "ResourceArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 24.237765073776245,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.get_resource_policy(ResourceArn=resource_arn_val)",
+    "completion_normalized": "dynamodb.get_resource_policy(ResourceArn=resource_arn_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `get_resource_policy` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.get_resource_policy(ResourceArn=resource_arn_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.get_resource_policy",
+          [
+            "ResourceArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.336315870285034,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 329
+    }
+  }
+}

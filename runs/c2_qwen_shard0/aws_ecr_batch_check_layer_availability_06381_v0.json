@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_batch_check_layer_availability_06381_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.batch_check_layer_availability",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nlayer_digests = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `batch_check_layer_availability` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.batch_check_layer_availability\nRequired parameters:\n- repositoryName\n- layerDigests\nOptional parameters:\n- registryId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nlayer_digests = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `batch_check_layer_availability` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.batch_check_layer_availability(repositoryName=repository_name, layerDigests=[layer_digests], registryId=registry_id)",
+    "completion_normalized": "ecr.batch_check_layer_availability(repositoryName=repository_name, layerDigests=[layer_digests], registryId=registry_id)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nlayer_digests = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `batch_check_layer_availability` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.batch_check_layer_availability(repositoryName=repository_name, layerDigests=[layer_digests], registryId=registry_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.batch_check_layer_availability",
+          [
+            "repositoryName",
+            "layerDigests",
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.790714979171753,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.batch_check_layer_availability",
+        [
+          "repositoryName",
+          "layerDigests",
+          "registryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.791770935058594,
+    "backend": "ollama"
+  }
+}

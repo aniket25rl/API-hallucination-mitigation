@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_integration_146",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_integration",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name\"\nresource_config = \"example\"\nintegration_type = \"example\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_integration\nRequired parameters:\n- integrationName\n- resourceConfig\n- integrationType\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name\"\nresource_config = \"example\"\nintegration_type = \"example\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = logs.put_integration(integrationName=integration_name, resourceConfig=resource_config, integrationType=integration_type)\n",
+    "completion_normalized": "logs.put_integration(integrationName=integration_name, resourceConfig=resource_config, integrationType=integration_type)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name\"\nresource_config = \"example\"\nintegration_type = \"example\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_integration(integrationName=integration_name, resourceConfig=resource_config, integrationType=integration_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_integration",
+          [
+            "integrationName",
+            "resourceConfig",
+            "integrationType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.1479568481445312,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 341
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_integration",
+        [
+          "integrationName",
+          "resourceConfig",
+          "integrationType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.149061918258667,
+    "backend": "ollama"
+  }
+}

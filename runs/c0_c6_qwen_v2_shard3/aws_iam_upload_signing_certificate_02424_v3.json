@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_iam_upload_signing_certificate_02424_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.upload_signing_certificate",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_certificate_body = b\"hello-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `upload_signing_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_certificate_body = b\"hello-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `upload_signing_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.upload_signing_certificate(UserName=input_user_name, Body=input_certificate_body)",
+    "completion_normalized": "iam.upload_signing_certificate(UserName=input_user_name, Body=input_certificate_body)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_certificate_body = b\"hello-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `upload_signing_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.upload_signing_certificate(UserName=input_user_name, Body=input_certificate_body)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.upload_signing_certificate",
+          [
+            "UserName",
+            "Body"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for iam.upload_signing_certificate: {'CertificateBody'}",
+        "Invalid params for iam.upload_signing_certificate: {'Body'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.128987073898315,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.upload_signing_certificate",
+        [
+          "UserName",
+          "CertificateBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 37.84954905509949,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "iam.upload_signing_certificate(UserName=input_user_name, CertificateBody=input_certificate_body)",
+    "completion_normalized": "iam.upload_signing_certificate(UserName=input_user_name, CertificateBody=input_certificate_body)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_certificate_body = b\"hello-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `upload_signing_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.upload_signing_certificate(UserName=input_user_name, CertificateBody=input_certificate_body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.upload_signing_certificate",
+          [
+            "UserName",
+            "CertificateBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.718179941177368,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 315
+    }
+  }
+}

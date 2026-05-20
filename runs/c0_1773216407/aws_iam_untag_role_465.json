@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_iam_untag_role_465",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.untag_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_role` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = iam.UntagRole(RoleName=role_name, TagKeys=[tag_keys])\n",
+  "completion_normalized": "iam.UntagRole(RoleName=role_name, TagKeys=[tag_keys])\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_role` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.UntagRole(RoleName=role_name, TagKeys=[tag_keys])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.UntagRole",
+        [
+          "RoleName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: iam.UntagRole",
+      "Target API iam.untag_role not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.0293848514556885,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 182
+  }
+}

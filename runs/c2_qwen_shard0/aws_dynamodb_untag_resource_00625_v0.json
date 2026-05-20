@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_untag_resource_00625_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.untag_resource",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS dynamodb API to perform `untag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.untag_resource\nRequired parameters:\n- ResourceArn\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS dynamodb API to perform `untag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.untag_resource(ResourceArn=resource_arn, TagKeys=tag_keys)",
+    "completion_normalized": "dynamodb.untag_resource(ResourceArn=resource_arn, TagKeys=tag_keys)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS dynamodb API to perform `untag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.untag_resource(ResourceArn=resource_arn, TagKeys=tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.untag_resource",
+          [
+            "ResourceArn",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.849844932556152,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.untag_resource",
+        [
+          "ResourceArn",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.851006031036377,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_access_key_363",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_access_key",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\naccess_key_id = \"example-id\"\n\n# Call the AWS iam API to perform `delete_access_key` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "iam.delete_access_key(UserName=\"example-user\", AccessKeyId=access_key_id)",
+  "completion_normalized": "iam.delete_access_key(UserName=\"example-user\", AccessKeyId=access_key_id)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\naccess_key_id = \"example-id\"\n\n# Call the AWS iam API to perform `delete_access_key` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.delete_access_key(UserName=\"example-user\", AccessKeyId=access_key_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_access_key",
+        [
+          "UserName",
+          "AccessKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8142890930175781,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 105
+  }
+}

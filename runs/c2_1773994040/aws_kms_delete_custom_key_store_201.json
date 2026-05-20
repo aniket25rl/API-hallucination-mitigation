@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_delete_custom_key_store_201",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.delete_custom_key_store",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_id = \"example-id\"\n\n# Call the AWS kms API to perform `delete_custom_key_store` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.delete_custom_key_store\nRequired parameters:\n- CustomKeyStoreId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_id = \"example-id\"\n\n# Call the AWS kms API to perform `delete_custom_key_store` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = kms.delete_custom_key_store(CustomKeyStoreId=custom_key_store_id)\n",
+    "completion_normalized": "kms.delete_custom_key_store(CustomKeyStoreId=custom_key_store_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_id = \"example-id\"\n\n# Call the AWS kms API to perform `delete_custom_key_store` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.delete_custom_key_store(CustomKeyStoreId=custom_key_store_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.delete_custom_key_store",
+          [
+            "CustomKeyStoreId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.7964119911193848,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 325
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.delete_custom_key_store",
+        [
+          "CustomKeyStoreId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.7973108291625977,
+    "backend": "ollama"
+  }
+}

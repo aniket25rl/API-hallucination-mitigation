@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_group_03253_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_group",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\npath = \"example-0\"\n\n# Call the AWS iam API to perform `create_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.create_group\nRequired parameters:\n- GroupName\nOptional parameters:\n- Path\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\npath = \"example-0\"\n\n# Call the AWS iam API to perform `create_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_group(GroupName=group_name, Path=path)",
+    "completion_normalized": "iam.create_group(GroupName=group_name, Path=path)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\npath = \"example-0\"\n\n# Call the AWS iam API to perform `create_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_group(GroupName=group_name, Path=path)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_group",
+          [
+            "GroupName",
+            "Path"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.399214029312134,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 208
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_group",
+        [
+          "GroupName",
+          "Path"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.400428056716919,
+    "backend": "ollama"
+  }
+}

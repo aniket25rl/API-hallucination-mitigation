@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_deprovision_ipam_byoasn_07624_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.deprovision_ipam_byoasn",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_id = \"example-id-3\"\ninput_asn = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `deprovision_ipam_byoasn` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_id = \"example-id-3\"\ninput_asn = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `deprovision_ipam_byoasn` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.deprovision_ipam_byoasn(DryRun=input_dry_run, IpamId=input_ipam_id, CidrBlock=input_asn)",
+    "completion_normalized": "ec2.deprovision_ipam_byoasn(DryRun=input_dry_run, IpamId=input_ipam_id, CidrBlock=input_asn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_id = \"example-id-3\"\ninput_asn = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `deprovision_ipam_byoasn` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.deprovision_ipam_byoasn(DryRun=input_dry_run, IpamId=input_ipam_id, CidrBlock=input_asn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.deprovision_ipam_byoasn",
+          [
+            "DryRun",
+            "IpamId",
+            "CidrBlock"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.deprovision_ipam_byoasn: {'Asn'}",
+        "Invalid params for ec2.deprovision_ipam_byoasn: {'CidrBlock'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.977049112319946,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.deprovision_ipam_byoasn",
+        [
+          "DryRun",
+          "IpamId",
+          "CidrBlock"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.deprovision_ipam_byoasn: {'Asn'}",
+      "Invalid params for ec2.deprovision_ipam_byoasn: {'CidrBlock'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.977746963500977,
+    "backend": "ollama"
+  }
+}

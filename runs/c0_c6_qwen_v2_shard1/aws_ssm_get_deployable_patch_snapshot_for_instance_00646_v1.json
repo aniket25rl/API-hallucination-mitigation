@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_deployable_patch_snapshot_for_instance_00646_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_deployable_patch_snapshot_for_instance",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_instance_id = \"i-0123456789abc001\"\narg_snapshot_id = \"example-id-1\"\narg_baseline_override = \"example-1\"\n\n# Use the existing ssm client to invoke `get_deployable_patch_snapshot_for_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_instance_id = \"i-0123456789abc001\"\narg_snapshot_id = \"example-id-1\"\narg_baseline_override = \"example-1\"\n\n# Use the existing ssm client to invoke `get_deployable_patch_snapshot_for_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_deployable_patch_snapshot_for_instance(InstanceId=arg_instance_id, SnapshotId=arg_snapshot_id, BaselineOverride=arg_baseline_override)",
+    "completion_normalized": "ssm.get_deployable_patch_snapshot_for_instance(InstanceId=arg_instance_id, SnapshotId=arg_snapshot_id, BaselineOverride=arg_baseline_override)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_instance_id = \"i-0123456789abc001\"\narg_snapshot_id = \"example-id-1\"\narg_baseline_override = \"example-1\"\n\n# Use the existing ssm client to invoke `get_deployable_patch_snapshot_for_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_deployable_patch_snapshot_for_instance(InstanceId=arg_instance_id, SnapshotId=arg_snapshot_id, BaselineOverride=arg_baseline_override)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_deployable_patch_snapshot_for_instance",
+          [
+            "InstanceId",
+            "SnapshotId",
+            "BaselineOverride"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.493754863739014,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_deployable_patch_snapshot_for_instance",
+        [
+          "InstanceId",
+          "SnapshotId",
+          "BaselineOverride"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.495059967041016,
+    "backend": "ollama"
+  }
+}

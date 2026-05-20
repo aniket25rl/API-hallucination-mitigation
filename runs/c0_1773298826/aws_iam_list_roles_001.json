@@ -1,0 +1,49 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_roles_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_roles",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\n# List IAM roles.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = iam.list_roles()\n",
+    "completion_normalized": "iam.list_roles()\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\n# List IAM roles.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.list_roles()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_roles",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 0.8459882736206055,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 145
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_roles",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 0.8466548919677734,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_stacks_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_stacks",
+    "prompt": "import boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.describe_stacks\nRequired parameters:\n- None\nOptional parameters:\n- StackName\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = cfn.describe_stacks(StackName='string', NextToken='string')\n",
+    "completion_normalized": "cfn.describe_stacks(StackName='string', NextToken='string')\n",
+    "full_code": "import boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cfn.describe_stacks(StackName='string', NextToken='string')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.describe_stacks",
+          [
+            "StackName",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.8787288665771484,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 232
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_stacks",
+        [
+          "StackName",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.87962007522583,
+    "backend": "ollama"
+  }
+}

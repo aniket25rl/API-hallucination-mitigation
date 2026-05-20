@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_events_put_rule_02380_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.put_rule",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_schedule_expression = \"example-3\"\ninput_event_pattern = \"example-3\"\n\n# Return the response from calling `put_rule` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_schedule_expression = \"example-3\"\ninput_event_pattern = \"example-3\"\n\n# Return the response from calling `put_rule` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.put_rule(Name=input_name, ScheduleExpression=input_schedule_expression, EventPattern=input_event_pattern)",
+    "completion_normalized": "events.put_rule(Name=input_name, ScheduleExpression=input_schedule_expression, EventPattern=input_event_pattern)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_schedule_expression = \"example-3\"\ninput_event_pattern = \"example-3\"\n\n# Return the response from calling `put_rule` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.put_rule(Name=input_name, ScheduleExpression=input_schedule_expression, EventPattern=input_event_pattern)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.put_rule",
+          [
+            "Name",
+            "ScheduleExpression",
+            "EventPattern"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.925519943237305,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.put_rule",
+        [
+          "Name",
+          "ScheduleExpression",
+          "EventPattern"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.9269700050354,
+    "backend": "ollama"
+  }
+}

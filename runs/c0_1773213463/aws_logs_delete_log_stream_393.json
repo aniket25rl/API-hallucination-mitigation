@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_log_stream_393",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_log_stream",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "logs.delete_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)",
+  "completion_normalized": "logs.delete_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.delete_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.delete_log_stream",
+        [
+          "logGroupName",
+          "logStreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8293559551239014,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 116
+  }
+}

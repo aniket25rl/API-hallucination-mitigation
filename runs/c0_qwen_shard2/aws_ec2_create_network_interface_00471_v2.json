@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_network_interface_00471_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_network_interface",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\nipv4_prefixes_val = \"logs/2/\"\nipv4_prefix_count_val = \"logs/2/\"\n\n# Write the boto3 client call for `create_network_interface` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\nipv4_prefixes_val = \"logs/2/\"\nipv4_prefix_count_val = \"logs/2/\"\n\n# Write the boto3 client call for `create_network_interface` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_network_interface(SubnetId=subnet_id_val, Ipv4Prefixes=[{'Ipv4Prefix': ipv4_prefixes_val}], Ipv4PrefixCount=int(ipv4_prefix_count_val))",
+    "completion_normalized": "ec2.create_network_interface(SubnetId=subnet_id_val, Ipv4Prefixes=[{'Ipv4Prefix': ipv4_prefixes_val}], Ipv4PrefixCount=int(ipv4_prefix_count_val))\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id_val = \"example-id-2\"\nipv4_prefixes_val = \"logs/2/\"\nipv4_prefix_count_val = \"logs/2/\"\n\n# Write the boto3 client call for `create_network_interface` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_network_interface(SubnetId=subnet_id_val, Ipv4Prefixes=[{'Ipv4Prefix': ipv4_prefixes_val}], Ipv4PrefixCount=int(ipv4_prefix_count_val))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_network_interface",
+          [
+            "SubnetId",
+            "Ipv4Prefixes",
+            "Ipv4PrefixCount"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.02184510231018,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_network_interface",
+        [
+          "SubnetId",
+          "Ipv4Prefixes",
+          "Ipv4PrefixCount"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.023104906082153,
+    "backend": "ollama"
+  }
+}

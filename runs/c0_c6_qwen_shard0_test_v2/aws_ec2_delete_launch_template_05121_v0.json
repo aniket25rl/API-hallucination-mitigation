@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_launch_template_05121_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_launch_template",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nlaunch_template_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `delete_launch_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nlaunch_template_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `delete_launch_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_launch_template(LaunchTemplateName=dry_run, LaunchTemplateId=launch_template_id)",
+    "completion_normalized": "ec2.delete_launch_template(LaunchTemplateName=dry_run, LaunchTemplateId=launch_template_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nlaunch_template_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `delete_launch_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_launch_template(LaunchTemplateName=dry_run, LaunchTemplateId=launch_template_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_launch_template",
+          [
+            "LaunchTemplateName",
+            "LaunchTemplateId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.4093921184539795,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_launch_template",
+        [
+          "LaunchTemplateName",
+          "LaunchTemplateId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 3.410454034805298,
+    "backend": "ollama"
+  }
+}

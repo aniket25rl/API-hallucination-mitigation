@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_alias_07015_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_alias",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\nrouting_config_val = \"example-2\"\n\n# Write the boto3 client call for `create_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.create_alias\nRequired parameters:\n- FunctionName\n- Name\n- FunctionVersion\nOptional parameters:\n- Description\n- RoutingConfig\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\nrouting_config_val = \"example-2\"\n\n# Write the boto3 client call for `create_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_alias(FunctionName=function_name_val, Name=name_val, FunctionVersion=function_version_val, Description=description_val, RoutingConfig=routing_config_val)",
+    "completion_normalized": "lam.create_alias(FunctionName=function_name_val, Name=name_val, FunctionVersion=function_version_val, Description=description_val, RoutingConfig=routing_config_val)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\nrouting_config_val = \"example-2\"\n\n# Write the boto3 client call for `create_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_alias(FunctionName=function_name_val, Name=name_val, FunctionVersion=function_version_val, Description=description_val, RoutingConfig=routing_config_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_alias",
+          [
+            "FunctionName",
+            "Name",
+            "FunctionVersion",
+            "Description",
+            "RoutingConfig"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.813212871551514,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_alias",
+        [
+          "FunctionName",
+          "Name",
+          "FunctionVersion",
+          "Description",
+          "RoutingConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.814888954162598,
+    "backend": "ollama"
+  }
+}

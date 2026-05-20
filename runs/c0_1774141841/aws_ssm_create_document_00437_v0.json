@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_document_00437_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example-0\"\nname = \"example-name-0\"\nrequires = \"example-0\"\nattachments = \"example-0\"\n\n# Call the AWS ssm API to perform `create_document` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example-0\"\nname = \"example-name-0\"\nrequires = \"example-0\"\nattachments = \"example-0\"\n\n# Call the AWS ssm API to perform `create_document` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_document(Name=name, Content=content, DocumentType='Automation', Requires=[{'Name': requires}], Attachments=[{'Key': 'SourceUrl', 'Value': attachments}])",
+    "completion_normalized": "ssm.create_document(Name=name, Content=content, DocumentType='Automation', Requires=[{'Name': requires}], Attachments=[{'Key': 'SourceUrl', 'Value': attachments}])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example-0\"\nname = \"example-name-0\"\nrequires = \"example-0\"\nattachments = \"example-0\"\n\n# Call the AWS ssm API to perform `create_document` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_document(Name=name, Content=content, DocumentType='Automation', Requires=[{'Name': requires}], Attachments=[{'Key': 'SourceUrl', 'Value': attachments}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_document",
+          [
+            "Name",
+            "Content",
+            "DocumentType",
+            "Requires",
+            "Attachments"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.310150861740112,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_document",
+        [
+          "Name",
+          "Content",
+          "DocumentType",
+          "Requires",
+          "Attachments"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.311561107635498,
+    "backend": "ollama"
+  }
+}

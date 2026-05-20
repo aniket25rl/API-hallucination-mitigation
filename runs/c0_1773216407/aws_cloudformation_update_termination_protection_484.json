@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_termination_protection_484",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_termination_protection",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example\"\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = cloudformation.update_termination_protection(UsePreviousValue=True, StackName=stack_name)\n",
+  "completion_normalized": "cloudformation.update_termination_protection(UsePreviousValue=True, StackName=stack_name)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example\"\nstack_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.update_termination_protection(UsePreviousValue=True, StackName=stack_name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.update_termination_protection",
+        [
+          "UsePreviousValue",
+          "StackName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for cloudformation.update_termination_protection: {'EnableTerminationProtection'}",
+      "Invalid params for cloudformation.update_termination_protection: {'UsePreviousValue'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.2335939407348633,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 29,
+    "prompt_eval_count": 193
+  }
+}

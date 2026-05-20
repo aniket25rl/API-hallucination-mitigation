@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_disable_enhanced_monitoring_00578_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.disable_enhanced_monitoring",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_shard_level_metrics = \"example-1\"\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `disable_enhanced_monitoring` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_shard_level_metrics = \"example-1\"\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `disable_enhanced_monitoring` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.disable_enhanced_monitoring(StreamName=arg_stream_name, ShardLevelMetrics=[arg_shard_level_metrics])",
+    "completion_normalized": "kinesis.disable_enhanced_monitoring(StreamName=arg_stream_name, ShardLevelMetrics=[arg_shard_level_metrics])\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_shard_level_metrics = \"example-1\"\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `disable_enhanced_monitoring` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.disable_enhanced_monitoring(StreamName=arg_stream_name, ShardLevelMetrics=[arg_shard_level_metrics])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.disable_enhanced_monitoring",
+          [
+            "StreamName",
+            "ShardLevelMetrics"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.134047031402588,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 191
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.disable_enhanced_monitoring",
+        [
+          "StreamName",
+          "ShardLevelMetrics"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.134775161743164,
+    "backend": "ollama"
+  }
+}

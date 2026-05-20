@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_ec2_accept_address_transfer_05093_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.accept_address_transfer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\naddress = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `accept_address_transfer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\naddress = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `accept_address_transfer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.accept_address_transfer(DryRun=dry_run, AllocationId=address, TagSpecifications=tag_specifications)",
+    "completion_normalized": "ec2.accept_address_transfer(DryRun=dry_run, AllocationId=address, TagSpecifications=tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\naddress = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `accept_address_transfer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.accept_address_transfer(DryRun=dry_run, AllocationId=address, TagSpecifications=tag_specifications)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.accept_address_transfer",
+          [
+            "DryRun",
+            "AllocationId",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.accept_address_transfer: {'Address'}",
+        "Invalid params for ec2.accept_address_transfer: {'AllocationId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.43663001060486,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 169
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.accept_address_transfer",
+        [
+          "Address",
+          "TagSpecifications",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 34.12060594558716,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.accept_address_transfer(Address=address, TagSpecifications=tag_specifications, DryRun=dry_run)",
+    "completion_normalized": "ec2.accept_address_transfer(Address=address, TagSpecifications=tag_specifications, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\naddress = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `accept_address_transfer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.accept_address_transfer(Address=address, TagSpecifications=tag_specifications, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.accept_address_transfer",
+          [
+            "Address",
+            "TagSpecifications",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.679770946502686,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 338
+    }
+  }
+}

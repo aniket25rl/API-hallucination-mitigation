@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_create_multipart_upload_05053_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.create_multipart_upload",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\nkey = \"data_0.csv\"\nacl = \"example-0\"\ncache_control = \"example-0\"\n\n# Call the AWS s3 API to perform `create_multipart_upload` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.create_multipart_upload\nRequired parameters:\n- Bucket\n- Key\nOptional parameters:\n- ACL\n- CacheControl\n- ContentDisposition\n- ContentEncoding\n- ContentLanguage\n- ContentType\n- Expires\n- GrantFullControl\n- GrantRead\n- GrantReadACP\n- GrantWriteACP\n- Metadata\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\nkey = \"data_0.csv\"\nacl = \"example-0\"\ncache_control = \"example-0\"\n\n# Call the AWS s3 API to perform `create_multipart_upload` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.create_multipart_upload(Bucket=bucket, Key=key, ACL=acl, CacheControl=cache_control)",
+    "completion_normalized": "s3.create_multipart_upload(Bucket=bucket, Key=key, ACL=acl, CacheControl=cache_control)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\nkey = \"data_0.csv\"\nacl = \"example-0\"\ncache_control = \"example-0\"\n\n# Call the AWS s3 API to perform `create_multipart_upload` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.create_multipart_upload(Bucket=bucket, Key=key, ACL=acl, CacheControl=cache_control)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.create_multipart_upload",
+          [
+            "Bucket",
+            "Key",
+            "ACL",
+            "CacheControl"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.273216724395752,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 280
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.create_multipart_upload",
+        [
+          "Bucket",
+          "Key",
+          "ACL",
+          "CacheControl"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.27446699142456,
+    "backend": "ollama"
+  }
+}

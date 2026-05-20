@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_runtime_management_config_00656_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_runtime_management_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_update_runtime_on = \"example-3\"\ninput_qualifier = \"example-3\"\ninput_runtime_version_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `put_runtime_management_config` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_update_runtime_on = \"example-3\"\ninput_qualifier = \"example-3\"\ninput_runtime_version_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `put_runtime_management_config` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.put_runtime_management_config(FunctionName=input_function_name, RuntimeVersionArn=input_runtime_version_arn, UpdateRuntimeOn=input_update_runtime_on, Qualifier=input_qualifier)",
+    "completion_normalized": "lam.put_runtime_management_config(FunctionName=input_function_name, RuntimeVersionArn=input_runtime_version_arn, UpdateRuntimeOn=input_update_runtime_on, Qualifier=input_qualifier)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_update_runtime_on = \"example-3\"\ninput_qualifier = \"example-3\"\ninput_runtime_version_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `put_runtime_management_config` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.put_runtime_management_config(FunctionName=input_function_name, RuntimeVersionArn=input_runtime_version_arn, UpdateRuntimeOn=input_update_runtime_on, Qualifier=input_qualifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.put_runtime_management_config",
+          [
+            "FunctionName",
+            "RuntimeVersionArn",
+            "UpdateRuntimeOn",
+            "Qualifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.075556039810181,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 198
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.put_runtime_management_config",
+        [
+          "FunctionName",
+          "RuntimeVersionArn",
+          "UpdateRuntimeOn",
+          "Qualifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.076744794845581,
+    "backend": "ollama"
+  }
+}

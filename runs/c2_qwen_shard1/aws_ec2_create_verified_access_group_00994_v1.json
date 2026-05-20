@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_verified_access_group_00994_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_verified_access_group",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_verified_access_instance_id = \"i-0123456789abc001\"\narg_description = \"example description 1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing ec2 client to invoke `create_verified_access_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_verified_access_group\nRequired parameters:\n- VerifiedAccessInstanceId\nOptional parameters:\n- Description\n- PolicyDocument\n- TagSpecifications\n- ClientToken\n- DryRun\n- SseSpecification\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_verified_access_instance_id = \"i-0123456789abc001\"\narg_description = \"example description 1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing ec2 client to invoke `create_verified_access_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_verified_access_group(VerifiedAccessInstanceId=arg_verified_access_instance_id, Description=arg_description, PolicyDocument=arg_policy_document)",
+    "completion_normalized": "ec2.create_verified_access_group(VerifiedAccessInstanceId=arg_verified_access_instance_id, Description=arg_description, PolicyDocument=arg_policy_document)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_verified_access_instance_id = \"i-0123456789abc001\"\narg_description = \"example description 1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing ec2 client to invoke `create_verified_access_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_verified_access_group(VerifiedAccessInstanceId=arg_verified_access_instance_id, Description=arg_description, PolicyDocument=arg_policy_document)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_verified_access_group",
+          [
+            "VerifiedAccessInstanceId",
+            "Description",
+            "PolicyDocument"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.75952982902527,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 279
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_verified_access_group",
+        [
+          "VerifiedAccessInstanceId",
+          "Description",
+          "PolicyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.760718822479248,
+    "backend": "ollama"
+  }
+}

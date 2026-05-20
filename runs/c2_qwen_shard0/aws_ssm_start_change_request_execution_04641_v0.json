@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_change_request_execution_04641_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_change_request_execution",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name-0\"\nrunbooks = \"example-0\"\nscheduled_time = \"example-0\"\ndocument_version = \"example-document-content\"\n\n# Call the AWS ssm API to perform `start_change_request_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.start_change_request_execution\nRequired parameters:\n- DocumentName\n- Runbooks\nOptional parameters:\n- ScheduledTime\n- DocumentVersion\n- Parameters\n- ChangeRequestName\n- ClientToken\n- AutoApprove\n- Tags\n- ScheduledEndTime\n- ChangeDetails\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name-0\"\nrunbooks = \"example-0\"\nscheduled_time = \"example-0\"\ndocument_version = \"example-document-content\"\n\n# Call the AWS ssm API to perform `start_change_request_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_change_request_execution(DocumentName=document_name, Runbooks=runbooks, ScheduledTime=scheduled_time, DocumentVersion=document_version)",
+    "completion_normalized": "ssm.start_change_request_execution(DocumentName=document_name, Runbooks=runbooks, ScheduledTime=scheduled_time, DocumentVersion=document_version)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name-0\"\nrunbooks = \"example-0\"\nscheduled_time = \"example-0\"\ndocument_version = \"example-document-content\"\n\n# Call the AWS ssm API to perform `start_change_request_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_change_request_execution(DocumentName=document_name, Runbooks=runbooks, ScheduledTime=scheduled_time, DocumentVersion=document_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_change_request_execution",
+          [
+            "DocumentName",
+            "Runbooks",
+            "ScheduledTime",
+            "DocumentVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.980531930923462,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 270
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_change_request_execution",
+        [
+          "DocumentName",
+          "Runbooks",
+          "ScheduledTime",
+          "DocumentVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.981447219848633,
+    "backend": "ollama"
+  }
+}

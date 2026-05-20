@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_capacity_reservation_by_splitting_03362_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_capacity_reservation_by_splitting",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_source_capacity_reservation_id = \"example-id-1\"\narg_instance_count = 1\narg_dry_run = \"example-1\"\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_capacity_reservation_by_splitting` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_capacity_reservation_by_splitting\nRequired parameters:\n- SourceCapacityReservationId\n- InstanceCount\nOptional parameters:\n- DryRun\n- ClientToken\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_source_capacity_reservation_id = \"example-id-1\"\narg_instance_count = 1\narg_dry_run = \"example-1\"\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_capacity_reservation_by_splitting` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_capacity_reservation_by_splitting(SourceCapacityReservationId=arg_source_capacity_reservation_id, InstanceCount=arg_instance_count, DryRun=arg_dry_run, ClientToken=arg_client_token)",
+    "completion_normalized": "ec2.create_capacity_reservation_by_splitting(SourceCapacityReservationId=arg_source_capacity_reservation_id, InstanceCount=arg_instance_count, DryRun=arg_dry_run, ClientToken=arg_client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_source_capacity_reservation_id = \"example-id-1\"\narg_instance_count = 1\narg_dry_run = \"example-1\"\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_capacity_reservation_by_splitting` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_capacity_reservation_by_splitting(SourceCapacityReservationId=arg_source_capacity_reservation_id, InstanceCount=arg_instance_count, DryRun=arg_dry_run, ClientToken=arg_client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_capacity_reservation_by_splitting",
+          [
+            "SourceCapacityReservationId",
+            "InstanceCount",
+            "DryRun",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.64421510696411,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 257
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_capacity_reservation_by_splitting",
+        [
+          "SourceCapacityReservationId",
+          "InstanceCount",
+          "DryRun",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.646335124969482,
+    "backend": "ollama"
+  }
+}

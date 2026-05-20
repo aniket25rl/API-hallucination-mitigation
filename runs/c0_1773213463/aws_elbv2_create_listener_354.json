@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_listener_354",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nelbv2.create_listener(LoadBalancerArn=load_balancer_arn, DefaultActions=[{'Type': 'forward', 'TargetGroupArn': default_actions}])\n```",
+  "completion_normalized": "elbv2.create_listener(LoadBalancerArn=load_balancer_arn, DefaultActions=[{'Type': 'forward', 'TargetGroupArn': default_actions}])\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.create_listener(LoadBalancerArn=load_balancer_arn, DefaultActions=[{'Type': 'forward', 'TargetGroupArn': default_actions}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.create_listener",
+        [
+          "LoadBalancerArn",
+          "DefaultActions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.2882869243621826,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 39,
+    "prompt_eval_count": 139
+  }
+}

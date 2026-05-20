@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_patch_properties_04736_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_patch_properties",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_operating_system = \"example-3\"\ninput_property = \"example-3\"\ninput_patch_set = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_patch_properties` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.describe_patch_properties\nRequired parameters:\n- OperatingSystem\n- Property\nOptional parameters:\n- PatchSet\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_operating_system = \"example-3\"\ninput_property = \"example-3\"\ninput_patch_set = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_patch_properties` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_patch_properties(OperatingSystem=input_operating_system, Property=input_property, PatchSet=input_patch_set, MaxResults=input_max_results)",
+    "completion_normalized": "ssm.describe_patch_properties(OperatingSystem=input_operating_system, Property=input_property, PatchSet=input_patch_set, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_operating_system = \"example-3\"\ninput_property = \"example-3\"\ninput_patch_set = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_patch_properties` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_patch_properties(OperatingSystem=input_operating_system, Property=input_property, PatchSet=input_patch_set, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_patch_properties",
+          [
+            "OperatingSystem",
+            "Property",
+            "PatchSet",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.07025694847107,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 248
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_patch_properties",
+        [
+          "OperatingSystem",
+          "Property",
+          "PatchSet",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.071600198745728,
+    "backend": "ollama"
+  }
+}

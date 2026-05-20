@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_db_security_group_139",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_db_security_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `delete_db_security_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.delete_db_security_group(DBSecurityGroupName=dbsecurity_group_name)",
+  "completion_normalized": "rds.delete_db_security_group(DBSecurityGroupName=dbsecurity_group_name)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `delete_db_security_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.delete_db_security_group(DBSecurityGroupName=dbsecurity_group_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_db_security_group",
+        [
+          "DBSecurityGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.507950782775879,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 15,
+    "prompt_eval_count": 110
+  }
+}

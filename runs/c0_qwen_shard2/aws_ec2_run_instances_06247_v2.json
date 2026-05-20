@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_run_instances_06247_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.run_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nmax_count_val = 1\nmin_count_val = 1\nblock_device_mappings_val = \"example-2\"\nimage_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `run_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nmax_count_val = 1\nmin_count_val = 1\nblock_device_mappings_val = \"example-2\"\nimage_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `run_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.run_instances(\n    ImageId=image_id_val,\n    MinCount=min_count_val,\n    MaxCount=max_count_val,\n    BlockDeviceMappings=[block_device_mappings_val]\n)",
+    "completion_normalized": "ec2.run_instances(\n    ImageId=image_id_val,\n    MinCount=min_count_val,\n    MaxCount=max_count_val,\n    BlockDeviceMappings=[block_device_mappings_val]\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nmax_count_val = 1\nmin_count_val = 1\nblock_device_mappings_val = \"example-2\"\nimage_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `run_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.run_instances(\n    ImageId=image_id_val,\n    MinCount=min_count_val,\n    MaxCount=max_count_val,\n    BlockDeviceMappings=[block_device_mappings_val]\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.run_instances",
+          [
+            "ImageId",
+            "MinCount",
+            "MaxCount",
+            "BlockDeviceMappings"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.673970937728882,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.run_instances",
+        [
+          "ImageId",
+          "MinCount",
+          "MaxCount",
+          "BlockDeviceMappings"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.67474102973938,
+    "backend": "ollama"
+  }
+}

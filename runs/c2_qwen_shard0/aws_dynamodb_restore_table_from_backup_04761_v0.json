@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_from_backup_04761_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_from_backup",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nbackup_arn = \"arn:aws:service:region:123456789012:resource/example\"\nbilling_mode_override = \"example-0\"\nglobal_secondary_index_override = \"example-0\"\n\n# Call the AWS dynamodb API to perform `restore_table_from_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.restore_table_from_backup\nRequired parameters:\n- TargetTableName\n- BackupArn\nOptional parameters:\n- BillingModeOverride\n- GlobalSecondaryIndexOverride\n- LocalSecondaryIndexOverride\n- ProvisionedThroughputOverride\n- OnDemandThroughputOverride\n- SSESpecificationOverride\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nbackup_arn = \"arn:aws:service:region:123456789012:resource/example\"\nbilling_mode_override = \"example-0\"\nglobal_secondary_index_override = \"example-0\"\n\n# Call the AWS dynamodb API to perform `restore_table_from_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.restore_table_from_backup(TargetTableName=target_table_name, BackupArn=backup_arn, BillingModeOverride=billing_mode_override, GlobalSecondaryIndexOverride=global_secondary_index_override)",
+    "completion_normalized": "dynamodb.restore_table_from_backup(TargetTableName=target_table_name, BackupArn=backup_arn, BillingModeOverride=billing_mode_override, GlobalSecondaryIndexOverride=global_secondary_index_override)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nbackup_arn = \"arn:aws:service:region:123456789012:resource/example\"\nbilling_mode_override = \"example-0\"\nglobal_secondary_index_override = \"example-0\"\n\n# Call the AWS dynamodb API to perform `restore_table_from_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_from_backup(TargetTableName=target_table_name, BackupArn=backup_arn, BillingModeOverride=billing_mode_override, GlobalSecondaryIndexOverride=global_secondary_index_override)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.restore_table_from_backup",
+          [
+            "TargetTableName",
+            "BackupArn",
+            "BillingModeOverride",
+            "GlobalSecondaryIndexOverride"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.364901065826416,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 293
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.restore_table_from_backup",
+        [
+          "TargetTableName",
+          "BackupArn",
+          "BillingModeOverride",
+          "GlobalSecondaryIndexOverride"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.367390871047974,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_vpn_connections_03328_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_vpn_connections",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_filters = \"example-3\"\ninput_vpn_connection_ids = \"example-3\"\n\n# Return the response from calling `describe_vpn_connections` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_vpn_connections\nRequired parameters:\n- None\nOptional parameters:\n- Filters\n- VpnConnectionIds\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_filters = \"example-3\"\ninput_vpn_connection_ids = \"example-3\"\n\n# Return the response from calling `describe_vpn_connections` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_vpn_connections(Filters=[{'Name': 'vpn-connection-id', 'Values': [input_vpn_connection_ids]}])",
+    "completion_normalized": "ec2.describe_vpn_connections(Filters=[{'Name': 'vpn-connection-id', 'Values': [input_vpn_connection_ids]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_filters = \"example-3\"\ninput_vpn_connection_ids = \"example-3\"\n\n# Return the response from calling `describe_vpn_connections` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_vpn_connections(Filters=[{'Name': 'vpn-connection-id', 'Values': [input_vpn_connection_ids]}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_vpn_connections",
+          [
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.332848072052002,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 231
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_vpn_connections",
+        [
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.334004878997803,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_verified_access_instance_02811_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_verified_access_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndescription_val = \"example description 2\"\ntag_specifications_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_verified_access_instance` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndescription_val = \"example description 2\"\ntag_specifications_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_verified_access_instance` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_verified_access_instance(Description=description_val, TagSpecifications=[{\"ResourceType\": \"verified-access-instance\", \"Tags\": tag_specifications_val}])",
+    "completion_normalized": "ec2.create_verified_access_instance(Description=description_val, TagSpecifications=[{\"ResourceType\": \"verified-access-instance\", \"Tags\": tag_specifications_val}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndescription_val = \"example description 2\"\ntag_specifications_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_verified_access_instance` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_verified_access_instance(Description=description_val, TagSpecifications=[{\"ResourceType\": \"verified-access-instance\", \"Tags\": tag_specifications_val}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_verified_access_instance",
+          [
+            "Description",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.644545078277588,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_verified_access_instance",
+        [
+          "Description",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.645949363708496,
+    "backend": "ollama"
+  }
+}

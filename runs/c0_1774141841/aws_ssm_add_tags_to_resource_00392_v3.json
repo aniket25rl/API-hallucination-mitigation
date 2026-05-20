@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_add_tags_to_resource_00392_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.add_tags_to_resource",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_type = \"example-3\"\ninput_resource_id = \"example-id-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `add_tags_to_resource` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_type = \"example-3\"\ninput_resource_id = \"example-id-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `add_tags_to_resource` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.add_tags_to_resource(ResourceType=input_resource_type, ResourceId=input_resource_id, Tags=input_tags)",
+    "completion_normalized": "ssm.add_tags_to_resource(ResourceType=input_resource_type, ResourceId=input_resource_id, Tags=input_tags)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_type = \"example-3\"\ninput_resource_id = \"example-id-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `add_tags_to_resource` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.add_tags_to_resource(ResourceType=input_resource_type, ResourceId=input_resource_id, Tags=input_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.add_tags_to_resource",
+          [
+            "ResourceType",
+            "ResourceId",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.143338680267334,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.add_tags_to_resource",
+        [
+          "ResourceType",
+          "ResourceId",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.1443541049957275,
+    "backend": "ollama"
+  }
+}

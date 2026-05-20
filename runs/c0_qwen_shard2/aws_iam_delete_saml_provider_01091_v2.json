@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_saml_provider_01091_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_saml_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlprovider_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_saml_provider` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlprovider_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_saml_provider` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_saml_provider(SAMLProviderArn=samlprovider_arn_val)",
+    "completion_normalized": "iam.delete_saml_provider(SAMLProviderArn=samlprovider_arn_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlprovider_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_saml_provider` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_saml_provider(SAMLProviderArn=samlprovider_arn_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_saml_provider",
+          [
+            "SAMLProviderArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.898536205291748,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_saml_provider",
+        [
+          "SAMLProviderArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.899383068084717,
+    "backend": "ollama"
+  }
+}

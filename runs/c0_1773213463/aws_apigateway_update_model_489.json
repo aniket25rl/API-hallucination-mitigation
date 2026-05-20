@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_model_489",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_model",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nmodel_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `update_model` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.update_model(restApiId=rest_api_id, modelName=model_name, patchOperations=[{\"op\": \"replace\", \"path\": \"/description\", \"value\": \"Updated model description\"}])",
+  "completion_normalized": "apigateway.update_model(restApiId=rest_api_id, modelName=model_name, patchOperations=[{\"op\": \"replace\", \"path\": \"/description\", \"value\": \"Updated model description\"}])\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nmodel_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `update_model` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.update_model(restApiId=rest_api_id, modelName=model_name, patchOperations=[{\"op\": \"replace\", \"path\": \"/description\", \"value\": \"Updated model description\"}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.update_model",
+        [
+          "restApiId",
+          "modelName",
+          "patchOperations"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.7993381023406982,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 42,
+    "prompt_eval_count": 117
+  }
+}

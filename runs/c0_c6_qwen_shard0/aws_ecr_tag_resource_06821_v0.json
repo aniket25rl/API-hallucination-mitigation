@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ecr_tag_resource_06821_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.tag_resource",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ecr API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ecr API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.tag_resource(ResourceArn=resource_arn, Tags=tags)",
+    "completion_normalized": "ecr.tag_resource(ResourceArn=resource_arn, Tags=tags)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ecr API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.tag_resource(ResourceArn=resource_arn, Tags=tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.tag_resource",
+          [
+            "ResourceArn",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.tag_resource: {'resourceArn', 'tags'}",
+        "Invalid params for ecr.tag_resource: {'Tags', 'ResourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.346048831939697,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.tag_resource",
+        [
+          "ResourceArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ecr.tag_resource: {'resourceArn', 'tags'}",
+      "Invalid params for ecr.tag_resource: {'Tags', 'ResourceArn'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 28.859846830368042,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ecr.tag_resource(ResourceArn=resource_arn, Tags=tags)",
+    "completion_normalized": "ecr.tag_resource(ResourceArn=resource_arn, Tags=tags)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ecr API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.tag_resource(ResourceArn=resource_arn, Tags=tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.tag_resource",
+          [
+            "ResourceArn",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.tag_resource: {'resourceArn', 'tags'}",
+        "Invalid params for ecr.tag_resource: {'Tags', 'ResourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.511929988861084,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 301
+    }
+  }
+}

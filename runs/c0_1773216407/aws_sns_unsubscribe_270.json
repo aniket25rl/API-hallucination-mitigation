@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_sns_unsubscribe_270",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.unsubscribe",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `unsubscribe` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = sns.unsubscribe(\n    SubscriptionArn=subscription_arn\n)\n",
+  "completion_normalized": "sns.unsubscribe(\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nsubscription_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `unsubscribe` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.unsubscribe(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.926893949508667,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 23,
+    "prompt_eval_count": 194
+  }
+}

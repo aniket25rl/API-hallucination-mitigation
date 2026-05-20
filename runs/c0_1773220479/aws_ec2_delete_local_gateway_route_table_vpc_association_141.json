@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_local_gateway_route_table_vpc_association_141",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_local_gateway_route_table_vpc_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_vpc_association_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_local_gateway_route_table_vpc_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableId=local_gateway_route_table_vpc_association_id)\n",
+    "completion_normalized": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableId=local_gateway_route_table_vpc_association_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_vpc_association_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_local_gateway_route_table_vpc_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableId=local_gateway_route_table_vpc_association_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.delete_local_gateway_route_table_vpc_association",
+          [
+            "LocalGatewayRouteTableId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableVpcAssociationId'}",
+        "Invalid params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.5053939819335938,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.delete_local_gateway_route_table_vpc_association",
+        [
+          "LocalGatewayRouteTableId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableVpcAssociationId'}",
+      "Invalid params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.5062367916107178,
+    "backend": "ollama"
+  }
+}

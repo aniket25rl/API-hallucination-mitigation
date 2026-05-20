@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_ops_metadata_178",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_ops_metadata",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_ops_metadata` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.update_ops_metadata\nRequired parameters:\n- OpsMetadataArn\nOptional parameters:\n- MetadataToUpdate\n- KeysToDelete\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_ops_metadata` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ssm.update_ops_metadata(OpsMetadataArn=ops_metadata_arn)\n",
+    "completion_normalized": "ssm.update_ops_metadata(OpsMetadataArn=ops_metadata_arn)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_ops_metadata` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_ops_metadata(OpsMetadataArn=ops_metadata_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_ops_metadata",
+          [
+            "OpsMetadataArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.0234620571136475,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 350
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_ops_metadata",
+        [
+          "OpsMetadataArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.0243868827819824,
+    "backend": "ollama"
+  }
+}

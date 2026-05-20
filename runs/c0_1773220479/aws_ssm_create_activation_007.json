@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_activation_007",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_activation",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.create_activation(\n    iamRole=iam_role,\n    description='Example description',\n    expirationDate=datetime.datetime.now() + datetime.timedelta(days=7),\n    rootPath='/example/path',\n    tags",
+    "completion_normalized": "ssm.create_activation(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_activation(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.912414312362671,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.446228981018066,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.create_activation(\n    IamRole=iam_role,\n    Description='Example description',\n    ExpirationDate=datetime.datetime.now() + datetime.timedelta(days=1),\n    MaxConcurrency='100%'\n",
+    "completion_normalized": "ssm.create_activation(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\niam_role = \"example\"\n\n# Call the AWS ssm API to perform `create_activation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_activation(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.5327401161193848,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 303
+    }
+  }
+}

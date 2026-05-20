@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_function_url_config_03997_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_function_url_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nqualifier = \"example-0\"\n\n# Call the AWS lambda API to perform `get_function_url_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.get_function_url_config\nRequired parameters:\n- FunctionName\nOptional parameters:\n- Qualifier\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nqualifier = \"example-0\"\n\n# Call the AWS lambda API to perform `get_function_url_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.get_function_url_config(FunctionName=function_name, Qualifier=qualifier)",
+    "completion_normalized": "lam.get_function_url_config(FunctionName=function_name, Qualifier=qualifier)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nqualifier = \"example-0\"\n\n# Call the AWS lambda API to perform `get_function_url_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.get_function_url_config(FunctionName=function_name, Qualifier=qualifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.get_function_url_config",
+          [
+            "FunctionName",
+            "Qualifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.52429175376892,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 214
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.get_function_url_config",
+        [
+          "FunctionName",
+          "Qualifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.525331020355225,
+    "backend": "ollama"
+  }
+}

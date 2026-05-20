@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\niam.simulate_principal_policy(PrincipalArn=policy_source_arn, ActionNames=action_names)\n```",
+  "completion_normalized": "iam.simulate_principal_policy(PrincipalArn=policy_source_arn, ActionNames=action_names)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.simulate_principal_policy(PrincipalArn=policy_source_arn, ActionNames=action_names)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.simulate_principal_policy",
+        [
+          "PrincipalArn",
+          "ActionNames"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: iam.simulate_principal_policy"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.7798140048980713,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 128
+  }
+}

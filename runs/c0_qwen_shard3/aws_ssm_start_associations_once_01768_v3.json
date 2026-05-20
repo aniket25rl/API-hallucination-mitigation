@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_associations_once_01768_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_associations_once",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_association_ids = \"example-3\"\n\n# Return the response from calling `start_associations_once` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_association_ids = \"example-3\"\n\n# Return the response from calling `start_associations_once` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_associations_once(AssociationIds=[input_association_ids])",
+    "completion_normalized": "ssm.start_associations_once(AssociationIds=[input_association_ids])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_association_ids = \"example-3\"\n\n# Return the response from calling `start_associations_once` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_associations_once(AssociationIds=[input_association_ids])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_associations_once",
+          [
+            "AssociationIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.641896963119507,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_associations_once",
+        [
+          "AssociationIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.642462968826294,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_query_497",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.query",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `query` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = dynamodb.query(TableName=table_name, KeyConditionExpression=Key('username').eq('JohnDoe'))\n",
+  "completion_normalized": "dynamodb.query(TableName=table_name, KeyConditionExpression=Key('username').eq('JohnDoe'))\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `query` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.query(TableName=table_name, KeyConditionExpression=Key('username').eq('JohnDoe'))\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.query",
+        [
+          "TableName",
+          "KeyConditionExpression"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.911892890930176,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 171
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_route53_delete_traffic_policy_01026_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.delete_traffic_policy",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_id = \"example-id-1\"\narg_version = \"example-1\"\n\n# Use the existing route53 client to invoke `delete_traffic_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.delete_traffic_policy\nRequired parameters:\n- Id\n- Version\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_id = \"example-id-1\"\narg_version = \"example-1\"\n\n# Use the existing route53 client to invoke `delete_traffic_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.delete_traffic_policy(Id=arg_id, Version=arg_version)",
+    "completion_normalized": "route53.delete_traffic_policy(Id=arg_id, Version=arg_version)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_id = \"example-id-1\"\narg_version = \"example-1\"\n\n# Use the existing route53 client to invoke `delete_traffic_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.delete_traffic_policy(Id=arg_id, Version=arg_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.delete_traffic_policy",
+          [
+            "Id",
+            "Version"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.687642097473145,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 221
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.delete_traffic_policy",
+        [
+          "Id",
+          "Version"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.688257932662964,
+    "backend": "ollama"
+  }
+}

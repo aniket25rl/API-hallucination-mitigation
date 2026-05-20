@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_resource_policy_02978_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_resource_policy",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `delete_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `delete_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_resource_policy(ResourceName=arg_resource_arn)",
+    "completion_normalized": "redshift.delete_resource_policy(ResourceName=arg_resource_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `delete_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_resource_policy(ResourceName=arg_resource_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.delete_resource_policy",
+          [
+            "ResourceName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.delete_resource_policy: {'ResourceArn'}",
+        "Invalid params for redshift.delete_resource_policy: {'ResourceName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.012059926986694,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_resource_policy",
+        [
+          "ResourceArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 23.452160120010376,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "redshift.delete_resource_policy(ResourceArn=arg_resource_arn)",
+    "completion_normalized": "redshift.delete_resource_policy(ResourceArn=arg_resource_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `delete_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_resource_policy(ResourceArn=arg_resource_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_resource_policy",
+          [
+            "ResourceArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.437908172607422,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 284
+    }
+  }
+}

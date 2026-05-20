@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_image_replication_status_375",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_image_replication_status",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_id = \"example-id\"\n\n# Call the AWS ecr API to perform `describe_image_replication_status` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ecr.describe_image_replication_status(repositoryName=repository_name, imageId={\"imageTag\": image_id})",
+  "completion_normalized": "ecr.describe_image_replication_status(repositoryName=repository_name, imageId={\"imageTag\": image_id})\n",
+  "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_id = \"example-id\"\n\n# Call the AWS ecr API to perform `describe_image_replication_status` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ecr.describe_image_replication_status(repositoryName=repository_name, imageId={\"imageTag\": image_id})\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_image_replication_status",
+        [
+          "repositoryName",
+          "imageId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.0210821628570557,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 23,
+    "prompt_eval_count": 116
+  }
+}

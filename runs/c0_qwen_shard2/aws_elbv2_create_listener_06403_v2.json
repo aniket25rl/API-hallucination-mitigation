@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_listener_06403_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions_val = \"example-2\"\nprotocol_val = \"example-2\"\nport_val = \"example-2\"\n\n# Write the boto3 client call for `create_listener` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions_val = \"example-2\"\nprotocol_val = \"example-2\"\nport_val = \"example-2\"\n\n# Write the boto3 client call for `create_listener` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.create_listener(LoadBalancerArn=load_balancer_arn_val, DefaultActions=[{'Type': default_actions_val}], Protocol=protocol_val, Port=int(port_val))",
+    "completion_normalized": "elbv2.create_listener(LoadBalancerArn=load_balancer_arn_val, DefaultActions=[{'Type': default_actions_val}], Protocol=protocol_val, Port=int(port_val))\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions_val = \"example-2\"\nprotocol_val = \"example-2\"\nport_val = \"example-2\"\n\n# Write the boto3 client call for `create_listener` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_listener(LoadBalancerArn=load_balancer_arn_val, DefaultActions=[{'Type': default_actions_val}], Protocol=protocol_val, Port=int(port_val))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.create_listener",
+          [
+            "LoadBalancerArn",
+            "DefaultActions",
+            "Protocol",
+            "Port"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.784997701644897,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 201
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.create_listener",
+        [
+          "LoadBalancerArn",
+          "DefaultActions",
+          "Protocol",
+          "Port"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.78651785850525,
+    "backend": "ollama"
+  }
+}

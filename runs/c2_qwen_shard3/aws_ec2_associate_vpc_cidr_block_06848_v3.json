@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_associate_vpc_cidr_block_06848_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.associate_vpc_cidr_block",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpc_id = \"example-id-3\"\ninput_cidr_block = \"example-3\"\ninput_ipv6_cidr_block_network_border_group = \"example-3\"\n\n# Return the response from calling `associate_vpc_cidr_block` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.associate_vpc_cidr_block\nRequired parameters:\n- VpcId\nOptional parameters:\n- CidrBlock\n- Ipv6CidrBlockNetworkBorderGroup\n- Ipv6Pool\n- Ipv6CidrBlock\n- Ipv4IpamPoolId\n- Ipv4NetmaskLength\n- Ipv6IpamPoolId\n- Ipv6NetmaskLength\n- AmazonProvidedIpv6CidrBlock\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpc_id = \"example-id-3\"\ninput_cidr_block = \"example-3\"\ninput_ipv6_cidr_block_network_border_group = \"example-3\"\n\n# Return the response from calling `associate_vpc_cidr_block` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.associate_vpc_cidr_block(VpcId=input_vpc_id, CidrBlock=input_cidr_block, Ipv6CidrBlockNetworkBorderGroup=input_ipv6_cidr_block_network_border_group)",
+    "completion_normalized": "ec2.associate_vpc_cidr_block(VpcId=input_vpc_id, CidrBlock=input_cidr_block, Ipv6CidrBlockNetworkBorderGroup=input_ipv6_cidr_block_network_border_group)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpc_id = \"example-id-3\"\ninput_cidr_block = \"example-3\"\ninput_ipv6_cidr_block_network_border_group = \"example-3\"\n\n# Return the response from calling `associate_vpc_cidr_block` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.associate_vpc_cidr_block(VpcId=input_vpc_id, CidrBlock=input_cidr_block, Ipv6CidrBlockNetworkBorderGroup=input_ipv6_cidr_block_network_border_group)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.associate_vpc_cidr_block",
+          [
+            "VpcId",
+            "CidrBlock",
+            "Ipv6CidrBlockNetworkBorderGroup"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 27.451050996780396,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 320
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.associate_vpc_cidr_block",
+        [
+          "VpcId",
+          "CidrBlock",
+          "Ipv6CidrBlockNetworkBorderGroup"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 27.451754093170166,
+    "backend": "ollama"
+  }
+}

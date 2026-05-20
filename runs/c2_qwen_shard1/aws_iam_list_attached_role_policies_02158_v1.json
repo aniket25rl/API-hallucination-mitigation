@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_attached_role_policies_02158_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_attached_role_policies",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_path_prefix = \"logs/1/\"\narg_marker = \"example-1\"\n\n# Use the existing iam client to invoke `list_attached_role_policies` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_attached_role_policies\nRequired parameters:\n- RoleName\nOptional parameters:\n- PathPrefix\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_path_prefix = \"logs/1/\"\narg_marker = \"example-1\"\n\n# Use the existing iam client to invoke `list_attached_role_policies` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_attached_role_policies(RoleName=arg_role_name, PathPrefix=arg_path_prefix, Marker=arg_marker)",
+    "completion_normalized": "iam.list_attached_role_policies(RoleName=arg_role_name, PathPrefix=arg_path_prefix, Marker=arg_marker)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_path_prefix = \"logs/1/\"\narg_marker = \"example-1\"\n\n# Use the existing iam client to invoke `list_attached_role_policies` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_attached_role_policies(RoleName=arg_role_name, PathPrefix=arg_path_prefix, Marker=arg_marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_attached_role_policies",
+          [
+            "RoleName",
+            "PathPrefix",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.377867698669434,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_attached_role_policies",
+        [
+          "RoleName",
+          "PathPrefix",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.378931999206543,
+    "backend": "ollama"
+  }
+}

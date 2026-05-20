@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_from_s3_04601_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_from_s3",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbinstance_class = \"example-0\"\nengine = \"example-0\"\nsource_engine = \"example-0\"\nsource_engine_version = \"example-0\"\ns3_bucket_name = \"my-bucket-0\"\ns3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndbname = \"example-name-0\"\nallocated_storage = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_s3` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbinstance_class = \"example-0\"\nengine = \"example-0\"\nsource_engine = \"example-0\"\nsource_engine_version = \"example-0\"\ns3_bucket_name = \"my-bucket-0\"\ns3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndbname = \"example-name-0\"\nallocated_storage = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_s3` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=dbinstance_identifier,\n    DBInstanceClass=dbinstance_class,\n    Engine=engine,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3IngestionRoleArn",
+    "completion_normalized": "rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=dbinstance_identifier,\n    DBInstanceClass=dbinstance_class,\n    Engine=engine,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3IngestionRoleArn)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbinstance_class = \"example-0\"\nengine = \"example-0\"\nsource_engine = \"example-0\"\nsource_engine_version = \"example-0\"\ns3_bucket_name = \"my-bucket-0\"\ns3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndbname = \"example-name-0\"\nallocated_storage = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_s3` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=dbinstance_identifier,\n    DBInstanceClass=dbinstance_class,\n    Engine=engine,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3IngestionRoleArn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.044557094573975,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 256
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 37.20856690406799,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=dbinstance_identifier,\n    DBInstanceClass=dbinstance_class,\n    Engine=engine,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3Ingestion",
+    "completion_normalized": "rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=dbinstance_identifier,\n    DBInstanceClass=dbinstance_class,\n    Engine=engine,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3Ingestion)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbinstance_class = \"example-0\"\nengine = \"example-0\"\nsource_engine = \"example-0\"\nsource_engine_version = \"example-0\"\ns3_bucket_name = \"my-bucket-0\"\ns3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndbname = \"example-name-0\"\nallocated_storage = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_s3` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=dbinstance_identifier,\n    DBInstanceClass=dbinstance_class,\n    Engine=engine,\n    SourceEngine=source_engine,\n    SourceEngineVersion=source_engine_version,\n    S3BucketName=s3_bucket_name,\n    S3Ingestion)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.16246509552002,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 305
+    }
+  }
+}

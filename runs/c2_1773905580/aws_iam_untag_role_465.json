@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_untag_role_465",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.untag_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.untag_role\nRequired parameters:\n- RoleName\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.untag_role(RoleName=role_name, TagKeys=[tag_keys])",
+    "completion_normalized": "iam.untag_role(RoleName=role_name, TagKeys=[tag_keys])\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.untag_role(RoleName=role_name, TagKeys=[tag_keys])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.untag_role",
+          [
+            "RoleName",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.1050610542297363,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 219
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.untag_role",
+        [
+          "RoleName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.1056180000305176,
+    "backend": "ollama"
+  }
+}

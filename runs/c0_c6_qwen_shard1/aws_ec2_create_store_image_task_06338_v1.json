@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_store_image_task_06338_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_store_image_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_image_id = \"example-id-1\"\narg_bucket = \"my-bucket-1\"\narg_s3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_store_image_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_image_id = \"example-id-1\"\narg_bucket = \"my-bucket-1\"\narg_s3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_store_image_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_store_image_task(\n    ImageId=arg_image_id,\n    Bucket=arg_bucket,\n    S3ObjectTags=arg_s3_object_tags,\n    DryRun=arg_dry_run\n)",
+    "completion_normalized": "ec2.create_store_image_task(\n    ImageId=arg_image_id,\n    Bucket=arg_bucket,\n    S3ObjectTags=arg_s3_object_tags,\n    DryRun=arg_dry_run\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_image_id = \"example-id-1\"\narg_bucket = \"my-bucket-1\"\narg_s3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_store_image_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_store_image_task(\n    ImageId=arg_image_id,\n    Bucket=arg_bucket,\n    S3ObjectTags=arg_s3_object_tags,\n    DryRun=arg_dry_run\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_store_image_task",
+          [
+            "ImageId",
+            "Bucket",
+            "S3ObjectTags",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.456486940383911,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_store_image_task",
+        [
+          "ImageId",
+          "Bucket",
+          "S3ObjectTags",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.457987070083618,
+    "backend": "ollama"
+  }
+}

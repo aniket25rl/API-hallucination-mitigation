@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_continuous_backups_320",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_continuous_backups",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\npoint_in_time_recovery_specification = \"example\"\n\n# Call the AWS dynamodb API to perform `update_continuous_backups` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\ndynamodb.update_continuous_backups(TableName=table_name, PointInTimeRecoverySpecification={\"PointInTimeRecoveryEnabled\": True})\n```",
+  "completion_normalized": "dynamodb.update_continuous_backups(TableName=table_name, PointInTimeRecoverySpecification={\"PointInTimeRecoveryEnabled\": True})\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\npoint_in_time_recovery_specification = \"example\"\n\n# Call the AWS dynamodb API to perform `update_continuous_backups` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_continuous_backups(TableName=table_name, PointInTimeRecoverySpecification={\"PointInTimeRecoveryEnabled\": True})\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_continuous_backups",
+        [
+          "TableName",
+          "PointInTimeRecoverySpecification"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.865090847015381,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 33,
+    "prompt_eval_count": 117
+  }
+}

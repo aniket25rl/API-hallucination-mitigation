@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disassociate_ipam_resource_discovery_04524_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disassociate_ipam_resource_discovery",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_resource_discovery_association_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `disassociate_ipam_resource_discovery` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_resource_discovery_association_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `disassociate_ipam_resource_discovery` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.disassociate_ipam_resource_discovery(DryRun=input_dry_run, IpamResourceDiscoveryAssociationId=input_ipam_resource_discovery_association_id)",
+    "completion_normalized": "ec2.disassociate_ipam_resource_discovery(DryRun=input_dry_run, IpamResourceDiscoveryAssociationId=input_ipam_resource_discovery_association_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_resource_discovery_association_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `disassociate_ipam_resource_discovery` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.disassociate_ipam_resource_discovery(DryRun=input_dry_run, IpamResourceDiscoveryAssociationId=input_ipam_resource_discovery_association_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.disassociate_ipam_resource_discovery",
+          [
+            "DryRun",
+            "IpamResourceDiscoveryAssociationId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.692963123321533,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.disassociate_ipam_resource_discovery",
+        [
+          "DryRun",
+          "IpamResourceDiscoveryAssociationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.69446325302124,
+    "backend": "ollama"
+  }
+}

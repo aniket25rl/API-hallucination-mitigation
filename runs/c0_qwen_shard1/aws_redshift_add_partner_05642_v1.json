@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_add_partner_05642_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.add_partner",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_account_id = \"example-id-1\"\narg_cluster_identifier = \"example-1\"\narg_database_name = \"example-name-1\"\narg_partner_name = \"example-name-1\"\n\n# Use the existing redshift client to invoke `add_partner` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_account_id = \"example-id-1\"\narg_cluster_identifier = \"example-1\"\narg_database_name = \"example-name-1\"\narg_partner_name = \"example-name-1\"\n\n# Use the existing redshift client to invoke `add_partner` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.add_partner(PartnerName=arg_partner_name, AccountId=arg_account_id, ClusterIdentifier=arg_cluster_identifier, DatabaseName=arg_database_name)",
+    "completion_normalized": "redshift.add_partner(PartnerName=arg_partner_name, AccountId=arg_account_id, ClusterIdentifier=arg_cluster_identifier, DatabaseName=arg_database_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_account_id = \"example-id-1\"\narg_cluster_identifier = \"example-1\"\narg_database_name = \"example-name-1\"\narg_partner_name = \"example-name-1\"\n\n# Use the existing redshift client to invoke `add_partner` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.add_partner(PartnerName=arg_partner_name, AccountId=arg_account_id, ClusterIdentifier=arg_cluster_identifier, DatabaseName=arg_database_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.add_partner",
+          [
+            "PartnerName",
+            "AccountId",
+            "ClusterIdentifier",
+            "DatabaseName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.448459148406982,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.add_partner",
+        [
+          "PartnerName",
+          "AccountId",
+          "ClusterIdentifier",
+          "DatabaseName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.44976806640625,
+    "backend": "ollama"
+  }
+}

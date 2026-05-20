@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_disassociate_data_share_consumer_490",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.disassociate_data_share_consumer",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `disassociate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = redshift.disassociate_data_share_consumer(\n    consumerArn=data_share_arn\n)\n",
+    "completion_normalized": "redshift.disassociate_data_share_consumer(\n    consumerArn=data_share_arn\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `disassociate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.disassociate_data_share_consumer(\n    consumerArn=data_share_arn\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.disassociate_data_share_consumer",
+          [
+            "consumerArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.disassociate_data_share_consumer: {'DataShareArn'}",
+        "Invalid params for redshift.disassociate_data_share_consumer: {'consumerArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.146631956100464,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 264
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.disassociate_data_share_consumer",
+        [
+          "consumerArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.disassociate_data_share_consumer: {'DataShareArn'}",
+      "Invalid params for redshift.disassociate_data_share_consumer: {'consumerArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.147479772567749,
+    "backend": "ollama"
+  }
+}

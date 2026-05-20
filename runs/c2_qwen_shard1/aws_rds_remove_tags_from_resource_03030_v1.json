@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_remove_tags_from_resource_03030_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.remove_tags_from_resource",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_resource_name = \"example-name-1\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing rds client to invoke `remove_tags_from_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.remove_tags_from_resource\nRequired parameters:\n- ResourceName\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_resource_name = \"example-name-1\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing rds client to invoke `remove_tags_from_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.remove_tags_from_resource(ResourceName=arg_resource_name, TagKeys=arg_tag_keys)",
+    "completion_normalized": "rds.remove_tags_from_resource(ResourceName=arg_resource_name, TagKeys=arg_tag_keys)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_resource_name = \"example-name-1\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing rds client to invoke `remove_tags_from_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.remove_tags_from_resource(ResourceName=arg_resource_name, TagKeys=arg_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.remove_tags_from_resource",
+          [
+            "ResourceName",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.0990891456604,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 224
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.remove_tags_from_resource",
+        [
+          "ResourceName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.100285053253174,
+    "backend": "ollama"
+  }
+}

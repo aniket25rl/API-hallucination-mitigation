@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_image_scan_findings_02775_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_image_scan_findings",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name_val = \"example-name-2\"\nimage_id_val = \"example-id-2\"\nregistry_id_val = \"example-id-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `describe_image_scan_findings` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.describe_image_scan_findings\nRequired parameters:\n- repositoryName\n- imageId\nOptional parameters:\n- registryId\n- nextToken\n- maxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name_val = \"example-name-2\"\nimage_id_val = \"example-id-2\"\nregistry_id_val = \"example-id-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `describe_image_scan_findings` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.describe_image_scan_findings(repositoryName=repository_name_val, imageId={\"imageTag\": image_id_val}, registryId=registry_id_val, nextToken=next_token_val, maxResults=10)",
+    "completion_normalized": "ecr.describe_image_scan_findings(repositoryName=repository_name_val, imageId={\"imageTag\": image_id_val}, registryId=registry_id_val, nextToken=next_token_val, maxResults=10)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name_val = \"example-name-2\"\nimage_id_val = \"example-id-2\"\nregistry_id_val = \"example-id-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `describe_image_scan_findings` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.describe_image_scan_findings(repositoryName=repository_name_val, imageId={\"imageTag\": image_id_val}, registryId=registry_id_val, nextToken=next_token_val, maxResults=10)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.describe_image_scan_findings",
+          [
+            "repositoryName",
+            "imageId",
+            "registryId",
+            "nextToken",
+            "maxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.93764090538025,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_image_scan_findings",
+        [
+          "repositoryName",
+          "imageId",
+          "registryId",
+          "nextToken",
+          "maxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.9390389919281,
+    "backend": "ollama"
+  }
+}

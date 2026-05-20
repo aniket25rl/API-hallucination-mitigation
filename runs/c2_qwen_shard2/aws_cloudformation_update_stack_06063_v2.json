@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_stack_06063_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_stack",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `update_stack` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.update_stack\nRequired parameters:\n- StackName\nOptional parameters:\n- TemplateBody\n- TemplateURL\n- UsePreviousTemplate\n- StackPolicyDuringUpdateBody\n- StackPolicyDuringUpdateURL\n- Parameters\n- Capabilities\n- ResourceTypes\n- RoleARN\n- RollbackConfiguration\n- StackPolicyBody\n- StackPolicyURL\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `update_stack` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_stack(StackName=stack_name_val, TemplateBody=template_body_val, TemplateURL=template_url_val)",
+    "completion_normalized": "cloudformation.update_stack(StackName=stack_name_val, TemplateBody=template_body_val, TemplateURL=template_url_val)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `update_stack` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack(StackName=stack_name_val, TemplateBody=template_body_val, TemplateURL=template_url_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_stack",
+          [
+            "StackName",
+            "TemplateBody",
+            "TemplateURL"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.7136070728302,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 286
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_stack",
+        [
+          "StackName",
+          "TemplateBody",
+          "TemplateURL"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.71478295326233,
+    "backend": "ollama"
+  }
+}

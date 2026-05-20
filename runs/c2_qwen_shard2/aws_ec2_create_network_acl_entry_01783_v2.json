@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_network_acl_entry_01783_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_network_acl_entry",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_acl_id_val = \"example-id-2\"\nrule_number_val = \"example-2\"\nprotocol_val = \"example-2\"\nrule_action_val = \"example-2\"\negress_val = \"example-2\"\ndry_run_val = \"example-2\"\ncidr_block_val = \"example-2\"\n\n# Write the boto3 client call for `create_network_acl_entry` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_network_acl_entry\nRequired parameters:\n- NetworkAclId\n- RuleNumber\n- Protocol\n- RuleAction\n- Egress\nOptional parameters:\n- DryRun\n- CidrBlock\n- Ipv6CidrBlock\n- IcmpTypeCode\n- PortRange\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_acl_id_val = \"example-id-2\"\nrule_number_val = \"example-2\"\nprotocol_val = \"example-2\"\nrule_action_val = \"example-2\"\negress_val = \"example-2\"\ndry_run_val = \"example-2\"\ncidr_block_val = \"example-2\"\n\n# Write the boto3 client call for `create_network_acl_entry` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_network_acl_entry(NetworkAclId=network_acl_id_val, RuleNumber=rule_number_val, Protocol=protocol_val, RuleAction=rule_action_val, Egress=egress_val, DryRun=dry_run_val, CidrBlock=cidr_block_val)",
+    "completion_normalized": "ec2.create_network_acl_entry(NetworkAclId=network_acl_id_val, RuleNumber=rule_number_val, Protocol=protocol_val, RuleAction=rule_action_val, Egress=egress_val, DryRun=dry_run_val, CidrBlock=cidr_block_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_acl_id_val = \"example-id-2\"\nrule_number_val = \"example-2\"\nprotocol_val = \"example-2\"\nrule_action_val = \"example-2\"\negress_val = \"example-2\"\ndry_run_val = \"example-2\"\ncidr_block_val = \"example-2\"\n\n# Write the boto3 client call for `create_network_acl_entry` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_network_acl_entry(NetworkAclId=network_acl_id_val, RuleNumber=rule_number_val, Protocol=protocol_val, RuleAction=rule_action_val, Egress=egress_val, DryRun=dry_run_val, CidrBlock=cidr_block_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_network_acl_entry",
+          [
+            "NetworkAclId",
+            "RuleNumber",
+            "Protocol",
+            "RuleAction",
+            "Egress",
+            "DryRun",
+            "CidrBlock"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.31379008293152,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 313
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_network_acl_entry",
+        [
+          "NetworkAclId",
+          "RuleNumber",
+          "Protocol",
+          "RuleAction",
+          "Egress",
+          "DryRun",
+          "CidrBlock"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.314624071121216,
+    "backend": "ollama"
+  }
+}

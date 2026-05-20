@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_metric_filter_04054_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\n\n# Use the existing logs client to invoke `delete_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.delete_metric_filter\nRequired parameters:\n- logGroupName\n- filterName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\n\n# Use the existing logs client to invoke `delete_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.delete_metric_filter(logGroupName=arg_log_group_name, filterName=arg_filter_name)",
+    "completion_normalized": "logs.delete_metric_filter(logGroupName=arg_log_group_name, filterName=arg_filter_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\n\n# Use the existing logs client to invoke `delete_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_metric_filter(logGroupName=arg_log_group_name, filterName=arg_filter_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.delete_metric_filter",
+          [
+            "logGroupName",
+            "filterName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.82525897026062,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 222
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.delete_metric_filter",
+        [
+          "logGroupName",
+          "filterName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.826376914978027,
+    "backend": "ollama"
+  }
+}

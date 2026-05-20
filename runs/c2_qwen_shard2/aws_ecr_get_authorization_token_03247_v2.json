@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ecr_get_authorization_token_03247_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.get_authorization_token",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nregistry_ids_val = \"example-2\"\n\n# Write the boto3 client call for `get_authorization_token` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.get_authorization_token\nRequired parameters:\n- None\nOptional parameters:\n- registryIds\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nregistry_ids_val = \"example-2\"\n\n# Write the boto3 client call for `get_authorization_token` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.get_authorization_token(registryIds=[registry_ids_val])",
+    "completion_normalized": "ecr.get_authorization_token(registryIds=[registry_ids_val])\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nregistry_ids_val = \"example-2\"\n\n# Write the boto3 client call for `get_authorization_token` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_authorization_token(registryIds=[registry_ids_val])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.get_authorization_token",
+          [
+            "registryIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.312743902206421,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 214
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.get_authorization_token",
+        [
+          "registryIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 10.313824892044067,
+    "backend": "ollama"
+  }
+}

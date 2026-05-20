@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_provision_public_ipv4_pool_cidr_291",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.provision_public_ipv4_pool_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.provision_public_ipv4_pool_cidr(Ipv4PoolId=ipam_pool_id, PoolId=pool_id, NetmaskLength=netmask_length)\n",
+    "completion_normalized": "ec2.provision_public_ipv4_pool_cidr(Ipv4PoolId=ipam_pool_id, PoolId=pool_id, NetmaskLength=netmask_length)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.provision_public_ipv4_pool_cidr(Ipv4PoolId=ipam_pool_id, PoolId=pool_id, NetmaskLength=netmask_length)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.provision_public_ipv4_pool_cidr",
+          [
+            "Ipv4PoolId",
+            "PoolId",
+            "NetmaskLength"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.provision_public_ipv4_pool_cidr: {'IpamPoolId'}",
+        "Invalid params for ec2.provision_public_ipv4_pool_cidr: {'Ipv4PoolId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.7998971939086914,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 271
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.provision_public_ipv4_pool_cidr",
+        [
+          "Ipv4PoolId",
+          "PoolId",
+          "NetmaskLength"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.provision_public_ipv4_pool_cidr: {'IpamPoolId'}",
+      "Invalid params for ec2.provision_public_ipv4_pool_cidr: {'Ipv4PoolId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.800762891769409,
+    "backend": "ollama"
+  }
+}

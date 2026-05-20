@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_redshift_restore_table_from_cluster_snapshot_01764_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.restore_table_from_cluster_snapshot",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_snapshot_identifier = \"example-3\"\ninput_source_database_name = \"example-name-3\"\ninput_source_table_name = \"Users3\"\ninput_new_table_name = \"Users3\"\ninput_source_schema_name = \"example-name-3\"\ninput_target_database_name = \"example-name-3\"\n\n# Return the response from calling `restore_table_from_cluster_snapshot` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_snapshot_identifier = \"example-3\"\ninput_source_database_name = \"example-name-3\"\ninput_source_table_name = \"Users3\"\ninput_new_table_name = \"Users3\"\ninput_source_schema_name = \"example-name-3\"\ninput_target_database_name = \"example-name-3\"\n\n# Return the response from calling `restore_table_from_cluster_snapshot` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.restore_table_from_cluster_snapshot(\n    ClusterIdentifier=input_cluster_identifier,\n    SnapshotIdentifier=input_snapshot_identifier,\n    SourceDatabaseName=input_source_database_name,\n    SourceTableName=input_source_table_name,\n    NewTableName=input_new_table_name,\n    SourceSchemaName=input_source_schema_name,\n    TargetDatabaseName=input_target_database_name",
+    "completion_normalized": "redshift.restore_table_from_cluster_snapshot(\n    ClusterIdentifier=input_cluster_identifier,\n    SnapshotIdentifier=input_snapshot_identifier,\n    SourceDatabaseName=input_source_database_name,\n    SourceTableName=input_source_table_name,\n    NewTableName=input_new_table_name,\n    SourceSchemaName=input_source_schema_name,\n    TargetDatabaseName=input_target_database_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_snapshot_identifier = \"example-3\"\ninput_source_database_name = \"example-name-3\"\ninput_source_table_name = \"Users3\"\ninput_new_table_name = \"Users3\"\ninput_source_schema_name = \"example-name-3\"\ninput_target_database_name = \"example-name-3\"\n\n# Return the response from calling `restore_table_from_cluster_snapshot` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.restore_table_from_cluster_snapshot(\n    ClusterIdentifier=input_cluster_identifier,\n    SnapshotIdentifier=input_snapshot_identifier,\n    SourceDatabaseName=input_source_database_name,\n    SourceTableName=input_source_table_name,\n    NewTableName=input_new_table_name,\n    SourceSchemaName=input_source_schema_name,\n    TargetDatabaseName=input_target_database_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.restore_table_from_cluster_snapshot",
+          [
+            "ClusterIdentifier",
+            "SnapshotIdentifier",
+            "SourceDatabaseName",
+            "SourceTableName",
+            "NewTableName",
+            "SourceSchemaName",
+            "TargetDatabaseName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.924342155456543,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 211
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.restore_table_from_cluster_snapshot",
+        [
+          "ClusterIdentifier",
+          "SnapshotIdentifier",
+          "SourceDatabaseName",
+          "SourceTableName",
+          "NewTableName",
+          "SourceSchemaName",
+          "TargetDatabaseName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.927568912506104,
+    "backend": "ollama"
+  }
+}

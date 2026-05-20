@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_store_image_task_06340_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_store_image_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_image_id = \"example-id-3\"\ninput_bucket = \"my-bucket-3\"\ninput_s3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `create_store_image_task` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_image_id = \"example-id-3\"\ninput_bucket = \"my-bucket-3\"\ninput_s3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `create_store_image_task` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_store_image_task(\n    ImageId=input_image_id,\n    Bucket=input_bucket,\n    S3ObjectTags=input_s3_object_tags,\n    DryRun=input_dry_run\n)",
+    "completion_normalized": "ec2.create_store_image_task(\n    ImageId=input_image_id,\n    Bucket=input_bucket,\n    S3ObjectTags=input_s3_object_tags,\n    DryRun=input_dry_run\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_image_id = \"example-id-3\"\ninput_bucket = \"my-bucket-3\"\ninput_s3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `create_store_image_task` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_store_image_task(\n    ImageId=input_image_id,\n    Bucket=input_bucket,\n    S3ObjectTags=input_s3_object_tags,\n    DryRun=input_dry_run\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_store_image_task",
+          [
+            "ImageId",
+            "Bucket",
+            "S3ObjectTags",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.44577980041504,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_store_image_task",
+        [
+          "ImageId",
+          "Bucket",
+          "S3ObjectTags",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.446506023406982,
+    "backend": "ollama"
+  }
+}

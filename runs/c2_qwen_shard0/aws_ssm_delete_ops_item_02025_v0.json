@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_ops_item_02025_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_ops_item",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_id = \"example-id-0\"\n\n# Call the AWS ssm API to perform `delete_ops_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.delete_ops_item\nRequired parameters:\n- OpsItemId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_id = \"example-id-0\"\n\n# Call the AWS ssm API to perform `delete_ops_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_ops_item(OpsItemId=ops_item_id)",
+    "completion_normalized": "ssm.delete_ops_item(OpsItemId=ops_item_id)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_id = \"example-id-0\"\n\n# Call the AWS ssm API to perform `delete_ops_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_ops_item(OpsItemId=ops_item_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_ops_item",
+          [
+            "OpsItemId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.706236124038696,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 208
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_ops_item",
+        [
+          "OpsItemId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.706906080245972,
+    "backend": "ollama"
+  }
+}

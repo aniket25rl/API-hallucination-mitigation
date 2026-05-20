@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_cancel_export_task_00782_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.cancel_export_task",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_task_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `cancel_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_task_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `cancel_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.cancel_export_task(exportTaskId=arg_task_id)",
+    "completion_normalized": "logs.cancel_export_task(exportTaskId=arg_task_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_task_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `cancel_export_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.cancel_export_task(exportTaskId=arg_task_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.cancel_export_task",
+          [
+            "exportTaskId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.cancel_export_task: {'taskId'}",
+        "Invalid params for logs.cancel_export_task: {'exportTaskId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 927.6418979167938,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 144
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.cancel_export_task",
+        [
+          "exportTaskId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.cancel_export_task: {'taskId'}",
+      "Invalid params for logs.cancel_export_task: {'exportTaskId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 927.6430130004883,
+    "backend": "ollama"
+  }
+}

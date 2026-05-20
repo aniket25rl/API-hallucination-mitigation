@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_resource_policy_008",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"example\"\n\n# Call the AWS dynamodb API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "dynamodb.put_resource_policy(TableName=resource_arn, Policy=policy)",
+  "completion_normalized": "dynamodb.put_resource_policy(TableName=resource_arn, Policy=policy)\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"example\"\n\n# Call the AWS dynamodb API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.put_resource_policy(TableName=resource_arn, Policy=policy)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.put_resource_policy",
+        [
+          "TableName",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for dynamodb.put_resource_policy: {'ResourceArn'}",
+      "Invalid params for dynamodb.put_resource_policy: {'TableName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.6424250602722168,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 134
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_get_shard_iterator_00844_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.get_shard_iterator",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_id = \"example-id-3\"\ninput_shard_iterator_type = \"example-3\"\ninput_stream_name = \"example-name-3\"\ninput_starting_sequence_number = \"example-3\"\n\n# Return the response from calling `get_shard_iterator` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.get_shard_iterator\nRequired parameters:\n- ShardId\n- ShardIteratorType\nOptional parameters:\n- StreamName\n- StartingSequenceNumber\n- Timestamp\n- StreamARN\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_id = \"example-id-3\"\ninput_shard_iterator_type = \"example-3\"\ninput_stream_name = \"example-name-3\"\ninput_starting_sequence_number = \"example-3\"\n\n# Return the response from calling `get_shard_iterator` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.get_shard_iterator(StreamName=input_stream_name, ShardId=input_shard_id, ShardIteratorType=input_shard_iterator_type, StartingSequenceNumber=input_starting_sequence_number)",
+    "completion_normalized": "kinesis.get_shard_iterator(StreamName=input_stream_name, ShardId=input_shard_id, ShardIteratorType=input_shard_iterator_type, StartingSequenceNumber=input_starting_sequence_number)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_id = \"example-id-3\"\ninput_shard_iterator_type = \"example-3\"\ninput_stream_name = \"example-name-3\"\ninput_starting_sequence_number = \"example-3\"\n\n# Return the response from calling `get_shard_iterator` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.get_shard_iterator(StreamName=input_stream_name, ShardId=input_shard_id, ShardIteratorType=input_shard_iterator_type, StartingSequenceNumber=input_starting_sequence_number)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.get_shard_iterator",
+          [
+            "StreamName",
+            "ShardId",
+            "ShardIteratorType",
+            "StartingSequenceNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.14963984489441,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 264
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.get_shard_iterator",
+        [
+          "StreamName",
+          "ShardId",
+          "ShardIteratorType",
+          "StartingSequenceNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.15075922012329,
+    "backend": "ollama"
+  }
+}

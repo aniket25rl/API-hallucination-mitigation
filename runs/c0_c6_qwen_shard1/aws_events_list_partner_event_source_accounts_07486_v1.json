@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_events_list_partner_event_source_accounts_07486_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.list_partner_event_source_accounts",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_source_name = \"example-name-1\"\narg_next_token = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing events client to invoke `list_partner_event_source_accounts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_source_name = \"example-name-1\"\narg_next_token = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing events client to invoke `list_partner_event_source_accounts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.list_partner_event_source_accounts(NamePrefix=arg_event_source_name, NextToken=arg_next_token, Limit=int(arg_limit))",
+    "completion_normalized": "events.list_partner_event_source_accounts(NamePrefix=arg_event_source_name, NextToken=arg_next_token, Limit=int(arg_limit))\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_source_name = \"example-name-1\"\narg_next_token = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing events client to invoke `list_partner_event_source_accounts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.list_partner_event_source_accounts(NamePrefix=arg_event_source_name, NextToken=arg_next_token, Limit=int(arg_limit))\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.list_partner_event_source_accounts",
+          [
+            "NamePrefix",
+            "NextToken",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.list_partner_event_source_accounts: {'EventSourceName'}",
+        "Invalid params for events.list_partner_event_source_accounts: {'NamePrefix'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.095600128173828,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.list_partner_event_source_accounts",
+        [
+          "EventSourceName",
+          "NextToken",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 31.55822491645813,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "events.list_partner_event_source_accounts(EventSourceName=arg_event_source_name, NextToken=arg_next_token, Limit=int(arg_limit))",
+    "completion_normalized": "events.list_partner_event_source_accounts(EventSourceName=arg_event_source_name, NextToken=arg_next_token, Limit=int(arg_limit))\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_source_name = \"example-name-1\"\narg_next_token = \"example-1\"\narg_limit = \"example-1\"\n\n# Use the existing events client to invoke `list_partner_event_source_accounts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.list_partner_event_source_accounts(EventSourceName=arg_event_source_name, NextToken=arg_next_token, Limit=int(arg_limit))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.list_partner_event_source_accounts",
+          [
+            "EventSourceName",
+            "NextToken",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.460557699203491,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 303
+    }
+  }
+}

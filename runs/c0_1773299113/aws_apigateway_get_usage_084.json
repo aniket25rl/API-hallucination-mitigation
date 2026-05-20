@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_usage_084",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_usage",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id\"\nstart_date = \"example\"\nend_date = \"example\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "apigateway.get_usage(UsagePlanId=usage_plan_id, StartTime=start_date, EndTime=end_date)",
+    "completion_normalized": "apigateway.get_usage(UsagePlanId=usage_plan_id, StartTime=start_date, EndTime=end_date)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id\"\nstart_date = \"example\"\nend_date = \"example\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_usage(UsagePlanId=usage_plan_id, StartTime=start_date, EndTime=end_date)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.get_usage",
+          [
+            "UsagePlanId",
+            "StartTime",
+            "EndTime"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.get_usage: {'endDate', 'startDate', 'usagePlanId'}",
+        "Invalid params for apigateway.get_usage: {'StartTime', 'UsagePlanId', 'EndTime'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.141500949859619,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_usage",
+        [
+          "UsagePlanId",
+          "StartTime",
+          "EndTime"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.get_usage: {'endDate', 'startDate', 'usagePlanId'}",
+      "Invalid params for apigateway.get_usage: {'StartTime', 'UsagePlanId', 'EndTime'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.142129182815552,
+    "backend": "ollama"
+  }
+}

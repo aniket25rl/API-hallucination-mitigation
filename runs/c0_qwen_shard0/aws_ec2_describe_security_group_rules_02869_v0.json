@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_security_group_rules_02869_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_security_group_rules",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters = \"example-0\"\nsecurity_group_rule_ids = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_security_group_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters = \"example-0\"\nsecurity_group_rule_ids = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_security_group_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_security_group_rules(Filters=[{'Name': 'group-id', 'Values': [filters]}], SecurityGroupRuleIds=[security_group_rule_ids])",
+    "completion_normalized": "ec2.describe_security_group_rules(Filters=[{'Name': 'group-id', 'Values': [filters]}], SecurityGroupRuleIds=[security_group_rule_ids])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters = \"example-0\"\nsecurity_group_rule_ids = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_security_group_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_security_group_rules(Filters=[{'Name': 'group-id', 'Values': [filters]}], SecurityGroupRuleIds=[security_group_rule_ids])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_security_group_rules",
+          [
+            "Filters",
+            "SecurityGroupRuleIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.85643982887268,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_security_group_rules",
+        [
+          "Filters",
+          "SecurityGroupRuleIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.85763907432556,
+    "backend": "ollama"
+  }
+}

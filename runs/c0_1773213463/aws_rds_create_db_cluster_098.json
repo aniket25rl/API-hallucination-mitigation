@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_cluster_098",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\nengine = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.create_db_cluster(DBClusterIdentifier=dbcluster_identifier, Engine=engine)",
+  "completion_normalized": "rds.create_db_cluster(DBClusterIdentifier=dbcluster_identifier, Engine=engine)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\nengine = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.create_db_cluster(DBClusterIdentifier=dbcluster_identifier, Engine=engine)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_cluster",
+        [
+          "DBClusterIdentifier",
+          "Engine"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.5332210063934326,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 112
+  }
+}

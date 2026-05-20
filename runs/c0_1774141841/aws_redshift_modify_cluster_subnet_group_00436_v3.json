@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_cluster_subnet_group_00436_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_cluster_subnet_group",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_subnet_group_name = \"example-name-3\"\ninput_subnet_ids = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `modify_cluster_subnet_group` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_subnet_group_name = \"example-name-3\"\ninput_subnet_ids = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `modify_cluster_subnet_group` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_cluster_subnet_group(ClusterSubnetGroupName=input_cluster_subnet_group_name, SubnetIds=[input_subnet_ids], Description=input_description)",
+    "completion_normalized": "redshift.modify_cluster_subnet_group(ClusterSubnetGroupName=input_cluster_subnet_group_name, SubnetIds=[input_subnet_ids], Description=input_description)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_subnet_group_name = \"example-name-3\"\ninput_subnet_ids = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `modify_cluster_subnet_group` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_cluster_subnet_group(ClusterSubnetGroupName=input_cluster_subnet_group_name, SubnetIds=[input_subnet_ids], Description=input_description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_cluster_subnet_group",
+          [
+            "ClusterSubnetGroupName",
+            "SubnetIds",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.802061080932617,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_cluster_subnet_group",
+        [
+          "ClusterSubnetGroupName",
+          "SubnetIds",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.803191900253296,
+    "backend": "ollama"
+  }
+}

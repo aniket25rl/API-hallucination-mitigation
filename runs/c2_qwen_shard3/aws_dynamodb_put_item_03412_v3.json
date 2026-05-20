@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_item_03412_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_item = \"example-3\"\ninput_expected = \"example-3\"\ninput_return_values = \"example-3\"\n\n# Return the response from calling `put_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.put_item\nRequired parameters:\n- TableName\n- Item\nOptional parameters:\n- Expected\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- ConditionalOperator\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_item = \"example-3\"\ninput_expected = \"example-3\"\ninput_return_values = \"example-3\"\n\n# Return the response from calling `put_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.put_item(TableName=input_table_name, Item=input_item, Expected=input_expected, ReturnValues=input_return_values)",
+    "completion_normalized": "dynamodb.put_item(TableName=input_table_name, Item=input_item, Expected=input_expected, ReturnValues=input_return_values)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_item = \"example-3\"\ninput_expected = \"example-3\"\ninput_return_values = \"example-3\"\n\n# Return the response from calling `put_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.put_item(TableName=input_table_name, Item=input_item, Expected=input_expected, ReturnValues=input_return_values)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.put_item",
+          [
+            "TableName",
+            "Item",
+            "Expected",
+            "ReturnValues"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.06167984008789,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 276
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.put_item",
+        [
+          "TableName",
+          "Item",
+          "Expected",
+          "ReturnValues"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.062911987304688,
+    "backend": "ollama"
+  }
+}

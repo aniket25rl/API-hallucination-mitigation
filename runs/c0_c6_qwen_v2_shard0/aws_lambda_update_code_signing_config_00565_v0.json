@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_code_signing_config_00565_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_code_signing_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndescription = \"example description 0\"\nallowed_publishers = \"example-0\"\n\n# Call the AWS lambda API to perform `update_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndescription = \"example description 0\"\nallowed_publishers = \"example-0\"\n\n# Call the AWS lambda API to perform `update_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_code_signing_config(CodeSigningConfigArn=code_signing_config_arn, Description=description, AllowedPublishers={'PublisherId': [allowed_publishers]})",
+    "completion_normalized": "lam.update_code_signing_config(CodeSigningConfigArn=code_signing_config_arn, Description=description, AllowedPublishers={'PublisherId': [allowed_publishers]})\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndescription = \"example description 0\"\nallowed_publishers = \"example-0\"\n\n# Call the AWS lambda API to perform `update_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_code_signing_config(CodeSigningConfigArn=code_signing_config_arn, Description=description, AllowedPublishers={'PublisherId': [allowed_publishers]})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_code_signing_config",
+          [
+            "CodeSigningConfigArn",
+            "Description",
+            "AllowedPublishers"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.596189975738525,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_code_signing_config",
+        [
+          "CodeSigningConfigArn",
+          "Description",
+          "AllowedPublishers"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.597231149673462,
+    "backend": "ollama"
+  }
+}

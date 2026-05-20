@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_route_server_endpoint_05326_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_route_server_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_route_server_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_route_server_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_route_server_endpoint(RouteServerEndpointId=arg_route_server_endpoint_id, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.delete_route_server_endpoint(RouteServerEndpointId=arg_route_server_endpoint_id, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_route_server_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_route_server_endpoint(RouteServerEndpointId=arg_route_server_endpoint_id, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_route_server_endpoint",
+          [
+            "RouteServerEndpointId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.038979053497314,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_route_server_endpoint",
+        [
+          "RouteServerEndpointId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.039937973022461,
+    "backend": "ollama"
+  }
+}

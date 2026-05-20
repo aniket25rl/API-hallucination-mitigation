@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_trust_store_05820_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_trust_store",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_name = \"example-name-3\"\ninput_ca_certificates_bundle_s3_bucket = \"my-bucket-3\"\ninput_ca_certificates_bundle_s3_key = \"data_3.csv\"\ninput_ca_certificates_bundle_s3_object_version = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_trust_store` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.create_trust_store\nRequired parameters:\n- Name\n- CaCertificatesBundleS3Bucket\n- CaCertificatesBundleS3Key\nOptional parameters:\n- CaCertificatesBundleS3ObjectVersion\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_name = \"example-name-3\"\ninput_ca_certificates_bundle_s3_bucket = \"my-bucket-3\"\ninput_ca_certificates_bundle_s3_key = \"data_3.csv\"\ninput_ca_certificates_bundle_s3_object_version = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_trust_store` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.create_trust_store(Name=input_name, CaCertificatesBundleS3Bucket=input_ca_certificates_bundle_s3_bucket, CaCertificatesBundleS3Key=input_ca_certificates_bundle_s3_key, CaCertificatesBundleS3ObjectVersion=input_ca_certificates_bundle_s3_object_version, Tags=input_tags)",
+    "completion_normalized": "elbv2.create_trust_store(Name=input_name, CaCertificatesBundleS3Bucket=input_ca_certificates_bundle_s3_bucket, CaCertificatesBundleS3Key=input_ca_certificates_bundle_s3_key, CaCertificatesBundleS3ObjectVersion=input_ca_certificates_bundle_s3_object_version, Tags=input_tags)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_name = \"example-name-3\"\ninput_ca_certificates_bundle_s3_bucket = \"my-bucket-3\"\ninput_ca_certificates_bundle_s3_key = \"data_3.csv\"\ninput_ca_certificates_bundle_s3_object_version = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_trust_store` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_trust_store(Name=input_name, CaCertificatesBundleS3Bucket=input_ca_certificates_bundle_s3_bucket, CaCertificatesBundleS3Key=input_ca_certificates_bundle_s3_key, CaCertificatesBundleS3ObjectVersion=input_ca_certificates_bundle_s3_object_version, Tags=input_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.create_trust_store",
+          [
+            "Name",
+            "CaCertificatesBundleS3Bucket",
+            "CaCertificatesBundleS3Key",
+            "CaCertificatesBundleS3ObjectVersion",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 33.60102987289429,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 302
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.create_trust_store",
+        [
+          "Name",
+          "CaCertificatesBundleS3Bucket",
+          "CaCertificatesBundleS3Key",
+          "CaCertificatesBundleS3ObjectVersion",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 33.60224103927612,
+    "backend": "ollama"
+  }
+}

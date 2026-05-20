@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_integration_01476_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_integration",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_resource_id = \"example-id-3\"\ninput_http_method = \"example-3\"\n\n# Return the response from calling `get_integration` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_resource_id = \"example-id-3\"\ninput_http_method = \"example-3\"\n\n# Return the response from calling `get_integration` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_integration(restApiId=input_rest_api_id, resourceId=input_resource_id, httpMethod=input_http_method)",
+    "completion_normalized": "apigateway.get_integration(restApiId=input_rest_api_id, resourceId=input_resource_id, httpMethod=input_http_method)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_resource_id = \"example-id-3\"\ninput_http_method = \"example-3\"\n\n# Return the response from calling `get_integration` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_integration(restApiId=input_rest_api_id, resourceId=input_resource_id, httpMethod=input_http_method)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_integration",
+          [
+            "restApiId",
+            "resourceId",
+            "httpMethod"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.138376951217651,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_integration",
+        [
+          "restApiId",
+          "resourceId",
+          "httpMethod"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.139573097229004,
+    "backend": "ollama"
+  }
+}

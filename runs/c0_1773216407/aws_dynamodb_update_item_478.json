@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_478",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = dynamodb.update_item(\n    TableName=table_name,\n    Key={\n        'key': {'S': key}\n    },\n    UpdateExpression=\"set data = :d\",\n    ExpressionAttributeValues={\n        ':d': {'S':",
+  "completion_normalized": "dynamodb.update_item(\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_item(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 6.010080099105835,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 183
+  }
+}

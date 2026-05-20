@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_anomaly_detector_02066_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_anomaly_detector",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_namespace = \"example-1\"\narg_metric_name = \"example-name-1\"\n\n# Use the existing cloudwatch client to invoke `put_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.put_anomaly_detector\nRequired parameters:\n- None\nOptional parameters:\n- Namespace\n- MetricName\n- Dimensions\n- Stat\n- Configuration\n- MetricCharacteristics\n- SingleMetricAnomalyDetector\n- MetricMathAnomalyDetector\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_namespace = \"example-1\"\narg_metric_name = \"example-name-1\"\n\n# Use the existing cloudwatch client to invoke `put_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_anomaly_detector(Namespace=arg_namespace, MetricName=arg_metric_name)",
+    "completion_normalized": "cloudwatch.put_anomaly_detector(Namespace=arg_namespace, MetricName=arg_metric_name)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_namespace = \"example-1\"\narg_metric_name = \"example-name-1\"\n\n# Use the existing cloudwatch client to invoke `put_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_anomaly_detector(Namespace=arg_namespace, MetricName=arg_metric_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_anomaly_detector",
+          [
+            "Namespace",
+            "MetricName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.842782974243164,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 249
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_anomaly_detector",
+        [
+          "Namespace",
+          "MetricName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.843411922454834,
+    "backend": "ollama"
+  }
+}

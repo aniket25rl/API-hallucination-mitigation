@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_route53_change_tags_for_resource_02163_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.change_tags_for_resource",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nresource_type_val = \"example-2\"\nresource_id_val = \"example-id-2\"\nadd_tags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nremove_tag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `change_tags_for_resource` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nresource_type_val = \"example-2\"\nresource_id_val = \"example-id-2\"\nadd_tags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nremove_tag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `change_tags_for_resource` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.change_tags_for_resource(\n    ResourceType=resource_type_val,\n    ResourceId=resource_id_val,\n    AddTags=add_tags_val,\n    RemoveTagKeys=remove_tag_keys_val\n)",
+    "completion_normalized": "route53.change_tags_for_resource(\n    ResourceType=resource_type_val,\n    ResourceId=resource_id_val,\n    AddTags=add_tags_val,\n    RemoveTagKeys=remove_tag_keys_val\n)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nresource_type_val = \"example-2\"\nresource_id_val = \"example-id-2\"\nadd_tags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\nremove_tag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `change_tags_for_resource` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.change_tags_for_resource(\n    ResourceType=resource_type_val,\n    ResourceId=resource_id_val,\n    AddTags=add_tags_val,\n    RemoveTagKeys=remove_tag_keys_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.change_tags_for_resource",
+          [
+            "ResourceType",
+            "ResourceId",
+            "AddTags",
+            "RemoveTagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.83345079421997,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 193
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.change_tags_for_resource",
+        [
+          "ResourceType",
+          "ResourceId",
+          "AddTags",
+          "RemoveTagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.83636975288391,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_start_resource_scan_05502_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.start_resource_scan",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_client_request_token = \"example-1\"\narg_scan_filters = \"example-1\"\n\n# Use the existing cloudformation client to invoke `start_resource_scan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_client_request_token = \"example-1\"\narg_scan_filters = \"example-1\"\n\n# Use the existing cloudformation client to invoke `start_resource_scan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.start_resource_scan(ClientRequestToken=arg_client_request_token, ScanFilters=arg_scan_filters)",
+    "completion_normalized": "cloudformation.start_resource_scan(ClientRequestToken=arg_client_request_token, ScanFilters=arg_scan_filters)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_client_request_token = \"example-1\"\narg_scan_filters = \"example-1\"\n\n# Use the existing cloudformation client to invoke `start_resource_scan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.start_resource_scan(ClientRequestToken=arg_client_request_token, ScanFilters=arg_scan_filters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.start_resource_scan",
+          [
+            "ClientRequestToken",
+            "ScanFilters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.679635763168335,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.start_resource_scan",
+        [
+          "ClientRequestToken",
+          "ScanFilters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.68136215209961,
+    "backend": "ollama"
+  }
+}

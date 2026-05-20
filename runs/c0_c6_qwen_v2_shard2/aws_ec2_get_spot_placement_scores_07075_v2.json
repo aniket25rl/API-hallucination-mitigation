@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_spot_placement_scores_07075_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_spot_placement_scores",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity_val = \"example-2\"\ninstance_types_val = \"example-2\"\ntarget_capacity_unit_type_val = \"example-2\"\n\n# Write the boto3 client call for `get_spot_placement_scores` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity_val = \"example-2\"\ninstance_types_val = \"example-2\"\ntarget_capacity_unit_type_val = \"example-2\"\n\n# Write the boto3 client call for `get_spot_placement_scores` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_spot_placement_scores(TargetCapacityValues=[target_capacity_val], InstanceTypes=[instance_types_val], TargetCapacityUnitType=target_capacity_unit_type_val)",
+    "completion_normalized": "ec2.get_spot_placement_scores(TargetCapacityValues=[target_capacity_val], InstanceTypes=[instance_types_val], TargetCapacityUnitType=target_capacity_unit_type_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity_val = \"example-2\"\ninstance_types_val = \"example-2\"\ntarget_capacity_unit_type_val = \"example-2\"\n\n# Write the boto3 client call for `get_spot_placement_scores` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_spot_placement_scores(TargetCapacityValues=[target_capacity_val], InstanceTypes=[instance_types_val], TargetCapacityUnitType=target_capacity_unit_type_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.get_spot_placement_scores",
+          [
+            "TargetCapacityValues",
+            "InstanceTypes",
+            "TargetCapacityUnitType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.get_spot_placement_scores: {'TargetCapacity'}",
+        "Invalid params for ec2.get_spot_placement_scores: {'TargetCapacityValues'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.895611763000488,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_spot_placement_scores",
+        [
+          "TargetCapacity",
+          "InstanceTypes",
+          "TargetCapacityUnitType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 30.361531019210815,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.get_spot_placement_scores(TargetCapacity=1, InstanceTypes=[\"t2.micro\"], TargetCapacityUnitType=\"Instances\")",
+    "completion_normalized": "ec2.get_spot_placement_scores(TargetCapacity=1, InstanceTypes=[\"t2.micro\"], TargetCapacityUnitType=\"Instances\")\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity_val = \"example-2\"\ninstance_types_val = \"example-2\"\ntarget_capacity_unit_type_val = \"example-2\"\n\n# Write the boto3 client call for `get_spot_placement_scores` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_spot_placement_scores(TargetCapacity=1, InstanceTypes=[\"t2.micro\"], TargetCapacityUnitType=\"Instances\")\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_spot_placement_scores",
+          [
+            "TargetCapacity",
+            "InstanceTypes",
+            "TargetCapacityUnitType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.463792085647583,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 379
+    }
+  }
+}

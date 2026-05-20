@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_events_start_replay_03041_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.start_replay",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name = \"example-name-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\nevent_start_time = \"2026-03-10T00:00:00Z\"\nevent_end_time = \"2026-03-10T00:00:00Z\"\ndestination = \"example-0\"\ndescription = \"example description 0\"\n\n# Call the AWS events API to perform `start_replay` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.start_replay\nRequired parameters:\n- ReplayName\n- EventSourceArn\n- EventStartTime\n- EventEndTime\n- Destination\nOptional parameters:\n- Description\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name = \"example-name-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\nevent_start_time = \"2026-03-10T00:00:00Z\"\nevent_end_time = \"2026-03-10T00:00:00Z\"\ndestination = \"example-0\"\ndescription = \"example description 0\"\n\n# Call the AWS events API to perform `start_replay` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.start_replay(ReplayName=replay_name, EventSourceArn=event_source_arn, EventStartTime=event_start_time, EventEndTime=event_end_time, Destination=destination, Description=description)",
+    "completion_normalized": "events.start_replay(ReplayName=replay_name, EventSourceArn=event_source_arn, EventStartTime=event_start_time, EventEndTime=event_end_time, Destination=destination, Description=description)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name = \"example-name-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\nevent_start_time = \"2026-03-10T00:00:00Z\"\nevent_end_time = \"2026-03-10T00:00:00Z\"\ndestination = \"example-0\"\ndescription = \"example description 0\"\n\n# Call the AWS events API to perform `start_replay` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.start_replay(ReplayName=replay_name, EventSourceArn=event_source_arn, EventStartTime=event_start_time, EventEndTime=event_end_time, Destination=destination, Description=description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.start_replay",
+          [
+            "ReplayName",
+            "EventSourceArn",
+            "EventStartTime",
+            "EventEndTime",
+            "Destination",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.570070028305054,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 317
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.start_replay",
+        [
+          "ReplayName",
+          "EventSourceArn",
+          "EventStartTime",
+          "EventEndTime",
+          "Destination",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.571338891983032,
+    "backend": "ollama"
+  }
+}

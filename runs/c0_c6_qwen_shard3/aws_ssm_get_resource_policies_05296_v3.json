@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_resource_policies_05296_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_resource_policies",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_resource_policies` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_resource_policies` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_resource_policies(ResourceArn=input_resource_arn, NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "ssm.get_resource_policies(ResourceArn=input_resource_arn, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_resource_policies` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_resource_policies(ResourceArn=input_resource_arn, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_resource_policies",
+          [
+            "ResourceArn",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.61441683769226,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_resource_policies",
+        [
+          "ResourceArn",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.6150541305542,
+    "backend": "ollama"
+  }
+}

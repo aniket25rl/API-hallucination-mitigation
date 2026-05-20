@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_reserved_instances_06831_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_reserved_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\noffering_class_val = \"example-2\"\nreserved_instances_ids_val = \"example-2\"\n\n# Write the boto3 client call for `describe_reserved_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\noffering_class_val = \"example-2\"\nreserved_instances_ids_val = \"example-2\"\n\n# Write the boto3 client call for `describe_reserved_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_reserved_instances(InstanceIds=[reserved_instances_ids_val], OfferingClass=offering_class_val)",
+    "completion_normalized": "ec2.describe_reserved_instances(InstanceIds=[reserved_instances_ids_val], OfferingClass=offering_class_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\noffering_class_val = \"example-2\"\nreserved_instances_ids_val = \"example-2\"\n\n# Write the boto3 client call for `describe_reserved_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_reserved_instances(InstanceIds=[reserved_instances_ids_val], OfferingClass=offering_class_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_reserved_instances",
+          [
+            "InstanceIds",
+            "OfferingClass"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_reserved_instances: {'InstanceIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.908070802688599,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_reserved_instances",
+        [
+          "OfferingClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 29.633548736572266,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.describe_reserved_instances(OfferingClass=offering_class_val)",
+    "completion_normalized": "ec2.describe_reserved_instances(OfferingClass=offering_class_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\noffering_class_val = \"example-2\"\nreserved_instances_ids_val = \"example-2\"\n\n# Write the boto3 client call for `describe_reserved_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_reserved_instances(OfferingClass=offering_class_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_reserved_instances",
+          [
+            "OfferingClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.722962856292725,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 306
+    }
+  }
+}

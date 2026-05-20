@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Fetch the object from S3.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = s3.get_object(Bucket=bucket, Key=key)\n",
+  "completion_normalized": "s3.get_object(Bucket=bucket, Key=key)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Fetch the object from S3.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.get_object(Bucket=bucket, Key=key)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_object",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.4624989032745361,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 173
+  }
+}

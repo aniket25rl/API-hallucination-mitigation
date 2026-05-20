@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_aws_network_performance_data_06996_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_aws_network_performance_data",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_data_queries = \"example-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\n\n# Return the response from calling `get_aws_network_performance_data` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.get_aws_network_performance_data\nRequired parameters:\n- None\nOptional parameters:\n- DataQueries\n- StartTime\n- EndTime\n- MaxResults\n- NextToken\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_data_queries = \"example-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\n\n# Return the response from calling `get_aws_network_performance_data` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_aws_network_performance_data(DataQueries=input_data_queries, StartTime=input_start_time)",
+    "completion_normalized": "ec2.get_aws_network_performance_data(DataQueries=input_data_queries, StartTime=input_start_time)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_data_queries = \"example-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\n\n# Return the response from calling `get_aws_network_performance_data` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_aws_network_performance_data(DataQueries=input_data_queries, StartTime=input_start_time)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_aws_network_performance_data",
+          [
+            "DataQueries",
+            "StartTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.047790050506592,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_aws_network_performance_data",
+        [
+          "DataQueries",
+          "StartTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.048410177230835,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_ipam_discovered_resource_cidrs_01804_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_ipam_discovered_resource_cidrs",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_resource_discovery_id = \"example-id-3\"\ninput_resource_region = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `get_ipam_discovered_resource_cidrs` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.get_ipam_discovered_resource_cidrs\nRequired parameters:\n- IpamResourceDiscoveryId\n- ResourceRegion\nOptional parameters:\n- DryRun\n- Filters\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_resource_discovery_id = \"example-id-3\"\ninput_resource_region = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `get_ipam_discovered_resource_cidrs` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_ipam_discovered_resource_cidrs(IpamResourceDiscoveryId=input_ipam_resource_discovery_id, ResourceRegion=input_resource_region, DryRun=input_dry_run, Filters=input_filters)",
+    "completion_normalized": "ec2.get_ipam_discovered_resource_cidrs(IpamResourceDiscoveryId=input_ipam_resource_discovery_id, ResourceRegion=input_resource_region, DryRun=input_dry_run, Filters=input_filters)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_ipam_resource_discovery_id = \"example-id-3\"\ninput_resource_region = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `get_ipam_discovered_resource_cidrs` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_ipam_discovered_resource_cidrs(IpamResourceDiscoveryId=input_ipam_resource_discovery_id, ResourceRegion=input_resource_region, DryRun=input_dry_run, Filters=input_filters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_ipam_discovered_resource_cidrs",
+          [
+            "IpamResourceDiscoveryId",
+            "ResourceRegion",
+            "DryRun",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.158495903015137,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 271
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_ipam_discovered_resource_cidrs",
+        [
+          "IpamResourceDiscoveryId",
+          "ResourceRegion",
+          "DryRun",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.15932297706604,
+    "backend": "ollama"
+  }
+}

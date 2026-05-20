@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_peer_051",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_peer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_endpoint_id = \"example-id\"\npeer_address = \"example\"\nbgp_options = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server_peer` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_route_server_peer(RouteServerEndpointId=route_server_endpoint_id, PeerAddress=peer_address, BgpOptions=bgp_options)",
+  "completion_normalized": "ec2.create_route_server_peer(RouteServerEndpointId=route_server_endpoint_id, PeerAddress=peer_address, BgpOptions=bgp_options)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_endpoint_id = \"example-id\"\npeer_address = \"example\"\nbgp_options = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server_peer` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_route_server_peer(RouteServerEndpointId=route_server_endpoint_id, PeerAddress=peer_address, BgpOptions=bgp_options)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_server_peer",
+        [
+          "RouteServerEndpointId",
+          "PeerAddress",
+          "BgpOptions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.155416965484619,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 31,
+    "prompt_eval_count": 123
+  }
+}

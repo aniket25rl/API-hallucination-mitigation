@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_events_put_permission_07457_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.put_permission",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nevent_bus_name = \"example-name-0\"\naction = \"example-0\"\n\n# Call the AWS events API to perform `put_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\nevent_bus_name = \"example-name-0\"\naction = \"example-0\"\n\n# Call the AWS events API to perform `put_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.put_permission(EventBusName=event_bus_name, Action=action, Principal=\"*\")",
+    "completion_normalized": "events.put_permission(EventBusName=event_bus_name, Action=action, Principal=\"*\")\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nevent_bus_name = \"example-name-0\"\naction = \"example-0\"\n\n# Call the AWS events API to perform `put_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.put_permission(EventBusName=event_bus_name, Action=action, Principal=\"*\")\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.put_permission",
+          [
+            "EventBusName",
+            "Action",
+            "Principal"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.3199851512908936,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.put_permission",
+        [
+          "EventBusName",
+          "Action",
+          "Principal"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 3.3210601806640625,
+    "backend": "ollama"
+  }
+}

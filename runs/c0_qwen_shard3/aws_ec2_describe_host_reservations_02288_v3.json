@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_host_reservations_02288_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_host_reservations",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_filter = \"example-3\"\ninput_host_reservation_id_set = \"example-3\"\n\n# Return the response from calling `describe_host_reservations` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_filter = \"example-3\"\ninput_host_reservation_id_set = \"example-3\"\n\n# Return the response from calling `describe_host_reservations` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_host_reservations(Filters=[{'Name': 'tag:Name', 'Values': [input_filter]}], HostReservationIds=[input_host_reservation_id_set])",
+    "completion_normalized": "ec2.describe_host_reservations(Filters=[{'Name': 'tag:Name', 'Values': [input_filter]}], HostReservationIds=[input_host_reservation_id_set])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_filter = \"example-3\"\ninput_host_reservation_id_set = \"example-3\"\n\n# Return the response from calling `describe_host_reservations` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_host_reservations(Filters=[{'Name': 'tag:Name', 'Values': [input_filter]}], HostReservationIds=[input_host_reservation_id_set])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_host_reservations",
+          [
+            "Filters",
+            "HostReservationIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_host_reservations: {'HostReservationIds', 'Filters'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.542407989501953,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.describe_host_reservations",
+        [
+          "Filters",
+          "HostReservationIds"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.describe_host_reservations: {'HostReservationIds', 'Filters'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.543512105941772,
+    "backend": "ollama"
+  }
+}

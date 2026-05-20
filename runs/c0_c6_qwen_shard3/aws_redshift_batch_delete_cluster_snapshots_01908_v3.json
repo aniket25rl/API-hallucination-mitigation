@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_redshift_batch_delete_cluster_snapshots_01908_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.batch_delete_cluster_snapshots",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_identifiers = \"example-3\"\n\n# Return the response from calling `batch_delete_cluster_snapshots` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_identifiers = \"example-3\"\n\n# Return the response from calling `batch_delete_cluster_snapshots` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.batch_delete_cluster_snapshots(SnapshotIdentifierList=[input_identifiers])",
+    "completion_normalized": "redshift.batch_delete_cluster_snapshots(SnapshotIdentifierList=[input_identifiers])\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_identifiers = \"example-3\"\n\n# Return the response from calling `batch_delete_cluster_snapshots` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.batch_delete_cluster_snapshots(SnapshotIdentifierList=[input_identifiers])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.batch_delete_cluster_snapshots",
+          [
+            "SnapshotIdentifierList"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.batch_delete_cluster_snapshots: {'Identifiers'}",
+        "Invalid params for redshift.batch_delete_cluster_snapshots: {'SnapshotIdentifierList'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.090102672576904,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.batch_delete_cluster_snapshots",
+        [
+          "SnapshotIdentifierList"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.batch_delete_cluster_snapshots: {'Identifiers'}",
+      "Invalid params for redshift.batch_delete_cluster_snapshots: {'SnapshotIdentifierList'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 25.596462965011597,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "redshift.batch_delete_cluster_snapshots(SnapshotIdentifierList=[input_identifiers])",
+    "completion_normalized": "redshift.batch_delete_cluster_snapshots(SnapshotIdentifierList=[input_identifiers])\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_identifiers = \"example-3\"\n\n# Return the response from calling `batch_delete_cluster_snapshots` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.batch_delete_cluster_snapshots(SnapshotIdentifierList=[input_identifiers])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.batch_delete_cluster_snapshots",
+          [
+            "SnapshotIdentifierList"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.batch_delete_cluster_snapshots: {'Identifiers'}",
+        "Invalid params for redshift.batch_delete_cluster_snapshots: {'SnapshotIdentifierList'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.504753828048706,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 273
+    }
+  }
+}

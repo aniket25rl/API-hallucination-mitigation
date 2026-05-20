@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_events_update_endpoint_459",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.update_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = events.update_endpoint(Name=name)\n",
+  "completion_normalized": "events.update_endpoint(Name=name)\n",
+  "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = events.update_endpoint(Name=name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "events.update_endpoint",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.5203778743743896,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 15,
+    "prompt_eval_count": 169
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_ec2_reset_network_interface_attribute_01967_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.reset_network_interface_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\ndry_run_val = \"example-2\"\nsource_dest_check_val = \"example-2\"\n\n# Write the boto3 client call for `reset_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\ndry_run_val = \"example-2\"\nsource_dest_check_val = \"example-2\"\n\n# Write the boto3 client call for `reset_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.reset_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, Attribute='sourceDestCheck', DryRun=dry_run_val == 'true', SourceDestCheck={'Value': source_dest_check_val == 'true'})",
+    "completion_normalized": "ec2.reset_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, Attribute='sourceDestCheck', DryRun=dry_run_val == 'true', SourceDestCheck={'Value': source_dest_check_val == 'true'})\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\ndry_run_val = \"example-2\"\nsource_dest_check_val = \"example-2\"\n\n# Write the boto3 client call for `reset_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.reset_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, Attribute='sourceDestCheck', DryRun=dry_run_val == 'true', SourceDestCheck={'Value': source_dest_check_val == 'true'})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.reset_network_interface_attribute",
+          [
+            "NetworkInterfaceId",
+            "Attribute",
+            "DryRun",
+            "SourceDestCheck"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.reset_network_interface_attribute: {'Attribute'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.790836095809937,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.reset_network_interface_attribute",
+        [
+          "NetworkInterfaceId",
+          "Attribute",
+          "DryRun",
+          "SourceDestCheck"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.reset_network_interface_attribute: {'Attribute'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 34.31333303451538,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.reset_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, Attribute='sourceDestCheck', DryRun=dry_run_val == 'true', SourceDestCheck={'Value': source_dest_check_val == 'true'})",
+    "completion_normalized": "ec2.reset_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, Attribute='sourceDestCheck', DryRun=dry_run_val == 'true', SourceDestCheck={'Value': source_dest_check_val == 'true'})\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\ndry_run_val = \"example-2\"\nsource_dest_check_val = \"example-2\"\n\n# Write the boto3 client call for `reset_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.reset_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, Attribute='sourceDestCheck', DryRun=dry_run_val == 'true', SourceDestCheck={'Value': source_dest_check_val == 'true'})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.reset_network_interface_attribute",
+          [
+            "NetworkInterfaceId",
+            "Attribute",
+            "DryRun",
+            "SourceDestCheck"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.reset_network_interface_attribute: {'Attribute'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.519445180892944,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 333
+    }
+  }
+}

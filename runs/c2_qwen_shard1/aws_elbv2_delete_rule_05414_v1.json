@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_delete_rule_05414_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.delete_rule",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_rule_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing elbv2 client to invoke `delete_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.delete_rule\nRequired parameters:\n- RuleArn\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_rule_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing elbv2 client to invoke `delete_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.delete_rule(RuleArn=arg_rule_arn)",
+    "completion_normalized": "elbv2.delete_rule(RuleArn=arg_rule_arn)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_rule_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing elbv2 client to invoke `delete_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.delete_rule(RuleArn=arg_rule_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.delete_rule",
+          [
+            "RuleArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.871562957763672,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.delete_rule",
+        [
+          "RuleArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.872148036956787,
+    "backend": "ollama"
+  }
+}

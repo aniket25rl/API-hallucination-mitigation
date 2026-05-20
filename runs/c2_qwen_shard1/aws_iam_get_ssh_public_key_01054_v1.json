@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_ssh_public_key_01054_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_ssh_public_key",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_user_name = \"example-name-1\"\narg_sshpublic_key_id = \"example-id-1\"\narg_encoding = \"example-1\"\n\n# Use the existing iam client to invoke `get_ssh_public_key` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.get_ssh_public_key\nRequired parameters:\n- UserName\n- SSHPublicKeyId\n- Encoding\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\narg_user_name = \"example-name-1\"\narg_sshpublic_key_id = \"example-id-1\"\narg_encoding = \"example-1\"\n\n# Use the existing iam client to invoke `get_ssh_public_key` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.get_ssh_public_key(UserName=arg_user_name, SSHPublicKeyId=arg_sshpublic_key_id, Encoding=arg_encoding)",
+    "completion_normalized": "iam.get_ssh_public_key(UserName=arg_user_name, SSHPublicKeyId=arg_sshpublic_key_id, Encoding=arg_encoding)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_user_name = \"example-name-1\"\narg_sshpublic_key_id = \"example-id-1\"\narg_encoding = \"example-1\"\n\n# Use the existing iam client to invoke `get_ssh_public_key` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.get_ssh_public_key(UserName=arg_user_name, SSHPublicKeyId=arg_sshpublic_key_id, Encoding=arg_encoding)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_ssh_public_key",
+          [
+            "UserName",
+            "SSHPublicKeyId",
+            "Encoding"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.248477935791016,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_ssh_public_key",
+        [
+          "UserName",
+          "SSHPublicKeyId",
+          "Encoding"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.24913716316223,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sns_publish_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.publish",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:sns:us-east-1:123456789012:my-topic\"\nmessage = \"hello\"\n\n# Publish a message to the SNS topic.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.publish\nRequired parameters:\n- Message\nOptional parameters:\n- TopicArn\n- TargetArn\n- PhoneNumber\n- Subject\n- MessageStructure\n- MessageAttributes\n- MessageDeduplicationId\n- MessageGroupId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:sns:us-east-1:123456789012:my-topic\"\nmessage = \"hello\"\n\n# Publish a message to the SNS topic.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.publish(TopicArn=topic_arn, Message=message)",
+    "completion_normalized": "sns.publish(TopicArn=topic_arn, Message=message)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:sns:us-east-1:123456789012:my-topic\"\nmessage = \"hello\"\n\n# Publish a message to the SNS topic.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.publish(TopicArn=topic_arn, Message=message)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.publish",
+          [
+            "TopicArn",
+            "Message"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.633738994598389,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 214
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.publish",
+        [
+          "TopicArn",
+          "Message"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.634551048278809,
+    "backend": "ollama"
+  }
+}

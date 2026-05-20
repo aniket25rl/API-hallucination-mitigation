@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_sms_attributes_066",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_sms_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "sns.set_sms_attributes(SMSAttributes={\"DefaultSMSType\": attributes})",
+    "completion_normalized": "sns.set_sms_attributes(SMSAttributes={\"DefaultSMSType\": attributes})\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.set_sms_attributes(SMSAttributes={\"DefaultSMSType\": attributes})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sns.set_sms_attributes",
+          [
+            "SMSAttributes"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for sns.set_sms_attributes: {'attributes'}",
+        "Invalid params for sns.set_sms_attributes: {'SMSAttributes'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.1772642135620117,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "sns.set_sms_attributes",
+        [
+          "SMSAttributes"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sns.set_sms_attributes: {'attributes'}",
+      "Invalid params for sns.set_sms_attributes: {'SMSAttributes'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.177772045135498,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_set_stack_policy_07356_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.set_stack_policy",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_stack_policy_body = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_stack_policy_url = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `set_stack_policy` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_stack_policy_body = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_stack_policy_url = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `set_stack_policy` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.set_stack_policy(StackName=input_stack_name, StackPolicyBody=input_stack_policy_body)",
+    "completion_normalized": "cloudformation.set_stack_policy(StackName=input_stack_name, StackPolicyBody=input_stack_policy_body)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_name = \"example-name-3\"\ninput_stack_policy_body = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_stack_policy_url = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `set_stack_policy` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.set_stack_policy(StackName=input_stack_name, StackPolicyBody=input_stack_policy_body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.set_stack_policy",
+          [
+            "StackName",
+            "StackPolicyBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.816279888153076,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.set_stack_policy",
+        [
+          "StackName",
+          "StackPolicyBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.816972017288208,
+    "backend": "ollama"
+  }
+}

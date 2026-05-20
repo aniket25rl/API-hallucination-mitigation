@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_resource_policy_214",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"example\"\n\n# Call the AWS dynamodb API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = dynamodb.put_resource_policy(\n    ResourceArn=resource_arn,\n    Policy=policy\n)\n",
+  "completion_normalized": "dynamodb.put_resource_policy(\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"example\"\n\n# Call the AWS dynamodb API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.put_resource_policy(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.3102540969848633,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 206
+  }
+}

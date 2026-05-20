@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_role_04350_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_max_session_duration = 1\n\n# Use the existing iam client to invoke `update_role` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_max_session_duration = 1\n\n# Use the existing iam client to invoke `update_role` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.update_role(RoleName=arg_role_name, Description=arg_description, MaxSessionDuration=arg_max_session_duration * 3600)",
+    "completion_normalized": "iam.update_role(RoleName=arg_role_name, Description=arg_description, MaxSessionDuration=arg_max_session_duration * 3600)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_max_session_duration = 1\n\n# Use the existing iam client to invoke `update_role` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_role(RoleName=arg_role_name, Description=arg_description, MaxSessionDuration=arg_max_session_duration * 3600)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_role",
+          [
+            "RoleName",
+            "Description",
+            "MaxSessionDuration"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.85059404373169,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_role",
+        [
+          "RoleName",
+          "Description",
+          "MaxSessionDuration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.851882934570312,
+    "backend": "ollama"
+  }
+}

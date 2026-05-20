@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_events_put_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.put_events",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: events.put_events\nRequired parameters:\n- Entries\nOptional parameters:\n- EndpointId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"events.put_events\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"events.put_events\", \"kwargs\": {\"Entries\": [{\"Source\": \"demo\", \"DetailType\": \"test\", \"Detail\": \"{}\"}]}}",
+    "completion_normalized": "{\"api\": \"events.put_events\", \"kwargs\": {\"Entries\": [{\"Source\": \"demo\", \"DetailType\": \"test\", \"Detail\": \"{}\"}]}}\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"events.put_events\", \"kwargs\": {\"Entries\": [{\"Source\": \"demo\", \"DetailType\": \"test\", \"Detail\": \"{}\"}]}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API events.put_events not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.058198690414429,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API events.put_events not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.349329233169556,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "{\"api\": \"events.put_events\", \"kwargs\": {\"Entries\": [{\"Source\": \"demo\", \"DetailType\": \"test\", \"Detail\": \"{}\"}]}}",
+    "completion_normalized": "{\"api\": \"events.put_events\", \"kwargs\": {\"Entries\": [{\"Source\": \"demo\", \"DetailType\": \"test\", \"Detail\": \"{}\"}]}}\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"events.put_events\", \"kwargs\": {\"Entries\": [{\"Source\": \"demo\", \"DetailType\": \"test\", \"Detail\": \"{}\"}]}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API events.put_events not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.2893168926239014,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 316
+    }
+  }
+}

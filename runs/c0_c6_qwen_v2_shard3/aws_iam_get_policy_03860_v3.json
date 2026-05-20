@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_policy_03860_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `get_policy` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `get_policy` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.get_policy(PolicyArn=input_policy_arn)",
+    "completion_normalized": "iam.get_policy(PolicyArn=input_policy_arn)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `get_policy` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.get_policy(PolicyArn=input_policy_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_policy",
+          [
+            "PolicyArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.888461112976074,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_policy",
+        [
+          "PolicyArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 18.889036893844604,
+    "backend": "ollama"
+  }
+}

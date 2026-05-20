@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_logs_tag_resource_105",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.tag_resource",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS logs API to perform `tag_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "logs.tag_resource(ResourceArn=resource_arn, Tags={\"example\": tags})",
+  "completion_normalized": "logs.tag_resource(ResourceArn=resource_arn, Tags={\"example\": tags})\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS logs API to perform `tag_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.tag_resource(ResourceArn=resource_arn, Tags={\"example\": tags})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.tag_resource",
+        [
+          "ResourceArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.tag_resource: {'tags', 'resourceArn'}",
+      "Invalid params for logs.tag_resource: {'Tags', 'ResourceArn'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.034590244293213,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 130
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_add_tags_to_stream_07490_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.add_tags_to_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `add_tags_to_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `add_tags_to_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.add_tags_to_stream(StreamName=arg_stream_name, Tags=arg_tags)",
+    "completion_normalized": "kinesis.add_tags_to_stream(StreamName=arg_stream_name, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `add_tags_to_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.add_tags_to_stream(StreamName=arg_stream_name, Tags=arg_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.add_tags_to_stream",
+          [
+            "StreamName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.897192001342773,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.add_tags_to_stream",
+        [
+          "StreamName",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.898962020874023,
+    "backend": "ollama"
+  }
+}

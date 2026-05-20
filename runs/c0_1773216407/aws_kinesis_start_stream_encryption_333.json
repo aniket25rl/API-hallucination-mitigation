@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_start_stream_encryption_333",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.start_stream_encryption",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example\"\nkey_id = \"example-id\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = kinesis.start_stream_encryption(StreamName='example', EncryptionType=encryption_type, KeyId=key_id)\n",
+  "completion_normalized": "kinesis.start_stream_encryption(StreamName='example', EncryptionType=encryption_type, KeyId=key_id)\n",
+  "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example\"\nkey_id = \"example-id\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kinesis.start_stream_encryption(StreamName='example', EncryptionType=encryption_type, KeyId=key_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.start_stream_encryption",
+        [
+          "StreamName",
+          "EncryptionType",
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.878983974456787,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 37,
+    "prompt_eval_count": 190
+  }
+}

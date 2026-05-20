@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_update_pull_through_cache_rule_02393_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.update_pull_through_cache_rule",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"logs/0/\"\nregistry_id = \"example-id-0\"\ncredential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ecr API to perform `update_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.update_pull_through_cache_rule\nRequired parameters:\n- ecrRepositoryPrefix\nOptional parameters:\n- registryId\n- credentialArn\n- customRoleArn\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"logs/0/\"\nregistry_id = \"example-id-0\"\ncredential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ecr API to perform `update_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.update_pull_through_cache_rule(ecrRepositoryPrefix=ecr_repository_prefix, registryId=registry_id, credentialArn=credential_arn)",
+    "completion_normalized": "ecr.update_pull_through_cache_rule(ecrRepositoryPrefix=ecr_repository_prefix, registryId=registry_id, credentialArn=credential_arn)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"logs/0/\"\nregistry_id = \"example-id-0\"\ncredential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ecr API to perform `update_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.update_pull_through_cache_rule(ecrRepositoryPrefix=ecr_repository_prefix, registryId=registry_id, credentialArn=credential_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.update_pull_through_cache_rule",
+          [
+            "ecrRepositoryPrefix",
+            "registryId",
+            "credentialArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.214781999588013,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 262
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.update_pull_through_cache_rule",
+        [
+          "ecrRepositoryPrefix",
+          "registryId",
+          "credentialArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.215801239013672,
+    "backend": "ollama"
+  }
+}

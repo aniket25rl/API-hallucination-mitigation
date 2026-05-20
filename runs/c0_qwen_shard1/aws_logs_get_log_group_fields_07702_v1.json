@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_log_group_fields_07702_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_log_group_fields",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_time = \"example-1\"\n\n# Use the existing logs client to invoke `get_log_group_fields` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_time = \"example-1\"\n\n# Use the existing logs client to invoke `get_log_group_fields` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_log_group_fields(logGroupName=arg_log_group_name)",
+    "completion_normalized": "logs.get_log_group_fields(logGroupName=arg_log_group_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_time = \"example-1\"\n\n# Use the existing logs client to invoke `get_log_group_fields` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_log_group_fields(logGroupName=arg_log_group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.get_log_group_fields",
+          [
+            "logGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.090286016464233,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.get_log_group_fields",
+        [
+          "logGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 9.090816020965576,
+    "backend": "ollama"
+  }
+}

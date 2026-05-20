@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_instances_00947_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_instances",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_db_instances` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_db_instances` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_instances(DBInstanceIdentifier=dbinstance_identifier_val, Filters=[{'Name': 'db-instance-id', 'Values': [dbinstance_identifier_val]}])",
+    "completion_normalized": "rds.describe_db_instances(DBInstanceIdentifier=dbinstance_identifier_val, Filters=[{'Name': 'db-instance-id', 'Values': [dbinstance_identifier_val]}])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_db_instances` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_instances(DBInstanceIdentifier=dbinstance_identifier_val, Filters=[{'Name': 'db-instance-id', 'Values': [dbinstance_identifier_val]}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_instances",
+          [
+            "DBInstanceIdentifier",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.5084221363067627,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_instances",
+        [
+          "DBInstanceIdentifier",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.5095489025115967,
+    "backend": "ollama"
+  }
+}

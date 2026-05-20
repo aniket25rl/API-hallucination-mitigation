@@ -1,0 +1,86 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_export_tasks_04201_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_export_tasks",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ntask_id = \"example-id-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS logs API to perform `describe_export_tasks` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ntask_id = \"example-id-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS logs API to perform `describe_export_tasks` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_export_tasks(exportTaskIds=[task_id])",
+    "completion_normalized": "logs.describe_export_tasks(exportTaskIds=[task_id])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ntask_id = \"example-id-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS logs API to perform `describe_export_tasks` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_export_tasks(exportTaskIds=[task_id])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.describe_export_tasks",
+          [
+            "exportTaskIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.describe_export_tasks: {'exportTaskIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.964088678359985,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_export_tasks",
+        [
+          "taskId",
+          "statusCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 30.898125171661377,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.describe_export_tasks(taskId=task_id, statusCode=status_code)",
+    "completion_normalized": "logs.describe_export_tasks(taskId=task_id, statusCode=status_code)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ntask_id = \"example-id-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS logs API to perform `describe_export_tasks` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_export_tasks(taskId=task_id, statusCode=status_code)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_export_tasks",
+          [
+            "taskId",
+            "statusCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.93207597732544,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 309
+    }
+  }
+}

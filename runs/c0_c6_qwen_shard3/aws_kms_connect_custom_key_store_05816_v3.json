@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_kms_connect_custom_key_store_05816_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.connect_custom_key_store",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_custom_key_store_id = \"example-id-3\"\n\n# Return the response from calling `connect_custom_key_store` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_custom_key_store_id = \"example-id-3\"\n\n# Return the response from calling `connect_custom_key_store` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.connect_custom_key_store(CustomKeyStoreId=input_custom_key_store_id)",
+    "completion_normalized": "kms.connect_custom_key_store(CustomKeyStoreId=input_custom_key_store_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_custom_key_store_id = \"example-id-3\"\n\n# Return the response from calling `connect_custom_key_store` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.connect_custom_key_store(CustomKeyStoreId=input_custom_key_store_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.connect_custom_key_store",
+          [
+            "CustomKeyStoreId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.191893815994263,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.connect_custom_key_store",
+        [
+          "CustomKeyStoreId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.19408106803894,
+    "backend": "ollama"
+  }
+}

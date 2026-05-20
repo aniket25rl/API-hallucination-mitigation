@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_custom_key_store_01853_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_custom_key_store",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_name = \"example-name-0\"\ncloud_hsm_cluster_id = \"example-id-0\"\ntrust_anchor_certificate = \"example-0\"\n\n# Call the AWS kms API to perform `create_custom_key_store` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_name = \"example-name-0\"\ncloud_hsm_cluster_id = \"example-id-0\"\ntrust_anchor_certificate = \"example-0\"\n\n# Call the AWS kms API to perform `create_custom_key_store` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.create_custom_key_store(CustomKeyStoreName=custom_key_store_name, CloudHsmClusterId=cloud_hsm_cluster_id, TrustAnchorCertificate=trust_anchor_certificate)",
+    "completion_normalized": "kms.create_custom_key_store(CustomKeyStoreName=custom_key_store_name, CloudHsmClusterId=cloud_hsm_cluster_id, TrustAnchorCertificate=trust_anchor_certificate)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ncustom_key_store_name = \"example-name-0\"\ncloud_hsm_cluster_id = \"example-id-0\"\ntrust_anchor_certificate = \"example-0\"\n\n# Call the AWS kms API to perform `create_custom_key_store` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.create_custom_key_store(CustomKeyStoreName=custom_key_store_name, CloudHsmClusterId=cloud_hsm_cluster_id, TrustAnchorCertificate=trust_anchor_certificate)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.create_custom_key_store",
+          [
+            "CustomKeyStoreName",
+            "CloudHsmClusterId",
+            "TrustAnchorCertificate"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.648025274276733,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 169
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.create_custom_key_store",
+        [
+          "CustomKeyStoreName",
+          "CloudHsmClusterId",
+          "TrustAnchorCertificate"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.64928102493286,
+    "backend": "ollama"
+  }
+}

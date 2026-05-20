@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_model_489",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_model",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nmodel_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `update_model` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigateway.update_model(restApiId=rest_api_id, modelName=model_name, patchOperations=[\n    {\n        'op': 'replace',\n        'path': '/schema',\n        'value': '{\"type\": \"object\", \"",
+  "completion_normalized": "apigateway.update_model(restApiId=rest_api_id, modelName=model_name, patchOperations=[\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nmodel_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `update_model` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.update_model(restApiId=rest_api_id, modelName=model_name, patchOperations=[\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 6.230119943618774,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 190
+  }
+}

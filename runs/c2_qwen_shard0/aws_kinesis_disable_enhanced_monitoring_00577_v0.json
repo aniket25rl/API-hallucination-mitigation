@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_disable_enhanced_monitoring_00577_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.disable_enhanced_monitoring",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_level_metrics = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `disable_enhanced_monitoring` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.disable_enhanced_monitoring\nRequired parameters:\n- ShardLevelMetrics\nOptional parameters:\n- StreamName\n- StreamARN\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_level_metrics = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `disable_enhanced_monitoring` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.disable_enhanced_monitoring(StreamName=stream_name, ShardLevelMetrics=[shard_level_metrics])",
+    "completion_normalized": "kinesis.disable_enhanced_monitoring(StreamName=stream_name, ShardLevelMetrics=[shard_level_metrics])\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_level_metrics = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `disable_enhanced_monitoring` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.disable_enhanced_monitoring(StreamName=stream_name, ShardLevelMetrics=[shard_level_metrics])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.disable_enhanced_monitoring",
+          [
+            "StreamName",
+            "ShardLevelMetrics"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.710633754730225,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 258
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.disable_enhanced_monitoring",
+        [
+          "StreamName",
+          "ShardLevelMetrics"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.711272954940796,
+    "backend": "ollama"
+  }
+}

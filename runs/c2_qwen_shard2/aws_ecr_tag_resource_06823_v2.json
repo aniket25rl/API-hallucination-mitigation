@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ecr_tag_resource_06823_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.tag_resource",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.tag_resource\nRequired parameters:\n- resourceArn\n- tags\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.tag_resource(resourceArn=resource_arn_val, tags=tags_val)",
+    "completion_normalized": "ecr.tag_resource(resourceArn=resource_arn_val, tags=tags_val)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.tag_resource(resourceArn=resource_arn_val, tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.tag_resource",
+          [
+            "resourceArn",
+            "tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.627395153045654,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 250
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.tag_resource",
+        [
+          "resourceArn",
+          "tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.62812066078186,
+    "backend": "ollama"
+  }
+}

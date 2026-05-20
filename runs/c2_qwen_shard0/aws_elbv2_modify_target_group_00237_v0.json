@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_target_group_00237_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_target_group",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nhealth_check_protocol = \"example-0\"\nhealth_check_port = \"example-0\"\n\n# Call the AWS elbv2 API to perform `modify_target_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.modify_target_group\nRequired parameters:\n- TargetGroupArn\nOptional parameters:\n- HealthCheckProtocol\n- HealthCheckPort\n- HealthCheckPath\n- HealthCheckEnabled\n- HealthCheckIntervalSeconds\n- HealthCheckTimeoutSeconds\n- HealthyThresholdCount\n- UnhealthyThresholdCount\n- Matcher\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nhealth_check_protocol = \"example-0\"\nhealth_check_port = \"example-0\"\n\n# Call the AWS elbv2 API to perform `modify_target_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_target_group(TargetGroupArn=target_group_arn, HealthCheckProtocol=health_check_protocol, HealthCheckPort=health_check_port)",
+    "completion_normalized": "elbv2.modify_target_group(TargetGroupArn=target_group_arn, HealthCheckProtocol=health_check_protocol, HealthCheckPort=health_check_port)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nhealth_check_protocol = \"example-0\"\nhealth_check_port = \"example-0\"\n\n# Call the AWS elbv2 API to perform `modify_target_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_target_group(TargetGroupArn=target_group_arn, HealthCheckProtocol=health_check_protocol, HealthCheckPort=health_check_port)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.modify_target_group",
+          [
+            "TargetGroupArn",
+            "HealthCheckProtocol",
+            "HealthCheckPort"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.329222917556763,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 294
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_target_group",
+        [
+          "TargetGroupArn",
+          "HealthCheckProtocol",
+          "HealthCheckPort"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.3302059173584,
+    "backend": "ollama"
+  }
+}

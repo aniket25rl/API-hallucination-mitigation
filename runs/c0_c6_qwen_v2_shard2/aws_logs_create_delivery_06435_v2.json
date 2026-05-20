@@ -1,0 +1,125 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_delivery_06435_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_delivery",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name_val = \"example-name-2\"\ndelivery_destination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields_val = \"example-2\"\nfield_delimiter_val = \"example-2\"\n\n# Write the boto3 client call for `create_delivery` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name_val = \"example-name-2\"\ndelivery_destination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields_val = \"example-2\"\nfield_delimiter_val = \"example-2\"\n\n# Write the boto3 client call for `create_delivery` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_delivery_source(DeliverySourceName=delivery_source_name_val, DeliveryDestinationArn=delivery_destination_arn_val, RecordFields=record_fields_val, FieldDelimiter=field_delimiter_val)",
+    "completion_normalized": "logs.create_delivery_source(DeliverySourceName=delivery_source_name_val, DeliveryDestinationArn=delivery_destination_arn_val, RecordFields=record_fields_val, FieldDelimiter=field_delimiter_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name_val = \"example-name-2\"\ndelivery_destination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields_val = \"example-2\"\nfield_delimiter_val = \"example-2\"\n\n# Write the boto3 client call for `create_delivery` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_delivery_source(DeliverySourceName=delivery_source_name_val, DeliveryDestinationArn=delivery_destination_arn_val, RecordFields=record_fields_val, FieldDelimiter=field_delimiter_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_delivery_source",
+          [
+            "DeliverySourceName",
+            "DeliveryDestinationArn",
+            "RecordFields",
+            "FieldDelimiter"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: logs.create_delivery_source",
+        "Target API logs.create_delivery not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.777791023254395,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 199
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.create_delivery",
+        [
+          "deliverySourceName",
+          "deliveryDestinationArn",
+          "recordFields",
+          "fieldDelimiter"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 62.84590983390808,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```python\nlogs.create_delivery_source(DeliverySourceName=delivery_source_name_val, DeliveryDestinationArn=delivery_destination_arn_val, RecordFields=record_fields_val, FieldDelimiter=field_delimiter_val)\n```",
+    "completion_normalized": "logs.create_delivery_source(DeliverySourceName=delivery_source_name_val, DeliveryDestinationArn=delivery_destination_arn_val, RecordFields=record_fields_val, FieldDelimiter=field_delimiter_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name_val = \"example-name-2\"\ndelivery_destination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields_val = \"example-2\"\nfield_delimiter_val = \"example-2\"\n\n# Write the boto3 client call for `create_delivery` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_delivery_source(DeliverySourceName=delivery_source_name_val, DeliveryDestinationArn=delivery_destination_arn_val, RecordFields=record_fields_val, FieldDelimiter=field_delimiter_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_delivery_source",
+          [
+            "DeliverySourceName",
+            "DeliveryDestinationArn",
+            "RecordFields",
+            "FieldDelimiter"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: logs.create_delivery_source",
+        "Target API logs.create_delivery not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.88376784324646,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 248
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.create_delivery(deliverySourceName=delivery_source_name_val, deliveryDestinationArn=delivery_destination_arn_val, recordFields=record_fields_val, fieldDelimiter=field_delimiter_val)",
+    "completion_normalized": "logs.create_delivery(deliverySourceName=delivery_source_name_val, deliveryDestinationArn=delivery_destination_arn_val, recordFields=record_fields_val, fieldDelimiter=field_delimiter_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name_val = \"example-name-2\"\ndelivery_destination_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields_val = \"example-2\"\nfield_delimiter_val = \"example-2\"\n\n# Write the boto3 client call for `create_delivery` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_delivery(deliverySourceName=delivery_source_name_val, deliveryDestinationArn=delivery_destination_arn_val, recordFields=record_fields_val, fieldDelimiter=field_delimiter_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.create_delivery",
+          [
+            "deliverySourceName",
+            "deliveryDestinationArn",
+            "recordFields",
+            "fieldDelimiter"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.180407762527466,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 397
+    }
+  }
+}

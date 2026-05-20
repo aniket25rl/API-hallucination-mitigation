@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_redshift_authorize_snapshot_access_05106_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.authorize_snapshot_access",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_account_with_restore_access = 1\narg_snapshot_identifier = \"example-1\"\narg_snapshot_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `authorize_snapshot_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_account_with_restore_access = 1\narg_snapshot_identifier = \"example-1\"\narg_snapshot_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `authorize_snapshot_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.authorize_snapshot_access(AccountWithRestoreAccess=arg_account_with_restore_access, SnapshotIdentifier=arg_snapshot_identifier, SnapshotArn=arg_snapshot_arn)",
+    "completion_normalized": "redshift.authorize_snapshot_access(AccountWithRestoreAccess=arg_account_with_restore_access, SnapshotIdentifier=arg_snapshot_identifier, SnapshotArn=arg_snapshot_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_account_with_restore_access = 1\narg_snapshot_identifier = \"example-1\"\narg_snapshot_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing redshift client to invoke `authorize_snapshot_access` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.authorize_snapshot_access(AccountWithRestoreAccess=arg_account_with_restore_access, SnapshotIdentifier=arg_snapshot_identifier, SnapshotArn=arg_snapshot_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.authorize_snapshot_access",
+          [
+            "AccountWithRestoreAccess",
+            "SnapshotIdentifier",
+            "SnapshotArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.039044857025146,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.authorize_snapshot_access",
+        [
+          "AccountWithRestoreAccess",
+          "SnapshotIdentifier",
+          "SnapshotArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.039746046066284,
+    "backend": "ollama"
+  }
+}

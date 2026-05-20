@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_notification_03631_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_notification",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nnotification_configuration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_notification` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nnotification_configuration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_notification` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_notification_configuration(Bucket=bucket_val, NotificationConfiguration=notification_configuration_val)",
+    "completion_normalized": "s3.put_bucket_notification_configuration(Bucket=bucket_val, NotificationConfiguration=notification_configuration_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nnotification_configuration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_notification` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_notification_configuration(Bucket=bucket_val, NotificationConfiguration=notification_configuration_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_bucket_notification_configuration",
+          [
+            "Bucket",
+            "NotificationConfiguration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.put_bucket_notification not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.09386706352234,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.put_bucket_notification_configuration",
+        [
+          "Bucket",
+          "NotificationConfiguration"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API s3.put_bucket_notification not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 32.77998208999634,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_bucket_notification_configuration(Bucket=bucket_val, NotificationConfiguration=notification_configuration_val)",
+    "completion_normalized": "s3.put_bucket_notification_configuration(Bucket=bucket_val, NotificationConfiguration=notification_configuration_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nnotification_configuration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_notification` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_notification_configuration(Bucket=bucket_val, NotificationConfiguration=notification_configuration_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_bucket_notification_configuration",
+          [
+            "Bucket",
+            "NotificationConfiguration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.put_bucket_notification not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.68430209159851,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 229
+    }
+  }
+}

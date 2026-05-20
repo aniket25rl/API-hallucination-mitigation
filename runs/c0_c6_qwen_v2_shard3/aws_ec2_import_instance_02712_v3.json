@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_instance_02712_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_platform = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_instance` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_platform = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_instance` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.import_instance(InstanceType='t2.micro', Platform=input_platform, DryRun=input_dry_run, Description=input_description)",
+    "completion_normalized": "ec2.import_instance(InstanceType='t2.micro', Platform=input_platform, DryRun=input_dry_run, Description=input_description)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_platform = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_instance` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_instance(InstanceType='t2.micro', Platform=input_platform, DryRun=input_dry_run, Description=input_description)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.import_instance",
+          [
+            "InstanceType",
+            "Platform",
+            "DryRun",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.import_instance: {'InstanceType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.978159189224243,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.import_instance",
+        [
+          "Platform",
+          "DryRun",
+          "Description",
+          "LaunchSpecification",
+          "DiskImages"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 38.59763288497925,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.import_instance(Platform=input_platform, DryRun=input_dry_run, Description=input_description, LaunchSpecification={}, DiskImages=[])",
+    "completion_normalized": "ec2.import_instance(Platform=input_platform, DryRun=input_dry_run, Description=input_description, LaunchSpecification={}, DiskImages=[])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_platform = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_instance` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_instance(Platform=input_platform, DryRun=input_dry_run, Description=input_description, LaunchSpecification={}, DiskImages=[])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.import_instance",
+          [
+            "Platform",
+            "DryRun",
+            "Description",
+            "LaunchSpecification",
+            "DiskImages"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.617064952850342,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 344
+    }
+  }
+}

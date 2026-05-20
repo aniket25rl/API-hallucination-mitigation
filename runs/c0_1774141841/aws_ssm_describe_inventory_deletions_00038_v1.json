@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_inventory_deletions_00038_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_inventory_deletions",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_deletion_id = \"example-id-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ssm client to invoke `describe_inventory_deletions` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_deletion_id = \"example-id-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ssm client to invoke `describe_inventory_deletions` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_inventory_deletions(DeletionId=arg_deletion_id, NextToken=arg_next_token)",
+    "completion_normalized": "ssm.describe_inventory_deletions(DeletionId=arg_deletion_id, NextToken=arg_next_token)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_deletion_id = \"example-id-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ssm client to invoke `describe_inventory_deletions` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_inventory_deletions(DeletionId=arg_deletion_id, NextToken=arg_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_inventory_deletions",
+          [
+            "DeletionId",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.2154629230499268,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_inventory_deletions",
+        [
+          "DeletionId",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.215735912322998,
+    "backend": "ollama"
+  }
+}

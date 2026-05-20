@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_associated_enclave_certificate_iam_roles_088",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_associated_enclave_certificate_iam_roles",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncertificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `get_associated_enclave_certificate_iam_roles` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.get_associated_enclave_certificate_iam_roles\nRequired parameters:\n- CertificateArn\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ncertificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `get_associated_enclave_certificate_iam_roles` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.get_associated_enclave_certificate_iam_roles(CertificateArn=certificate_arn)\n",
+    "completion_normalized": "ec2.get_associated_enclave_certificate_iam_roles(CertificateArn=certificate_arn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncertificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `get_associated_enclave_certificate_iam_roles` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_associated_enclave_certificate_iam_roles(CertificateArn=certificate_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_associated_enclave_certificate_iam_roles",
+          [
+            "CertificateArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.92594313621521,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 362
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_associated_enclave_certificate_iam_roles",
+        [
+          "CertificateArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.9267189502716064,
+    "backend": "ollama"
+  }
+}

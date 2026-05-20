@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_traffic_policy_instances_by_policy_392",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_traffic_policy_instances_by_policy",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ntraffic_policy_id = \"example-id\"\ntraffic_policy_version = \"example\"\n\n# Call the AWS route53 API to perform `list_traffic_policy_instances_by_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "route53.list_traffic_policy_instances_by_policy(Id=traffic_policy_id, TrafficPolicyVersion=traffic_policy_version)",
+  "completion_normalized": "route53.list_traffic_policy_instances_by_policy(Id=traffic_policy_id, TrafficPolicyVersion=traffic_policy_version)\n",
+  "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ntraffic_policy_id = \"example-id\"\ntraffic_policy_version = \"example\"\n\n# Call the AWS route53 API to perform `list_traffic_policy_instances_by_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = route53.list_traffic_policy_instances_by_policy(Id=traffic_policy_id, TrafficPolicyVersion=traffic_policy_version)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "route53.list_traffic_policy_instances_by_policy",
+        [
+          "Id",
+          "TrafficPolicyVersion"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for route53.list_traffic_policy_instances_by_policy: {'TrafficPolicyId'}",
+      "Invalid params for route53.list_traffic_policy_instances_by_policy: {'Id'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.249662160873413,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 121
+  }
+}

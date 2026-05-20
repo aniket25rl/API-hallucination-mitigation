@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_delete_archive_01384_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.delete_archive",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_archive_name = \"example-name-3\"\n\n# Return the response from calling `delete_archive` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_archive_name = \"example-name-3\"\n\n# Return the response from calling `delete_archive` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.delete_archive(ArchiveName=input_archive_name)",
+    "completion_normalized": "events.delete_archive(ArchiveName=input_archive_name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_archive_name = \"example-name-3\"\n\n# Return the response from calling `delete_archive` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.delete_archive(ArchiveName=input_archive_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.delete_archive",
+          [
+            "ArchiveName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 31.796222925186157,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.delete_archive",
+        [
+          "ArchiveName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 31.79720425605774,
+    "backend": "ollama"
+  }
+}

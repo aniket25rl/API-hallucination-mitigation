@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_start_live_tail_03179_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.start_live_tail",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers_val = \"example-2\"\nlog_stream_names_val = \"example-2\"\nlog_stream_name_prefixes_val = \"logs/2/\"\n\n# Write the boto3 client call for `start_live_tail` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.start_live_tail\nRequired parameters:\n- logGroupIdentifiers\nOptional parameters:\n- logStreamNames\n- logStreamNamePrefixes\n- logEventFilterPattern\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers_val = \"example-2\"\nlog_stream_names_val = \"example-2\"\nlog_stream_name_prefixes_val = \"logs/2/\"\n\n# Write the boto3 client call for `start_live_tail` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.start_live_tail(logGroupIdentifiers=[log_group_identifiers_val], logStreamNames=[log_stream_names_val], logStreamNamePrefixes=[log_stream_name_prefixes_val])",
+    "completion_normalized": "logs.start_live_tail(logGroupIdentifiers=[log_group_identifiers_val], logStreamNames=[log_stream_names_val], logStreamNamePrefixes=[log_stream_name_prefixes_val])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers_val = \"example-2\"\nlog_stream_names_val = \"example-2\"\nlog_stream_name_prefixes_val = \"logs/2/\"\n\n# Write the boto3 client call for `start_live_tail` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.start_live_tail(logGroupIdentifiers=[log_group_identifiers_val], logStreamNames=[log_stream_names_val], logStreamNamePrefixes=[log_stream_name_prefixes_val])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.start_live_tail",
+          [
+            "logGroupIdentifiers",
+            "logStreamNames",
+            "logStreamNamePrefixes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.891937971115112,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 249
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.start_live_tail",
+        [
+          "logGroupIdentifiers",
+          "logStreamNames",
+          "logStreamNamePrefixes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.893219947814941,
+    "backend": "ollama"
+  }
+}

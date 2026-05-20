@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_iam_resync_mfa_device_104",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.resync_mfa_device",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nserial_number = \"example\"\nauthentication_code1 = \"example\"\nauthentication_code2 = \"example\"\n\n# Call the AWS iam API to perform `resync_mfa_device` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\niam.resync_mfa_device(UserName=user_name, SerialNumber=serial_number, AuthenticationCode1=authentication_code1, AuthenticationCode2=authentication_code2)\n```",
+  "completion_normalized": "iam.resync_mfa_device(UserName=user_name, SerialNumber=serial_number, AuthenticationCode1=authentication_code1, AuthenticationCode2=authentication_code2)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nserial_number = \"example\"\nauthentication_code1 = \"example\"\nauthentication_code2 = \"example\"\n\n# Call the AWS iam API to perform `resync_mfa_device` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.resync_mfa_device(UserName=user_name, SerialNumber=serial_number, AuthenticationCode1=authentication_code1, AuthenticationCode2=authentication_code2)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.resync_mfa_device",
+        [
+          "UserName",
+          "SerialNumber",
+          "AuthenticationCode1",
+          "AuthenticationCode2"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.64667010307312,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 38,
+    "prompt_eval_count": 126
+  }
+}

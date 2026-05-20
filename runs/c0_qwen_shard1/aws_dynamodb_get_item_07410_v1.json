@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_get_item_07410_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.get_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_key = \"data_1.csv\"\narg_attributes_to_get = \"example-1\"\narg_consistent_read = \"example-1\"\n\n# Use the existing dynamodb client to invoke `get_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_key = \"data_1.csv\"\narg_attributes_to_get = \"example-1\"\narg_consistent_read = \"example-1\"\n\n# Use the existing dynamodb client to invoke `get_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.get_item(TableName=arg_table_name, Key={'data_1.csv': {'S': arg_key}}, AttributesToGet=[arg_attributes_to_get], ConsistentRead=arg_consistent_read)",
+    "completion_normalized": "dynamodb.get_item(TableName=arg_table_name, Key={'data_1.csv': {'S': arg_key}}, AttributesToGet=[arg_attributes_to_get], ConsistentRead=arg_consistent_read)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_key = \"data_1.csv\"\narg_attributes_to_get = \"example-1\"\narg_consistent_read = \"example-1\"\n\n# Use the existing dynamodb client to invoke `get_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.get_item(TableName=arg_table_name, Key={'data_1.csv': {'S': arg_key}}, AttributesToGet=[arg_attributes_to_get], ConsistentRead=arg_consistent_read)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.get_item",
+          [
+            "TableName",
+            "Key",
+            "AttributesToGet",
+            "ConsistentRead"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.988806962966919,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.get_item",
+        [
+          "TableName",
+          "Key",
+          "AttributesToGet",
+          "ConsistentRead"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.990125179290771,
+    "backend": "ollama"
+  }
+}

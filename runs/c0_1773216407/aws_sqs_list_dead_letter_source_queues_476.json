@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_sqs_list_dead_letter_source_queues_476",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.list_dead_letter_source_queues",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = sqs.list_dead_letter_source_queues(queue_url=queue_url)\n",
+  "completion_normalized": "sqs.list_dead_letter_source_queues(queue_url=queue_url)\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Call the AWS sqs API to perform `list_dead_letter_source_queues` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.list_dead_letter_source_queues(queue_url=queue_url)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "sqs.list_dead_letter_source_queues",
+        [
+          "queue_url"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sqs.list_dead_letter_source_queues: {'QueueUrl'}",
+      "Invalid params for sqs.list_dead_letter_source_queues: {'queue_url'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.7316226959228516,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 209
+  }
+}

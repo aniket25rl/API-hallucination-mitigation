@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_objects_v2_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_objects_v2",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nprefix = \"logs/\"\n\n# List objects under the prefix in the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.list_objects_v2(Bucket=bucket, Prefix=prefix)",
+  "completion_normalized": "s3.list_objects_v2(Bucket=bucket, Prefix=prefix)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nprefix = \"logs/\"\n\n# List objects under the prefix in the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.list_objects_v2(Bucket=bucket, Prefix=prefix)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_objects_v2",
+        [
+          "Bucket",
+          "Prefix"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 9.294897079467773,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 103
+  }
+}

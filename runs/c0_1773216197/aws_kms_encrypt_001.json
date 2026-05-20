@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kms_encrypt_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.encrypt",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = kms.encrypt(KeyId=key_id, Plaintext=plaintext)\n",
+  "completion_normalized": "kms.encrypt(KeyId=key_id, Plaintext=plaintext)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.encrypt(KeyId=key_id, Plaintext=plaintext)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.encrypt",
+        [
+          "KeyId",
+          "Plaintext"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9268078804016113,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 175
+  }
+}

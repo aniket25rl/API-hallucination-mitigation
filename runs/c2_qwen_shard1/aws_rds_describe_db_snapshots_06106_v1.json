@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_snapshots_06106_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_snapshots",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `describe_db_snapshots` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_snapshots\nRequired parameters:\n- None\nOptional parameters:\n- DBInstanceIdentifier\n- DBSnapshotIdentifier\n- SnapshotType\n- Filters\n- MaxRecords\n- Marker\n- IncludeShared\n- IncludePublic\n- DbiResourceId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `describe_db_snapshots` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_snapshots(DBInstanceIdentifier=arg_dbinstance_identifier, DBSnapshotIdentifier=arg_dbsnapshot_identifier)",
+    "completion_normalized": "rds.describe_db_snapshots(DBInstanceIdentifier=arg_dbinstance_identifier, DBSnapshotIdentifier=arg_dbsnapshot_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `describe_db_snapshots` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_snapshots(DBInstanceIdentifier=arg_dbinstance_identifier, DBSnapshotIdentifier=arg_dbsnapshot_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_snapshots",
+          [
+            "DBInstanceIdentifier",
+            "DBSnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.482276916503906,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 267
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_snapshots",
+        [
+          "DBInstanceIdentifier",
+          "DBSnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.48361110687256,
+    "backend": "ollama"
+  }
+}

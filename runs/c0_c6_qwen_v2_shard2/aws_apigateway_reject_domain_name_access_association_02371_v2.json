@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_reject_domain_name_access_association_02371_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.reject_domain_name_access_association",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_access_association_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndomain_name_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `reject_domain_name_access_association` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_access_association_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndomain_name_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `reject_domain_name_access_association` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.reject_domain_name_access_association(\n    DomainName=\"example\",\n    DomainNameConfigurations=[\n        {\n            \"DomainName\": \"example\",\n            \"EndpointType\": \"REGIONAL\",\n            \"HostedZoneId\": \"example\"\n        }\n    ]\n)",
+    "completion_normalized": "apigateway.reject_domain_name_access_association(\n    DomainName=\"example\",\n    DomainNameConfigurations=[\n        {\n            \"DomainName\": \"example\",\n            \"EndpointType\": \"REGIONAL\",\n            \"HostedZoneId\": \"example\"\n        }\n    ]\n)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_access_association_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndomain_name_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `reject_domain_name_access_association` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.reject_domain_name_access_association(\n    DomainName=\"example\",\n    DomainNameConfigurations=[\n        {\n            \"DomainName\": \"example\",\n            \"EndpointType\": \"REGIONAL\",\n            \"HostedZoneId\": \"example\"\n        }\n    ]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.reject_domain_name_access_association",
+          [
+            "DomainName",
+            "DomainNameConfigurations"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.reject_domain_name_access_association: {'domainNameAccessAssociationArn', 'domainNameArn'}",
+        "Invalid params for apigateway.reject_domain_name_access_association: {'DomainName', 'DomainNameConfigurations'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.662360906600952,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 213
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.reject_domain_name_access_association",
+        [
+          "domainNameAccessAssociationArn",
+          "domainNameArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 49.121175050735474,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "apigateway.reject_domain_name_access_association(domainNameAccessAssociationArn=domain_name_access_association_arn_val, domainNameArn=domain_name_arn_val)",
+    "completion_normalized": "apigateway.reject_domain_name_access_association(domainNameAccessAssociationArn=domain_name_access_association_arn_val, domainNameArn=domain_name_arn_val)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_access_association_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ndomain_name_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `reject_domain_name_access_association` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.reject_domain_name_access_association(domainNameAccessAssociationArn=domain_name_access_association_arn_val, domainNameArn=domain_name_arn_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.reject_domain_name_access_association",
+          [
+            "domainNameAccessAssociationArn",
+            "domainNameArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.456383228302002,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 419
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_add_trust_store_revocations_005",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.add_trust_store_revocations",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `add_trust_store_revocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "elbv2.add_trust_store_revocations(\n    TrustStoreArn=trust_store_arn\n)\n",
+    "completion_normalized": "elbv2.add_trust_store_revocations(\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `add_trust_store_revocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.add_trust_store_revocations(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.5001280307769775,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 270
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.970463991165161,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = elbv2.add_tags(\n    ResourceArns=[\n        trust_store_arn,\n    ],\n    Tags=[\n        {\n            'Key': 'string',\n            'Value': 'string'\n        },\n    ]\n)\n",
+    "completion_normalized": "elbv2.add_tags(\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `add_trust_store_revocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.add_tags(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.469312906265259,
+      "done_reason": "stop",
+      "eval_count": 64,
+      "prompt_eval_count": 339
+    }
+  }
+}

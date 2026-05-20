@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.update_item\nRequired parameters:\n- TableName\n- Key\nOptional parameters:\n- AttributeUpdates\n- Expected\n- ConditionalOperator\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- UpdateExpression\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = dynamodb.update_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123'\n        }\n    },\n    AttributeUpdates={\n        'last_login': {\n            'Value':",
+    "completion_normalized": "dynamodb.update_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123'\n        }\n    },\n    AttributeUpdates={\n        'last_login': {\n            'Value':)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123'\n        }\n    },\n    AttributeUpdates={\n        'last_login': {\n            'Value':)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.042186260223389,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 316
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.363687038421631,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = dynamodb.update_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123'\n        }\n    },\n    AttributeUpdates={\n        'last_login': {\n            'Value':",
+    "completion_normalized": "dynamodb.update_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123'\n        }\n    },\n    AttributeUpdates={\n        'last_login': {\n            'Value':)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123'\n        }\n    },\n    AttributeUpdates={\n        'last_login': {\n            'Value':)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.319891929626465,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 383
+    }
+  }
+}

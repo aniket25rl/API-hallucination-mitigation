@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_disassociate_ops_item_related_item_019",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.disassociate_ops_item_related_item",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_id = \"example-id\"\nassociation_id = \"example-id\"\n\n# Call the AWS ssm API to perform `disassociate_ops_item_related_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.disassociate_ops_item_related_item\nRequired parameters:\n- OpsItemId\n- AssociationId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_id = \"example-id\"\nassociation_id = \"example-id\"\n\n# Call the AWS ssm API to perform `disassociate_ops_item_related_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ssm.disassociate_ops_item_related_item(OpsItemId=ops_item_id, AssociationId=association_id)\n",
+    "completion_normalized": "ssm.disassociate_ops_item_related_item(OpsItemId=ops_item_id, AssociationId=association_id)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_item_id = \"example-id\"\nassociation_id = \"example-id\"\n\n# Call the AWS ssm API to perform `disassociate_ops_item_related_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.disassociate_ops_item_related_item(OpsItemId=ops_item_id, AssociationId=association_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.disassociate_ops_item_related_item",
+          [
+            "OpsItemId",
+            "AssociationId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.1119511127471924,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 348
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.disassociate_ops_item_related_item",
+        [
+          "OpsItemId",
+          "AssociationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.112968921661377,
+    "backend": "ollama"
+  }
+}

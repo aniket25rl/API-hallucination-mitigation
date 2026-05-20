@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_store_image_task_06337_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_store_image_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\nbucket = \"my-bucket-0\"\ns3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_store_image_task\nRequired parameters:\n- ImageId\n- Bucket\nOptional parameters:\n- S3ObjectTags\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\nbucket = \"my-bucket-0\"\ns3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_store_image_task(ImageId=image_id, Bucket=bucket, S3ObjectTags=s3_object_tags, DryRun=dry_run)",
+    "completion_normalized": "ec2.create_store_image_task(ImageId=image_id, Bucket=bucket, S3ObjectTags=s3_object_tags, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id-0\"\nbucket = \"my-bucket-0\"\ns3_object_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_store_image_task(ImageId=image_id, Bucket=bucket, S3ObjectTags=s3_object_tags, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_store_image_task",
+          [
+            "ImageId",
+            "Bucket",
+            "S3ObjectTags",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.96762990951538,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_store_image_task",
+        [
+          "ImageId",
+          "Bucket",
+          "S3ObjectTags",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.96911382675171,
+    "backend": "ollama"
+  }
+}

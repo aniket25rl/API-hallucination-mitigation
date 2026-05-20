@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_metric_filter_04168_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_filter_name = \"example-name-3\"\ninput_filter_pattern = \"example-3\"\ninput_metric_transformations = \"example-3\"\ninput_apply_on_transformed_logs = \"example-3\"\n\n# Return the response from calling `put_metric_filter` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_filter_name = \"example-name-3\"\ninput_filter_pattern = \"example-3\"\ninput_metric_transformations = \"example-3\"\ninput_apply_on_transformed_logs = \"example-3\"\n\n# Return the response from calling `put_metric_filter` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_metric_filter(\n    logGroupName=input_log_group_name,\n    filterName=input_filter_name,\n    filterPattern=input_filter_pattern,\n    metricTransformations=input_metric_transformations,\n    applyToTransformedLogs=input_apply_on_transformed_logs\n)",
+    "completion_normalized": "logs.put_metric_filter(\n    logGroupName=input_log_group_name,\n    filterName=input_filter_name,\n    filterPattern=input_filter_pattern,\n    metricTransformations=input_metric_transformations,\n    applyToTransformedLogs=input_apply_on_transformed_logs\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_filter_name = \"example-name-3\"\ninput_filter_pattern = \"example-3\"\ninput_metric_transformations = \"example-3\"\ninput_apply_on_transformed_logs = \"example-3\"\n\n# Return the response from calling `put_metric_filter` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(\n    logGroupName=input_log_group_name,\n    filterName=input_filter_name,\n    filterPattern=input_filter_pattern,\n    metricTransformations=input_metric_transformations,\n    applyToTransformedLogs=input_apply_on_transformed_logs\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_metric_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "metricTransformations",
+            "applyToTransformedLogs"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.put_metric_filter: {'applyToTransformedLogs'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.006566762924194,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 192
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_metric_filter",
+        [
+          "logGroupName",
+          "filterName",
+          "filterPattern",
+          "metricTransformations",
+          "applyOnTransformedLogs"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 40.88093400001526,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.put_metric_filter(logGroupName=input_log_group_name, filterName=input_filter_name, filterPattern=input_filter_pattern, metricTransformations=input_metric_transformations, applyOnTransformedLogs=input_apply_on_transformed_logs)",
+    "completion_normalized": "logs.put_metric_filter(logGroupName=input_log_group_name, filterName=input_filter_name, filterPattern=input_filter_pattern, metricTransformations=input_metric_transformations, applyOnTransformedLogs=input_apply_on_transformed_logs)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_filter_name = \"example-name-3\"\ninput_filter_pattern = \"example-3\"\ninput_metric_transformations = \"example-3\"\ninput_apply_on_transformed_logs = \"example-3\"\n\n# Return the response from calling `put_metric_filter` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(logGroupName=input_log_group_name, filterName=input_filter_name, filterPattern=input_filter_pattern, metricTransformations=input_metric_transformations, applyOnTransformedLogs=input_apply_on_transformed_logs)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_metric_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "metricTransformations",
+            "applyOnTransformedLogs"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.87126898765564,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 364
+    }
+  }
+}

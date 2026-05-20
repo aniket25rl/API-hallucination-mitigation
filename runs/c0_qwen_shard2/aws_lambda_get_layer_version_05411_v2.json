@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_layer_version_05411_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_layer_version",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name_val = \"example-name-2\"\nversion_number_val = \"example-2\"\n\n# Write the boto3 client call for `get_layer_version` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name_val = \"example-name-2\"\nversion_number_val = \"example-2\"\n\n# Write the boto3 client call for `get_layer_version` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.get_layer_version(LayerName=layer_name_val, VersionNumber=int(version_number_val))",
+    "completion_normalized": "lam.get_layer_version(LayerName=layer_name_val, VersionNumber=int(version_number_val))\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name_val = \"example-name-2\"\nversion_number_val = \"example-2\"\n\n# Write the boto3 client call for `get_layer_version` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.get_layer_version(LayerName=layer_name_val, VersionNumber=int(version_number_val))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.get_layer_version",
+          [
+            "LayerName",
+            "VersionNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.30894422531128,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.get_layer_version",
+        [
+          "LayerName",
+          "VersionNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.310057878494263,
+    "backend": "ollama"
+  }
+}

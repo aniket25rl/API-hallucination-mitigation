@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_list_images_03333_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.list_images",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ecr API to perform `list_images` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.list_images\nRequired parameters:\n- repositoryName\nOptional parameters:\n- registryId\n- nextToken\n- maxResults\n- filter\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ecr API to perform `list_images` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.list_images(repositoryName=repository_name, registryId=registry_id, nextToken=next_token)",
+    "completion_normalized": "ecr.list_images(repositoryName=repository_name, registryId=registry_id, nextToken=next_token)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ecr API to perform `list_images` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.list_images(repositoryName=repository_name, registryId=registry_id, nextToken=next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.list_images",
+          [
+            "repositoryName",
+            "registryId",
+            "nextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.753954648971558,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.list_images",
+        [
+          "repositoryName",
+          "registryId",
+          "nextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.75515913963318,
+    "backend": "ollama"
+  }
+}

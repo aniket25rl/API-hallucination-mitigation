@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_target_groups_02725_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_target_groups",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntarget_group_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `describe_target_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntarget_group_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `describe_target_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.describe_target_groups(TargetGroupArns=target_group_arns)",
+    "completion_normalized": "elbv2.describe_target_groups(TargetGroupArns=target_group_arns)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntarget_group_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `describe_target_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_target_groups(TargetGroupArns=target_group_arns)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.describe_target_groups",
+          [
+            "TargetGroupArns"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.10993981361389,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 202
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.describe_target_groups",
+        [
+          "TargetGroupArns"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.110996961593628,
+    "backend": "ollama"
+  }
+}

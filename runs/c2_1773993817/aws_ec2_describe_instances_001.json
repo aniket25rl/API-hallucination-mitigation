@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_instances_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n# Describe EC2 instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_instances\nRequired parameters:\n- None\nOptional parameters:\n- InstanceIds\n- DryRun\n- Filters\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\n# Describe EC2 instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.describe_instances()\n",
+    "completion_normalized": "ec2.describe_instances()\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n# Describe EC2 instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.describe_instances()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_instances",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.4623792171478271,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_instances",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.4631919860839844,
+    "backend": "ollama"
+  }
+}

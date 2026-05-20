@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_generated_templates_313",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_generated_templates",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_generated_templates` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.list_generated_templates(\n    MaxResults=100\n)\n",
+    "completion_normalized": "cloudformation.list_generated_templates(\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_generated_templates` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_generated_templates(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.4159741401672363,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 226
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.list_stacks",
+        [
+          "StackStatusFilter"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API cloudformation.list_generated_templates not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.331493854522705,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.list_stacks(StackStatusFilter=['CREATE_COMPLETE', 'UPDATE_COMPLETE'])\n",
+    "completion_normalized": "cloudformation.list_stacks(StackStatusFilter=['CREATE_COMPLETE', 'UPDATE_COMPLETE'])\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_generated_templates` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_stacks(StackStatusFilter=['CREATE_COMPLETE', 'UPDATE_COMPLETE'])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.list_stacks",
+          [
+            "StackStatusFilter"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.list_generated_templates not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.9143872261047363,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 295
+    }
+  }
+}

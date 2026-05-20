@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpn_connection_01528_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpn_connection",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpn_connection_id = \"example-id-3\"\ninput_transit_gateway_id = \"example-id-3\"\ninput_customer_gateway_id = \"example-id-3\"\n\n# Return the response from calling `modify_vpn_connection` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_vpn_connection\nRequired parameters:\n- VpnConnectionId\nOptional parameters:\n- TransitGatewayId\n- CustomerGatewayId\n- VpnGatewayId\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpn_connection_id = \"example-id-3\"\ninput_transit_gateway_id = \"example-id-3\"\ninput_customer_gateway_id = \"example-id-3\"\n\n# Return the response from calling `modify_vpn_connection` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpn_connection(VpnConnectionId=input_vpn_connection_id, TransitGatewayId=input_transit_gateway_id, CustomerGatewayId=input_customer_gateway_id)",
+    "completion_normalized": "ec2.modify_vpn_connection(VpnConnectionId=input_vpn_connection_id, TransitGatewayId=input_transit_gateway_id, CustomerGatewayId=input_customer_gateway_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_vpn_connection_id = \"example-id-3\"\ninput_transit_gateway_id = \"example-id-3\"\ninput_customer_gateway_id = \"example-id-3\"\n\n# Return the response from calling `modify_vpn_connection` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpn_connection(VpnConnectionId=input_vpn_connection_id, TransitGatewayId=input_transit_gateway_id, CustomerGatewayId=input_customer_gateway_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_vpn_connection",
+          [
+            "VpnConnectionId",
+            "TransitGatewayId",
+            "CustomerGatewayId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.43474292755127,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 257
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_vpn_connection",
+        [
+          "VpnConnectionId",
+          "TransitGatewayId",
+          "CustomerGatewayId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.43590998649597,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "task": {
+    "task_id": "aws_events_update_endpoint_459",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.update_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "events.put_rule(Name=name)\n",
+    "completion_normalized": "events.put_rule(Name=name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.put_rule(Name=name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.put_rule",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API events.update_endpoint not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.0151848793029785,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 231
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.update_endpoint",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 3.2862298488616943,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = events.update_endpoint(Name=name)\n",
+    "completion_normalized": "events.update_endpoint(Name=name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.update_endpoint(Name=name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.update_endpoint",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.2695839405059814,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 300
+    }
+  }
+}

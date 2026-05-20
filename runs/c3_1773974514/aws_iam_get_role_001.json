@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_role_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"MyRole\"\n\n# Get details for the role.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.get_role\nRequired parameters:\n- RoleName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"iam.get_role\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"MyRole\"\n\n# Get details for the role.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"iam.get_role\", \"kwargs\": {\"RoleName\": \"MyRole\"}}",
+    "completion_normalized": "iam.get_role(RoleName=MyRole)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"MyRole\"\n\n# Get details for the role.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.get_role(RoleName=MyRole)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_role",
+          [
+            "RoleName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.1857240200042725,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 255
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_role",
+        [
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.186570882797241,
+    "backend": "ollama"
+  }
+}

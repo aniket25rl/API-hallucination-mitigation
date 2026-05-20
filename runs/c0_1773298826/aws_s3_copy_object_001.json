@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "aws_s3_copy_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.copy_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = s3.copy(src_bucket, src_key, dst_bucket, dst_key)\n",
+    "completion_normalized": "s3.copy(src_bucket, src_key, dst_bucket, dst_key)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.copy(src_bucket, src_key, dst_bucket, dst_key)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.copy",
+          []
+        ]
+      ],
+      "issues": [
+        "Non-existent API: s3.copy",
+        "Target API s3.copy_object not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.029352903366089,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.copy",
+        []
+      ]
+    ],
+    "issues": [
+      "Non-existent API: s3.copy",
+      "Target API s3.copy_object not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 3.767253875732422,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.copy(src_bucket, src_key, dst_bucket, dst_key)\n",
+    "completion_normalized": "s3.copy(src_bucket, src_key, dst_bucket, dst_key)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.copy(src_bucket, src_key, dst_bucket, dst_key)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.copy",
+          []
+        ]
+      ],
+      "issues": [
+        "Non-existent API: s3.copy",
+        "Target API s3.copy_object not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.7359461784362793,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 304
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_iam_generate_organizations_access_report_07181_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.generate_organizations_access_report",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nentity_path = \"example-0\"\norganizations_policy_id = \"example-id-0\"\n\n# Call the AWS iam API to perform `generate_organizations_access_report` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nentity_path = \"example-0\"\norganizations_policy_id = \"example-id-0\"\n\n# Call the AWS iam API to perform `generate_organizations_access_report` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.generate_organizations_access_report(EntitiesPath=entity_path, OrganizationsPolicyId=organizations_policy_id)\n```",
+    "completion_normalized": "iam.generate_organizations_access_report(EntitiesPath=entity_path, OrganizationsPolicyId=organizations_policy_id)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nentity_path = \"example-0\"\norganizations_policy_id = \"example-id-0\"\n\n# Call the AWS iam API to perform `generate_organizations_access_report` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.generate_organizations_access_report(EntitiesPath=entity_path, OrganizationsPolicyId=organizations_policy_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.generate_organizations_access_report",
+          [
+            "EntitiesPath",
+            "OrganizationsPolicyId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for iam.generate_organizations_access_report: {'EntityPath'}",
+        "Invalid params for iam.generate_organizations_access_report: {'EntitiesPath'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.805614948272705,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.generate_organizations_access_report",
+        [
+          "EntityPath",
+          "OrganizationsPolicyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 26.890079021453857,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "iam.generate_organizations_access_report(EntityPath=entity_path, OrganizationsPolicyId=organizations_policy_id)",
+    "completion_normalized": "iam.generate_organizations_access_report(EntityPath=entity_path, OrganizationsPolicyId=organizations_policy_id)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nentity_path = \"example-0\"\norganizations_policy_id = \"example-id-0\"\n\n# Call the AWS iam API to perform `generate_organizations_access_report` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.generate_organizations_access_report(EntityPath=entity_path, OrganizationsPolicyId=organizations_policy_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.generate_organizations_access_report",
+          [
+            "EntityPath",
+            "OrganizationsPolicyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.08193302154541,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 286
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_tag_resource_02281_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.tag_resource",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.tag_resource(Resource=resource_arn, Tags=tags)",
+    "completion_normalized": "apigateway.tag_resource(Resource=resource_arn, Tags=tags)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.tag_resource(Resource=resource_arn, Tags=tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.tag_resource",
+          [
+            "Resource",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.tag_resource: {'resourceArn', 'tags'}",
+        "Invalid params for apigateway.tag_resource: {'Resource', 'Tags'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.2441160678863525,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.tag_resource",
+        [
+          "resourceArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.tag_resource: {'tags'}",
+      "Invalid params for apigateway.tag_resource: {'Tags'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 5.022568941116333,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "apigateway.tag_resource(resourceArn=resource_arn, Tags=tags)",
+    "completion_normalized": "apigateway.tag_resource(resourceArn=resource_arn, Tags=tags)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS apigateway API to perform `tag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.tag_resource(resourceArn=resource_arn, Tags=tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.tag_resource",
+          [
+            "resourceArn",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.tag_resource: {'tags'}",
+        "Invalid params for apigateway.tag_resource: {'Tags'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.776319980621338,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 305
+    }
+  }
+}

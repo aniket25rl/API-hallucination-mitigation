@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_register_publisher_04262_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.register_publisher",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_accept_terms_and_conditions = \"example-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing cloudformation client to invoke `register_publisher` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_accept_terms_and_conditions = \"example-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing cloudformation client to invoke `register_publisher` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.register_publisher(PublisherId=arg_accept_terms_and_conditions, ConnectionArn=arg_connection_arn)",
+    "completion_normalized": "cloudformation.register_publisher(PublisherId=arg_accept_terms_and_conditions, ConnectionArn=arg_connection_arn)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_accept_terms_and_conditions = \"example-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing cloudformation client to invoke `register_publisher` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.register_publisher(PublisherId=arg_accept_terms_and_conditions, ConnectionArn=arg_connection_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.register_publisher",
+          [
+            "PublisherId",
+            "ConnectionArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for cloudformation.register_publisher: {'PublisherId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.07356595993042,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.register_publisher",
+        [
+          "AcceptTermsAndConditions",
+          "ConnectionArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 32.3830201625824,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudformation.register_publisher(AcceptTermsAndConditions=arg_accept_terms_and_conditions, ConnectionArn=arg_connection_arn)",
+    "completion_normalized": "cloudformation.register_publisher(AcceptTermsAndConditions=arg_accept_terms_and_conditions, ConnectionArn=arg_connection_arn)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_accept_terms_and_conditions = \"example-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing cloudformation client to invoke `register_publisher` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.register_publisher(AcceptTermsAndConditions=arg_accept_terms_and_conditions, ConnectionArn=arg_connection_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.register_publisher",
+          [
+            "AcceptTermsAndConditions",
+            "ConnectionArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.306851148605347,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 342
+    }
+  }
+}

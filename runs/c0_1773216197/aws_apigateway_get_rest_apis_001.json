@@ -1,0 +1,32 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_rest_apis_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_rest_apis",
+    "prompt": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigw.get_rest_apis()\n",
+  "completion_normalized": "apigw.get_rest_apis()\n",
+  "full_code": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigw.get_rest_apis()\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_rest_apis",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.1226739883422852,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 14,
+    "prompt_eval_count": 154
+  }
+}

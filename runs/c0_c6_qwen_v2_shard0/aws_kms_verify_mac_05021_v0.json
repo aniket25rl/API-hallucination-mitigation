@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_kms_verify_mac_05021_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.verify_mac",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nmessage = \"hello-0\"\nkey_id = \"example-id-0\"\nmac_algorithm = \"example-0\"\nmac = \"example-0\"\ngrant_tokens = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS kms API to perform `verify_mac` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nmessage = \"hello-0\"\nkey_id = \"example-id-0\"\nmac_algorithm = \"example-0\"\nmac = \"example-0\"\ngrant_tokens = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS kms API to perform `verify_mac` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.verify_mac(KeyId=key_id, Message=message, Mac=mac, MacAlgorithm=mac_algorithm, GrantTokens=grant_tokens, DryRun=dry_run)",
+    "completion_normalized": "kms.verify_mac(KeyId=key_id, Message=message, Mac=mac, MacAlgorithm=mac_algorithm, GrantTokens=grant_tokens, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nmessage = \"hello-0\"\nkey_id = \"example-id-0\"\nmac_algorithm = \"example-0\"\nmac = \"example-0\"\ngrant_tokens = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS kms API to perform `verify_mac` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.verify_mac(KeyId=key_id, Message=message, Mac=mac, MacAlgorithm=mac_algorithm, GrantTokens=grant_tokens, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.verify_mac",
+          [
+            "KeyId",
+            "Message",
+            "Mac",
+            "MacAlgorithm",
+            "GrantTokens",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.353540897369385,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.verify_mac",
+        [
+          "KeyId",
+          "Message",
+          "Mac",
+          "MacAlgorithm",
+          "GrantTokens",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.35437822341919,
+    "backend": "ollama"
+  }
+}

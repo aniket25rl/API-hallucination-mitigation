@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_snapshot_attribute_01148_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_snapshot_attribute",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbsnapshot_identifier = \"example-3\"\ninput_attribute_name = \"example-name-3\"\ninput_values_to_add = \"example-3\"\ninput_values_to_remove = \"example-3\"\n\n# Return the response from calling `modify_db_snapshot_attribute` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.modify_db_snapshot_attribute\nRequired parameters:\n- DBSnapshotIdentifier\n- AttributeName\nOptional parameters:\n- ValuesToAdd\n- ValuesToRemove\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbsnapshot_identifier = \"example-3\"\ninput_attribute_name = \"example-name-3\"\ninput_values_to_add = \"example-3\"\ninput_values_to_remove = \"example-3\"\n\n# Return the response from calling `modify_db_snapshot_attribute` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_snapshot_attribute(DBSnapshotIdentifier=input_dbsnapshot_identifier, AttributeName=input_attribute_name, ValuesToAdd=input_values_to_add, ValuesToRemove=input_values_to_remove)",
+    "completion_normalized": "rds.modify_db_snapshot_attribute(DBSnapshotIdentifier=input_dbsnapshot_identifier, AttributeName=input_attribute_name, ValuesToAdd=input_values_to_add, ValuesToRemove=input_values_to_remove)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbsnapshot_identifier = \"example-3\"\ninput_attribute_name = \"example-name-3\"\ninput_values_to_add = \"example-3\"\ninput_values_to_remove = \"example-3\"\n\n# Return the response from calling `modify_db_snapshot_attribute` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_snapshot_attribute(DBSnapshotIdentifier=input_dbsnapshot_identifier, AttributeName=input_attribute_name, ValuesToAdd=input_values_to_add, ValuesToRemove=input_values_to_remove)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_snapshot_attribute",
+          [
+            "DBSnapshotIdentifier",
+            "AttributeName",
+            "ValuesToAdd",
+            "ValuesToRemove"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.428067207336426,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_snapshot_attribute",
+        [
+          "DBSnapshotIdentifier",
+          "AttributeName",
+          "ValuesToAdd",
+          "ValuesToRemove"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.42915415763855,
+    "backend": "ollama"
+  }
+}

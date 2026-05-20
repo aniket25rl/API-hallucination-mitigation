@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_groups_06788_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_groups",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_path_prefix = \"logs/3/\"\ninput_marker = \"example-3\"\n\n# Return the response from calling `list_groups` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_path_prefix = \"logs/3/\"\ninput_marker = \"example-3\"\n\n# Return the response from calling `list_groups` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_groups(PathPrefix=input_path_prefix, Marker=input_marker)",
+    "completion_normalized": "iam.list_groups(PathPrefix=input_path_prefix, Marker=input_marker)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_path_prefix = \"logs/3/\"\ninput_marker = \"example-3\"\n\n# Return the response from calling `list_groups` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_groups(PathPrefix=input_path_prefix, Marker=input_marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_groups",
+          [
+            "PathPrefix",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.303712129592896,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_groups",
+        [
+          "PathPrefix",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.304279088973999,
+    "backend": "ollama"
+  }
+}

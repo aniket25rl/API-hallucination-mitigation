@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_functions_by_code_signing_config_240",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_functions_by_code_signing_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.list_functions_by_code_signing_config\nRequired parameters:\n- CodeSigningConfigArn\nOptional parameters:\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"lambda.list_functions_by_code_signing_config\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\n{\"api\": \"lambda.list_functions_by_code_signing_config\", \"kwargs\": {\"CodeSigningConfigArn\": \"arn:aws:service:region:123456789012:resource/example\"}}\n```",
+    "completion_normalized": "lambda.list_functions_by_code_signing_config(CodeSigningConfigArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lambda.list_functions_by_code_signing_config(CodeSigningConfigArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.555917263031006,
+      "done_reason": "stop",
+      "eval_count": 52,
+      "prompt_eval_count": 355
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 11.99084186553955,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"lambda.list_functions_by_code_signing_config\",\n  \"kwargs\": {\n    \"CodeSigningConfigArn\": \"arn:aws:service:region:123456789012:resource/example\"\n  }\n}\n```",
+    "completion_normalized": "lambda.list_functions_by_code_signing_config(CodeSigningConfigArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lambda.list_functions_by_code_signing_config(CodeSigningConfigArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.433900833129883,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 415
+    }
+  }
+}

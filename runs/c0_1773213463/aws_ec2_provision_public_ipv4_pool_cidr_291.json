@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_ec2_provision_public_ipv4_pool_cidr_291",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.provision_public_ipv4_pool_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.allocate_address(Domain='vpc')",
+  "completion_normalized": "ec2.allocate_address(Domain='vpc')\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.allocate_address(Domain='vpc')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.allocate_address",
+        [
+          "Domain"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API ec2.provision_public_ipv4_pool_cidr not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.3610329627990723,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 128
+  }
+}

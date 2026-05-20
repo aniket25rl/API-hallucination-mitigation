@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_object_05822_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_key = \"data_1.csv\"\narg_mfa = \"example-1\"\narg_version_id = \"example-id-1\"\n\n# Use the existing s3 client to invoke `delete_object` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.delete_object\nRequired parameters:\n- Bucket\n- Key\nOptional parameters:\n- MFA\n- VersionId\n- RequestPayer\n- BypassGovernanceRetention\n- ExpectedBucketOwner\n- IfMatch\n- IfMatchLastModifiedTime\n- IfMatchSize\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_key = \"data_1.csv\"\narg_mfa = \"example-1\"\narg_version_id = \"example-id-1\"\n\n# Use the existing s3 client to invoke `delete_object` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.delete_object(Bucket=arg_bucket, Key=arg_key, MFA=arg_mfa, VersionId=arg_version_id)",
+    "completion_normalized": "s3.delete_object(Bucket=arg_bucket, Key=arg_key, MFA=arg_mfa, VersionId=arg_version_id)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_key = \"data_1.csv\"\narg_mfa = \"example-1\"\narg_version_id = \"example-id-1\"\n\n# Use the existing s3 client to invoke `delete_object` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.delete_object(Bucket=arg_bucket, Key=arg_key, MFA=arg_mfa, VersionId=arg_version_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_object",
+          [
+            "Bucket",
+            "Key",
+            "MFA",
+            "VersionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.996530055999756,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 274
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_object",
+        [
+          "Bucket",
+          "Key",
+          "MFA",
+          "VersionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.997620820999146,
+    "backend": "ollama"
+  }
+}

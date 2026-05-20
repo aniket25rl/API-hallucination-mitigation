@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_shard_group_06545_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_shard_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example-0\"\ndbcluster_identifier = \"example-0\"\nmax_acu = \"example-0\"\ncompute_redundancy = \"example-0\"\nmin_acu = \"example-0\"\n\n# Call the AWS rds API to perform `create_db_shard_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_shard_group\nRequired parameters:\n- DBShardGroupIdentifier\n- DBClusterIdentifier\n- MaxACU\nOptional parameters:\n- ComputeRedundancy\n- MinACU\n- PubliclyAccessible\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example-0\"\ndbcluster_identifier = \"example-0\"\nmax_acu = \"example-0\"\ncompute_redundancy = \"example-0\"\nmin_acu = \"example-0\"\n\n# Call the AWS rds API to perform `create_db_shard_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_shard_group(DBShardGroupIdentifier=dbshard_group_identifier, DBClusterIdentifier=dbcluster_identifier, MaxACU=max_acu, ComputeRedundancy=compute_redundancy, MinACU=min_acu)",
+    "completion_normalized": "rds.create_db_shard_group(DBShardGroupIdentifier=dbshard_group_identifier, DBClusterIdentifier=dbcluster_identifier, MaxACU=max_acu, ComputeRedundancy=compute_redundancy, MinACU=min_acu)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example-0\"\ndbcluster_identifier = \"example-0\"\nmax_acu = \"example-0\"\ncompute_redundancy = \"example-0\"\nmin_acu = \"example-0\"\n\n# Call the AWS rds API to perform `create_db_shard_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_shard_group(DBShardGroupIdentifier=dbshard_group_identifier, DBClusterIdentifier=dbcluster_identifier, MaxACU=max_acu, ComputeRedundancy=compute_redundancy, MinACU=min_acu)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_shard_group",
+          [
+            "DBShardGroupIdentifier",
+            "DBClusterIdentifier",
+            "MaxACU",
+            "ComputeRedundancy",
+            "MinACU"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.288023710250854,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 282
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_shard_group",
+        [
+          "DBShardGroupIdentifier",
+          "DBClusterIdentifier",
+          "MaxACU",
+          "ComputeRedundancy",
+          "MinACU"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.288821935653687,
+    "backend": "ollama"
+  }
+}

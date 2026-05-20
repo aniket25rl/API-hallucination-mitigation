@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_authentication_profile_05110_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_authentication_profile",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_authentication_profile_name = \"example-name-1\"\narg_authentication_profile_content = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_authentication_profile` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_authentication_profile_name = \"example-name-1\"\narg_authentication_profile_content = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_authentication_profile` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_authentication_profile(AuthenticationProfileName=arg_authentication_profile_name, AuthenticationProfileContent=arg_authentication_profile_content)",
+    "completion_normalized": "redshift.modify_authentication_profile(AuthenticationProfileName=arg_authentication_profile_name, AuthenticationProfileContent=arg_authentication_profile_content)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_authentication_profile_name = \"example-name-1\"\narg_authentication_profile_content = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_authentication_profile` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_authentication_profile(AuthenticationProfileName=arg_authentication_profile_name, AuthenticationProfileContent=arg_authentication_profile_content)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_authentication_profile",
+          [
+            "AuthenticationProfileName",
+            "AuthenticationProfileContent"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.656483173370361,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_authentication_profile",
+        [
+          "AuthenticationProfileName",
+          "AuthenticationProfileContent"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.657560110092163,
+    "backend": "ollama"
+  }
+}

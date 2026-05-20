@@ -1,0 +1,98 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_transact_get_items_04403_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.transact_get_items",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_items_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `transact_get_items` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_items_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `transact_get_items` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.transact_get_items(\n    TransactItems=[\n        {\n            'Get': {\n                'TableName': 'example-2',\n                'Key': {\n                    'example-2': {\n                        'S': 'example-2'\n                    }\n                }\n            }\n        }\n    ],\n    ReturnConsumedCapacity",
+    "completion_normalized": "dynamodb.transact_get_items(\n    TransactItems=[\n        {\n            'Get': {\n                'TableName': 'example-2',\n                'Key': {\n                    'example-2': {\n                        'S': 'example-2'\n                    }\n                }\n            }\n        }\n    ],\n    ReturnConsumedCapacity)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_items_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `transact_get_items` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.transact_get_items(\n    TransactItems=[\n        {\n            'Get': {\n                'TableName': 'example-2',\n                'Key': {\n                    'example-2': {\n                        'S': 'example-2'\n                    }\n                }\n            }\n        }\n    ],\n    ReturnConsumedCapacity)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.24691605567932,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.transact_get_items",
+        [
+          "TransactItems",
+          "ReturnConsumedCapacity"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 50.25353384017944,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = dynamodb.transact_get_items(\n    TransactItems=[\n        {\n            'Get': {\n                'TableName': 'example-2',\n                'Key': {\n                    'example-2': {\n                        'S': 'example-2'\n                    }\n                }\n            }\n        }\n    ],\n    ReturnConsum",
+    "completion_normalized": "dynamodb.transact_get_items(\n    TransactItems=[\n        {\n            'Get': {\n                'TableName': 'example-2',\n                'Key': {\n                    'example-2': {\n                        'S': 'example-2'\n                    }\n                }\n            }\n        }\n    ],\n    ReturnConsum)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_items_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `transact_get_items` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.transact_get_items(\n    TransactItems=[\n        {\n            'Get': {\n                'TableName': 'example-2',\n                'Key': {\n                    'example-2': {\n                        'S': 'example-2'\n                    }\n                }\n            }\n        }\n    ],\n    ReturnConsum)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.35666823387146,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 213
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.transact_get_items(TransactItems=[{'Get': {'TableName': transact_items_val, 'Key': {'example-2': {'S': transact_items_val}}}}], ReturnConsumedCapacity=return_consumed_capacity_val)",
+    "completion_normalized": "dynamodb.transact_get_items(TransactItems=[{'Get': {'TableName': transact_items_val, 'Key': {'example-2': {'S': transact_items_val}}}}], ReturnConsumedCapacity=return_consumed_capacity_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_items_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `transact_get_items` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.transact_get_items(TransactItems=[{'Get': {'TableName': transact_items_val, 'Key': {'example-2': {'S': transact_items_val}}}}], ReturnConsumedCapacity=return_consumed_capacity_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.transact_get_items",
+          [
+            "TransactItems",
+            "ReturnConsumedCapacity"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.646655321121216,
+      "done_reason": "stop",
+      "eval_count": 52,
+      "prompt_eval_count": 339
+    }
+  }
+}

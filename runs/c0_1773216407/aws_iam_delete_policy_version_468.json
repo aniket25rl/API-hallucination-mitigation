@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_policy_version_468",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_policy_version",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\nversion_id = \"example-id\"\n\n# Call the AWS iam API to perform `delete_policy_version` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = iam.delete_policy_version(PolicyArn=policy_arn, VersionId=version_id)\n",
+  "completion_normalized": "iam.delete_policy_version(PolicyArn=policy_arn, VersionId=version_id)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\nversion_id = \"example-id\"\n\n# Call the AWS iam API to perform `delete_policy_version` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.delete_policy_version(PolicyArn=policy_arn, VersionId=version_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_policy_version",
+        [
+          "PolicyArn",
+          "VersionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.954697847366333,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 206
+  }
+}

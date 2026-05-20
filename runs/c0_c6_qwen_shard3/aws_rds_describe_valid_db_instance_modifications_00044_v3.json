@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_valid_db_instance_modifications_00044_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_valid_db_instance_modifications",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\n\n# Return the response from calling `describe_valid_db_instance_modifications` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\n\n# Return the response from calling `describe_valid_db_instance_modifications` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_valid_db_instance_modifications(DBInstanceIdentifier=input_dbinstance_identifier)",
+    "completion_normalized": "rds.describe_valid_db_instance_modifications(DBInstanceIdentifier=input_dbinstance_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\n\n# Return the response from calling `describe_valid_db_instance_modifications` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_valid_db_instance_modifications(DBInstanceIdentifier=input_dbinstance_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_valid_db_instance_modifications",
+          [
+            "DBInstanceIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.002072811126709,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_valid_db_instance_modifications",
+        [
+          "DBInstanceIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 7.0030598640441895,
+    "backend": "ollama"
+  }
+}

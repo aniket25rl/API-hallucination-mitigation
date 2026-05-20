@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_user_policy_420",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_user_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npolicy_name = \"example-name\"\npolicy_document = \"example\"\n\n# Call the AWS iam API to perform `put_user_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.put_user_policy\nRequired parameters:\n- UserName\n- PolicyName\n- PolicyDocument\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npolicy_name = \"example-name\"\npolicy_document = \"example\"\n\n# Call the AWS iam API to perform `put_user_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = iam.put_user_policy(UserName=user_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+    "completion_normalized": "iam.put_user_policy(UserName=user_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npolicy_name = \"example-name\"\npolicy_document = \"example\"\n\n# Call the AWS iam API to perform `put_user_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.put_user_policy(UserName=user_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.put_user_policy",
+          [
+            "UserName",
+            "PolicyName",
+            "PolicyDocument"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.198674917221069,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 343
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_user_policy",
+        [
+          "UserName",
+          "PolicyName",
+          "PolicyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.199548959732056,
+    "backend": "ollama"
+  }
+}

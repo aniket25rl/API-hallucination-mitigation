@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_traffic_mirror_session_07674_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_traffic_mirror_session",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_interface_id = \"example-id-1\"\narg_traffic_mirror_target_id = \"example-id-1\"\narg_traffic_mirror_filter_id = \"example-id-1\"\narg_session_number = \"example-1\"\narg_packet_length = \"example-1\"\narg_virtual_network_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_traffic_mirror_session\nRequired parameters:\n- NetworkInterfaceId\n- TrafficMirrorTargetId\n- TrafficMirrorFilterId\n- SessionNumber\nOptional parameters:\n- PacketLength\n- VirtualNetworkId\n- Description\n- TagSpecifications\n- DryRun\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_interface_id = \"example-id-1\"\narg_traffic_mirror_target_id = \"example-id-1\"\narg_traffic_mirror_filter_id = \"example-id-1\"\narg_session_number = \"example-1\"\narg_packet_length = \"example-1\"\narg_virtual_network_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_traffic_mirror_session(NetworkInterfaceId=arg_network_interface_id, TrafficMirrorTargetId=arg_traffic_mirror_target_id, TrafficMirrorFilterId=arg_traffic_mirror_filter_id, SessionNumber=arg_session_number, PacketLength=arg_packet_length, VirtualNetworkId=arg_virtual_network_id)",
+    "completion_normalized": "ec2.create_traffic_mirror_session(NetworkInterfaceId=arg_network_interface_id, TrafficMirrorTargetId=arg_traffic_mirror_target_id, TrafficMirrorFilterId=arg_traffic_mirror_filter_id, SessionNumber=arg_session_number, PacketLength=arg_packet_length, VirtualNetworkId=arg_virtual_network_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_interface_id = \"example-id-1\"\narg_traffic_mirror_target_id = \"example-id-1\"\narg_traffic_mirror_filter_id = \"example-id-1\"\narg_session_number = \"example-1\"\narg_packet_length = \"example-1\"\narg_virtual_network_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_traffic_mirror_session(NetworkInterfaceId=arg_network_interface_id, TrafficMirrorTargetId=arg_traffic_mirror_target_id, TrafficMirrorFilterId=arg_traffic_mirror_filter_id, SessionNumber=arg_session_number, PacketLength=arg_packet_length, VirtualNetworkId=arg_virtual_network_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_traffic_mirror_session",
+          [
+            "NetworkInterfaceId",
+            "TrafficMirrorTargetId",
+            "TrafficMirrorFilterId",
+            "SessionNumber",
+            "PacketLength",
+            "VirtualNetworkId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.11271071434021,
+      "done_reason": "stop",
+      "eval_count": 61,
+      "prompt_eval_count": 302
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_traffic_mirror_session",
+        [
+          "NetworkInterfaceId",
+          "TrafficMirrorTargetId",
+          "TrafficMirrorFilterId",
+          "SessionNumber",
+          "PacketLength",
+          "VirtualNetworkId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.11370086669922,
+    "backend": "ollama"
+  }
+}

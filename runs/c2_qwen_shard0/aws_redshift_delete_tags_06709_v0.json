@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_tags_06709_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_tags",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_name = \"example-name-0\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS redshift API to perform `delete_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.delete_tags\nRequired parameters:\n- ResourceName\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_name = \"example-name-0\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS redshift API to perform `delete_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_tags(ResourceName=resource_name, TagKeys=tag_keys)",
+    "completion_normalized": "redshift.delete_tags(ResourceName=resource_name, TagKeys=tag_keys)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_name = \"example-name-0\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS redshift API to perform `delete_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_tags(ResourceName=resource_name, TagKeys=tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_tags",
+          [
+            "ResourceName",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.20557999610901,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 218
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_tags",
+        [
+          "ResourceName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.206580877304077,
+    "backend": "ollama"
+  }
+}

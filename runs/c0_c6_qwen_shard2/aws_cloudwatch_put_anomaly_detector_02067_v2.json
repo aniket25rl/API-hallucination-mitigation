@@ -1,0 +1,103 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_anomaly_detector_02067_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_anomaly_detector",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnamespace_val = \"example-2\"\nmetric_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `put_anomaly_detector` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnamespace_val = \"example-2\"\nmetric_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `put_anomaly_detector` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_anomaly_detector(DetectorName=\"example-detector-2\", Namespace=namespace_val, MetricName=metric_name_val, Statistic=\"Average\", EvaluationPeriods=1, Period=300, TreatMissingData=\"breaching\")",
+    "completion_normalized": "cloudwatch.put_anomaly_detector(DetectorName=\"example-detector-2\", Namespace=namespace_val, MetricName=metric_name_val, Statistic=\"Average\", EvaluationPeriods=1, Period=300, TreatMissingData=\"breaching\")\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnamespace_val = \"example-2\"\nmetric_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `put_anomaly_detector` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_anomaly_detector(DetectorName=\"example-detector-2\", Namespace=namespace_val, MetricName=metric_name_val, Statistic=\"Average\", EvaluationPeriods=1, Period=300, TreatMissingData=\"breaching\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.put_anomaly_detector",
+          [
+            "DetectorName",
+            "Namespace",
+            "MetricName",
+            "Statistic",
+            "EvaluationPeriods",
+            "Period",
+            "TreatMissingData"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for cloudwatch.put_anomaly_detector: {'Period', 'Statistic', 'EvaluationPeriods', 'DetectorName', 'TreatMissingData'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.440304040908813,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudwatch.put_anomaly_detector",
+        [
+          "Namespace",
+          "MetricName",
+          "Statistic",
+          "EvaluationPeriods",
+          "Period",
+          "TreatMissingData"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for cloudwatch.put_anomaly_detector: {'Statistic', 'EvaluationPeriods', 'TreatMissingData', 'Period'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 36.74316477775574,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudwatch.put_anomaly_detector(Namespace=namespace_val, MetricName=metric_name_val, Statistic=\"Average\", EvaluationPeriods=1, Period=300, TreatMissingData=\"breaching\")",
+    "completion_normalized": "cloudwatch.put_anomaly_detector(Namespace=namespace_val, MetricName=metric_name_val, Statistic=\"Average\", EvaluationPeriods=1, Period=300, TreatMissingData=\"breaching\")\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnamespace_val = \"example-2\"\nmetric_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `put_anomaly_detector` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_anomaly_detector(Namespace=namespace_val, MetricName=metric_name_val, Statistic=\"Average\", EvaluationPeriods=1, Period=300, TreatMissingData=\"breaching\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.put_anomaly_detector",
+          [
+            "Namespace",
+            "MetricName",
+            "Statistic",
+            "EvaluationPeriods",
+            "Period",
+            "TreatMissingData"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for cloudwatch.put_anomaly_detector: {'Statistic', 'EvaluationPeriods', 'TreatMissingData', 'Period'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.300314903259277,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 350
+    }
+  }
+}

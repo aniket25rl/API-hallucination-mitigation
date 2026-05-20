@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_disable_kinesis_streaming_destination_00384_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.disable_kinesis_streaming_destination",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_enable_kinesis_streaming_configuration = \"example-3\"\n\n# Return the response from calling `disable_kinesis_streaming_destination` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_enable_kinesis_streaming_configuration = \"example-3\"\n\n# Return the response from calling `disable_kinesis_streaming_destination` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.disable_kinesis_streaming_destination(TableName=input_table_name, StreamArn=input_stream_arn)",
+    "completion_normalized": "dynamodb.disable_kinesis_streaming_destination(TableName=input_table_name, StreamArn=input_stream_arn)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_enable_kinesis_streaming_configuration = \"example-3\"\n\n# Return the response from calling `disable_kinesis_streaming_destination` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.disable_kinesis_streaming_destination(TableName=input_table_name, StreamArn=input_stream_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.disable_kinesis_streaming_destination",
+          [
+            "TableName",
+            "StreamArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.30043888092041,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.disable_kinesis_streaming_destination",
+        [
+          "TableName",
+          "StreamArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.301970958709717,
+    "backend": "ollama"
+  }
+}

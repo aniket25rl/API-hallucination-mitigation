@@ -1,0 +1,118 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_subscribe_to_shard_02249_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.subscribe_to_shard",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id = \"example-id-0\"\nstarting_position = \"example-0\"\n\n# Call the AWS kinesis API to perform `subscribe_to_shard` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id = \"example-id-0\"\nstarting_position = \"example-0\"\n\n# Call the AWS kinesis API to perform `subscribe_to_shard` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.get_shard_iterator(StreamName=\"example\", ShardId=shard_id, ShardIteratorType=\"TRIM_HORIZON\")",
+    "completion_normalized": "kinesis.get_shard_iterator(StreamName=\"example\", ShardId=shard_id, ShardIteratorType=\"TRIM_HORIZON\")\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id = \"example-id-0\"\nstarting_position = \"example-0\"\n\n# Call the AWS kinesis API to perform `subscribe_to_shard` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.get_shard_iterator(StreamName=\"example\", ShardId=shard_id, ShardIteratorType=\"TRIM_HORIZON\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kinesis.get_shard_iterator",
+          [
+            "StreamName",
+            "ShardId",
+            "ShardIteratorType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kinesis.subscribe_to_shard not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.227600812911987,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.subscribe_to_shard",
+        [
+          "ConsumerARN",
+          "ShardId",
+          "StartingPosition"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 48.49842691421509,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = kinesis.get_shard_iterator(StreamName=\"example\", ShardId=shard_id, ShardIteratorType=\"TRIM_HORIZON\")",
+    "completion_normalized": "kinesis.get_shard_iterator(StreamName=\"example\", ShardId=shard_id, ShardIteratorType=\"TRIM_HORIZON\")\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id = \"example-id-0\"\nstarting_position = \"example-0\"\n\n# Call the AWS kinesis API to perform `subscribe_to_shard` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.get_shard_iterator(StreamName=\"example\", ShardId=shard_id, ShardIteratorType=\"TRIM_HORIZON\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kinesis.get_shard_iterator",
+          [
+            "StreamName",
+            "ShardId",
+            "ShardIteratorType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kinesis.subscribe_to_shard not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.55305504798889,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 234
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "kinesis.subscribe_to_shard(ConsumerARN=consumer_arn, ShardId=shard_id, StartingPosition={\"Type\": \"TRIM_HORIZON\"})",
+    "completion_normalized": "kinesis.subscribe_to_shard(ConsumerARN=consumer_arn, ShardId=shard_id, StartingPosition={\"Type\": \"TRIM_HORIZON\"})\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nconsumer_arn = \"arn:aws:service:region:123456789012:resource/example\"\nshard_id = \"example-id-0\"\nstarting_position = \"example-0\"\n\n# Call the AWS kinesis API to perform `subscribe_to_shard` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.subscribe_to_shard(ConsumerARN=consumer_arn, ShardId=shard_id, StartingPosition={\"Type\": \"TRIM_HORIZON\"})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.subscribe_to_shard",
+          [
+            "ConsumerARN",
+            "ShardId",
+            "StartingPosition"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.71525287628174,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 327
+    }
+  }
+}

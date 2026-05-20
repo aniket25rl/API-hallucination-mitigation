@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_user_permissions_boundary_170",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_user_permissions_boundary",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npermissions_boundary = \"example\"\n\n# Call the AWS iam API to perform `put_user_permissions_boundary` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "iam.put_user_permissions_boundary(UserName=user_name, PermissionsBoundary=permissions_boundary)\n",
+    "completion_normalized": "iam.put_user_permissions_boundary(UserName=user_name, PermissionsBoundary=permissions_boundary)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npermissions_boundary = \"example\"\n\n# Call the AWS iam API to perform `put_user_permissions_boundary` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.put_user_permissions_boundary(UserName=user_name, PermissionsBoundary=permissions_boundary)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.put_user_permissions_boundary",
+          [
+            "UserName",
+            "PermissionsBoundary"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.79646372795105,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 251
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_user_permissions_boundary",
+        [
+          "UserName",
+          "PermissionsBoundary"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.7971858978271484,
+    "backend": "ollama"
+  }
+}

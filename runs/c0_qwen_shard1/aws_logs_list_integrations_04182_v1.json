@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_list_integrations_04182_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.list_integrations",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_integration_name_prefix = \"logs/1/\"\narg_integration_type = \"example-1\"\n\n# Use the existing logs client to invoke `list_integrations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_integration_name_prefix = \"logs/1/\"\narg_integration_type = \"example-1\"\n\n# Use the existing logs client to invoke `list_integrations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.list_integrations(prefix=arg_integration_name_prefix, type=arg_integration_type)",
+    "completion_normalized": "logs.list_integrations(prefix=arg_integration_name_prefix, type=arg_integration_type)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_integration_name_prefix = \"logs/1/\"\narg_integration_type = \"example-1\"\n\n# Use the existing logs client to invoke `list_integrations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_integrations(prefix=arg_integration_name_prefix, type=arg_integration_type)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_integrations",
+          [
+            "prefix",
+            "type"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.list_integrations: {'prefix', 'type'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.596940755844116,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.list_integrations",
+        [
+          "prefix",
+          "type"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for logs.list_integrations: {'prefix', 'type'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.598036050796509,
+    "backend": "ollama"
+  }
+}

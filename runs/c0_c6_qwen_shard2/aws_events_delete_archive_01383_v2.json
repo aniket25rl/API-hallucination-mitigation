@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_events_delete_archive_01383_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.delete_archive",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_archive` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_archive` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.delete_archive(ArchiveName=archive_name_val)",
+    "completion_normalized": "events.delete_archive(ArchiveName=archive_name_val)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `delete_archive` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.delete_archive(ArchiveName=archive_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.delete_archive",
+          [
+            "ArchiveName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.445607900619507,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 148
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.delete_archive",
+        [
+          "ArchiveName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 7.446552991867065,
+    "backend": "ollama"
+  }
+}

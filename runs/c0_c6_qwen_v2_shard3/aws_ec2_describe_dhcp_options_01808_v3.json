@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_dhcp_options_01808_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_dhcp_options",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dhcp_options_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_dhcp_options` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dhcp_options_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_dhcp_options` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_dhcp_options(DhcpOptionsIds=[input_dhcp_options_ids], NextToken=input_next_token)",
+    "completion_normalized": "ec2.describe_dhcp_options(DhcpOptionsIds=[input_dhcp_options_ids], NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dhcp_options_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_dhcp_options` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_dhcp_options(DhcpOptionsIds=[input_dhcp_options_ids], NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_dhcp_options",
+          [
+            "DhcpOptionsIds",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.205634832382202,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_dhcp_options",
+        [
+          "DhcpOptionsIds",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.207244873046875,
+    "backend": "ollama"
+  }
+}

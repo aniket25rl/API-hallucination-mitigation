@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_metadata_options_01298_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_metadata_options",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_instance_id = \"i-0123456789abc001\"\narg_http_tokens = \"example-1\"\narg_http_put_response_hop_limit = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_instance_metadata_options` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_instance_metadata_options\nRequired parameters:\n- InstanceId\nOptional parameters:\n- HttpTokens\n- HttpPutResponseHopLimit\n- HttpEndpoint\n- DryRun\n- HttpProtocolIpv6\n- InstanceMetadataTags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_instance_id = \"i-0123456789abc001\"\narg_http_tokens = \"example-1\"\narg_http_put_response_hop_limit = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_instance_metadata_options` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_metadata_options(InstanceId=arg_instance_id, HttpTokens=arg_http_tokens, HttpPutResponseHopLimit=arg_http_put_response_hop_limit)",
+    "completion_normalized": "ec2.modify_instance_metadata_options(InstanceId=arg_instance_id, HttpTokens=arg_http_tokens, HttpPutResponseHopLimit=arg_http_put_response_hop_limit)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_instance_id = \"i-0123456789abc001\"\narg_http_tokens = \"example-1\"\narg_http_put_response_hop_limit = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_instance_metadata_options` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_metadata_options(InstanceId=arg_instance_id, HttpTokens=arg_http_tokens, HttpPutResponseHopLimit=arg_http_put_response_hop_limit)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_instance_metadata_options",
+          [
+            "InstanceId",
+            "HttpTokens",
+            "HttpPutResponseHopLimit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.81023597717285,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 270
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_metadata_options",
+        [
+          "InstanceId",
+          "HttpTokens",
+          "HttpPutResponseHopLimit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.81141686439514,
+    "backend": "ollama"
+  }
+}

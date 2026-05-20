@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_enable_snapshot_copy_00660_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.enable_snapshot_copy",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_destination_region = \"example-3\"\ninput_retention_period = \"example-3\"\ninput_snapshot_copy_grant_name = \"example-name-3\"\n\n# Return the response from calling `enable_snapshot_copy` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.enable_snapshot_copy\nRequired parameters:\n- ClusterIdentifier\n- DestinationRegion\nOptional parameters:\n- RetentionPeriod\n- SnapshotCopyGrantName\n- ManualSnapshotRetentionPeriod\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_destination_region = \"example-3\"\ninput_retention_period = \"example-3\"\ninput_snapshot_copy_grant_name = \"example-name-3\"\n\n# Return the response from calling `enable_snapshot_copy` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.enable_snapshot_copy(ClusterIdentifier=input_cluster_identifier, DestinationRegion=input_destination_region, RetentionPeriod=input_retention_period, SnapshotCopyGrantName=input_snapshot_copy_grant_name)",
+    "completion_normalized": "redshift.enable_snapshot_copy(ClusterIdentifier=input_cluster_identifier, DestinationRegion=input_destination_region, RetentionPeriod=input_retention_period, SnapshotCopyGrantName=input_snapshot_copy_grant_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\ninput_destination_region = \"example-3\"\ninput_retention_period = \"example-3\"\ninput_snapshot_copy_grant_name = \"example-name-3\"\n\n# Return the response from calling `enable_snapshot_copy` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.enable_snapshot_copy(ClusterIdentifier=input_cluster_identifier, DestinationRegion=input_destination_region, RetentionPeriod=input_retention_period, SnapshotCopyGrantName=input_snapshot_copy_grant_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.enable_snapshot_copy",
+          [
+            "ClusterIdentifier",
+            "DestinationRegion",
+            "RetentionPeriod",
+            "SnapshotCopyGrantName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.209917783737183,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 260
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.enable_snapshot_copy",
+        [
+          "ClusterIdentifier",
+          "DestinationRegion",
+          "RetentionPeriod",
+          "SnapshotCopyGrantName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.211241960525513,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_reset_cluster_parameter_group_05844_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.reset_cluster_parameter_group",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_parameter_group_name = \"example-name-3\"\ninput_reset_all_parameters = \"example-3\"\ninput_parameters = \"example-3\"\n\n# Return the response from calling `reset_cluster_parameter_group` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_parameter_group_name = \"example-name-3\"\ninput_reset_all_parameters = \"example-3\"\ninput_parameters = \"example-3\"\n\n# Return the response from calling `reset_cluster_parameter_group` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.reset_cluster_parameter_group(\n    ParameterGroupName=input_parameter_group_name,\n    ResetAllParameters=input_reset_all_parameters,\n    Parameters=input_parameters\n)",
+    "completion_normalized": "redshift.reset_cluster_parameter_group(\n    ParameterGroupName=input_parameter_group_name,\n    ResetAllParameters=input_reset_all_parameters,\n    Parameters=input_parameters\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_parameter_group_name = \"example-name-3\"\ninput_reset_all_parameters = \"example-3\"\ninput_parameters = \"example-3\"\n\n# Return the response from calling `reset_cluster_parameter_group` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.reset_cluster_parameter_group(\n    ParameterGroupName=input_parameter_group_name,\n    ResetAllParameters=input_reset_all_parameters,\n    Parameters=input_parameters\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.reset_cluster_parameter_group",
+          [
+            "ParameterGroupName",
+            "ResetAllParameters",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.527525901794434,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.reset_cluster_parameter_group",
+        [
+          "ParameterGroupName",
+          "ResetAllParameters",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.529309272766113,
+    "backend": "ollama"
+  }
+}

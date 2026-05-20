@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_trace_summaries_06747_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_trace_summaries",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\nstart_time_val = \"2026-03-10T00:00:00Z\"\nend_time_val = \"2026-03-10T00:00:00Z\"\ntime_range_type_val = \"example-2\"\nsampling_val = \"example-2\"\n\n# Write the boto3 client call for `get_trace_summaries` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\nstart_time_val = \"2026-03-10T00:00:00Z\"\nend_time_val = \"2026-03-10T00:00:00Z\"\ntime_range_type_val = \"example-2\"\nsampling_val = \"example-2\"\n\n# Write the boto3 client call for `get_trace_summaries` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.get_trace_summaries(TimeRangeFilter={'StartTime': start_time_val, 'EndTime': end_time_val, 'TimeRangeType': time_range_type_val}, Sampling=sample_val)",
+    "completion_normalized": "xray.get_trace_summaries(TimeRangeFilter={'StartTime': start_time_val, 'EndTime': end_time_val, 'TimeRangeType': time_range_type_val}, Sampling=sample_val)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\nstart_time_val = \"2026-03-10T00:00:00Z\"\nend_time_val = \"2026-03-10T00:00:00Z\"\ntime_range_type_val = \"example-2\"\nsampling_val = \"example-2\"\n\n# Write the boto3 client call for `get_trace_summaries` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.get_trace_summaries(TimeRangeFilter={'StartTime': start_time_val, 'EndTime': end_time_val, 'TimeRangeType': time_range_type_val}, Sampling=sample_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "xray.get_trace_summaries",
+          [
+            "TimeRangeFilter",
+            "Sampling"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for xray.get_trace_summaries: {'EndTime', 'StartTime'}",
+        "Invalid params for xray.get_trace_summaries: {'TimeRangeFilter'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.609965801239014,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 213
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "xray.get_trace_summaries",
+        [
+          "TimeRangeFilter",
+          "Sampling"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for xray.get_trace_summaries: {'EndTime', 'StartTime'}",
+      "Invalid params for xray.get_trace_summaries: {'TimeRangeFilter'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.610697031021118,
+    "backend": "ollama"
+  }
+}

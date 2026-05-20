@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_query_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.query",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Query for items where partition key id equals 123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.query\nRequired parameters:\n- TableName\nOptional parameters:\n- IndexName\n- Select\n- AttributesToGet\n- Limit\n- ConsistentRead\n- KeyConditions\n- QueryFilter\n- ConditionalOperator\n- ScanIndexForward\n- ExclusiveStartKey\n- ReturnConsumedCapacity\n- ProjectionExpression\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Query for items where partition key id equals 123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = dynamodb.query(TableName=table, KeyConditions={'id': {'AttributeValueList': [{'N': '123'}], 'ComparisonOperator': 'EQ'})\n",
+    "completion_normalized": "dynamodb.query(TableName=table, KeyConditions={'id': {'AttributeValueList': [{'N': '123'}], 'ComparisonOperator': 'EQ'})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Query for items where partition key id equals 123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.query(TableName=table, KeyConditions={'id': {'AttributeValueList': [{'N': '123'}], 'ComparisonOperator': 'EQ'})\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.1421728134155273,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 302
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.557214975357056,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = dynamodb.query(TableName=table, KeyConditions={'id': {'AttributeValueList': [{'N': '123'}], 'ComparisonOperator': 'EQ'})\n",
+    "completion_normalized": "dynamodb.query(TableName=table, KeyConditions={'id': {'AttributeValueList': [{'N': '123'}], 'ComparisonOperator': 'EQ'})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Query for items where partition key id equals 123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.query(TableName=table, KeyConditions={'id': {'AttributeValueList': [{'N': '123'}], 'ComparisonOperator': 'EQ'})\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.413499116897583,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 369
+    }
+  }
+}

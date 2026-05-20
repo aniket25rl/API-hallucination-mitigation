@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_rds_reboot_db_shard_group_026",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.reboot_db_shard_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_shard_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.reboot_db_shard_group(DBShardGroupIdentifier=dbshard_group_identifier)",
+  "completion_normalized": "rds.reboot_db_shard_group(DBShardGroupIdentifier=dbshard_group_identifier)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_shard_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.reboot_db_shard_group(DBShardGroupIdentifier=dbshard_group_identifier)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.reboot_db_shard_group",
+        [
+          "DBShardGroupIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.5353312492370605,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 112
+  }
+}

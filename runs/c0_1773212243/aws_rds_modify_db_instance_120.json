@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_instance_120",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_instance",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.modify_db_instance(DBInstanceIdentifier=dbinstance_identifier, ApplyImmediately=True)",
+  "completion_normalized": "rds.modify_db_instance(DBInstanceIdentifier=dbinstance_identifier, ApplyImmediately=True)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `modify_db_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.modify_db_instance(DBInstanceIdentifier=dbinstance_identifier, ApplyImmediately=True)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "ApplyImmediately"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7249369621276855,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 107
+  }
+}

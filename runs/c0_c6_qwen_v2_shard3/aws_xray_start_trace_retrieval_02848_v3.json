@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_xray_start_trace_retrieval_02848_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.start_trace_retrieval",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_trace_ids = \"example-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\ninput_end_time = \"2026-03-10T00:00:00Z\"\n\n# Return the response from calling `start_trace_retrieval` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_trace_ids = \"example-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\ninput_end_time = \"2026-03-10T00:00:00Z\"\n\n# Return the response from calling `start_trace_retrieval` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.start_trace_retrieval(TraceIds=[input_trace_ids], StartTime=input_start_time, EndTime=input_end_time)",
+    "completion_normalized": "xray.start_trace_retrieval(TraceIds=[input_trace_ids], StartTime=input_start_time, EndTime=input_end_time)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_trace_ids = \"example-3\"\ninput_start_time = \"2026-03-10T00:00:00Z\"\ninput_end_time = \"2026-03-10T00:00:00Z\"\n\n# Return the response from calling `start_trace_retrieval` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.start_trace_retrieval(TraceIds=[input_trace_ids], StartTime=input_start_time, EndTime=input_end_time)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.start_trace_retrieval",
+          [
+            "TraceIds",
+            "StartTime",
+            "EndTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.72820210456848,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 203
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.start_trace_retrieval",
+        [
+          "TraceIds",
+          "StartTime",
+          "EndTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.730360984802246,
+    "backend": "ollama"
+  }
+}

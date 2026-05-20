@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_tenant_database_07256_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_tenant_dbname = \"example-name-3\"\ninput_skip_final_snapshot = \"example-3\"\ninput_final_dbsnapshot_identifier = \"example-3\"\n\n# Return the response from calling `delete_tenant_database` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.delete_tenant_database\nRequired parameters:\n- DBInstanceIdentifier\n- TenantDBName\nOptional parameters:\n- SkipFinalSnapshot\n- FinalDBSnapshotIdentifier\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_tenant_dbname = \"example-name-3\"\ninput_skip_final_snapshot = \"example-3\"\ninput_final_dbsnapshot_identifier = \"example-3\"\n\n# Return the response from calling `delete_tenant_database` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_tenant_database(DBInstanceIdentifier=input_dbinstance_identifier, TenantDBName=input_tenant_dbname, SkipFinalSnapshot=input_skip_final_snapshot, FinalDBSnapshotIdentifier=input_final_dbsnapshot_identifier)",
+    "completion_normalized": "rds.delete_tenant_database(DBInstanceIdentifier=input_dbinstance_identifier, TenantDBName=input_tenant_dbname, SkipFinalSnapshot=input_skip_final_snapshot, FinalDBSnapshotIdentifier=input_final_dbsnapshot_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_tenant_dbname = \"example-name-3\"\ninput_skip_final_snapshot = \"example-3\"\ninput_final_dbsnapshot_identifier = \"example-3\"\n\n# Return the response from calling `delete_tenant_database` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_tenant_database(DBInstanceIdentifier=input_dbinstance_identifier, TenantDBName=input_tenant_dbname, SkipFinalSnapshot=input_skip_final_snapshot, FinalDBSnapshotIdentifier=input_final_dbsnapshot_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.delete_tenant_database",
+          [
+            "DBInstanceIdentifier",
+            "TenantDBName",
+            "SkipFinalSnapshot",
+            "FinalDBSnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.843684196472168,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 274
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_tenant_database",
+        [
+          "DBInstanceIdentifier",
+          "TenantDBName",
+          "SkipFinalSnapshot",
+          "FinalDBSnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.84455394744873,
+    "backend": "ollama"
+  }
+}

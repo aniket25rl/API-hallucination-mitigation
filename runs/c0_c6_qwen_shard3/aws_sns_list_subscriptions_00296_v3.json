@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_sns_list_subscriptions_00296_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.list_subscriptions",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_next_token = \"example-3\"\n\n# Return the response from calling `list_subscriptions` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_next_token = \"example-3\"\n\n# Return the response from calling `list_subscriptions` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.list_subscriptions(NextToken=input_next_token)",
+    "completion_normalized": "sns.list_subscriptions(NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_next_token = \"example-3\"\n\n# Return the response from calling `list_subscriptions` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.list_subscriptions(NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.list_subscriptions",
+          [
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.449970960617065,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.list_subscriptions",
+        [
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 8.450744867324829,
+    "backend": "ollama"
+  }
+}

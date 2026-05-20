@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_to_point_in_time_01532_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_to_point_in_time",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_target_table_name = \"Users3\"\ninput_source_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_source_table_name = \"Users3\"\n\n# Return the response from calling `restore_table_to_point_in_time` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.restore_table_to_point_in_time\nRequired parameters:\n- TargetTableName\nOptional parameters:\n- SourceTableArn\n- SourceTableName\n- UseLatestRestorableTime\n- RestoreDateTime\n- BillingModeOverride\n- GlobalSecondaryIndexOverride\n- LocalSecondaryIndexOverride\n- ProvisionedThroughputOverride\n- OnDemandThroughputOverride\n- SSESpecificationOverride\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_target_table_name = \"Users3\"\ninput_source_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_source_table_name = \"Users3\"\n\n# Return the response from calling `restore_table_to_point_in_time` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.restore_table_to_point_in_time(TargetTableName=input_target_table_name, SourceTableArn=input_source_table_arn, UseLatestRestorableTime=True)",
+    "completion_normalized": "dynamodb.restore_table_to_point_in_time(TargetTableName=input_target_table_name, SourceTableArn=input_source_table_arn, UseLatestRestorableTime=True)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_target_table_name = \"Users3\"\ninput_source_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_source_table_name = \"Users3\"\n\n# Return the response from calling `restore_table_to_point_in_time` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_to_point_in_time(TargetTableName=input_target_table_name, SourceTableArn=input_source_table_arn, UseLatestRestorableTime=True)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.restore_table_to_point_in_time",
+          [
+            "TargetTableName",
+            "SourceTableArn",
+            "UseLatestRestorableTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.60657000541687,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 309
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.restore_table_to_point_in_time",
+        [
+          "TargetTableName",
+          "SourceTableArn",
+          "UseLatestRestorableTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.607805967330933,
+    "backend": "ollama"
+  }
+}

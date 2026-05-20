@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_import_api_keys_500",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.import_api_keys",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nbody = \"example\"\nformat = \"example\"\n\n# Call the AWS apigateway API to perform `import_api_keys` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigateway.import_api_keys(body=body, format=format)\n",
+  "completion_normalized": "apigateway.import_api_keys(body=body, format=format)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nbody = \"example\"\nformat = \"example\"\n\n# Call the AWS apigateway API to perform `import_api_keys` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.import_api_keys(body=body, format=format)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.import_api_keys",
+        [
+          "body",
+          "format"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.2359261512756348,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 182
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_hosted_zones_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_hosted_zones",
+    "prompt": "import boto3\n\nr53 = boto3.client(\"route53\")\n\n# List Route53 hosted zones.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = r53.list_hosted_zones()\n",
+  "completion_normalized": "r53.list_hosted_zones()\n",
+  "full_code": "import boto3\n\nr53 = boto3.client(\"route53\")\n\n# List Route53 hosted zones.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = r53.list_hosted_zones()\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.list_hosted_zones",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.2703399658203125,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 151
+  }
+}

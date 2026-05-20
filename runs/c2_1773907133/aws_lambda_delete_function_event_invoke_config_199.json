@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_lambda_delete_function_event_invoke_config_199",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.delete_function_event_invoke_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `delete_function_event_invoke_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.delete_function_event_invoke_config\nRequired parameters:\n- FunctionName\nOptional parameters:\n- Qualifier\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `delete_function_event_invoke_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = lam.delete_function_event_invoke_config(FunctionName=function_name)\n",
+    "completion_normalized": "lam.delete_function_event_invoke_config(FunctionName=function_name)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `delete_function_event_invoke_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.delete_function_event_invoke_config(FunctionName=function_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.delete_function_event_invoke_config",
+          [
+            "FunctionName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.794673204421997,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 322
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.delete_function_event_invoke_config",
+        [
+          "FunctionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.795545816421509,
+    "backend": "ollama"
+  }
+}

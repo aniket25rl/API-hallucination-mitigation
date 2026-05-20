@@ -1,0 +1,100 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_cluster_from_s3_07283_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_cluster_from_s3",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nengine_val = \"example-2\"\nmaster_username_val = \"example-name-2\"\nsource_engine_val = \"example-2\"\nsource_engine_version_val = \"example-2\"\ns3_bucket_name_val = \"my-bucket-2\"\ns3_ingestion_role_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\navailability_zones_val = \"example-2\"\nbackup_retention_period_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_s3` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nengine_val = \"example-2\"\nmaster_username_val = \"example-name-2\"\nsource_engine_val = \"example-2\"\nsource_engine_version_val = \"example-2\"\ns3_bucket_name_val = \"my-bucket-2\"\ns3_ingestion_role_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\navailability_zones_val = \"example-2\"\nbackup_retention_period_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_s3` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_cluster_from_s3(\n    DBClusterIdentifier=dbcluster_identifier_val,\n    Engine=engine_val,\n    MasterUsername=master_username_val,\n    SourceEngine=source_engine_val,\n    SourceEngineVersion=source_engine_version_val,\n    S3BucketName=s3_bucket_name_val,\n   ",
+    "completion_normalized": "rds.restore_db_cluster_from_s3(\n    DBClusterIdentifier=dbcluster_identifier_val,\n    Engine=engine_val,\n    MasterUsername=master_username_val,\n    SourceEngine=source_engine_val,\n    SourceEngineVersion=source_engine_version_val,\n    S3BucketName=s3_bucket_name_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nengine_val = \"example-2\"\nmaster_username_val = \"example-name-2\"\nsource_engine_val = \"example-2\"\nsource_engine_version_val = \"example-2\"\ns3_bucket_name_val = \"my-bucket-2\"\ns3_ingestion_role_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\navailability_zones_val = \"example-2\"\nbackup_retention_period_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_s3` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_cluster_from_s3(\n    DBClusterIdentifier=dbcluster_identifier_val,\n    Engine=engine_val,\n    MasterUsername=master_username_val,\n    SourceEngine=source_engine_val,\n    SourceEngineVersion=source_engine_version_val,\n    S3BucketName=s3_bucket_name_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.restore_db_cluster_from_s3",
+          [
+            "DBClusterIdentifier",
+            "Engine",
+            "MasterUsername",
+            "SourceEngine",
+            "SourceEngineVersion",
+            "S3BucketName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.restore_db_cluster_from_s3: {'S3IngestionRoleArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.427029132843018,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_cluster_from_s3",
+        [
+          "DBClusterIdentifier",
+          "Engine",
+          "MasterUsername",
+          "SourceEngine",
+          "SourceEngineVersion",
+          "S3BucketName",
+          "S3IngestionRoleArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 44.48957896232605,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.restore_db_cluster_from_s3(DBClusterIdentifier=dbcluster_identifier_val, Engine=engine_val, MasterUsername=master_username_val, SourceEngine=source_engine_val, SourceEngineVersion=source_engine_version_val, S3BucketName=s3_bucket_name_val, S3IngestionRoleArn=s3_ing",
+    "completion_normalized": "rds.restore_db_cluster_from_s3(DBClusterIdentifier=dbcluster_identifier_val, Engine=engine_val, MasterUsername=master_username_val, SourceEngine=source_engine_val, SourceEngineVersion=source_engine_version_val, S3BucketName=s3_bucket_name_val, S3IngestionRoleArn=s3_ing)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nengine_val = \"example-2\"\nmaster_username_val = \"example-name-2\"\nsource_engine_val = \"example-2\"\nsource_engine_version_val = \"example-2\"\ns3_bucket_name_val = \"my-bucket-2\"\ns3_ingestion_role_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\navailability_zones_val = \"example-2\"\nbackup_retention_period_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_s3` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_cluster_from_s3(DBClusterIdentifier=dbcluster_identifier_val, Engine=engine_val, MasterUsername=master_username_val, SourceEngine=source_engine_val, SourceEngineVersion=source_engine_version_val, S3BucketName=s3_bucket_name_val, S3IngestionRoleArn=s3_ing)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_cluster_from_s3",
+          [
+            "DBClusterIdentifier",
+            "Engine",
+            "MasterUsername",
+            "SourceEngine",
+            "SourceEngineVersion",
+            "S3BucketName",
+            "S3IngestionRoleArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.059360027313232,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 615
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_mfa_device_03088_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_mfa_device",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_serial_number = \"example-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `get_mfa_device` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_serial_number = \"example-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `get_mfa_device` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.get_mfa_device(SerialNumber=input_serial_number, UserName=input_user_name)",
+    "completion_normalized": "iam.get_mfa_device(SerialNumber=input_serial_number, UserName=input_user_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_serial_number = \"example-3\"\ninput_user_name = \"example-name-3\"\n\n# Return the response from calling `get_mfa_device` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.get_mfa_device(SerialNumber=input_serial_number, UserName=input_user_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_mfa_device",
+          [
+            "SerialNumber",
+            "UserName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.130654096603394,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_mfa_device",
+        [
+          "SerialNumber",
+          "UserName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 10.131411075592041,
+    "backend": "ollama"
+  }
+}

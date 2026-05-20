@@ -1,0 +1,128 @@
+{
+  "task": {
+    "task_id": "aws_ec2_lock_snapshot_06727_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.lock_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsnapshot_id_val = \"example-id-2\"\nlock_mode_val = \"example-2\"\ndry_run_val = \"example-2\"\ncool_off_period_val = \"example-2\"\n\n# Write the boto3 client call for `lock_snapshot` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsnapshot_id_val = \"example-id-2\"\nlock_mode_val = \"example-2\"\ndry_run_val = \"example-2\"\ncool_off_period_val = \"example-2\"\n\n# Write the boto3 client call for `lock_snapshot` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_snapshot_attribute(SnapshotId=snapshot_id_val, Attribute='createVolumePermission', OperationType='add', UserIds=[lock_mode_val], DryRun=dry_run_val, CooldownPeriod=cool_off_period_val)",
+    "completion_normalized": "ec2.modify_snapshot_attribute(SnapshotId=snapshot_id_val, Attribute='createVolumePermission', OperationType='add', UserIds=[lock_mode_val], DryRun=dry_run_val, CooldownPeriod=cool_off_period_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsnapshot_id_val = \"example-id-2\"\nlock_mode_val = \"example-2\"\ndry_run_val = \"example-2\"\ncool_off_period_val = \"example-2\"\n\n# Write the boto3 client call for `lock_snapshot` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_snapshot_attribute(SnapshotId=snapshot_id_val, Attribute='createVolumePermission', OperationType='add', UserIds=[lock_mode_val], DryRun=dry_run_val, CooldownPeriod=cool_off_period_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_snapshot_attribute",
+          [
+            "SnapshotId",
+            "Attribute",
+            "OperationType",
+            "UserIds",
+            "DryRun",
+            "CooldownPeriod"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.modify_snapshot_attribute: {'CooldownPeriod'}",
+        "Target API ec2.lock_snapshot not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.416817903518677,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.lock_snapshot",
+        [
+          "SnapshotId",
+          "LockMode",
+          "DryRun",
+          "CoolOffPeriod"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 51.58376598358154,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.modify_snapshot_attribute(SnapshotId=snapshot_id_val, Attribute='createVolumePermission', OperationType='add', UserIds=[lock_mode_val], DryRun=dry_run_val, CooldownPeriod=cool_off_period_val)",
+    "completion_normalized": "ec2.modify_snapshot_attribute(SnapshotId=snapshot_id_val, Attribute='createVolumePermission', OperationType='add', UserIds=[lock_mode_val], DryRun=dry_run_val, CooldownPeriod=cool_off_period_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsnapshot_id_val = \"example-id-2\"\nlock_mode_val = \"example-2\"\ndry_run_val = \"example-2\"\ncool_off_period_val = \"example-2\"\n\n# Write the boto3 client call for `lock_snapshot` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_snapshot_attribute(SnapshotId=snapshot_id_val, Attribute='createVolumePermission', OperationType='add', UserIds=[lock_mode_val], DryRun=dry_run_val, CooldownPeriod=cool_off_period_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_snapshot_attribute",
+          [
+            "SnapshotId",
+            "Attribute",
+            "OperationType",
+            "UserIds",
+            "DryRun",
+            "CooldownPeriod"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.modify_snapshot_attribute: {'CooldownPeriod'}",
+        "Target API ec2.lock_snapshot not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.71895980834961,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 228
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.lock_snapshot(SnapshotId=snapshot_id_val, LockMode=lock_mode_val, DryRun=dry_run_val, CoolOffPeriod=cool_off_period_val)",
+    "completion_normalized": "ec2.lock_snapshot(SnapshotId=snapshot_id_val, LockMode=lock_mode_val, DryRun=dry_run_val, CoolOffPeriod=cool_off_period_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsnapshot_id_val = \"example-id-2\"\nlock_mode_val = \"example-2\"\ndry_run_val = \"example-2\"\ncool_off_period_val = \"example-2\"\n\n# Write the boto3 client call for `lock_snapshot` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.lock_snapshot(SnapshotId=snapshot_id_val, LockMode=lock_mode_val, DryRun=dry_run_val, CoolOffPeriod=cool_off_period_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.lock_snapshot",
+          [
+            "SnapshotId",
+            "LockMode",
+            "DryRun",
+            "CoolOffPeriod"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.443143844604492,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 350
+    }
+  }
+}

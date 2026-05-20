@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_rds_switchover_global_cluster_00386_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.switchover_global_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_global_cluster_identifier = \"example-1\"\narg_target_db_cluster_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `switchover_global_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_global_cluster_identifier = \"example-1\"\narg_target_db_cluster_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `switchover_global_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.switchover_global_cluster(GlobalClusterIdentifier=arg_global_cluster_identifier, TargetDBClusterIdentifier=arg_target_db_cluster_identifier)",
+    "completion_normalized": "rds.switchover_global_cluster(GlobalClusterIdentifier=arg_global_cluster_identifier, TargetDBClusterIdentifier=arg_target_db_cluster_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_global_cluster_identifier = \"example-1\"\narg_target_db_cluster_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `switchover_global_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.switchover_global_cluster(GlobalClusterIdentifier=arg_global_cluster_identifier, TargetDBClusterIdentifier=arg_target_db_cluster_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.switchover_global_cluster",
+          [
+            "GlobalClusterIdentifier",
+            "TargetDBClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.switchover_global_cluster: {'TargetDbClusterIdentifier'}",
+        "Invalid params for rds.switchover_global_cluster: {'TargetDBClusterIdentifier'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.64981508255005,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.switchover_global_cluster",
+        [
+          "GlobalClusterIdentifier",
+          "TargetDbClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 42.62591814994812,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.switchover_global_cluster(GlobalClusterIdentifier=arg_global_cluster_identifier, TargetDbClusterIdentifier=arg_target_db_cluster_identifier)",
+    "completion_normalized": "rds.switchover_global_cluster(GlobalClusterIdentifier=arg_global_cluster_identifier, TargetDbClusterIdentifier=arg_target_db_cluster_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_global_cluster_identifier = \"example-1\"\narg_target_db_cluster_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `switchover_global_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.switchover_global_cluster(GlobalClusterIdentifier=arg_global_cluster_identifier, TargetDbClusterIdentifier=arg_target_db_cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.switchover_global_cluster",
+          [
+            "GlobalClusterIdentifier",
+            "TargetDbClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.97394299507141,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 337
+    }
+  }
+}

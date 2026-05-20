@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_function_event_invoke_configs_06267_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_function_event_invoke_configs",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_function_event_invoke_configs` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_function_event_invoke_configs` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.list_function_event_invoke_configs(FunctionName=function_name_val, Marker=marker_val, MaxItems=max_items_val)",
+    "completion_normalized": "lam.list_function_event_invoke_configs(FunctionName=function_name_val, Marker=marker_val, MaxItems=max_items_val)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_function_event_invoke_configs` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_function_event_invoke_configs(FunctionName=function_name_val, Marker=marker_val, MaxItems=max_items_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_function_event_invoke_configs",
+          [
+            "FunctionName",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.750303030014038,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_function_event_invoke_configs",
+        [
+          "FunctionName",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.75147008895874,
+    "backend": "ollama"
+  }
+}

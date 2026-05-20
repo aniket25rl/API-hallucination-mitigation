@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_to_point_in_time_01788_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_to_point_in_time",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_target_dbinstance_identifier = \"i-0123456789abc003\"\ninput_source_dbinstance_identifier = \"i-0123456789abc003\"\ninput_restore_time = \"example-3\"\n\n# Return the response from calling `restore_db_instance_to_point_in_time` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_target_dbinstance_identifier = \"i-0123456789abc003\"\ninput_source_dbinstance_identifier = \"i-0123456789abc003\"\ninput_restore_time = \"example-3\"\n\n# Return the response from calling `restore_db_instance_to_point_in_time` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_to_point_in_time(\n    DBInstanceIdentifier=input_target_dbinstance_identifier,\n    SourceDBInstanceIdentifier=input_source_dbinstance_identifier,\n    RestoreTime=input_restore_time\n)",
+    "completion_normalized": "rds.restore_db_instance_to_point_in_time(\n    DBInstanceIdentifier=input_target_dbinstance_identifier,\n    SourceDBInstanceIdentifier=input_source_dbinstance_identifier,\n    RestoreTime=input_restore_time\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_target_dbinstance_identifier = \"i-0123456789abc003\"\ninput_source_dbinstance_identifier = \"i-0123456789abc003\"\ninput_restore_time = \"example-3\"\n\n# Return the response from calling `restore_db_instance_to_point_in_time` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_to_point_in_time(\n    DBInstanceIdentifier=input_target_dbinstance_identifier,\n    SourceDBInstanceIdentifier=input_source_dbinstance_identifier,\n    RestoreTime=input_restore_time\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.restore_db_instance_to_point_in_time",
+          [
+            "DBInstanceIdentifier",
+            "SourceDBInstanceIdentifier",
+            "RestoreTime"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.restore_db_instance_to_point_in_time: {'TargetDBInstanceIdentifier'}",
+        "Invalid params for rds.restore_db_instance_to_point_in_time: {'DBInstanceIdentifier'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.779320001602173,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 201
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.restore_db_instance_to_point_in_time",
+        [
+          "DBInstanceIdentifier",
+          "SourceDBInstanceIdentifier",
+          "RestoreTime"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for rds.restore_db_instance_to_point_in_time: {'TargetDBInstanceIdentifier'}",
+      "Invalid params for rds.restore_db_instance_to_point_in_time: {'DBInstanceIdentifier'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.78062081336975,
+    "backend": "ollama"
+  }
+}

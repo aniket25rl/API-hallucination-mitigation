@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_fpga_image_05558_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_fpga_image",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_input_storage_location = \"example-1\"\narg_dry_run = \"example-1\"\narg_logs_storage_location = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_fpga_image` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_input_storage_location = \"example-1\"\narg_dry_run = \"example-1\"\narg_logs_storage_location = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_fpga_image` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_fpga_image(\n    DryRun=arg_dry_run == \"example-1\",\n    StorageLocation=arg_input_storage_location,\n    LogsStorageLocation=arg_logs_storage_location\n)",
+    "completion_normalized": "ec2.create_fpga_image(\n    DryRun=arg_dry_run == \"example-1\",\n    StorageLocation=arg_input_storage_location,\n    LogsStorageLocation=arg_logs_storage_location\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_input_storage_location = \"example-1\"\narg_dry_run = \"example-1\"\narg_logs_storage_location = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_fpga_image` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_fpga_image(\n    DryRun=arg_dry_run == \"example-1\",\n    StorageLocation=arg_input_storage_location,\n    LogsStorageLocation=arg_logs_storage_location\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_fpga_image",
+          [
+            "DryRun",
+            "StorageLocation",
+            "LogsStorageLocation"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_fpga_image: {'InputStorageLocation'}",
+        "Invalid params for ec2.create_fpga_image: {'StorageLocation'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.299962997436523,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_fpga_image",
+        [
+          "DryRun",
+          "StorageLocation",
+          "LogsStorageLocation"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.create_fpga_image: {'InputStorageLocation'}",
+      "Invalid params for ec2.create_fpga_image: {'StorageLocation'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.301250219345093,
+    "backend": "ollama"
+  }
+}

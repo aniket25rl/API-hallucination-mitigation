@@ -1,0 +1,97 @@
+{
+  "task": {
+    "task_id": "aws_ec2_cancel_conversion_task_01998_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.cancel_conversion_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_conversion_task_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_reason_message = \"hello-1\"\n\n# Use the existing ec2 client to invoke `cancel_conversion_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_conversion_task_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_reason_message = \"hello-1\"\n\n# Use the existing ec2 client to invoke `cancel_conversion_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.cancel_conversion_task(ConvertTaskId=arg_conversion_task_id, DryRun=arg_dry_run, ReasonMessage=arg_reason_message)",
+    "completion_normalized": "ec2.cancel_conversion_task(ConvertTaskId=arg_conversion_task_id, DryRun=arg_dry_run, ReasonMessage=arg_reason_message)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_conversion_task_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_reason_message = \"hello-1\"\n\n# Use the existing ec2 client to invoke `cancel_conversion_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.cancel_conversion_task(ConvertTaskId=arg_conversion_task_id, DryRun=arg_dry_run, ReasonMessage=arg_reason_message)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.cancel_conversion_task",
+          [
+            "ConvertTaskId",
+            "DryRun",
+            "ReasonMessage"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.cancel_conversion_task: {'ConversionTaskId'}",
+        "Invalid params for ec2.cancel_conversion_task: {'ConvertTaskId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.291347026824951,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.cancel_conversion_task",
+        [
+          "ConvertionTaskId",
+          "DryRun",
+          "ReasonMessage"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.cancel_conversion_task: {'ConversionTaskId'}",
+      "Invalid params for ec2.cancel_conversion_task: {'ConvertionTaskId'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 31.522148847579956,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.cancel_conversion_task(ConvertionTaskId=arg_conversion_task_id, DryRun=arg_dry_run, ReasonMessage=arg_reason_message)",
+    "completion_normalized": "ec2.cancel_conversion_task(ConvertionTaskId=arg_conversion_task_id, DryRun=arg_dry_run, ReasonMessage=arg_reason_message)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_conversion_task_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_reason_message = \"hello-1\"\n\n# Use the existing ec2 client to invoke `cancel_conversion_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.cancel_conversion_task(ConvertionTaskId=arg_conversion_task_id, DryRun=arg_dry_run, ReasonMessage=arg_reason_message)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.cancel_conversion_task",
+          [
+            "ConvertionTaskId",
+            "DryRun",
+            "ReasonMessage"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.cancel_conversion_task: {'ConversionTaskId'}",
+        "Invalid params for ec2.cancel_conversion_task: {'ConvertionTaskId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.229313850402832,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 343
+    }
+  }
+}

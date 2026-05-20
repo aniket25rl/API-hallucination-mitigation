@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_start_lifecycle_policy_preview_02253_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.start_lifecycle_policy_preview",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nlifecycle_policy_text = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS ecr API to perform `start_lifecycle_policy_preview` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.start_lifecycle_policy_preview\nRequired parameters:\n- repositoryName\nOptional parameters:\n- registryId\n- lifecyclePolicyText\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nlifecycle_policy_text = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS ecr API to perform `start_lifecycle_policy_preview` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.start_lifecycle_policy_preview(repositoryName=repository_name, registryId=registry_id, lifecyclePolicyText=lifecycle_policy_text)",
+    "completion_normalized": "ecr.start_lifecycle_policy_preview(repositoryName=repository_name, registryId=registry_id, lifecyclePolicyText=lifecycle_policy_text)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nregistry_id = \"example-id-0\"\nlifecycle_policy_text = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS ecr API to perform `start_lifecycle_policy_preview` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.start_lifecycle_policy_preview(repositoryName=repository_name, registryId=registry_id, lifecyclePolicyText=lifecycle_policy_text)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.start_lifecycle_policy_preview",
+          [
+            "repositoryName",
+            "registryId",
+            "lifecyclePolicyText"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.806934118270874,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 251
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.start_lifecycle_policy_preview",
+        [
+          "repositoryName",
+          "registryId",
+          "lifecyclePolicyText"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.807857751846313,
+    "backend": "ollama"
+  }
+}

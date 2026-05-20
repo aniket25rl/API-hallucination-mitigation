@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_assign_ipv6_addresses_329",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.assign_ipv6_addresses",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `assign_ipv6_addresses` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.assign_ipv6_addresses(NetworkInterfaceId=network_interface_id, Ipv6Addresses=['2001:db8::/64'])\n",
+  "completion_normalized": "ec2.assign_ipv6_addresses(NetworkInterfaceId=network_interface_id, Ipv6Addresses=['2001:db8::/64'])\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `assign_ipv6_addresses` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.assign_ipv6_addresses(NetworkInterfaceId=network_interface_id, Ipv6Addresses=['2001:db8::/64'])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.assign_ipv6_addresses",
+        [
+          "NetworkInterfaceId",
+          "Ipv6Addresses"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.3348450660705566,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 46,
+    "prompt_eval_count": 180
+  }
+}

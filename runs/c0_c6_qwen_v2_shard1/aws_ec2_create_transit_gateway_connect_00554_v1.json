@@ -1,0 +1,94 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_connect_00554_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_connect",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transport_transit_gateway_attachment_id = \"example-id-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transport_transit_gateway_attachment_id = \"example-id-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_connect(TransitGatewayAttachmentId=arg_transport_transit_gateway_attachment_id, Options={\"TransitGatewayAttachmentOptions\": arg_options}, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.create_transit_gateway_connect(TransitGatewayAttachmentId=arg_transport_transit_gateway_attachment_id, Options={\"TransitGatewayAttachmentOptions\": arg_options}, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transport_transit_gateway_attachment_id = \"example-id-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_connect(TransitGatewayAttachmentId=arg_transport_transit_gateway_attachment_id, Options={\"TransitGatewayAttachmentOptions\": arg_options}, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_connect",
+          [
+            "TransitGatewayAttachmentId",
+            "Options",
+            "TagSpecifications",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_transit_gateway_connect: {'TransportTransitGatewayAttachmentId'}",
+        "Invalid params for ec2.create_transit_gateway_connect: {'TransitGatewayAttachmentId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.408346891403198,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_connect",
+        [
+          "TransportTransitGatewayAttachmentId",
+          "Options",
+          "TagSpecifications",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 38.197344064712524,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.create_transit_gateway_connect(TransportTransitGatewayAttachmentId=arg_transport_transit_gateway_attachment_id, Options={\"TransitGatewayAttachmentOptions\": arg_options}, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.create_transit_gateway_connect(TransportTransitGatewayAttachmentId=arg_transport_transit_gateway_attachment_id, Options={\"TransitGatewayAttachmentOptions\": arg_options}, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transport_transit_gateway_attachment_id = \"example-id-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_connect(TransportTransitGatewayAttachmentId=arg_transport_transit_gateway_attachment_id, Options={\"TransitGatewayAttachmentOptions\": arg_options}, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_connect",
+          [
+            "TransportTransitGatewayAttachmentId",
+            "Options",
+            "TagSpecifications",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.78574228286743,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 393
+    }
+  }
+}

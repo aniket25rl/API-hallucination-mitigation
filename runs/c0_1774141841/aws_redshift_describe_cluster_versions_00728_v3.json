@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_cluster_versions_00728_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_cluster_versions",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_version = \"example-3\"\ninput_cluster_parameter_group_family = \"example-3\"\n\n# Return the response from calling `describe_cluster_versions` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_version = \"example-3\"\ninput_cluster_parameter_group_family = \"example-3\"\n\n# Return the response from calling `describe_cluster_versions` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_cluster_versions(ClusterVersion=input_cluster_version, ClusterParameterGroupFamily=input_cluster_parameter_group_family)",
+    "completion_normalized": "redshift.describe_cluster_versions(ClusterVersion=input_cluster_version, ClusterParameterGroupFamily=input_cluster_parameter_group_family)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_version = \"example-3\"\ninput_cluster_parameter_group_family = \"example-3\"\n\n# Return the response from calling `describe_cluster_versions` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_cluster_versions(ClusterVersion=input_cluster_version, ClusterParameterGroupFamily=input_cluster_parameter_group_family)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_cluster_versions",
+          [
+            "ClusterVersion",
+            "ClusterParameterGroupFamily"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.89896297454834,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_cluster_versions",
+        [
+          "ClusterVersion",
+          "ClusterParameterGroupFamily"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9000167846679688,
+    "backend": "ollama"
+  }
+}

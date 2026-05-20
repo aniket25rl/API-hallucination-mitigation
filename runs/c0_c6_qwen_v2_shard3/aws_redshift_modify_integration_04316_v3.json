@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_integration_04316_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_integration",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_integration_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_description = \"example description 3\"\ninput_integration_name = \"example-name-3\"\n\n# Return the response from calling `modify_integration` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_integration_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_description = \"example description 3\"\ninput_integration_name = \"example-name-3\"\n\n# Return the response from calling `modify_integration` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_integration(IntegrationArn=input_integration_arn, Description=input_description, IntegrationName=input_integration_name)",
+    "completion_normalized": "redshift.modify_integration(IntegrationArn=input_integration_arn, Description=input_description, IntegrationName=input_integration_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_integration_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_description = \"example description 3\"\ninput_integration_name = \"example-name-3\"\n\n# Return the response from calling `modify_integration` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_integration(IntegrationArn=input_integration_arn, Description=input_description, IntegrationName=input_integration_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_integration",
+          [
+            "IntegrationArn",
+            "Description",
+            "IntegrationName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.905065774917603,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_integration",
+        [
+          "IntegrationArn",
+          "Description",
+          "IntegrationName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 18.9059739112854,
+    "backend": "ollama"
+  }
+}

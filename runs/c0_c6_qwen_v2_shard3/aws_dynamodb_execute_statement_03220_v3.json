@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_execute_statement_03220_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.execute_statement",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_statement = \"example-3\"\ninput_parameters = \"example-3\"\ninput_consistent_read = \"example-3\"\n\n# Return the response from calling `execute_statement` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_statement = \"example-3\"\ninput_parameters = \"example-3\"\ninput_consistent_read = \"example-3\"\n\n# Return the response from calling `execute_statement` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.execute_statement(Statement=input_statement, Parameters=input_parameters, ConsistentRead=input_consistent_read)",
+    "completion_normalized": "dynamodb.execute_statement(Statement=input_statement, Parameters=input_parameters, ConsistentRead=input_consistent_read)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_statement = \"example-3\"\ninput_parameters = \"example-3\"\ninput_consistent_read = \"example-3\"\n\n# Return the response from calling `execute_statement` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.execute_statement(Statement=input_statement, Parameters=input_parameters, ConsistentRead=input_consistent_read)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.execute_statement",
+          [
+            "Statement",
+            "Parameters",
+            "ConsistentRead"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.06167483329773,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.execute_statement",
+        [
+          "Statement",
+          "Parameters",
+          "ConsistentRead"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.063223123550415,
+    "backend": "ollama"
+  }
+}

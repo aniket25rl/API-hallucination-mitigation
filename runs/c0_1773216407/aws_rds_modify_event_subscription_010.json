@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_event_subscription_010",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_event_subscription",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsubscription_name = \"example-name\"\n\n# Call the AWS rds API to perform `modify_event_subscription` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.modify_event_subscription(\n    SubscriptionName=subscription_name,\n    Enabled=True,\n    EventCategories=['creation', 'failure', 'low-storage']\n)\n",
+  "completion_normalized": "rds.modify_event_subscription(\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsubscription_name = \"example-name\"\n\n# Call the AWS rds API to perform `modify_event_subscription` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.modify_event_subscription(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.889601945877075,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 52,
+    "prompt_eval_count": 178
+  }
+}

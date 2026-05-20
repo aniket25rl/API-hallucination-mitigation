@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ecr_delete_repository_creation_template_01035_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.delete_repository_creation_template",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nprefix_val = \"logs/2/\"\n\n# Write the boto3 client call for `delete_repository_creation_template` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nprefix_val = \"logs/2/\"\n\n# Write the boto3 client call for `delete_repository_creation_template` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.delete_repository_creation_template(repositoryName=\"your_repository_name\", templateName=prefix_val)",
+    "completion_normalized": "ecr.delete_repository_creation_template(repositoryName=\"your_repository_name\", templateName=prefix_val)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nprefix_val = \"logs/2/\"\n\n# Write the boto3 client call for `delete_repository_creation_template` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.delete_repository_creation_template(repositoryName=\"your_repository_name\", templateName=prefix_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.delete_repository_creation_template",
+          [
+            "repositoryName",
+            "templateName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.delete_repository_creation_template: {'prefix'}",
+        "Invalid params for ecr.delete_repository_creation_template: {'repositoryName', 'templateName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.68729281425476,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.delete_repository_creation_template",
+        [
+          "repositoryName",
+          "templateName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ecr.delete_repository_creation_template: {'prefix'}",
+      "Invalid params for ecr.delete_repository_creation_template: {'repositoryName', 'templateName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 8.688338279724121,
+    "backend": "ollama"
+  }
+}

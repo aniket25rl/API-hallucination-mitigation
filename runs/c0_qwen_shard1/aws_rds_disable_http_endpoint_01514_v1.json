@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_disable_http_endpoint_01514_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.disable_http_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing rds client to invoke `disable_http_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing rds client to invoke `disable_http_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.disable_http_endpoint(ARN=arg_resource_arn)",
+    "completion_normalized": "rds.disable_http_endpoint(ARN=arg_resource_arn)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing rds client to invoke `disable_http_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.disable_http_endpoint(ARN=arg_resource_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.disable_http_endpoint",
+          [
+            "ARN"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.disable_http_endpoint: {'ResourceArn'}",
+        "Invalid params for rds.disable_http_endpoint: {'ARN'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 31.549057006835938,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.disable_http_endpoint",
+        [
+          "ARN"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for rds.disable_http_endpoint: {'ResourceArn'}",
+      "Invalid params for rds.disable_http_endpoint: {'ARN'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 31.55008888244629,
+    "backend": "ollama"
+  }
+}

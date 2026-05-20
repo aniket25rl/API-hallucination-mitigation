@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_snapshot_schedule_188",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_snapshot_schedule",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\n\n# Call the AWS redshift API to perform `create_snapshot_schedule` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.create_snapshot_schedule(\n    ScheduleIdentifier='my-snapshot-schedule',\n    ScheduleDefinitions=['cron(0 12 * * ? *)'],\n    Tags=[{'Key': 'Name', 'Value': 'MySnapshotSchedule'}]\n)",
+  "completion_normalized": "redshift.create_snapshot_schedule(\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\n\n# Call the AWS redshift API to perform `create_snapshot_schedule` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.create_snapshot_schedule(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.143114328384399,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 51,
+    "prompt_eval_count": 100
+  }
+}

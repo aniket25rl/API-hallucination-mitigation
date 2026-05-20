@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_function_url_config_451",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_function_url_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nauth_type = \"example\"\n\n# Call the AWS lambda API to perform `create_function_url_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.create_function_url_config\nRequired parameters:\n- FunctionName\n- AuthType\nOptional parameters:\n- Qualifier\n- Cors\n- InvokeMode\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nauth_type = \"example\"\n\n# Call the AWS lambda API to perform `create_function_url_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_function_url_config(FunctionName=function_name, AuthType=auth_type)",
+    "completion_normalized": "lam.create_function_url_config(FunctionName=function_name, AuthType=auth_type)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nauth_type = \"example\"\n\n# Call the AWS lambda API to perform `create_function_url_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_function_url_config(FunctionName=function_name, AuthType=auth_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_function_url_config",
+          [
+            "FunctionName",
+            "AuthType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.7413861751556396,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 228
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_function_url_config",
+        [
+          "FunctionName",
+          "AuthType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.742147207260132,
+    "backend": "ollama"
+  }
+}

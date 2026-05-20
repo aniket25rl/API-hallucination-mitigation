@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_maintenance_window_execution_task_invocations_04997_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_maintenance_window_execution_task_invocations",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_execution_id = \"example-id-0\"\ntask_id = \"example-id-0\"\nfilters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_maintenance_window_execution_task_invocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_execution_id = \"example-id-0\"\ntask_id = \"example-id-0\"\nfilters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_maintenance_window_execution_task_invocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_maintenance_window_execution_task_invocations(ExecutionId=window_execution_id, TaskId=task_id, Filters=filters, MaxResults=max_results)",
+    "completion_normalized": "ssm.describe_maintenance_window_execution_task_invocations(ExecutionId=window_execution_id, TaskId=task_id, Filters=filters, MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_execution_id = \"example-id-0\"\ntask_id = \"example-id-0\"\nfilters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_maintenance_window_execution_task_invocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_maintenance_window_execution_task_invocations(ExecutionId=window_execution_id, TaskId=task_id, Filters=filters, MaxResults=max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.describe_maintenance_window_execution_task_invocations",
+          [
+            "ExecutionId",
+            "TaskId",
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.describe_maintenance_window_execution_task_invocations: {'WindowExecutionId'}",
+        "Invalid params for ssm.describe_maintenance_window_execution_task_invocations: {'ExecutionId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.945190906524658,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_maintenance_window_execution_task_invocations",
+        [
+          "WindowExecutionId",
+          "TaskId",
+          "Filters",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 39.03446888923645,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.describe_maintenance_window_execution_task_invocations(WindowExecutionId=window_execution_id, TaskId=task_id, Filters=filters, MaxResults=max_results)",
+    "completion_normalized": "ssm.describe_maintenance_window_execution_task_invocations(WindowExecutionId=window_execution_id, TaskId=task_id, Filters=filters, MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_execution_id = \"example-id-0\"\ntask_id = \"example-id-0\"\nfilters = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `describe_maintenance_window_execution_task_invocations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_maintenance_window_execution_task_invocations(WindowExecutionId=window_execution_id, TaskId=task_id, Filters=filters, MaxResults=max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_maintenance_window_execution_task_invocations",
+          [
+            "WindowExecutionId",
+            "TaskId",
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.08703112602234,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 333
+    }
+  }
+}

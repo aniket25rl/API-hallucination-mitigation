@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_kms_describe_custom_key_stores_452",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.describe_custom_key_stores",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.describe_custom_key_stores\nRequired parameters:\n- None\nOptional parameters:\n- CustomKeyStoreId\n- CustomKeyStoreName\n- Limit\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = kms.describe_custom_key_stores())\n",
+    "completion_normalized": "kms.describe_custom_key_stores())\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.describe_custom_key_stores())\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.8695931434631348,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 327
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.160168886184692,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = kms.describe_custom_key_stores())\n",
+    "completion_normalized": "kms.describe_custom_key_stores())\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.describe_custom_key_stores())\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.2898471355438232,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 396
+    }
+  }
+}

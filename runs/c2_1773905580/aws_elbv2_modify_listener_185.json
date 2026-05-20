@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_listener_185",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.modify_listener\nRequired parameters:\n- ListenerArn\nOptional parameters:\n- Port\n- Protocol\n- SslPolicy\n- Certificates\n- DefaultActions\n- AlpnPolicy\n- MutualAuthentication\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_listener(ListenerArn=listener_arn)",
+    "completion_normalized": "elbv2.modify_listener(ListenerArn=listener_arn)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_listener(ListenerArn=listener_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.modify_listener",
+          [
+            "ListenerArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.4792580604553223,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_listener",
+        [
+          "ListenerArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.480098009109497,
+    "backend": "ollama"
+  }
+}

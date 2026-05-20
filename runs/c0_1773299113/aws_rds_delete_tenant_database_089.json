@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_tenant_database_089",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\ntenant_dbname = \"example-name\"\n\n# Call the AWS rds API to perform `delete_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.delete_db_instance(DBInstanceIdentifier=dbinstance_identifier, SkipFinalSnapshot=True)",
+    "completion_normalized": "rds.delete_db_instance(DBInstanceIdentifier=dbinstance_identifier, SkipFinalSnapshot=True)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\ntenant_dbname = \"example-name\"\n\n# Call the AWS rds API to perform `delete_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_instance(DBInstanceIdentifier=dbinstance_identifier, SkipFinalSnapshot=True)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "SkipFinalSnapshot"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.delete_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.1625757217407227,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.delete_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "SkipFinalSnapshot"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API rds.delete_tenant_database not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.871451139450073,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.delete_db_instance(DBInstanceIdentifier=dbinstance_identifier, SkipFinalSnapshot=True)",
+    "completion_normalized": "rds.delete_db_instance(DBInstanceIdentifier=dbinstance_identifier, SkipFinalSnapshot=True)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\ntenant_dbname = \"example-name\"\n\n# Call the AWS rds API to perform `delete_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_instance(DBInstanceIdentifier=dbinstance_identifier, SkipFinalSnapshot=True)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "SkipFinalSnapshot"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.delete_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.7072839736938477,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 212
+    }
+  }
+}

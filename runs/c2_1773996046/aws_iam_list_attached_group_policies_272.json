@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_attached_group_policies_272",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_attached_group_policies",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\n\n# Call the AWS iam API to perform `list_attached_group_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_attached_group_policies\nRequired parameters:\n- GroupName\nOptional parameters:\n- PathPrefix\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\n\n# Call the AWS iam API to perform `list_attached_group_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_attached_group_policies(GroupName=group_name)",
+    "completion_normalized": "iam.list_attached_group_policies(GroupName=group_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\n\n# Call the AWS iam API to perform `list_attached_group_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_attached_group_policies(GroupName=group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_attached_group_policies",
+          [
+            "GroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.14077091217041,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 220
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_attached_group_policies",
+        [
+          "GroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.1416518688201904,
+    "backend": "ollama"
+  }
+}

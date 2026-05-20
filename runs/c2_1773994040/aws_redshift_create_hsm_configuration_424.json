@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_hsm_configuration_424",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_hsm_configuration",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nhsm_configuration_identifier = \"example\"\ndescription = \"example\"\nhsm_ip_address = \"example\"\nhsm_partition_name = \"example-name\"\nhsm_partition_password = \"example\"\nhsm_server_public_certificate = \"example\"\n\n# Call the AWS redshift API to perform `create_hsm_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_hsm_configuration\nRequired parameters:\n- HsmConfigurationIdentifier\n- Description\n- HsmIpAddress\n- HsmPartitionName\n- HsmPartitionPassword\n- HsmServerPublicCertificate\nOptional parameters:\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\nhsm_configuration_identifier = \"example\"\ndescription = \"example\"\nhsm_ip_address = \"example\"\nhsm_partition_name = \"example-name\"\nhsm_partition_password = \"example\"\nhsm_server_public_certificate = \"example\"\n\n# Call the AWS redshift API to perform `create_hsm_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = redshift.create_hsm_configuration(\n    HsmConfigurationIdentifier=hsm_configuration_identifier,\n    Description=description,\n    HsmIpAddress=hsm_ip_address,\n    HsmPartitionName=hsm_partition_name,\n    Hsm",
+    "completion_normalized": "redshift.create_hsm_configuration(\n    HsmConfigurationIdentifier=hsm_configuration_identifier,\n    Description=description,\n    HsmIpAddress=hsm_ip_address,\n    HsmPartitionName=hsm_partition_name,\n    Hsm)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nhsm_configuration_identifier = \"example\"\ndescription = \"example\"\nhsm_ip_address = \"example\"\nhsm_partition_name = \"example-name\"\nhsm_partition_password = \"example\"\nhsm_server_public_certificate = \"example\"\n\n# Call the AWS redshift API to perform `create_hsm_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_hsm_configuration(\n    HsmConfigurationIdentifier=hsm_configuration_identifier,\n    Description=description,\n    HsmIpAddress=hsm_ip_address,\n    HsmPartitionName=hsm_partition_name,\n    Hsm)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.8276989459991455,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 414
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 12.03849196434021,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = redshift.create_hsm_configuration(\n    HsmConfigurationIdentifier=hsm_configuration_identifier,\n    Description=description,\n    HsmIpAddress=hsm_ip_address,\n    HsmPartitionName=hsm_partition_name,\n    Hsm",
+    "completion_normalized": "redshift.create_hsm_configuration(\n    HsmConfigurationIdentifier=hsm_configuration_identifier,\n    Description=description,\n    HsmIpAddress=hsm_ip_address,\n    HsmPartitionName=hsm_partition_name,\n    Hsm)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nhsm_configuration_identifier = \"example\"\ndescription = \"example\"\nhsm_ip_address = \"example\"\nhsm_partition_name = \"example-name\"\nhsm_partition_password = \"example\"\nhsm_server_public_certificate = \"example\"\n\n# Call the AWS redshift API to perform `create_hsm_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_hsm_configuration(\n    HsmConfigurationIdentifier=hsm_configuration_identifier,\n    Description=description,\n    HsmIpAddress=hsm_ip_address,\n    HsmPartitionName=hsm_partition_name,\n    Hsm)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.208877086639404,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 481
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_key_pair_06637_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_key_pair",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nkey_name = \"example-name-0\"\npublic_key_material = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `import_key_pair` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.import_key_pair\nRequired parameters:\n- KeyName\n- PublicKeyMaterial\nOptional parameters:\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nkey_name = \"example-name-0\"\npublic_key_material = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `import_key_pair` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.import_key_pair(KeyName=key_name, PublicKeyMaterial=public_key_material, TagSpecifications=tag_specifications, DryRun=dry_run)",
+    "completion_normalized": "ec2.import_key_pair(KeyName=key_name, PublicKeyMaterial=public_key_material, TagSpecifications=tag_specifications, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nkey_name = \"example-name-0\"\npublic_key_material = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `import_key_pair` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_key_pair(KeyName=key_name, PublicKeyMaterial=public_key_material, TagSpecifications=tag_specifications, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.import_key_pair",
+          [
+            "KeyName",
+            "PublicKeyMaterial",
+            "TagSpecifications",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.615169048309326,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 250
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.import_key_pair",
+        [
+          "KeyName",
+          "PublicKeyMaterial",
+          "TagSpecifications",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.616041898727417,
+    "backend": "ollama"
+  }
+}

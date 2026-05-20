@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_endpoint_287",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.create_vpc_endpoint(\n    VpcEndpointType='Interface',\n    VpcId=vpc_id,\n    ServiceName='com.amazonaws.us-west-2.s3'\n)\n",
+    "completion_normalized": "ec2.create_vpc_endpoint(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_endpoint(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.40059494972229,
+      "done_reason": "stop",
+      "eval_count": 56,
+      "prompt_eval_count": 240
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.045475244522095,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.create_vpc_endpoint(\n    VpcEndpointType='gateway',\n    RouteTableIds=['rtb-0c55b159'],\n    ServiceName='com.amazonaws.us-west-2.s3',\n",
+    "completion_normalized": "ec2.create_vpc_endpoint(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_endpoint(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.6442790031433105,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 309
+    }
+  }
+}

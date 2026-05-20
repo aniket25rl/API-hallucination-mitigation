@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_014",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "logs.create_log_anomaly_detector(\n    LogGroupArn=log_group_arn_list,\n    DetectorName=\"example-detector\",\n    Description=\"Anomaly detector for example log group\",\n    MetricName=\"example-metric\",\n    Namespace=\"example-namespace\",\n    Statistic=\"Sum\",\n    ComparisonOperator=\"GreaterThanThreshold\",\n",
+  "completion_normalized": "logs.create_log_anomaly_detector(\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.create_log_anomaly_detector(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.324637174606323,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 130
+  }
+}

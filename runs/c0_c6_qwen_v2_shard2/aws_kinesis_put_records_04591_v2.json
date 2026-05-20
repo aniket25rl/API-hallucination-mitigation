@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_put_records_04591_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.put_records",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords_val = \"example-2\"\nstream_name_val = \"example-name-2\"\nstream_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `put_records` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords_val = \"example-2\"\nstream_name_val = \"example-name-2\"\nstream_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `put_records` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.put_records(StreamName=stream_name_val, Records=[{'Data': records_val, 'PartitionKey': 'partition-key'}])",
+    "completion_normalized": "kinesis.put_records(StreamName=stream_name_val, Records=[{'Data': records_val, 'PartitionKey': 'partition-key'}])\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords_val = \"example-2\"\nstream_name_val = \"example-name-2\"\nstream_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `put_records` in AWS kinesis. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.put_records(StreamName=stream_name_val, Records=[{'Data': records_val, 'PartitionKey': 'partition-key'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.put_records",
+          [
+            "StreamName",
+            "Records"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.867007970809937,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.put_records",
+        [
+          "StreamName",
+          "Records"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.869356155395508,
+    "backend": "ollama"
+  }
+}

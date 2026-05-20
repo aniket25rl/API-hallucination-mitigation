@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_policy_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_policy",
+    "prompt": "import boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_bucket_policy\nRequired parameters:\n- Bucket\n- Policy\nOptional parameters:\n- ContentMD5\n- ChecksumAlgorithm\n- ConfirmRemoveSelfBucketAccess\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = s3.put_bucket_policy(Bucket=bucket, Policy=policy_str)\n",
+    "completion_normalized": "s3.put_bucket_policy(Bucket=bucket, Policy=policy_str)\n",
+    "full_code": "import boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_policy(Bucket=bucket, Policy=policy_str)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_policy",
+          [
+            "Bucket",
+            "Policy"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.3373188972473145,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 317
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_policy",
+        [
+          "Bucket",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.3387441635131836,
+    "backend": "ollama"
+  }
+}

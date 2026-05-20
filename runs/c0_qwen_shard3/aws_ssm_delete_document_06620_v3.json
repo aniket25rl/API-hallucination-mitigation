@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_document_06620_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_version_name = \"example-name-3\"\n\n# Return the response from calling `delete_document` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_version_name = \"example-name-3\"\n\n# Return the response from calling `delete_document` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_document(Name=input_name)",
+    "completion_normalized": "ssm.delete_document(Name=input_name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_version_name = \"example-name-3\"\n\n# Return the response from calling `delete_document` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_document(Name=input_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_document",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.745410203933716,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_document",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.746043920516968,
+    "backend": "ollama"
+  }
+}

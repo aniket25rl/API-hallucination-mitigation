@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_event_source_mapping_07564_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_event_source_mapping",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_uuid = \"example-id-3\"\ninput_function_name = \"my-function-3\"\ninput_enabled = \"example-3\"\n\n# Return the response from calling `update_event_source_mapping` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_uuid = \"example-id-3\"\ninput_function_name = \"my-function-3\"\ninput_enabled = \"example-3\"\n\n# Return the response from calling `update_event_source_mapping` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_event_source_mapping(UUID=input_uuid, FunctionName=input_function_name, Enabled=input_enabled)",
+    "completion_normalized": "lam.update_event_source_mapping(UUID=input_uuid, FunctionName=input_function_name, Enabled=input_enabled)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_uuid = \"example-id-3\"\ninput_function_name = \"my-function-3\"\ninput_enabled = \"example-3\"\n\n# Return the response from calling `update_event_source_mapping` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_event_source_mapping(UUID=input_uuid, FunctionName=input_function_name, Enabled=input_enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_event_source_mapping",
+          [
+            "UUID",
+            "FunctionName",
+            "Enabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.084394931793213,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_event_source_mapping",
+        [
+          "UUID",
+          "FunctionName",
+          "Enabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.085614681243896,
+    "backend": "ollama"
+  }
+}

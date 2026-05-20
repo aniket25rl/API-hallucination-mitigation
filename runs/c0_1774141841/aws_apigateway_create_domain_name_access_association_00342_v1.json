@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_domain_name_access_association_00342_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_domain_name_access_association",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_access_association_source_type = \"example-1\"\narg_access_association_source = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing apigateway client to invoke `create_domain_name_access_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_access_association_source_type = \"example-1\"\narg_access_association_source = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing apigateway client to invoke `create_domain_name_access_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_domain_name_access_association(\n    DomainName=\"example\",\n    BasePath=\"example-1\",\n    Stage=\"example-1\",\n    Tags=[{\"Key\": \"env\", \"Value\": \"dev\"}]\n)",
+    "completion_normalized": "apigateway.create_domain_name_access_association(\n    DomainName=\"example\",\n    BasePath=\"example-1\",\n    Stage=\"example-1\",\n    Tags=[{\"Key\": \"env\", \"Value\": \"dev\"}]\n)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_access_association_source_type = \"example-1\"\narg_access_association_source = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing apigateway client to invoke `create_domain_name_access_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_domain_name_access_association(\n    DomainName=\"example\",\n    BasePath=\"example-1\",\n    Stage=\"example-1\",\n    Tags=[{\"Key\": \"env\", \"Value\": \"dev\"}]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.create_domain_name_access_association",
+          [
+            "DomainName",
+            "BasePath",
+            "Stage",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.create_domain_name_access_association: {'domainNameArn', 'accessAssociationSourceType', 'accessAssociationSource'}",
+        "Invalid params for apigateway.create_domain_name_access_association: {'Tags', 'Stage', 'BasePath', 'DomainName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.410022020339966,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 213
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.create_domain_name_access_association",
+        [
+          "DomainName",
+          "BasePath",
+          "Stage",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.create_domain_name_access_association: {'domainNameArn', 'accessAssociationSourceType', 'accessAssociationSource'}",
+      "Invalid params for apigateway.create_domain_name_access_association: {'Tags', 'Stage', 'BasePath', 'DomainName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.411171197891235,
+    "backend": "ollama"
+  }
+}

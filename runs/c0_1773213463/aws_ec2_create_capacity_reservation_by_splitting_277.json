@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_capacity_reservation_by_splitting_277",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_capacity_reservation_by_splitting",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation_by_splitting` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_capacity_reservation_by_splitting(SourceCapacityReservationId=source_capacity_reservation_id, InstanceCount=int(instance_count))",
+  "completion_normalized": "ec2.create_capacity_reservation_by_splitting(SourceCapacityReservationId=source_capacity_reservation_id, InstanceCount=int(instance_count))\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation_by_splitting` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_capacity_reservation_by_splitting(SourceCapacityReservationId=source_capacity_reservation_id, InstanceCount=int(instance_count))\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_capacity_reservation_by_splitting",
+        [
+          "SourceCapacityReservationId",
+          "InstanceCount"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.360153913497925,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 118
+  }
+}

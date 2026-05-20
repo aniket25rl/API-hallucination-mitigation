@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_query_logging_config_07087_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_query_logging_config",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\ncloud_watch_logs_log_group_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `create_query_logging_config` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\ncloud_watch_logs_log_group_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `create_query_logging_config` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.create_query_logging_config(HostedZoneId=hosted_zone_id_val, CloudWatchLogsLogGroupArn=cloud_watch_logs_log_group_arn_val)",
+    "completion_normalized": "route53.create_query_logging_config(HostedZoneId=hosted_zone_id_val, CloudWatchLogsLogGroupArn=cloud_watch_logs_log_group_arn_val)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\ncloud_watch_logs_log_group_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `create_query_logging_config` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_query_logging_config(HostedZoneId=hosted_zone_id_val, CloudWatchLogsLogGroupArn=cloud_watch_logs_log_group_arn_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.create_query_logging_config",
+          [
+            "HostedZoneId",
+            "CloudWatchLogsLogGroupArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.143351078033447,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 192
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.create_query_logging_config",
+        [
+          "HostedZoneId",
+          "CloudWatchLogsLogGroupArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.144469738006592,
+    "backend": "ollama"
+  }
+}

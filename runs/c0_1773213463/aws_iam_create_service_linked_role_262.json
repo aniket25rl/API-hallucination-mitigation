@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_service_linked_role_262",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_service_linked_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nawsservice_name = \"example-name\"\n\n# Call the AWS iam API to perform `create_service_linked_role` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\niam.create_service_linked_role(ServiceName=awsservice_name)\n```",
+  "completion_normalized": "iam.create_service_linked_role(ServiceName=awsservice_name)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nawsservice_name = \"example-name\"\n\n# Call the AWS iam API to perform `create_service_linked_role` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.create_service_linked_role(ServiceName=awsservice_name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.create_service_linked_role",
+        [
+          "ServiceName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for iam.create_service_linked_role: {'AWSServiceName'}",
+      "Invalid params for iam.create_service_linked_role: {'ServiceName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.8658087253570557,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 107
+  }
+}

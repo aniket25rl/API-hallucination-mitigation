@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_destination_policy_07119_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_destination_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndestination_name_val = \"example-name-2\"\naccess_policy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nforce_update_val = \"example-2\"\n\n# Write the boto3 client call for `put_destination_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndestination_name_val = \"example-name-2\"\naccess_policy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nforce_update_val = \"example-2\"\n\n# Write the boto3 client call for `put_destination_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_destination_policy(\n    destinationName=destination_name_val,\n    accessPolicy=access_policy_val,\n    forceUpdate=force_update_val\n)",
+    "completion_normalized": "logs.put_destination_policy(\n    destinationName=destination_name_val,\n    accessPolicy=access_policy_val,\n    forceUpdate=force_update_val\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndestination_name_val = \"example-name-2\"\naccess_policy_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nforce_update_val = \"example-2\"\n\n# Write the boto3 client call for `put_destination_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_destination_policy(\n    destinationName=destination_name_val,\n    accessPolicy=access_policy_val,\n    forceUpdate=force_update_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_destination_policy",
+          [
+            "destinationName",
+            "accessPolicy",
+            "forceUpdate"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.534955739974976,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_destination_policy",
+        [
+          "destinationName",
+          "accessPolicy",
+          "forceUpdate"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.53633999824524,
+    "backend": "ollama"
+  }
+}

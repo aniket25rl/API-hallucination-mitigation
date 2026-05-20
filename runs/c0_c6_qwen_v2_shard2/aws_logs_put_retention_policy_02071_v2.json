@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_retention_policy_02071_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_retention_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nretention_in_days_val = \"example-2\"\n\n# Write the boto3 client call for `put_retention_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nretention_in_days_val = \"example-2\"\n\n# Write the boto3 client call for `put_retention_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_retention_policy(logGroupName=log_group_name_val, retentionInDays=int(retention_in_days_val))",
+    "completion_normalized": "logs.put_retention_policy(logGroupName=log_group_name_val, retentionInDays=int(retention_in_days_val))\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nretention_in_days_val = \"example-2\"\n\n# Write the boto3 client call for `put_retention_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_retention_policy(logGroupName=log_group_name_val, retentionInDays=int(retention_in_days_val))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_retention_policy",
+          [
+            "logGroupName",
+            "retentionInDays"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.012179136276245,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_retention_policy",
+        [
+          "logGroupName",
+          "retentionInDays"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 18.013307094573975,
+    "backend": "ollama"
+  }
+}

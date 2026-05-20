@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_trunk_interface_associations_06742_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_trunk_interface_associations",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_association_ids = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_trunk_interface_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_trunk_interface_associations\nRequired parameters:\n- None\nOptional parameters:\n- AssociationIds\n- DryRun\n- Filters\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_association_ids = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_trunk_interface_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_trunk_interface_associations(AssociationIds=[arg_association_ids], DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.describe_trunk_interface_associations(AssociationIds=[arg_association_ids], DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_association_ids = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_trunk_interface_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_trunk_interface_associations(AssociationIds=[arg_association_ids], DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_trunk_interface_associations",
+          [
+            "AssociationIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.403584003448486,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_trunk_interface_associations",
+        [
+          "AssociationIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.404556035995483,
+    "backend": "ollama"
+  }
+}

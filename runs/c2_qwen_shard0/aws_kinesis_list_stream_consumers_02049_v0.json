@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_list_stream_consumers_02049_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.list_stream_consumers",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS kinesis API to perform `list_stream_consumers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.list_stream_consumers\nRequired parameters:\n- StreamARN\nOptional parameters:\n- NextToken\n- MaxResults\n- StreamCreationTimestamp\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS kinesis API to perform `list_stream_consumers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.list_stream_consumers(StreamARN=stream_arn, NextToken=next_token, MaxResults=max_results)",
+    "completion_normalized": "kinesis.list_stream_consumers(StreamARN=stream_arn, NextToken=next_token, MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\nnext_token = \"example-0\"\nmax_results = 10\n\n# Call the AWS kinesis API to perform `list_stream_consumers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.list_stream_consumers(StreamARN=stream_arn, NextToken=next_token, MaxResults=max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.list_stream_consumers",
+          [
+            "StreamARN",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.03847599029541,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.list_stream_consumers",
+        [
+          "StreamARN",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.03977108001709,
+    "backend": "ollama"
+  }
+}

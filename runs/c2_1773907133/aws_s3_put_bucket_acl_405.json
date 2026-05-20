@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_acl_405",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_acl",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_acl` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_bucket_acl\nRequired parameters:\n- Bucket\nOptional parameters:\n- ACL\n- AccessControlPolicy\n- ContentMD5\n- ChecksumAlgorithm\n- GrantFullControl\n- GrantRead\n- GrantReadACP\n- GrantWrite\n- GrantWriteACP\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_acl` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_acl(Bucket=bucket, ACL='public-read')\n",
+    "completion_normalized": "s3.put_bucket_acl(Bucket=bucket, ACL='public-read')\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_acl` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_acl(Bucket=bucket, ACL='public-read')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_acl",
+          [
+            "Bucket",
+            "ACL"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.978764057159424,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 369
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_acl",
+        [
+          "Bucket",
+          "ACL"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.979555130004883,
+    "backend": "ollama"
+  }
+}

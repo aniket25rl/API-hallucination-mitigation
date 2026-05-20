@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_trust_store_associations_05099_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_trust_store_associations",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\npage_size_val = \"example-2\"\n\n# Write the boto3 client call for `describe_trust_store_associations` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\npage_size_val = \"example-2\"\n\n# Write the boto3 client call for `describe_trust_store_associations` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.describe_trust_store_associations(TrustStoreArn=trust_store_arn_val, Marker=marker_val, PageSize=page_size_val)",
+    "completion_normalized": "elbv2.describe_trust_store_associations(TrustStoreArn=trust_store_arn_val, Marker=marker_val, PageSize=page_size_val)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntrust_store_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\npage_size_val = \"example-2\"\n\n# Write the boto3 client call for `describe_trust_store_associations` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_trust_store_associations(TrustStoreArn=trust_store_arn_val, Marker=marker_val, PageSize=page_size_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.describe_trust_store_associations",
+          [
+            "TrustStoreArn",
+            "Marker",
+            "PageSize"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.152326822280884,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 196
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.describe_trust_store_associations",
+        [
+          "TrustStoreArn",
+          "Marker",
+          "PageSize"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.15334701538086,
+    "backend": "ollama"
+  }
+}

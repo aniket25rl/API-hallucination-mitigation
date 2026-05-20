@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_maintenance_window_execution_tasks_04898_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_maintenance_window_execution_tasks",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_window_execution_id = \"example-id-1\"\narg_filters = \"example-1\"\narg_max_results = 10\n\n# Use the existing ssm client to invoke `describe_maintenance_window_execution_tasks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.describe_maintenance_window_execution_tasks\nRequired parameters:\n- WindowExecutionId\nOptional parameters:\n- Filters\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_window_execution_id = \"example-id-1\"\narg_filters = \"example-1\"\narg_max_results = 10\n\n# Use the existing ssm client to invoke `describe_maintenance_window_execution_tasks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_maintenance_window_execution_tasks(WindowExecutionId=arg_window_execution_id, Filters=[arg_filters], MaxResults=arg_max_results)",
+    "completion_normalized": "ssm.describe_maintenance_window_execution_tasks(WindowExecutionId=arg_window_execution_id, Filters=[arg_filters], MaxResults=arg_max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_window_execution_id = \"example-id-1\"\narg_filters = \"example-1\"\narg_max_results = 10\n\n# Use the existing ssm client to invoke `describe_maintenance_window_execution_tasks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_maintenance_window_execution_tasks(WindowExecutionId=arg_window_execution_id, Filters=[arg_filters], MaxResults=arg_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_maintenance_window_execution_tasks",
+          [
+            "WindowExecutionId",
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.406384229660034,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 240
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_maintenance_window_execution_tasks",
+        [
+          "WindowExecutionId",
+          "Filters",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.407195806503296,
+    "backend": "ollama"
+  }
+}

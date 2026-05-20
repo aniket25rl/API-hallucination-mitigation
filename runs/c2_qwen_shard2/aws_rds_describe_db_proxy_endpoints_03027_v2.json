@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_proxy_endpoints_03027_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_proxy_endpoints",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\ndbproxy_endpoint_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `describe_db_proxy_endpoints` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_proxy_endpoints\nRequired parameters:\n- None\nOptional parameters:\n- DBProxyName\n- DBProxyEndpointName\n- Filters\n- Marker\n- MaxRecords\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\ndbproxy_endpoint_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `describe_db_proxy_endpoints` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_proxy_endpoints(DBProxyName=dbproxy_name_val, DBProxyEndpointName=dbproxy_endpoint_name_val)",
+    "completion_normalized": "rds.describe_db_proxy_endpoints(DBProxyName=dbproxy_name_val, DBProxyEndpointName=dbproxy_endpoint_name_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\ndbproxy_endpoint_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `describe_db_proxy_endpoints` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_proxy_endpoints(DBProxyName=dbproxy_name_val, DBProxyEndpointName=dbproxy_endpoint_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_proxy_endpoints",
+          [
+            "DBProxyName",
+            "DBProxyEndpointName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.496624946594238,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_proxy_endpoints",
+        [
+          "DBProxyName",
+          "DBProxyEndpointName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.497730016708374,
+    "backend": "ollama"
+  }
+}

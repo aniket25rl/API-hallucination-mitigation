@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_object_05824_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_mfa = \"example-3\"\ninput_version_id = \"example-id-3\"\n\n# Return the response from calling `delete_object` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_mfa = \"example-3\"\ninput_version_id = \"example-id-3\"\n\n# Return the response from calling `delete_object` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.delete_object(Bucket=input_bucket, Key=input_key, MFA=input_mfa, VersionId=input_version_id)",
+    "completion_normalized": "s3.delete_object(Bucket=input_bucket, Key=input_key, MFA=input_mfa, VersionId=input_version_id)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_mfa = \"example-3\"\ninput_version_id = \"example-id-3\"\n\n# Return the response from calling `delete_object` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.delete_object(Bucket=input_bucket, Key=input_key, MFA=input_mfa, VersionId=input_version_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_object",
+          [
+            "Bucket",
+            "Key",
+            "MFA",
+            "VersionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.8491792678833,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_object",
+        [
+          "Bucket",
+          "Key",
+          "MFA",
+          "VersionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.850540161132812,
+    "backend": "ollama"
+  }
+}

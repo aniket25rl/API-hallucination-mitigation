@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_put_parameter_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.put_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/app/config\"\nvalue = \"enabled\"\n\n# Put a string parameter in Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+    "completion_normalized": "ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/app/config\"\nvalue = \"enabled\"\n\n# Put a string parameter in Parameter Store.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.put_parameter",
+          [
+            "Name",
+            "Value",
+            "Type"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.601992130279541,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.put_parameter",
+        [
+          "Name",
+          "Value",
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.6028528213500977,
+    "backend": "ollama"
+  }
+}

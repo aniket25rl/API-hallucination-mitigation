@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_enable_kinesis_streaming_destination_184",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.enable_kinesis_streaming_destination",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `enable_kinesis_streaming_destination` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "dynamodb.enable_kinesis_streaming_destination(TableName=table_name, StreamArn=stream_arn)",
+  "completion_normalized": "dynamodb.enable_kinesis_streaming_destination(TableName=table_name, StreamArn=stream_arn)\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `enable_kinesis_streaming_destination` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.enable_kinesis_streaming_destination(TableName=table_name, StreamArn=stream_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.enable_kinesis_streaming_destination",
+        [
+          "TableName",
+          "StreamArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.061609983444214,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 138
+  }
+}

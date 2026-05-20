@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_import_api_keys_500",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.import_api_keys",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nbody = \"example\"\nformat = \"example\"\n\n# Call the AWS apigateway API to perform `import_api_keys` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.import_api_keys\nRequired parameters:\n- body\n- format\nOptional parameters:\n- failOnWarnings\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nbody = \"example\"\nformat = \"example\"\n\n# Call the AWS apigateway API to perform `import_api_keys` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.import_api_keys(body=body, format=format)",
+    "completion_normalized": "apigateway.import_api_keys(body=body, format=format)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nbody = \"example\"\nformat = \"example\"\n\n# Call the AWS apigateway API to perform `import_api_keys` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.import_api_keys(body=body, format=format)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.import_api_keys",
+          [
+            "body",
+            "format"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.080610990524292,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.import_api_keys",
+        [
+          "body",
+          "format"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.0813281536102295,
+    "backend": "ollama"
+  }
+}

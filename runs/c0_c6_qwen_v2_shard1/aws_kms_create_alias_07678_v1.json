@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_alias_07678_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_alias",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_alias_name = \"example-name-1\"\narg_target_key_id = \"example-id-1\"\n\n# Use the existing kms client to invoke `create_alias` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_alias_name = \"example-name-1\"\narg_target_key_id = \"example-id-1\"\n\n# Use the existing kms client to invoke `create_alias` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.create_alias(AliasName=arg_alias_name, TargetKeyId=arg_target_key_id)",
+    "completion_normalized": "kms.create_alias(AliasName=arg_alias_name, TargetKeyId=arg_target_key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_alias_name = \"example-name-1\"\narg_target_key_id = \"example-id-1\"\n\n# Use the existing kms client to invoke `create_alias` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.create_alias(AliasName=arg_alias_name, TargetKeyId=arg_target_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.create_alias",
+          [
+            "AliasName",
+            "TargetKeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.406099081039429,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.create_alias",
+        [
+          "AliasName",
+          "TargetKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.407166004180908,
+    "backend": "ollama"
+  }
+}

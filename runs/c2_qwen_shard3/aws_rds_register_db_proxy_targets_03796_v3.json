@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_register_db_proxy_targets_03796_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.register_db_proxy_targets",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_dbinstance_identifiers = \"i-0123456789abc003\"\n\n# Return the response from calling `register_db_proxy_targets` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.register_db_proxy_targets\nRequired parameters:\n- DBProxyName\nOptional parameters:\n- TargetGroupName\n- DBInstanceIdentifiers\n- DBClusterIdentifiers\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_dbinstance_identifiers = \"i-0123456789abc003\"\n\n# Return the response from calling `register_db_proxy_targets` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.register_db_proxy_targets(DBProxyName=input_dbproxy_name, TargetGroupName=input_target_group_name, DBInstanceIdentifiers=input_dbinstance_identifiers)",
+    "completion_normalized": "rds.register_db_proxy_targets(DBProxyName=input_dbproxy_name, TargetGroupName=input_target_group_name, DBInstanceIdentifiers=input_dbinstance_identifiers)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_dbinstance_identifiers = \"i-0123456789abc003\"\n\n# Return the response from calling `register_db_proxy_targets` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.register_db_proxy_targets(DBProxyName=input_dbproxy_name, TargetGroupName=input_target_group_name, DBInstanceIdentifiers=input_dbinstance_identifiers)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.register_db_proxy_targets",
+          [
+            "DBProxyName",
+            "TargetGroupName",
+            "DBInstanceIdentifiers"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 27.1738600730896,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 265
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.register_db_proxy_targets",
+        [
+          "DBProxyName",
+          "TargetGroupName",
+          "DBInstanceIdentifiers"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 27.175064086914062,
+    "backend": "ollama"
+  }
+}

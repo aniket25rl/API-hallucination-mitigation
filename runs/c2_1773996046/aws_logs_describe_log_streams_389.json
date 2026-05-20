@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_log_streams_389",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_log_streams",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_streams` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.describe_log_streams\nRequired parameters:\n- None\nOptional parameters:\n- logGroupName\n- logGroupIdentifier\n- logStreamNamePrefix\n- orderBy\n- descending\n- nextToken\n- limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_streams` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_log_streams()",
+    "completion_normalized": "logs.describe_log_streams()\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `describe_log_streams` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_log_streams()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_log_streams",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.296027898788452,
+      "done_reason": "stop",
+      "eval_count": 6,
+      "prompt_eval_count": 225
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_log_streams",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.296358823776245,
+    "backend": "ollama"
+  }
+}

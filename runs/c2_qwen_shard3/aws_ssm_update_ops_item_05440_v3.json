@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_ops_item_05440_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_ops_item",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_ops_item_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_operational_data = \"example-3\"\n\n# Return the response from calling `update_ops_item` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.update_ops_item\nRequired parameters:\n- OpsItemId\nOptional parameters:\n- Description\n- OperationalData\n- OperationalDataToDelete\n- Notifications\n- Priority\n- RelatedOpsItems\n- Status\n- Title\n- Category\n- Severity\n- ActualStartTime\n- ActualEndTime\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_ops_item_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_operational_data = \"example-3\"\n\n# Return the response from calling `update_ops_item` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.update_ops_item(OpsItemId=input_ops_item_id, Description=input_description, OperationalData=input_operational_data)",
+    "completion_normalized": "ssm.update_ops_item(OpsItemId=input_ops_item_id, Description=input_description, OperationalData=input_operational_data)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_ops_item_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_operational_data = \"example-3\"\n\n# Return the response from calling `update_ops_item` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_ops_item(OpsItemId=input_ops_item_id, Description=input_description, OperationalData=input_operational_data)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_ops_item",
+          [
+            "OpsItemId",
+            "Description",
+            "OperationalData"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.190731048583984,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 273
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_ops_item",
+        [
+          "OpsItemId",
+          "Description",
+          "OperationalData"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.191951990127563,
+    "backend": "ollama"
+  }
+}

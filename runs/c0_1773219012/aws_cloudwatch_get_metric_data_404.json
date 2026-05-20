@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_data_404",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_data",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "cloudwatch.get_metric_data(MetricDataQueries=metric_data_queries, StartTime=start_time, EndTime=end_time)",
+    "completion_normalized": "cloudwatch.get_metric_data(MetricDataQueries=metric_data_queries, StartTime=start_time, EndTime=end_time)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_data(MetricDataQueries=metric_data_queries, StartTime=start_time, EndTime=end_time)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.get_metric_data",
+          [
+            "MetricDataQueries",
+            "StartTime",
+            "EndTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9320180416107178,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 201
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_metric_data",
+        [
+          "MetricDataQueries",
+          "StartTime",
+          "EndTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9329092502593994,
+    "backend": "ollama"
+  }
+}

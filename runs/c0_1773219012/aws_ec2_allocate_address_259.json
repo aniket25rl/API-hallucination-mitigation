@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ec2_allocate_address_259",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.allocate_address",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `allocate_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.allocate_address(Domain='vpc')",
+    "completion_normalized": "ec2.allocate_address(Domain='vpc')\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `allocate_address` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.allocate_address(Domain='vpc')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.allocate_address",
+          [
+            "Domain"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.804366111755371,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 143
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.allocate_address",
+        [
+          "Domain"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.8051369190216064,
+    "backend": "ollama"
+  }
+}

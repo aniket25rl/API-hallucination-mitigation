@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_parameter_group_01833_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example-0\"\ntarget_dbparameter_group_identifier = \"example-0\"\ntarget_dbparameter_group_description = \"example description 0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example-0\"\ntarget_dbparameter_group_identifier = \"example-0\"\ntarget_dbparameter_group_description = \"example description 0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier, TargetDBParameterGroupDescription=target_dbparameter_group_description, Tags=tags)",
+    "completion_normalized": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier, TargetDBParameterGroupDescription=target_dbparameter_group_description, Tags=tags)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example-0\"\ntarget_dbparameter_group_identifier = \"example-0\"\ntarget_dbparameter_group_description = \"example description 0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier, TargetDBParameterGroupDescription=target_dbparameter_group_description, Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.copy_db_parameter_group",
+          [
+            "SourceDBParameterGroupIdentifier",
+            "TargetDBParameterGroupIdentifier",
+            "TargetDBParameterGroupDescription",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.801986932754517,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.copy_db_parameter_group",
+        [
+          "SourceDBParameterGroupIdentifier",
+          "TargetDBParameterGroupIdentifier",
+          "TargetDBParameterGroupDescription",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 19.803491830825806,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_decrypt_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.decrypt",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nciphertext_blob = b\"...\"\n\n# Decrypt the ciphertext blob.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.decrypt\nRequired parameters:\n- CiphertextBlob\nOptional parameters:\n- EncryptionContext\n- GrantTokens\n- KeyId\n- EncryptionAlgorithm\n- Recipient\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\nciphertext_blob = b\"...\"\n\n# Decrypt the ciphertext blob.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = kms.decrypt(CiphertextBlob=ciphertext_blob)\n",
+    "completion_normalized": "kms.decrypt(CiphertextBlob=ciphertext_blob)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nciphertext_blob = b\"...\"\n\n# Decrypt the ciphertext blob.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.decrypt(CiphertextBlob=ciphertext_blob)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.decrypt",
+          [
+            "CiphertextBlob"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.8793449401855469,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 267
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.decrypt",
+        [
+          "CiphertextBlob"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.8795890808105469,
+    "backend": "ollama"
+  }
+}

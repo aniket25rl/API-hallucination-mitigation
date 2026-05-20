@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_ecr_update_pull_through_cache_rule_02393_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.update_pull_through_cache_rule",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"logs/0/\"\nregistry_id = \"example-id-0\"\ncredential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ecr API to perform `update_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"logs/0/\"\nregistry_id = \"example-id-0\"\ncredential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ecr API to perform `update_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.update_pull_through_cache_rule(registryId=registry_id, repositoryPrefix=ecr_repository_prefix, upstreamRegistryUrl=\"https://amazonaws.com/ecr-public-docker\", upstreamRepositoryPrefix=\"amazon/aws-logs\")",
+    "completion_normalized": "ecr.update_pull_through_cache_rule(registryId=registry_id, repositoryPrefix=ecr_repository_prefix, upstreamRegistryUrl=\"https://amazonaws.com/ecr-public-docker\", upstreamRepositoryPrefix=\"amazon/aws-logs\")\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\necr_repository_prefix = \"logs/0/\"\nregistry_id = \"example-id-0\"\ncredential_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ecr API to perform `update_pull_through_cache_rule` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.update_pull_through_cache_rule(registryId=registry_id, repositoryPrefix=ecr_repository_prefix, upstreamRegistryUrl=\"https://amazonaws.com/ecr-public-docker\", upstreamRepositoryPrefix=\"amazon/aws-logs\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.update_pull_through_cache_rule",
+          [
+            "registryId",
+            "repositoryPrefix",
+            "upstreamRegistryUrl",
+            "upstreamRepositoryPrefix"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.update_pull_through_cache_rule: {'ecrRepositoryPrefix'}",
+        "Invalid params for ecr.update_pull_through_cache_rule: {'repositoryPrefix', 'upstreamRegistryUrl', 'upstreamRepositoryPrefix'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.765424966812134,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ecr.update_pull_through_cache_rule",
+        [
+          "registryId",
+          "repositoryPrefix",
+          "upstreamRegistryUrl",
+          "upstreamRepositoryPrefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ecr.update_pull_through_cache_rule: {'ecrRepositoryPrefix'}",
+      "Invalid params for ecr.update_pull_through_cache_rule: {'repositoryPrefix', 'upstreamRegistryUrl', 'upstreamRepositoryPrefix'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.7667019367218,
+    "backend": "ollama"
+  }
+}

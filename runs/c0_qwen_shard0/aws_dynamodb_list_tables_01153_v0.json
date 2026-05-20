@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_tables_01153_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_tables",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexclusive_start_table_name = \"Users0\"\nlimit = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_tables` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexclusive_start_table_name = \"Users0\"\nlimit = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_tables` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.list_tables(ExclusiveStartTableName=exclusive_start_table_name, Limit=int(limit))",
+    "completion_normalized": "dynamodb.list_tables(ExclusiveStartTableName=exclusive_start_table_name, Limit=int(limit))\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexclusive_start_table_name = \"Users0\"\nlimit = \"example-0\"\n\n# Call the AWS dynamodb API to perform `list_tables` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_tables(ExclusiveStartTableName=exclusive_start_table_name, Limit=int(limit))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.list_tables",
+          [
+            "ExclusiveStartTableName",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.691974878311157,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.list_tables",
+        [
+          "ExclusiveStartTableName",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 10.693278074264526,
+    "backend": "ollama"
+  }
+}

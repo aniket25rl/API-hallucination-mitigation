@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_query_results_02646_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_query_results",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.get_query_results\nRequired parameters:\n- queryId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_query_results(queryId=arg_query_id)",
+    "completion_normalized": "logs.get_query_results(queryId=arg_query_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_query_results(queryId=arg_query_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.get_query_results",
+          [
+            "queryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.22991681098938,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 204
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.get_query_results",
+        [
+          "queryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.230507850646973,
+    "backend": "ollama"
+  }
+}

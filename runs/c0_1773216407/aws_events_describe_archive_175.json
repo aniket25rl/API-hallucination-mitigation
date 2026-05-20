@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_events_describe_archive_175",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.describe_archive",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name\"\n\n# Call the AWS events API to perform `describe_archive` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = events.describe_archive(archiveName=archive_name)\n",
+  "completion_normalized": "events.describe_archive(archiveName=archive_name)\n",
+  "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narchive_name = \"example-name\"\n\n# Call the AWS events API to perform `describe_archive` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = events.describe_archive(archiveName=archive_name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "events.describe_archive",
+        [
+          "archiveName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for events.describe_archive: {'ArchiveName'}",
+      "Invalid params for events.describe_archive: {'archiveName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.6705138683319092,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 171
+  }
+}

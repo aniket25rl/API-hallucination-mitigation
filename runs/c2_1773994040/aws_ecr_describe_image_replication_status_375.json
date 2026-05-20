@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_image_replication_status_375",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_image_replication_status",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_id = \"example-id\"\n\n# Call the AWS ecr API to perform `describe_image_replication_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.describe_image_replication_status\nRequired parameters:\n- repositoryName\n- imageId\nOptional parameters:\n- registryId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_id = \"example-id\"\n\n# Call the AWS ecr API to perform `describe_image_replication_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.describe_image_replication_status(repositoryName=repository_name, imageId=image_id)\n",
+    "completion_normalized": "ecr.describe_image_replication_status(repositoryName=repository_name, imageId=image_id)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nimage_id = \"example-id\"\n\n# Call the AWS ecr API to perform `describe_image_replication_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.describe_image_replication_status(repositoryName=repository_name, imageId=image_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.describe_image_replication_status",
+          [
+            "repositoryName",
+            "imageId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.114454984664917,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 340
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_image_replication_status",
+        [
+          "repositoryName",
+          "imageId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.1154990196228027,
+    "backend": "ollama"
+  }
+}

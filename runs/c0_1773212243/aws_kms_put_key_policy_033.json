@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kms_put_key_policy_033",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.put_key_policy",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\npolicy = \"example\"\n\n# Call the AWS kms API to perform `put_key_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "kms.put_key_policy(KeyId=key_id, Policy=policy)",
+  "completion_normalized": "kms.put_key_policy(KeyId=key_id, Policy=policy)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\npolicy = \"example\"\n\n# Call the AWS kms API to perform `put_key_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.put_key_policy(KeyId=key_id, Policy=policy)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.put_key_policy",
+        [
+          "KeyId",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.4699227809906006,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 15,
+    "prompt_eval_count": 111
+  }
+}

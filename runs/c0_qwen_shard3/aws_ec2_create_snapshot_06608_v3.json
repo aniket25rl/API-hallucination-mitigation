@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_snapshot_06608_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_volume_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_outpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `create_snapshot` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_volume_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_outpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `create_snapshot` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_snapshot(VolumeId=input_volume_id, Description=input_description, OutpostArn=input_outpost_arn)",
+    "completion_normalized": "ec2.create_snapshot(VolumeId=input_volume_id, Description=input_description, OutpostArn=input_outpost_arn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_volume_id = \"example-id-3\"\ninput_description = \"example description 3\"\ninput_outpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `create_snapshot` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_snapshot(VolumeId=input_volume_id, Description=input_description, OutpostArn=input_outpost_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_snapshot",
+          [
+            "VolumeId",
+            "Description",
+            "OutpostArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.875329971313477,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_snapshot",
+        [
+          "VolumeId",
+          "Description",
+          "OutpostArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.876541137695312,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_add_tags_to_stream_107",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.add_tags_to_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = kinesis.add_tags_to_stream(\n    StreamName='example',\n    Tags={\n        'example': tags\n    }\n)\n",
+  "completion_normalized": "kinesis.add_tags_to_stream(\n",
+  "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kinesis.add_tags_to_stream(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.0332908630371094,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 41,
+    "prompt_eval_count": 176
+  }
+}

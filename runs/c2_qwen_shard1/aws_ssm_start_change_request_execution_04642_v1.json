@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_change_request_execution_04642_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_change_request_execution",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_document_name = \"example-name-1\"\narg_runbooks = \"example-1\"\narg_scheduled_time = \"example-1\"\narg_document_version = \"example-document-content\"\n\n# Use the existing ssm client to invoke `start_change_request_execution` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.start_change_request_execution\nRequired parameters:\n- DocumentName\n- Runbooks\nOptional parameters:\n- ScheduledTime\n- DocumentVersion\n- Parameters\n- ChangeRequestName\n- ClientToken\n- AutoApprove\n- Tags\n- ScheduledEndTime\n- ChangeDetails\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_document_name = \"example-name-1\"\narg_runbooks = \"example-1\"\narg_scheduled_time = \"example-1\"\narg_document_version = \"example-document-content\"\n\n# Use the existing ssm client to invoke `start_change_request_execution` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_change_request_execution(DocumentName=arg_document_name, Runbooks=arg_runbooks, ScheduledTime=arg_scheduled_time, DocumentVersion=arg_document_version)",
+    "completion_normalized": "ssm.start_change_request_execution(DocumentName=arg_document_name, Runbooks=arg_runbooks, ScheduledTime=arg_scheduled_time, DocumentVersion=arg_document_version)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_document_name = \"example-name-1\"\narg_runbooks = \"example-1\"\narg_scheduled_time = \"example-1\"\narg_document_version = \"example-document-content\"\n\n# Use the existing ssm client to invoke `start_change_request_execution` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_change_request_execution(DocumentName=arg_document_name, Runbooks=arg_runbooks, ScheduledTime=arg_scheduled_time, DocumentVersion=arg_document_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_change_request_execution",
+          [
+            "DocumentName",
+            "Runbooks",
+            "ScheduledTime",
+            "DocumentVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.156421184539795,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_change_request_execution",
+        [
+          "DocumentName",
+          "Runbooks",
+          "ScheduledTime",
+          "DocumentVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.157588005065918,
+    "backend": "ollama"
+  }
+}

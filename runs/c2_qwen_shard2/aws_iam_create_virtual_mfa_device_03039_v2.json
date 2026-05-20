@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_virtual_mfa_device_03039_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_virtual_mfa_device",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nvirtual_mfadevice_name_val = \"example-name-2\"\npath_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_virtual_mfa_device` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.create_virtual_mfa_device\nRequired parameters:\n- VirtualMFADeviceName\nOptional parameters:\n- Path\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nvirtual_mfadevice_name_val = \"example-name-2\"\npath_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_virtual_mfa_device` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_virtual_mfa_device(VirtualMFADeviceName=virtual_mfadevice_name_val, Path=path_val, Tags=tags_val)",
+    "completion_normalized": "iam.create_virtual_mfa_device(VirtualMFADeviceName=virtual_mfadevice_name_val, Path=path_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nvirtual_mfadevice_name_val = \"example-name-2\"\npath_val = \"example-2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_virtual_mfa_device` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_virtual_mfa_device(VirtualMFADeviceName=virtual_mfadevice_name_val, Path=path_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_virtual_mfa_device",
+          [
+            "VirtualMFADeviceName",
+            "Path",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.985347986221313,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 246
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_virtual_mfa_device",
+        [
+          "VirtualMFADeviceName",
+          "Path",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 26.986673831939697,
+    "backend": "ollama"
+  }
+}

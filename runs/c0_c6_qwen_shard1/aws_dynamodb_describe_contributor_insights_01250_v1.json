@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_describe_contributor_insights_01250_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.describe_contributor_insights",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_index_name = \"example-name-1\"\n\n# Use the existing dynamodb client to invoke `describe_contributor_insights` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_index_name = \"example-name-1\"\n\n# Use the existing dynamodb client to invoke `describe_contributor_insights` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.describe_contributor_insights(TableName=arg_table_name, IndexName=arg_index_name)",
+    "completion_normalized": "dynamodb.describe_contributor_insights(TableName=arg_table_name, IndexName=arg_index_name)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_index_name = \"example-name-1\"\n\n# Use the existing dynamodb client to invoke `describe_contributor_insights` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_contributor_insights(TableName=arg_table_name, IndexName=arg_index_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.describe_contributor_insights",
+          [
+            "TableName",
+            "IndexName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.388955116271973,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.describe_contributor_insights",
+        [
+          "TableName",
+          "IndexName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 10.390079975128174,
+    "backend": "ollama"
+  }
+}

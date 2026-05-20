@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_events_list_partner_event_source_accounts_07487_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.list_partner_event_source_accounts",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nevent_source_name_val = \"example-name-2\"\nnext_token_val = \"example-2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_partner_event_source_accounts` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.list_partner_event_source_accounts\nRequired parameters:\n- EventSourceName\nOptional parameters:\n- NextToken\n- Limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nevent_source_name_val = \"example-name-2\"\nnext_token_val = \"example-2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_partner_event_source_accounts` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.list_partner_event_source_accounts(EventSourceName=event_source_name_val, NextToken=next_token_val, Limit=limit_val)",
+    "completion_normalized": "events.list_partner_event_source_accounts(EventSourceName=event_source_name_val, NextToken=next_token_val, Limit=limit_val)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nevent_source_name_val = \"example-name-2\"\nnext_token_val = \"example-2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_partner_event_source_accounts` in AWS events. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.list_partner_event_source_accounts(EventSourceName=event_source_name_val, NextToken=next_token_val, Limit=limit_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.list_partner_event_source_accounts",
+          [
+            "EventSourceName",
+            "NextToken",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.919591903686523,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.list_partner_event_source_accounts",
+        [
+          "EventSourceName",
+          "NextToken",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.920756816864014,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_tenant_database_00518_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_new_tenant_dbname = \"example-name-1\"\n\n# Use the existing rds client to invoke `modify_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_new_tenant_dbname = \"example-name-1\"\n\n# Use the existing rds client to invoke `modify_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, AllocatedStorage=20, MasterUserPassword=arg_master_user_password)",
+    "completion_normalized": "rds.modify_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, AllocatedStorage=20, MasterUserPassword=arg_master_user_password)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_new_tenant_dbname = \"example-name-1\"\n\n# Use the existing rds client to invoke `modify_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, AllocatedStorage=20, MasterUserPassword=arg_master_user_password)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.modify_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "AllocatedStorage",
+            "MasterUserPassword"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.modify_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.937944173812866,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 196
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.modify_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "AllocatedStorage"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API rds.modify_tenant_database not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.69185209274292,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.modify_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, AllocatedStorage=20)",
+    "completion_normalized": "rds.modify_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, AllocatedStorage=20)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_new_tenant_dbname = \"example-name-1\"\n\n# Use the existing rds client to invoke `modify_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, AllocatedStorage=20)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.modify_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "AllocatedStorage"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.modify_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.7520809173583984,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 245
+    }
+  }
+}

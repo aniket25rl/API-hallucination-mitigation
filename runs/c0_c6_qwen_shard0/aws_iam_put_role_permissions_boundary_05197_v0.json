@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_role_permissions_boundary_05197_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_role_permissions_boundary",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name-0\"\npermissions_boundary = \"example-0\"\n\n# Call the AWS iam API to perform `put_role_permissions_boundary` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name-0\"\npermissions_boundary = \"example-0\"\n\n# Call the AWS iam API to perform `put_role_permissions_boundary` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.put_role_permissions_boundary(RoleName=role_name, PermissionsBoundary=permissions_boundary)",
+    "completion_normalized": "iam.put_role_permissions_boundary(RoleName=role_name, PermissionsBoundary=permissions_boundary)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name-0\"\npermissions_boundary = \"example-0\"\n\n# Call the AWS iam API to perform `put_role_permissions_boundary` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.put_role_permissions_boundary(RoleName=role_name, PermissionsBoundary=permissions_boundary)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.put_role_permissions_boundary",
+          [
+            "RoleName",
+            "PermissionsBoundary"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.080153942108154,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_role_permissions_boundary",
+        [
+          "RoleName",
+          "PermissionsBoundary"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.08083200454712,
+    "backend": "ollama"
+  }
+}

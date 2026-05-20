@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_base_path_mappings_04046_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_base_path_mappings",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name = \"example-name-1\"\narg_domain_name_id = \"example-id-1\"\narg_position = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_base_path_mappings` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name = \"example-name-1\"\narg_domain_name_id = \"example-id-1\"\narg_position = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_base_path_mappings` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_base_path_mappings(domainName=arg_domain_name, position=arg_position)",
+    "completion_normalized": "apigateway.get_base_path_mappings(domainName=arg_domain_name, position=arg_position)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name = \"example-name-1\"\narg_domain_name_id = \"example-id-1\"\narg_position = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_base_path_mappings` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_base_path_mappings(domainName=arg_domain_name, position=arg_position)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_base_path_mappings",
+          [
+            "domainName",
+            "position"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.18170976638794,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_base_path_mappings",
+        [
+          "domainName",
+          "position"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.182780981063843,
+    "backend": "ollama"
+  }
+}

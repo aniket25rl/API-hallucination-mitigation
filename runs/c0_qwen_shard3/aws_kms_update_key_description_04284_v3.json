@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kms_update_key_description_04284_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.update_key_description",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `update_key_description` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `update_key_description` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.update_key_description(KeyId=input_key_id, Description=input_description)",
+    "completion_normalized": "kms.update_key_description(KeyId=input_key_id, Description=input_description)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `update_key_description` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_key_description(KeyId=input_key_id, Description=input_description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.update_key_description",
+          [
+            "KeyId",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.122136116027832,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.update_key_description",
+        [
+          "KeyId",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.123124837875366,
+    "backend": "ollama"
+  }
+}

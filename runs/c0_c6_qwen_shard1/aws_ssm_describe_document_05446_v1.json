@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_document_05446_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_document_version = \"example-document-content\"\narg_version_name = \"example-name-1\"\n\n# Use the existing ssm client to invoke `describe_document` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_document_version = \"example-document-content\"\narg_version_name = \"example-name-1\"\n\n# Use the existing ssm client to invoke `describe_document` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_document(Name=arg_name)",
+    "completion_normalized": "ssm.describe_document(Name=arg_name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_document_version = \"example-document-content\"\narg_version_name = \"example-name-1\"\n\n# Use the existing ssm client to invoke `describe_document` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_document(Name=arg_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_document",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.448370218276978,
+      "done_reason": "stop",
+      "eval_count": 10,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_document",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.450937032699585,
+    "backend": "ollama"
+  }
+}

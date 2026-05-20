@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_detect_stack_set_drift_03804_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.detect_stack_set_drift",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_operation_preferences = \"example-3\"\ninput_operation_id = \"example-id-3\"\n\n# Return the response from calling `detect_stack_set_drift` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.detect_stack_set_drift\nRequired parameters:\n- StackSetName\nOptional parameters:\n- OperationPreferences\n- OperationId\n- CallAs\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_operation_preferences = \"example-3\"\ninput_operation_id = \"example-id-3\"\n\n# Return the response from calling `detect_stack_set_drift` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.detect_stack_set_drift(StackSetName=input_stack_set_name, OperationPreferences=input_operation_preferences, OperationId=input_operation_id)",
+    "completion_normalized": "cloudformation.detect_stack_set_drift(StackSetName=input_stack_set_name, OperationPreferences=input_operation_preferences, OperationId=input_operation_id)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_operation_preferences = \"example-3\"\ninput_operation_id = \"example-id-3\"\n\n# Return the response from calling `detect_stack_set_drift` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.detect_stack_set_drift(StackSetName=input_stack_set_name, OperationPreferences=input_operation_preferences, OperationId=input_operation_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.detect_stack_set_drift",
+          [
+            "StackSetName",
+            "OperationPreferences",
+            "OperationId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.406321048736572,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.detect_stack_set_drift",
+        [
+          "StackSetName",
+          "OperationPreferences",
+          "OperationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.408043146133423,
+    "backend": "ollama"
+  }
+}

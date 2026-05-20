@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_delete_item_01718_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.delete_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_key = \"data_1.csv\"\narg_expected = \"example-1\"\narg_conditional_operator = \"example-1\"\n\n# Use the existing dynamodb client to invoke `delete_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.delete_item\nRequired parameters:\n- TableName\n- Key\nOptional parameters:\n- Expected\n- ConditionalOperator\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_key = \"data_1.csv\"\narg_expected = \"example-1\"\narg_conditional_operator = \"example-1\"\n\n# Use the existing dynamodb client to invoke `delete_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.delete_item(TableName=arg_table_name, Key={\"data_1.csv\": {\"S\": arg_expected}}, Expected={\"data_1.csv\": {\"ComparisonOperator\": arg_conditional_operator}})",
+    "completion_normalized": "dynamodb.delete_item(TableName=arg_table_name, Key={\"data_1.csv\": {\"S\": arg_expected}}, Expected={\"data_1.csv\": {\"ComparisonOperator\": arg_conditional_operator}})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_table_name = \"Users1\"\narg_key = \"data_1.csv\"\narg_expected = \"example-1\"\narg_conditional_operator = \"example-1\"\n\n# Use the existing dynamodb client to invoke `delete_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.delete_item(TableName=arg_table_name, Key={\"data_1.csv\": {\"S\": arg_expected}}, Expected={\"data_1.csv\": {\"ComparisonOperator\": arg_conditional_operator}})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.delete_item",
+          [
+            "TableName",
+            "Key",
+            "Expected"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.679455995559692,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.delete_item",
+        [
+          "TableName",
+          "Key",
+          "Expected"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.68096685409546,
+    "backend": "ollama"
+  }
+}

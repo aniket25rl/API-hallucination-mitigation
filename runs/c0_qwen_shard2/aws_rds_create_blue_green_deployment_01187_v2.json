@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_blue_green_deployment_01187_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_blue_green_deployment",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nblue_green_deployment_name_val = \"example-name-2\"\nsource_val = \"example-2\"\ntarget_engine_version_val = \"example-2\"\ntarget_dbparameter_group_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `create_blue_green_deployment` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nblue_green_deployment_name_val = \"example-name-2\"\nsource_val = \"example-2\"\ntarget_engine_version_val = \"example-2\"\ntarget_dbparameter_group_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `create_blue_green_deployment` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_blue_green_deployment(\n    BlueGreenDeploymentName=blue_green_deployment_name_val,\n    Source=source_val,\n    TargetEngineVersion=target_engine_version_val,\n    TargetDBParameterGroupName=target_dbparameter_group_name_val\n)",
+    "completion_normalized": "rds.create_blue_green_deployment(\n    BlueGreenDeploymentName=blue_green_deployment_name_val,\n    Source=source_val,\n    TargetEngineVersion=target_engine_version_val,\n    TargetDBParameterGroupName=target_dbparameter_group_name_val\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nblue_green_deployment_name_val = \"example-name-2\"\nsource_val = \"example-2\"\ntarget_engine_version_val = \"example-2\"\ntarget_dbparameter_group_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `create_blue_green_deployment` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_blue_green_deployment(\n    BlueGreenDeploymentName=blue_green_deployment_name_val,\n    Source=source_val,\n    TargetEngineVersion=target_engine_version_val,\n    TargetDBParameterGroupName=target_dbparameter_group_name_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_blue_green_deployment",
+          [
+            "BlueGreenDeploymentName",
+            "Source",
+            "TargetEngineVersion",
+            "TargetDBParameterGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.521509170532227,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_blue_green_deployment",
+        [
+          "BlueGreenDeploymentName",
+          "Source",
+          "TargetEngineVersion",
+          "TargetDBParameterGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.52277398109436,
+    "backend": "ollama"
+  }
+}

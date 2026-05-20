@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_unassign_private_nat_gateway_address_05227_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.unassign_private_nat_gateway_address",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nprivate_ip_addresses_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `unassign_private_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.unassign_private_nat_gateway_address\nRequired parameters:\n- NatGatewayId\n- PrivateIpAddresses\nOptional parameters:\n- MaxDrainDurationSeconds\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nprivate_ip_addresses_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `unassign_private_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id_val, PrivateIpAddresses=[private_ip_addresses_val], MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id_val, PrivateIpAddresses=[private_ip_addresses_val], MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnat_gateway_id_val = \"example-id-2\"\nprivate_ip_addresses_val = \"example-2\"\nmax_drain_duration_seconds_val = 1\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `unassign_private_nat_gateway_address` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.unassign_private_nat_gateway_address(NatGatewayId=nat_gateway_id_val, PrivateIpAddresses=[private_ip_addresses_val], MaxDrainDurationSeconds=max_drain_duration_seconds_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.unassign_private_nat_gateway_address",
+          [
+            "NatGatewayId",
+            "PrivateIpAddresses",
+            "MaxDrainDurationSeconds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.588879108428955,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.unassign_private_nat_gateway_address",
+        [
+          "NatGatewayId",
+          "PrivateIpAddresses",
+          "MaxDrainDurationSeconds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.590245246887207,
+    "backend": "ollama"
+  }
+}

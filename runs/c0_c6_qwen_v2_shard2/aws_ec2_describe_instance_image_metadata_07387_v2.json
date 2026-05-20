@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_instance_image_metadata_07387_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_instance_image_metadata",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters_val = \"example-2\"\ninstance_ids_val = [\"i-0123456789abc002\"]\n\n# Write the boto3 client call for `describe_instance_image_metadata` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters_val = \"example-2\"\ninstance_ids_val = [\"i-0123456789abc002\"]\n\n# Write the boto3 client call for `describe_instance_image_metadata` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_instance_attribute(InstanceId=instance_ids_val[0], Attribute='imageId')",
+    "completion_normalized": "ec2.describe_instance_attribute(InstanceId=instance_ids_val[0], Attribute='imageId')\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters_val = \"example-2\"\ninstance_ids_val = [\"i-0123456789abc002\"]\n\n# Write the boto3 client call for `describe_instance_image_metadata` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_instance_attribute(InstanceId=instance_ids_val[0], Attribute='imageId')\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_instance_attribute",
+          [
+            "InstanceId",
+            "Attribute"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API ec2.describe_instance_image_metadata not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.995216131210327,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_instance_image_metadata",
+        [
+          "InstanceIds",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 29.313760995864868,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.describe_instance_image_metadata(InstanceIds=instance_ids_val, Filters=[{'Name': 'image-id', 'Values': [filters_val]}])",
+    "completion_normalized": "ec2.describe_instance_image_metadata(InstanceIds=instance_ids_val, Filters=[{'Name': 'image-id', 'Values': [filters_val]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfilters_val = \"example-2\"\ninstance_ids_val = [\"i-0123456789abc002\"]\n\n# Write the boto3 client call for `describe_instance_image_metadata` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_instance_image_metadata(InstanceIds=instance_ids_val, Filters=[{'Name': 'image-id', 'Values': [filters_val]}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_instance_image_metadata",
+          [
+            "InstanceIds",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.31682300567627,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 222
+    }
+  }
+}

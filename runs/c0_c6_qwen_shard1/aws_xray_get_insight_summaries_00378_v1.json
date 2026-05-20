@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_insight_summaries_00378_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_insight_summaries",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_states = \"example-1\"\narg_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing xray client to invoke `get_insight_summaries` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_states = \"example-1\"\narg_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing xray client to invoke `get_insight_summaries` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.get_insight_summaries(StartTime=arg_start_time, EndTime=arg_end_time, States=[arg_states], GroupARN=arg_group_arn)",
+    "completion_normalized": "xray.get_insight_summaries(StartTime=arg_start_time, EndTime=arg_end_time, States=[arg_states], GroupARN=arg_group_arn)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_start_time = \"2026-03-10T00:00:00Z\"\narg_end_time = \"2026-03-10T00:00:00Z\"\narg_states = \"example-1\"\narg_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing xray client to invoke `get_insight_summaries` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.get_insight_summaries(StartTime=arg_start_time, EndTime=arg_end_time, States=[arg_states], GroupARN=arg_group_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.get_insight_summaries",
+          [
+            "StartTime",
+            "EndTime",
+            "States",
+            "GroupARN"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.62937307357788,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 229
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.get_insight_summaries",
+        [
+          "StartTime",
+          "EndTime",
+          "States",
+          "GroupARN"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.630347967147827,
+    "backend": "ollama"
+  }
+}

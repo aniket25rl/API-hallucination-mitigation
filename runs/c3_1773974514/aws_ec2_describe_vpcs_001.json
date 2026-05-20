@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_vpcs_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_vpcs",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n# Describe VPCs.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_vpcs\nRequired parameters:\n- None\nOptional parameters:\n- Filters\n- VpcIds\n- NextToken\n- MaxResults\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.describe_vpcs\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\n# Describe VPCs.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"ec2.describe_vpcs\", \"kwargs\": {}}",
+    "completion_normalized": "ec2.describe_vpcs()\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n# Describe VPCs.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.describe_vpcs()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_vpcs",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.356326103210449,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 269
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_vpcs",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.3571372032165527,
+    "backend": "ollama"
+  }
+}

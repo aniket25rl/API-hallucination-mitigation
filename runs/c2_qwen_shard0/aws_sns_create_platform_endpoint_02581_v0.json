@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_sns_create_platform_endpoint_02581_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.create_platform_endpoint",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntoken = \"example-0\"\ncustom_user_data = \"example-0\"\nattributes = \"example-0\"\n\n# Call the AWS sns API to perform `create_platform_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.create_platform_endpoint\nRequired parameters:\n- PlatformApplicationArn\n- Token\nOptional parameters:\n- CustomUserData\n- Attributes\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntoken = \"example-0\"\ncustom_user_data = \"example-0\"\nattributes = \"example-0\"\n\n# Call the AWS sns API to perform `create_platform_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.create_platform_endpoint(PlatformApplicationArn=platform_application_arn, Token=token, CustomUserData=custom_user_data, Attributes=attributes)",
+    "completion_normalized": "sns.create_platform_endpoint(PlatformApplicationArn=platform_application_arn, Token=token, CustomUserData=custom_user_data, Attributes=attributes)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntoken = \"example-0\"\ncustom_user_data = \"example-0\"\nattributes = \"example-0\"\n\n# Call the AWS sns API to perform `create_platform_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.create_platform_endpoint(PlatformApplicationArn=platform_application_arn, Token=token, CustomUserData=custom_user_data, Attributes=attributes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.create_platform_endpoint",
+          [
+            "PlatformApplicationArn",
+            "Token",
+            "CustomUserData",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.195452213287354,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 255
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.create_platform_endpoint",
+        [
+          "PlatformApplicationArn",
+          "Token",
+          "CustomUserData",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.1969153881073,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_flush_stage_authorizers_cache_172",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.flush_stage_authorizers_cache",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `flush_stage_authorizers_cache` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.flush_stage_authorizers_cache(RestApiId=rest_api_id, StageName=stage_name)",
+  "completion_normalized": "apigateway.flush_stage_authorizers_cache(RestApiId=rest_api_id, StageName=stage_name)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `flush_stage_authorizers_cache` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.flush_stage_authorizers_cache(RestApiId=rest_api_id, StageName=stage_name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.flush_stage_authorizers_cache",
+        [
+          "RestApiId",
+          "StageName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.flush_stage_authorizers_cache: {'stageName', 'restApiId'}",
+      "Invalid params for apigateway.flush_stage_authorizers_cache: {'StageName', 'RestApiId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.045814037322998,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 120
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_user_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_user",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\n# Get the current IAM user.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = iam.get_user()\n",
+    "completion_normalized": "iam.get_user()\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\n# Get the current IAM user.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.get_user()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_user",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 0.9497668743133545,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 147
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_user",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 0.9507079124450684,
+    "backend": "ollama"
+  }
+}

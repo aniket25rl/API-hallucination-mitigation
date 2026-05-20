@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_delivery_destination_policy_00144_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_delivery_destination_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_delivery_destination_name = \"example-name-3\"\n\n# Return the response from calling `get_delivery_destination_policy` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_delivery_destination_name = \"example-name-3\"\n\n# Return the response from calling `get_delivery_destination_policy` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_delivery_destination_policy(DeliveryDestinationName=input_delivery_destination_name)",
+    "completion_normalized": "logs.get_delivery_destination_policy(DeliveryDestinationName=input_delivery_destination_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_delivery_destination_name = \"example-name-3\"\n\n# Return the response from calling `get_delivery_destination_policy` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery_destination_policy(DeliveryDestinationName=input_delivery_destination_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_delivery_destination_policy",
+          [
+            "DeliveryDestinationName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_delivery_destination_policy: {'deliveryDestinationName'}",
+        "Invalid params for logs.get_delivery_destination_policy: {'DeliveryDestinationName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9484820365905762,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.get_delivery_destination_policy",
+        [
+          "DeliveryDestinationName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.get_delivery_destination_policy: {'deliveryDestinationName'}",
+      "Invalid params for logs.get_delivery_destination_policy: {'DeliveryDestinationName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9487290382385254,
+    "backend": "ollama"
+  }
+}

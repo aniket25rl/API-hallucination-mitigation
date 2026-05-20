@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpc_endpoint_service_configuration_03898_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpc_endpoint_service_configuration",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_service_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_private_dns_name = \"example-name-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_endpoint_service_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_vpc_endpoint_service_configuration\nRequired parameters:\n- ServiceId\nOptional parameters:\n- DryRun\n- PrivateDnsName\n- RemovePrivateDnsName\n- AcceptanceRequired\n- AddNetworkLoadBalancerArns\n- RemoveNetworkLoadBalancerArns\n- AddGatewayLoadBalancerArns\n- RemoveGatewayLoadBalancerArns\n- AddSupportedIpAddressTypes\n- RemoveSupportedIpAddressTypes\n- AddSupportedRegions\n- RemoveSupportedRegions\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_service_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_private_dns_name = \"example-name-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_endpoint_service_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpc_endpoint_service_configuration(ServiceId=arg_service_id, DryRun=arg_dry_run, PrivateDnsName=arg_private_dns_name)",
+    "completion_normalized": "ec2.modify_vpc_endpoint_service_configuration(ServiceId=arg_service_id, DryRun=arg_dry_run, PrivateDnsName=arg_private_dns_name)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_service_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_private_dns_name = \"example-name-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_endpoint_service_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_endpoint_service_configuration(ServiceId=arg_service_id, DryRun=arg_dry_run, PrivateDnsName=arg_private_dns_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_vpc_endpoint_service_configuration",
+          [
+            "ServiceId",
+            "DryRun",
+            "PrivateDnsName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.325868129730225,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 308
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_vpc_endpoint_service_configuration",
+        [
+          "ServiceId",
+          "DryRun",
+          "PrivateDnsName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.327059984207153,
+    "backend": "ollama"
+  }
+}

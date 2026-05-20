@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_sns_add_permission_04355_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.add_permission",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nlabel_val = \"example-2\"\nawsaccount_id_val = \"example-id-2\"\naction_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nlabel_val = \"example-2\"\nawsaccount_id_val = \"example-id-2\"\naction_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.add_permission(\n    TopicArn=topic_arn_val,\n    Label=label_val,\n    AWSAccountIds=[awsaccount_id_val],\n    ActionName=[action_name_val]\n)",
+    "completion_normalized": "sns.add_permission(\n    TopicArn=topic_arn_val,\n    Label=label_val,\n    AWSAccountIds=[awsaccount_id_val],\n    ActionName=[action_name_val]\n)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nlabel_val = \"example-2\"\nawsaccount_id_val = \"example-id-2\"\naction_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.add_permission(\n    TopicArn=topic_arn_val,\n    Label=label_val,\n    AWSAccountIds=[awsaccount_id_val],\n    ActionName=[action_name_val]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sns.add_permission",
+          [
+            "TopicArn",
+            "Label",
+            "AWSAccountIds",
+            "ActionName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for sns.add_permission: {'AWSAccountId'}",
+        "Invalid params for sns.add_permission: {'AWSAccountIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.933191299438477,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 197
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.add_permission",
+        [
+          "TopicArn",
+          "Label",
+          "AWSAccountId",
+          "ActionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 30.931870937347412,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "sns.add_permission(TopicArn=topic_arn_val, Label=label_val, AWSAccountId=awsaccount_id_val, ActionName=action_name_val)",
+    "completion_normalized": "sns.add_permission(TopicArn=topic_arn_val, Label=label_val, AWSAccountId=awsaccount_id_val, ActionName=action_name_val)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nlabel_val = \"example-2\"\nawsaccount_id_val = \"example-id-2\"\naction_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.add_permission(TopicArn=topic_arn_val, Label=label_val, AWSAccountId=awsaccount_id_val, ActionName=action_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.add_permission",
+          [
+            "TopicArn",
+            "Label",
+            "AWSAccountId",
+            "ActionName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.99618411064148,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 347
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_peering_connection_394",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_peering_connection",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_peering_connection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_vpc_peering_connection\nRequired parameters:\n- VpcId\nOptional parameters:\n- PeerRegion\n- TagSpecifications\n- DryRun\n- PeerVpcId\n- PeerOwnerId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_peering_connection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.create_vpc_peering_connection(VpcId=vpc_id)\n",
+    "completion_normalized": "ec2.create_vpc_peering_connection(VpcId=vpc_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_peering_connection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_peering_connection(VpcId=vpc_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpc_peering_connection",
+          [
+            "VpcId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.2149100303649902,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 349
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpc_peering_connection",
+        [
+          "VpcId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.215653657913208,
+    "backend": "ollama"
+  }
+}

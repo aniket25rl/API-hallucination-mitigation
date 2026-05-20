@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_rule_01591_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_rule",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nrule_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconditions_val = \"example-2\"\nactions_val = \"example-2\"\n\n# Write the boto3 client call for `modify_rule` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nrule_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconditions_val = \"example-2\"\nactions_val = \"example-2\"\n\n# Write the boto3 client call for `modify_rule` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_rule(RuleArn=rule_arn_val, Conditions=[{'Field': 'path-pattern', 'Values': [conditions_val]}], Actions=[{'Type': 'forward', 'TargetGroupArn': actions_val}])",
+    "completion_normalized": "elbv2.modify_rule(RuleArn=rule_arn_val, Conditions=[{'Field': 'path-pattern', 'Values': [conditions_val]}], Actions=[{'Type': 'forward', 'TargetGroupArn': actions_val}])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nrule_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nconditions_val = \"example-2\"\nactions_val = \"example-2\"\n\n# Write the boto3 client call for `modify_rule` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_rule(RuleArn=rule_arn_val, Conditions=[{'Field': 'path-pattern', 'Values': [conditions_val]}], Actions=[{'Type': 'forward', 'TargetGroupArn': actions_val}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.modify_rule",
+          [
+            "RuleArn",
+            "Conditions",
+            "Actions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.451306104660034,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_rule",
+        [
+          "RuleArn",
+          "Conditions",
+          "Actions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 18.452116012573242,
+    "backend": "ollama"
+  }
+}

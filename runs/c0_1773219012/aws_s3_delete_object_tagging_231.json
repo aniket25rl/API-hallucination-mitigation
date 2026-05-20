@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_object_tagging_231",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_object_tagging",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Call the AWS s3 API to perform `delete_object_tagging` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "s3.delete_object_tagging(Bucket=bucket, Key=key)",
+    "completion_normalized": "s3.delete_object_tagging(Bucket=bucket, Key=key)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Call the AWS s3 API to perform `delete_object_tagging` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.delete_object_tagging(Bucket=bucket, Key=key)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_object_tagging",
+          [
+            "Bucket",
+            "Key"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.081965684890747,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_object_tagging",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.0827651023864746,
+    "backend": "ollama"
+  }
+}

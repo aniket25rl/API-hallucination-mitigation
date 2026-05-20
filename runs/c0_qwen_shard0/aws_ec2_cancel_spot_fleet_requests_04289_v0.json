@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_cancel_spot_fleet_requests_04289_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.cancel_spot_fleet_requests",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nspot_fleet_request_ids = \"example-0\"\nterminate_instances = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `cancel_spot_fleet_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nspot_fleet_request_ids = \"example-0\"\nterminate_instances = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `cancel_spot_fleet_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.cancel_spot_fleet_requests(SpotFleetRequestIds=[spot_fleet_request_ids], TerminateInstances=terminate_instances, DryRun=dry_run)",
+    "completion_normalized": "ec2.cancel_spot_fleet_requests(SpotFleetRequestIds=[spot_fleet_request_ids], TerminateInstances=terminate_instances, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nspot_fleet_request_ids = \"example-0\"\nterminate_instances = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `cancel_spot_fleet_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.cancel_spot_fleet_requests(SpotFleetRequestIds=[spot_fleet_request_ids], TerminateInstances=terminate_instances, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.cancel_spot_fleet_requests",
+          [
+            "SpotFleetRequestIds",
+            "TerminateInstances",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.587185859680176,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.cancel_spot_fleet_requests",
+        [
+          "SpotFleetRequestIds",
+          "TerminateInstances",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.58788514137268,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_detach_role_policy_03058_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.detach_role_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing iam client to invoke `detach_role_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing iam client to invoke `detach_role_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.detach_role_policy(RoleName=arg_role_name, PolicyArn=arg_policy_arn)",
+    "completion_normalized": "iam.detach_role_policy(RoleName=arg_role_name, PolicyArn=arg_policy_arn)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_role_name = \"example-name-1\"\narg_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing iam client to invoke `detach_role_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.detach_role_policy(RoleName=arg_role_name, PolicyArn=arg_policy_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.detach_role_policy",
+          [
+            "RoleName",
+            "PolicyArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.371463298797607,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.detach_role_policy",
+        [
+          "RoleName",
+          "PolicyArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.37259292602539,
+    "backend": "ollama"
+  }
+}

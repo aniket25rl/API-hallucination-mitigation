@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_metrics_configuration_05514_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_metrics_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_id = \"example-id-1\"\narg_metrics_configuration = \"example-1\"\narg_expected_bucket_owner = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `put_bucket_metrics_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_id = \"example-id-1\"\narg_metrics_configuration = \"example-1\"\narg_expected_bucket_owner = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `put_bucket_metrics_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_metrics_configuration(Bucket=arg_bucket, Id=arg_id, MetricsConfiguration=arg_metrics_configuration, ExpectedBucketOwner=arg_expected_bucket_owner)",
+    "completion_normalized": "s3.put_bucket_metrics_configuration(Bucket=arg_bucket, Id=arg_id, MetricsConfiguration=arg_metrics_configuration, ExpectedBucketOwner=arg_expected_bucket_owner)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_bucket = \"my-bucket-1\"\narg_id = \"example-id-1\"\narg_metrics_configuration = \"example-1\"\narg_expected_bucket_owner = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `put_bucket_metrics_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_metrics_configuration(Bucket=arg_bucket, Id=arg_id, MetricsConfiguration=arg_metrics_configuration, ExpectedBucketOwner=arg_expected_bucket_owner)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_metrics_configuration",
+          [
+            "Bucket",
+            "Id",
+            "MetricsConfiguration",
+            "ExpectedBucketOwner"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.804208278656006,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_metrics_configuration",
+        [
+          "Bucket",
+          "Id",
+          "MetricsConfiguration",
+          "ExpectedBucketOwner"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 11.80559778213501,
+    "backend": "ollama"
+  }
+}

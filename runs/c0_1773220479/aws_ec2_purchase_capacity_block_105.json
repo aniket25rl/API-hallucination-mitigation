@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_purchase_capacity_block_105",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.purchase_capacity_block",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_block_offering_id = \"example-id\"\ninstance_platform = \"example\"\n\n# Call the AWS ec2 API to perform `purchase_capacity_block` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.purchase_capacity_reservations(\n    CapacityReservationPurchaseRequest={\n        'CapacityReservationId': capacity_block_offering_id,\n        'InstancePlatform': instance_platform\n    }\n)\n",
+    "completion_normalized": "ec2.purchase_capacity_reservations(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_block_offering_id = \"example-id\"\ninstance_platform = \"example\"\n\n# Call the AWS ec2 API to perform `purchase_capacity_block` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.purchase_capacity_reservations(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.736402750015259,
+      "done_reason": "stop",
+      "eval_count": 58,
+      "prompt_eval_count": 255
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.566419839859009,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.purchase_capacity_reservations(\n    CapacityReservation={\n        'CapacityReservationId': capacity_block_offering_id,\n        'InstancePlatform': instance_platform\n    }\n)\n",
+    "completion_normalized": "ec2.purchase_capacity_reservations(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_block_offering_id = \"example-id\"\ninstance_platform = \"example\"\n\n# Call the AWS ec2 API to perform `purchase_capacity_block` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.purchase_capacity_reservations(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.829239845275879,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 324
+    }
+  }
+}

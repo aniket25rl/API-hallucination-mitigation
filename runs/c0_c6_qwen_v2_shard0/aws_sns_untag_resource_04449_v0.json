@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_sns_untag_resource_04449_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.untag_resource",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS sns API to perform `untag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS sns API to perform `untag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.untag_resource(ResourceArn=resource_arn, TagKeys=tag_keys)",
+    "completion_normalized": "sns.untag_resource(ResourceArn=resource_arn, TagKeys=tag_keys)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS sns API to perform `untag_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.untag_resource(ResourceArn=resource_arn, TagKeys=tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.untag_resource",
+          [
+            "ResourceArn",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.99760103225708,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.untag_resource",
+        [
+          "ResourceArn",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.998617887496948,
+    "backend": "ollama"
+  }
+}

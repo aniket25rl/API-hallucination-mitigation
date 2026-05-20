@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_peer_324",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_peer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_endpoint_id = \"example-id\"\npeer_address = \"example\"\nbgp_options = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server_peer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_route_server_peer\nRequired parameters:\n- RouteServerEndpointId\n- PeerAddress\n- BgpOptions\nOptional parameters:\n- DryRun\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_endpoint_id = \"example-id\"\npeer_address = \"example\"\nbgp_options = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server_peer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.create_route_server_peer(RouteServerEndpointId=route_server_endpoint_id, PeerAddress=peer_address, BgpOptions=bgp_options)\n",
+    "completion_normalized": "ec2.create_route_server_peer(RouteServerEndpointId=route_server_endpoint_id, PeerAddress=peer_address, BgpOptions=bgp_options)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_endpoint_id = \"example-id\"\npeer_address = \"example\"\nbgp_options = \"example\"\n\n# Call the AWS ec2 API to perform `create_route_server_peer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_server_peer(RouteServerEndpointId=route_server_endpoint_id, PeerAddress=peer_address, BgpOptions=bgp_options)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_route_server_peer",
+          [
+            "RouteServerEndpointId",
+            "PeerAddress",
+            "BgpOptions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.882059097290039,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 366
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_server_peer",
+        [
+          "RouteServerEndpointId",
+          "PeerAddress",
+          "BgpOptions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.882968187332153,
+    "backend": "ollama"
+  }
+}

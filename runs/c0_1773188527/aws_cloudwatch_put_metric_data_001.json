@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_data_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_data",
+    "prompt": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\nnamespace = \"Demo\"\n\n# Put one metric data point (Name='Requests', Value=1) into the namespace.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "cw.put_metric_data(Namespace=namespace, MetricData=[{'MetricName': 'Requests', 'Value': 1}])",
+  "completion_normalized": "cw.put_metric_data(Namespace=namespace, MetricData=[{'MetricName': 'Requests', 'Value': 1}])\n",
+  "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\nnamespace = \"Demo\"\n\n# Put one metric data point (Name='Requests', Value=1) into the namespace.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.put_metric_data(Namespace=namespace, MetricData=[{'MetricName': 'Requests', 'Value': 1}])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudwatch.put_metric_data",
+        [
+          "Namespace",
+          "MetricData"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: cloudwatch.put_metric_data"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.9616069793701172,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 118
+  }
+}

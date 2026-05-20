@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_batch_modify_cluster_snapshots_03238_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.batch_modify_cluster_snapshots",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_snapshot_identifier_list = \"example-1\"\narg_manual_snapshot_retention_period = \"example-1\"\narg_force = \"example-1\"\n\n# Use the existing redshift client to invoke `batch_modify_cluster_snapshots` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.batch_modify_cluster_snapshots\nRequired parameters:\n- SnapshotIdentifierList\nOptional parameters:\n- ManualSnapshotRetentionPeriod\n- Force\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_snapshot_identifier_list = \"example-1\"\narg_manual_snapshot_retention_period = \"example-1\"\narg_force = \"example-1\"\n\n# Use the existing redshift client to invoke `batch_modify_cluster_snapshots` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.batch_modify_cluster_snapshots(SnapshotIdentifierList=[arg_snapshot_identifier_list], ManualSnapshotRetentionPeriod=int(arg_manual_snapshot_retention_period), Force=bool(arg_force))",
+    "completion_normalized": "redshift.batch_modify_cluster_snapshots(SnapshotIdentifierList=[arg_snapshot_identifier_list], ManualSnapshotRetentionPeriod=int(arg_manual_snapshot_retention_period), Force=bool(arg_force))\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_snapshot_identifier_list = \"example-1\"\narg_manual_snapshot_retention_period = \"example-1\"\narg_force = \"example-1\"\n\n# Use the existing redshift client to invoke `batch_modify_cluster_snapshots` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.batch_modify_cluster_snapshots(SnapshotIdentifierList=[arg_snapshot_identifier_list], ManualSnapshotRetentionPeriod=int(arg_manual_snapshot_retention_period), Force=bool(arg_force))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.batch_modify_cluster_snapshots",
+          [
+            "SnapshotIdentifierList",
+            "ManualSnapshotRetentionPeriod",
+            "Force"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.96099090576172,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.batch_modify_cluster_snapshots",
+        [
+          "SnapshotIdentifierList",
+          "ManualSnapshotRetentionPeriod",
+          "Force"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.96234393119812,
+    "backend": "ollama"
+  }
+}

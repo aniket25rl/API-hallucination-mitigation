@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_statistics_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_statistics",
+    "prompt": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.get_metric_statistics\nRequired parameters:\n- Namespace\n- MetricName\n- StartTime\n- EndTime\n- Period\nOptional parameters:\n- Dimensions\n- Statistics\n- ExtendedStatistics\n- Unit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"cloudwatch.get_metric_statistics\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```json\n{\n  \"api\": \"cloudwatch.get_metric_statistics\",\n  \"kwargs\": {\n    \"Namespace\": \"AWS/EC2\",\n    \"MetricName\": \"CPUUtilization\",\n    \"StartTime\": \"2023-04-01T00:00:00Z\",\n    \"EndTime\": \"2023-04-02T00:00:00Z\",\n    \"Period\": 3600,\n    \"Statistics\": [\"Average\"]\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API cloudwatch.get_metric_statistics not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.369339227676392,
+      "done_reason": "stop",
+      "eval_count": 114,
+      "prompt_eval_count": 282
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API cloudwatch.get_metric_statistics not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 22.092196226119995,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"cloudwatch.get_metric_statistics\",\n  \"kwargs\": {\n    \"Namespace\": \"AWS/EC2\",\n    \"MetricName\": \"CPUUtilization\",\n    \"StartTime\": \"2023-04-01T00:00:00Z\",\n    \"EndTime\": \"2023-04-02T00:00:00Z\",\n    \"Period\": 3600,\n    \"Statistics\": [\"Average\"]\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API cloudwatch.get_metric_statistics not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.721300840377808,
+      "done_reason": "stop",
+      "eval_count": 114,
+      "prompt_eval_count": 339
+    }
+  }
+}

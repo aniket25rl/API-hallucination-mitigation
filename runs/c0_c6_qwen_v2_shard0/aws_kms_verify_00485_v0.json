@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_kms_verify_00485_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.verify",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nmessage = \"hello-0\"\nsignature = \"example-0\"\nsigning_algorithm = \"example-0\"\nmessage_type = \"hello-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `verify` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nmessage = \"hello-0\"\nsignature = \"example-0\"\nsigning_algorithm = \"example-0\"\nmessage_type = \"hello-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `verify` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.verify(KeyId=key_id, Message=message, Signature=signature, SigningAlgorithm=signing_algorithm, MessageType=message_type, GrantTokens=grant_tokens)",
+    "completion_normalized": "kms.verify(KeyId=key_id, Message=message, Signature=signature, SigningAlgorithm=signing_algorithm, MessageType=message_type, GrantTokens=grant_tokens)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nmessage = \"hello-0\"\nsignature = \"example-0\"\nsigning_algorithm = \"example-0\"\nmessage_type = \"hello-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `verify` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.verify(KeyId=key_id, Message=message, Signature=signature, SigningAlgorithm=signing_algorithm, MessageType=message_type, GrantTokens=grant_tokens)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.verify",
+          [
+            "KeyId",
+            "Message",
+            "Signature",
+            "SigningAlgorithm",
+            "MessageType",
+            "GrantTokens"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.788331985473633,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.verify",
+        [
+          "KeyId",
+          "Message",
+          "Signature",
+          "SigningAlgorithm",
+          "MessageType",
+          "GrantTokens"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 16.790791034698486,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_snapshot_07715_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsnapshot_identifier_val = \"example-2\"\ndbinstance_identifier_val = \"i-0123456789abc002\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_db_snapshot` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsnapshot_identifier_val = \"example-2\"\ndbinstance_identifier_val = \"i-0123456789abc002\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_db_snapshot` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier_val, DBInstanceIdentifier=dbinstance_identifier_val, Tags=tags_val)",
+    "completion_normalized": "rds.create_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier_val, DBInstanceIdentifier=dbinstance_identifier_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsnapshot_identifier_val = \"example-2\"\ndbinstance_identifier_val = \"i-0123456789abc002\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_db_snapshot` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_snapshot(DBSnapshotIdentifier=dbsnapshot_identifier_val, DBInstanceIdentifier=dbinstance_identifier_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_snapshot",
+          [
+            "DBSnapshotIdentifier",
+            "DBInstanceIdentifier",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.659652948379517,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 192
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_snapshot",
+        [
+          "DBSnapshotIdentifier",
+          "DBInstanceIdentifier",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.66044020652771,
+    "backend": "ollama"
+  }
+}

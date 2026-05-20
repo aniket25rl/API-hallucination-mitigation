@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_mac_03570_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_mac",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_message = \"hello-1\"\narg_key_id = \"example-id-1\"\narg_mac_algorithm = \"example-1\"\narg_grant_tokens = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing kms client to invoke `generate_mac` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_message = \"hello-1\"\narg_key_id = \"example-id-1\"\narg_mac_algorithm = \"example-1\"\narg_grant_tokens = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing kms client to invoke `generate_mac` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.generate_mac(KeyId=arg_key_id, Message=arg_message, MacAlgorithm=arg_mac_algorithm, GrantTokens=arg_grant_tokens, DryRun=arg_dry_run)",
+    "completion_normalized": "kms.generate_mac(KeyId=arg_key_id, Message=arg_message, MacAlgorithm=arg_mac_algorithm, GrantTokens=arg_grant_tokens, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_message = \"hello-1\"\narg_key_id = \"example-id-1\"\narg_mac_algorithm = \"example-1\"\narg_grant_tokens = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing kms client to invoke `generate_mac` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.generate_mac(KeyId=arg_key_id, Message=arg_message, MacAlgorithm=arg_mac_algorithm, GrantTokens=arg_grant_tokens, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.generate_mac",
+          [
+            "KeyId",
+            "Message",
+            "MacAlgorithm",
+            "GrantTokens",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.946654319763184,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.generate_mac",
+        [
+          "KeyId",
+          "Message",
+          "MacAlgorithm",
+          "GrantTokens",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.947674036026001,
+    "backend": "ollama"
+  }
+}

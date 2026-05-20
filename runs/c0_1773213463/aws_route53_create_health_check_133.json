@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_health_check_133",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_health_check",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhealth_check_config = \"example\"\n\n# Call the AWS route53 API to perform `create_health_check` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "route53.create_health_check(CallerReference=caller_reference, HealthCheckConfig=health_check_config)",
+  "completion_normalized": "route53.create_health_check(CallerReference=caller_reference, HealthCheckConfig=health_check_config)\n",
+  "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhealth_check_config = \"example\"\n\n# Call the AWS route53 API to perform `create_health_check` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = route53.create_health_check(CallerReference=caller_reference, HealthCheckConfig=health_check_config)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.create_health_check",
+        [
+          "CallerReference",
+          "HealthCheckConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.088003158569336,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 116
+  }
+}

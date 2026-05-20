@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_import_table_00889_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.import_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ns3_bucket_source = \"my-bucket-0\"\ninput_format = \"example-0\"\ntable_creation_parameters = \"example-0\"\nclient_token = \"example-0\"\ninput_format_options = \"example-0\"\n\n# Call the AWS dynamodb API to perform `import_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ns3_bucket_source = \"my-bucket-0\"\ninput_format = \"example-0\"\ntable_creation_parameters = \"example-0\"\nclient_token = \"example-0\"\ninput_format_options = \"example-0\"\n\n# Call the AWS dynamodb API to perform `import_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.import_table(S3Bucket=s3_bucket_source, InputFormat=input_format, TableCreationParameters=table_creation_parameters, ClientToken=client_token, InputFormatOptions=input_format_options)",
+    "completion_normalized": "dynamodb.import_table(S3Bucket=s3_bucket_source, InputFormat=input_format, TableCreationParameters=table_creation_parameters, ClientToken=client_token, InputFormatOptions=input_format_options)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ns3_bucket_source = \"my-bucket-0\"\ninput_format = \"example-0\"\ntable_creation_parameters = \"example-0\"\nclient_token = \"example-0\"\ninput_format_options = \"example-0\"\n\n# Call the AWS dynamodb API to perform `import_table` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.import_table(S3Bucket=s3_bucket_source, InputFormat=input_format, TableCreationParameters=table_creation_parameters, ClientToken=client_token, InputFormatOptions=input_format_options)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.import_table",
+          [
+            "S3Bucket",
+            "InputFormat",
+            "TableCreationParameters",
+            "ClientToken",
+            "InputFormatOptions"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for dynamodb.import_table: {'S3BucketSource'}",
+        "Invalid params for dynamodb.import_table: {'S3Bucket'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.113096952438354,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.import_table",
+        [
+          "S3Bucket",
+          "InputFormat",
+          "TableCreationParameters",
+          "ClientToken",
+          "InputFormatOptions"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for dynamodb.import_table: {'S3BucketSource'}",
+      "Invalid params for dynamodb.import_table: {'S3Bucket'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.11461591720581,
+    "backend": "ollama"
+  }
+}

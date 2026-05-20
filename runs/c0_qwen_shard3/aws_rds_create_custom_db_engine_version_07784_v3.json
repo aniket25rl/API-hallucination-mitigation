@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_custom_db_engine_version_07784_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_custom_db_engine_version",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_engine = \"example-3\"\ninput_engine_version = \"example-3\"\ninput_database_installation_files_s3_bucket_name = \"my-bucket-3\"\ninput_database_installation_files_s3_prefix = \"logs/3/\"\n\n# Return the response from calling `create_custom_db_engine_version` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_engine = \"example-3\"\ninput_engine_version = \"example-3\"\ninput_database_installation_files_s3_bucket_name = \"my-bucket-3\"\ninput_database_installation_files_s3_prefix = \"logs/3/\"\n\n# Return the response from calling `create_custom_db_engine_version` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_custom_db_engine_version(\n    Engine=input_engine,\n    EngineVersion=input_engine_version,\n    DatabaseInstallationFilesS3BucketName=input_database_installation_files_s3_bucket_name,\n    DatabaseInstallationFilesS3Prefix=input_database_installation_files_s3_prefix\n)",
+    "completion_normalized": "rds.create_custom_db_engine_version(\n    Engine=input_engine,\n    EngineVersion=input_engine_version,\n    DatabaseInstallationFilesS3BucketName=input_database_installation_files_s3_bucket_name,\n    DatabaseInstallationFilesS3Prefix=input_database_installation_files_s3_prefix\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_engine = \"example-3\"\ninput_engine_version = \"example-3\"\ninput_database_installation_files_s3_bucket_name = \"my-bucket-3\"\ninput_database_installation_files_s3_prefix = \"logs/3/\"\n\n# Return the response from calling `create_custom_db_engine_version` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_custom_db_engine_version(\n    Engine=input_engine,\n    EngineVersion=input_engine_version,\n    DatabaseInstallationFilesS3BucketName=input_database_installation_files_s3_bucket_name,\n    DatabaseInstallationFilesS3Prefix=input_database_installation_files_s3_prefix\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_custom_db_engine_version",
+          [
+            "Engine",
+            "EngineVersion",
+            "DatabaseInstallationFilesS3BucketName",
+            "DatabaseInstallationFilesS3Prefix"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.782095193862915,
+      "done_reason": "stop",
+      "eval_count": 56,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_custom_db_engine_version",
+        [
+          "Engine",
+          "EngineVersion",
+          "DatabaseInstallationFilesS3BucketName",
+          "DatabaseInstallationFilesS3Prefix"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.783495903015137,
+    "backend": "ollama"
+  }
+}

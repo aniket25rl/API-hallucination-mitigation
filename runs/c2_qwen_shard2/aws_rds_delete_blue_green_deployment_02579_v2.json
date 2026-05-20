@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_blue_green_deployment_02579_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_blue_green_deployment",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nblue_green_deployment_identifier_val = \"example-2\"\ndelete_target_val = \"example-2\"\n\n# Write the boto3 client call for `delete_blue_green_deployment` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.delete_blue_green_deployment\nRequired parameters:\n- BlueGreenDeploymentIdentifier\nOptional parameters:\n- DeleteTarget\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\nblue_green_deployment_identifier_val = \"example-2\"\ndelete_target_val = \"example-2\"\n\n# Write the boto3 client call for `delete_blue_green_deployment` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_blue_green_deployment(BlueGreenDeploymentIdentifier=blue_green_deployment_identifier_val, DeleteTarget=delete_target_val)",
+    "completion_normalized": "rds.delete_blue_green_deployment(BlueGreenDeploymentIdentifier=blue_green_deployment_identifier_val, DeleteTarget=delete_target_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nblue_green_deployment_identifier_val = \"example-2\"\ndelete_target_val = \"example-2\"\n\n# Write the boto3 client call for `delete_blue_green_deployment` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_blue_green_deployment(BlueGreenDeploymentIdentifier=blue_green_deployment_identifier_val, DeleteTarget=delete_target_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.delete_blue_green_deployment",
+          [
+            "BlueGreenDeploymentIdentifier",
+            "DeleteTarget"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.80522084236145,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 231
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_blue_green_deployment",
+        [
+          "BlueGreenDeploymentIdentifier",
+          "DeleteTarget"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.805931091308594,
+    "backend": "ollama"
+  }
+}

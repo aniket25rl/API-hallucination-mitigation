@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_purchase_capacity_block_105",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.purchase_capacity_block",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_block_offering_id = \"example-id\"\ninstance_platform = \"example\"\n\n# Call the AWS ec2 API to perform `purchase_capacity_block` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.purchase_capacity_block(CapacityBlockOfferingId=capacity_block_offering_id, InstancePlatform=instance_platform)",
+    "completion_normalized": "ec2.purchase_capacity_block(CapacityBlockOfferingId=capacity_block_offering_id, InstancePlatform=instance_platform)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_block_offering_id = \"example-id\"\ninstance_platform = \"example\"\n\n# Call the AWS ec2 API to perform `purchase_capacity_block` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.purchase_capacity_block(CapacityBlockOfferingId=capacity_block_offering_id, InstancePlatform=instance_platform)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.purchase_capacity_block",
+          [
+            "CapacityBlockOfferingId",
+            "InstancePlatform"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.972982168197632,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.purchase_capacity_block",
+        [
+          "CapacityBlockOfferingId",
+          "InstancePlatform"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9738359451293945,
+    "backend": "ollama"
+  }
+}

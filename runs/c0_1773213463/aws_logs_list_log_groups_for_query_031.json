@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_logs_list_log_groups_for_query_031",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.list_log_groups_for_query",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nquery_id = \"example-id\"\n\n# Call the AWS logs API to perform `list_log_groups_for_query` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "logs.list_log_groups_for_query(QueryId=query_id)",
+  "completion_normalized": "logs.list_log_groups_for_query(QueryId=query_id)\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nquery_id = \"example-id\"\n\n# Call the AWS logs API to perform `list_log_groups_for_query` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.list_log_groups_for_query(QueryId=query_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.list_log_groups_for_query",
+        [
+          "QueryId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.list_log_groups_for_query: {'queryId'}",
+      "Invalid params for logs.list_log_groups_for_query: {'QueryId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.172140121459961,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 106
+  }
+}

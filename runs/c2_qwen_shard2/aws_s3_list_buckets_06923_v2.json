@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_buckets_06923_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_buckets",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nmax_buckets_val = \"my-bucket-2\"\ncontinuation_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_buckets` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.list_buckets\nRequired parameters:\n- None\nOptional parameters:\n- MaxBuckets\n- ContinuationToken\n- Prefix\n- BucketRegion\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nmax_buckets_val = \"my-bucket-2\"\ncontinuation_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_buckets` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.list_buckets(MaxBuckets=max_buckets_val, ContinuationToken=continuation_token_val)",
+    "completion_normalized": "s3.list_buckets(MaxBuckets=max_buckets_val, ContinuationToken=continuation_token_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nmax_buckets_val = \"my-bucket-2\"\ncontinuation_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_buckets` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_buckets(MaxBuckets=max_buckets_val, ContinuationToken=continuation_token_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.list_buckets",
+          [
+            "MaxBuckets",
+            "ContinuationToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.847468852996826,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_buckets",
+        [
+          "MaxBuckets",
+          "ContinuationToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.848172187805176,
+    "backend": "ollama"
+  }
+}

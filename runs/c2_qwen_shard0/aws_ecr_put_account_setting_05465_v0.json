@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ecr_put_account_setting_05465_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.put_account_setting",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name-0\"\nvalue = \"example-0\"\n\n# Call the AWS ecr API to perform `put_account_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.put_account_setting\nRequired parameters:\n- name\n- value\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name-0\"\nvalue = \"example-0\"\n\n# Call the AWS ecr API to perform `put_account_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.put_account_setting(name=name, value=value)",
+    "completion_normalized": "ecr.put_account_setting(name=name, value=value)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name-0\"\nvalue = \"example-0\"\n\n# Call the AWS ecr API to perform `put_account_setting` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.put_account_setting(name=name, value=value)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.put_account_setting",
+          [
+            "name",
+            "value"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.30787706375122,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 215
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.put_account_setting",
+        [
+          "name",
+          "value"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.3088219165802,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_insight_rule_07362_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_insight_rule",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_rule_name = \"example-name-1\"\narg_rule_definition = \"example-1\"\narg_rule_state = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing cloudwatch client to invoke `put_insight_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_rule_name = \"example-name-1\"\narg_rule_definition = \"example-1\"\narg_rule_state = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing cloudwatch client to invoke `put_insight_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_insight_rule(InsightRuleName=arg_rule_name, RuleDefinition=arg_rule_definition, RuleState=arg_rule_state, Tags=arg_tags)",
+    "completion_normalized": "cloudwatch.put_insight_rule(InsightRuleName=arg_rule_name, RuleDefinition=arg_rule_definition, RuleState=arg_rule_state, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_rule_name = \"example-name-1\"\narg_rule_definition = \"example-1\"\narg_rule_state = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing cloudwatch client to invoke `put_insight_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_insight_rule(InsightRuleName=arg_rule_name, RuleDefinition=arg_rule_definition, RuleState=arg_rule_state, Tags=arg_tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.put_insight_rule",
+          [
+            "InsightRuleName",
+            "RuleDefinition",
+            "RuleState",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for cloudwatch.put_insight_rule: {'RuleName'}",
+        "Invalid params for cloudwatch.put_insight_rule: {'InsightRuleName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.408904314041138,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudwatch.put_insight_rule",
+        [
+          "InsightRuleName",
+          "RuleDefinition",
+          "RuleState",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for cloudwatch.put_insight_rule: {'RuleName'}",
+      "Invalid params for cloudwatch.put_insight_rule: {'InsightRuleName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.40963101387024,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_exports_02224_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_exports",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_max_results = 10\n\n# Return the response from calling `list_exports` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_max_results = 10\n\n# Return the response from calling `list_exports` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.list_exports(ExportArn=input_table_arn, MaxResults=input_max_results)",
+    "completion_normalized": "dynamodb.list_exports(ExportArn=input_table_arn, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_max_results = 10\n\n# Return the response from calling `list_exports` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_exports(ExportArn=input_table_arn, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.list_exports",
+          [
+            "ExportArn",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for dynamodb.list_exports: {'ExportArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.140417098999023,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.list_exports",
+        [
+          "ExportArn",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for dynamodb.list_exports: {'ExportArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.141409158706665,
+    "backend": "ollama"
+  }
+}

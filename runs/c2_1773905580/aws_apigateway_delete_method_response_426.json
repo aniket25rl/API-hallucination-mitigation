@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_delete_method_response_426",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.delete_method_response",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nresource_id = \"example-id\"\nhttp_method = \"example\"\nstatus_code = \"example\"\n\n# Call the AWS apigateway API to perform `delete_method_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.delete_method_response\nRequired parameters:\n- restApiId\n- resourceId\n- httpMethod\n- statusCode\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nresource_id = \"example-id\"\nhttp_method = \"example\"\nstatus_code = \"example\"\n\n# Call the AWS apigateway API to perform `delete_method_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.delete_method_response(restApiId=rest_api_id, resourceId=resource_id, httpMethod=http_method, statusCode=statusCode)",
+    "completion_normalized": "apigateway.delete_method_response(restApiId=rest_api_id, resourceId=resource_id, httpMethod=http_method, statusCode=statusCode)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nresource_id = \"example-id\"\nhttp_method = \"example\"\nstatus_code = \"example\"\n\n# Call the AWS apigateway API to perform `delete_method_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.delete_method_response(restApiId=rest_api_id, resourceId=resource_id, httpMethod=http_method, statusCode=statusCode)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.delete_method_response",
+          [
+            "restApiId",
+            "resourceId",
+            "httpMethod",
+            "statusCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.9569740295410156,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.delete_method_response",
+        [
+          "restApiId",
+          "resourceId",
+          "httpMethod",
+          "statusCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.957881212234497,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_object_legal_hold_01943_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_object_legal_hold",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nkey_val = \"data_2.csv\"\nlegal_hold_val = \"example-2\"\nrequest_payer_val = \"example-2\"\n\n# Write the boto3 client call for `put_object_legal_hold` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_object_legal_hold\nRequired parameters:\n- Bucket\n- Key\nOptional parameters:\n- LegalHold\n- RequestPayer\n- VersionId\n- ContentMD5\n- ChecksumAlgorithm\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nkey_val = \"data_2.csv\"\nlegal_hold_val = \"example-2\"\nrequest_payer_val = \"example-2\"\n\n# Write the boto3 client call for `put_object_legal_hold` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_object_legal_hold(Bucket=bucket_val, Key=key_val, LegalHold=legal_hold_val, RequestPayer=request_payer_val)",
+    "completion_normalized": "s3.put_object_legal_hold(Bucket=bucket_val, Key=key_val, LegalHold=legal_hold_val, RequestPayer=request_payer_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nkey_val = \"data_2.csv\"\nlegal_hold_val = \"example-2\"\nrequest_payer_val = \"example-2\"\n\n# Write the boto3 client call for `put_object_legal_hold` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_object_legal_hold(Bucket=bucket_val, Key=key_val, LegalHold=legal_hold_val, RequestPayer=request_payer_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_object_legal_hold",
+          [
+            "Bucket",
+            "Key",
+            "LegalHold",
+            "RequestPayer"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.033087015151978,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 270
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_object_legal_hold",
+        [
+          "Bucket",
+          "Key",
+          "LegalHold",
+          "RequestPayer"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.033987045288086,
+    "backend": "ollama"
+  }
+}

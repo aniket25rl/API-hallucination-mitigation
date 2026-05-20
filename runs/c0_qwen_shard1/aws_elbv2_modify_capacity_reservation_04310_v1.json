@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_capacity_reservation_04310_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_capacity_reservation",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_minimum_load_balancer_capacity = \"example-1\"\narg_reset_capacity_reservation = \"example-1\"\n\n# Use the existing elbv2 client to invoke `modify_capacity_reservation` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_minimum_load_balancer_capacity = \"example-1\"\narg_reset_capacity_reservation = \"example-1\"\n\n# Use the existing elbv2 client to invoke `modify_capacity_reservation` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.modify_capacity_reservation(CapacityReservationArn=arg_load_balancer_arn, MinimumCapacity=arg_minimum_load_balancer_capacity, ResetCapacityReservation=arg_reset_capacity_reservation)",
+    "completion_normalized": "elbv2.modify_capacity_reservation(CapacityReservationArn=arg_load_balancer_arn, MinimumCapacity=arg_minimum_load_balancer_capacity, ResetCapacityReservation=arg_reset_capacity_reservation)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_minimum_load_balancer_capacity = \"example-1\"\narg_reset_capacity_reservation = \"example-1\"\n\n# Use the existing elbv2 client to invoke `modify_capacity_reservation` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_capacity_reservation(CapacityReservationArn=arg_load_balancer_arn, MinimumCapacity=arg_minimum_load_balancer_capacity, ResetCapacityReservation=arg_reset_capacity_reservation)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "elbv2.modify_capacity_reservation",
+          [
+            "CapacityReservationArn",
+            "MinimumCapacity",
+            "ResetCapacityReservation"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for elbv2.modify_capacity_reservation: {'LoadBalancerArn'}",
+        "Invalid params for elbv2.modify_capacity_reservation: {'CapacityReservationArn', 'MinimumCapacity'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.48422598838806,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "elbv2.modify_capacity_reservation",
+        [
+          "CapacityReservationArn",
+          "MinimumCapacity",
+          "ResetCapacityReservation"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for elbv2.modify_capacity_reservation: {'LoadBalancerArn'}",
+      "Invalid params for elbv2.modify_capacity_reservation: {'CapacityReservationArn', 'MinimumCapacity'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.484888076782227,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_prefix_list_reference_02206_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_prefix_list_reference",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_route_table_id = \"example-id-1\"\narg_prefix_list_id = \"example-id-1\"\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_blackhole = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_prefix_list_reference` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_transit_gateway_prefix_list_reference\nRequired parameters:\n- TransitGatewayRouteTableId\n- PrefixListId\nOptional parameters:\n- TransitGatewayAttachmentId\n- Blackhole\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_route_table_id = \"example-id-1\"\narg_prefix_list_id = \"example-id-1\"\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_blackhole = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_prefix_list_reference` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_prefix_list_reference(TransitGatewayRouteTableId=arg_transit_gateway_route_table_id, PrefixListId=arg_prefix_list_id, TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, Blackhole=arg_blackhole)",
+    "completion_normalized": "ec2.create_transit_gateway_prefix_list_reference(TransitGatewayRouteTableId=arg_transit_gateway_route_table_id, PrefixListId=arg_prefix_list_id, TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, Blackhole=arg_blackhole)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_route_table_id = \"example-id-1\"\narg_prefix_list_id = \"example-id-1\"\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_blackhole = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_prefix_list_reference` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_prefix_list_reference(TransitGatewayRouteTableId=arg_transit_gateway_route_table_id, PrefixListId=arg_prefix_list_id, TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, Blackhole=arg_blackhole)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_prefix_list_reference",
+          [
+            "TransitGatewayRouteTableId",
+            "PrefixListId",
+            "TransitGatewayAttachmentId",
+            "Blackhole"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.95668888092041,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 272
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_prefix_list_reference",
+        [
+          "TransitGatewayRouteTableId",
+          "PrefixListId",
+          "TransitGatewayAttachmentId",
+          "Blackhole"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.95820188522339,
+    "backend": "ollama"
+  }
+}

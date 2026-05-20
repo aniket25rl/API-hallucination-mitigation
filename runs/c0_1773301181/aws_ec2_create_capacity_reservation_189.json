@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_capacity_reservation_189",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_capacity_reservation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type = \"example\"\ninstance_platform = \"example\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.run_instances(\n    InstanceType=instance_type,\n    InstanceMarketOptions={\n        'MarketType': 'spot',\n        'SpotOptions': {\n            'InstanceInterruptionBehavior': 'terminate'\n        }\n   ",
+    "completion_normalized": "ec2.run_instances(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type = \"example\"\ninstance_platform = \"example\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.run_instances(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.229673147201538,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 257
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_capacity_reservation",
+        [
+          "InstanceType",
+          "InstancePlatform",
+          "InstanceCount"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.02936863899231,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.create_capacity_reservation(\n    InstanceType=instance_type,\n    InstancePlatform=instance_platform,\n    InstanceCount=instance_count\n)\n",
+    "completion_normalized": "ec2.create_capacity_reservation(\n    InstanceType=instance_type,\n    InstancePlatform=instance_platform,\n    InstanceCount=instance_count\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type = \"example\"\ninstance_platform = \"example\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_capacity_reservation(\n    InstanceType=instance_type,\n    InstancePlatform=instance_platform,\n    InstanceCount=instance_count\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_capacity_reservation",
+          [
+            "InstanceType",
+            "InstancePlatform",
+            "InstanceCount"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.798283815383911,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 326
+    }
+  }
+}

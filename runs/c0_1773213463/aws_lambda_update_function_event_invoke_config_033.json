@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_function_event_invoke_config_033",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_function_event_invoke_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `update_function_event_invoke_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nlam.update_function_event_invoke_config(FunctionName=function_name)\n```",
+  "completion_normalized": "lam.update_function_event_invoke_config(FunctionName=function_name)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `update_function_event_invoke_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.update_function_event_invoke_config(FunctionName=function_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_function_event_invoke_config",
+        [
+          "FunctionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.444490909576416,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 106
+  }
+}

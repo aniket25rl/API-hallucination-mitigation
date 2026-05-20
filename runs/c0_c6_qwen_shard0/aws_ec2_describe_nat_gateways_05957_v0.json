@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_nat_gateways_05957_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_nat_gateways",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nfilter = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_nat_gateways` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nfilter = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_nat_gateways` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_nat_gateways(DryRun=dry_run, Filters=[{'Name': 'nat-gateway-id', 'Values': [filter]}])",
+    "completion_normalized": "ec2.describe_nat_gateways(DryRun=dry_run, Filters=[{'Name': 'nat-gateway-id', 'Values': [filter]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nfilter = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_nat_gateways` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_nat_gateways(DryRun=dry_run, Filters=[{'Name': 'nat-gateway-id', 'Values': [filter]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_nat_gateways",
+          [
+            "DryRun",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_nat_gateways: {'Filters'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.744056224822998,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.describe_nat_gateways",
+        [
+          "DryRun",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.describe_nat_gateways: {'Filters'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 31.236222982406616,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.describe_nat_gateways(DryRun=False, Filters=[{'Name': 'nat-gateway-id', 'Values': [filter]}])",
+    "completion_normalized": "ec2.describe_nat_gateways(DryRun=False, Filters=[{'Name': 'nat-gateway-id', 'Values': [filter]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run = \"example-0\"\nfilter = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_nat_gateways` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_nat_gateways(DryRun=False, Filters=[{'Name': 'nat-gateway-id', 'Values': [filter]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_nat_gateways",
+          [
+            "DryRun",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_nat_gateways: {'Filters'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.490453004837036,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 305
+    }
+  }
+}

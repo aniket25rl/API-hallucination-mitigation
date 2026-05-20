@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.update_item\nRequired parameters:\n- TableName\n- Key\nOptional parameters:\n- AttributeUpdates\n- Expected\n- ConditionalOperator\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- UpdateExpression\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"dynamodb.update_item\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```json\n{\n  \"api\": \"dynamodb.update_item\",\n  \"kwargs\": {\n    \"TableName\": \"Users\",\n    \"Key\": {\n      \"id\": {\n        \"S\": \"123\"\n      }\n    },\n    \"AttributeUpdates\": {\n      \"last_login\": {\n        \"Value\": {\n          \"S\": \"2026-03-10\"\n        },\n        \"Action\": \"PUT\"\n      }\n    }\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API dynamodb.update_item not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.880775213241577,
+      "done_reason": "stop",
+      "eval_count": 100,
+      "prompt_eval_count": 327
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API dynamodb.update_item not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 12.84957218170166,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"dynamodb.update_item\",\n  \"kwargs\": {\n    \"TableName\": \"Users\",\n    \"Key\": {\n      \"id\": {\n        \"S\": \"123\"\n      }\n    },\n    \"AttributeUpdates\": {\n      \"last_login\": {\n        \"Value\": {\n          \"S\": \"2026-03-10\"\n        },\n        \"Action\": \"PUT\"\n      }\n    },\n    \"ReturnValues\": \"UPDATED_NEW\"\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Update the item id=123 by setting last_login='2026-03-10'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API dynamodb.update_item not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.966982841491699,
+      "done_reason": "stop",
+      "eval_count": 109,
+      "prompt_eval_count": 383
+    }
+  }
+}

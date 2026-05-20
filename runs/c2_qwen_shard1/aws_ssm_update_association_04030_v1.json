@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_association_04030_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_association",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_association_id = \"example-id-1\"\narg_parameters = \"example-1\"\narg_document_version = \"example-document-content\"\n\n# Use the existing ssm client to invoke `update_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.update_association\nRequired parameters:\n- AssociationId\nOptional parameters:\n- Parameters\n- DocumentVersion\n- ScheduleExpression\n- OutputLocation\n- Name\n- Targets\n- AssociationName\n- AssociationVersion\n- AutomationTargetParameterName\n- MaxErrors\n- MaxConcurrency\n- ComplianceSeverity\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_association_id = \"example-id-1\"\narg_parameters = \"example-1\"\narg_document_version = \"example-document-content\"\n\n# Use the existing ssm client to invoke `update_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.update_association(AssociationId=arg_association_id, Parameters={'example-1': [arg_parameters]}, DocumentVersion=arg_document_version)",
+    "completion_normalized": "ssm.update_association(AssociationId=arg_association_id, Parameters={'example-1': [arg_parameters]}, DocumentVersion=arg_document_version)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_association_id = \"example-id-1\"\narg_parameters = \"example-1\"\narg_document_version = \"example-document-content\"\n\n# Use the existing ssm client to invoke `update_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_association(AssociationId=arg_association_id, Parameters={'example-1': [arg_parameters]}, DocumentVersion=arg_document_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_association",
+          [
+            "AssociationId",
+            "Parameters",
+            "DocumentVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.187076807022095,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 272
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_association",
+        [
+          "AssociationId",
+          "Parameters",
+          "DocumentVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.18856191635132,
+    "backend": "ollama"
+  }
+}

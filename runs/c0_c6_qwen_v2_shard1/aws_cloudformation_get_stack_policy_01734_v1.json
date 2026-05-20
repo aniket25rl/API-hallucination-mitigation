@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_get_stack_policy_01734_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.get_stack_policy",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\n\n# Use the existing cloudformation client to invoke `get_stack_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\n\n# Use the existing cloudformation client to invoke `get_stack_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.get_stack_policy(StackName=arg_stack_name)",
+    "completion_normalized": "cloudformation.get_stack_policy(StackName=arg_stack_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_name = \"example-name-1\"\n\n# Use the existing cloudformation client to invoke `get_stack_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.get_stack_policy(StackName=arg_stack_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.get_stack_policy",
+          [
+            "StackName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.046586751937866,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 147
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.get_stack_policy",
+        [
+          "StackName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 11.047281265258789,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_scheduled_action_351",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_scheduled_action",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nscheduled_action_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_scheduled_action` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.delete_scheduled_action\nRequired parameters:\n- ScheduledActionName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\nscheduled_action_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_scheduled_action` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_scheduled_action(ScheduledActionName=scheduled_action_name)",
+    "completion_normalized": "redshift.delete_scheduled_action(ScheduledActionName=scheduled_action_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nscheduled_action_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_scheduled_action` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_scheduled_action(ScheduledActionName=scheduled_action_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_scheduled_action",
+          [
+            "ScheduledActionName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9191040992736816,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 216
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_scheduled_action",
+        [
+          "ScheduledActionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.920030117034912,
+    "backend": "ollama"
+  }
+}

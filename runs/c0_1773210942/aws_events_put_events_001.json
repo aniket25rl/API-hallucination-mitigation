@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_events_put_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.put_events",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nevents.put_events(Entries=[{'Source': 'demo', 'DetailType': 'test', 'Detail': '{}'}])\n```",
+  "completion_normalized": "events.put_events(Entries=[{'Source': 'demo', 'DetailType': 'test', 'Detail': '{}'}])\n",
+  "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n# Put one EventBridge event (Source='demo', DetailType='test', Detail='{}').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = events.put_events(Entries=[{'Source': 'demo', 'DetailType': 'test', 'Detail': '{}'}])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "events.put_events",
+        [
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: events.put_events"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.0484139919281006,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 99
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_target_group_03598_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_target_group",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_name = \"example-name-1\"\narg_protocol = \"example-1\"\narg_protocol_version = \"example-1\"\n\n# Use the existing elbv2 client to invoke `create_target_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_name = \"example-name-1\"\narg_protocol = \"example-1\"\narg_protocol_version = \"example-1\"\n\n# Use the existing elbv2 client to invoke `create_target_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.create_target_group(Name=arg_name, Protocol=arg_protocol, ProtocolVersion=arg_protocol_version)",
+    "completion_normalized": "elbv2.create_target_group(Name=arg_name, Protocol=arg_protocol, ProtocolVersion=arg_protocol_version)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_name = \"example-name-1\"\narg_protocol = \"example-1\"\narg_protocol_version = \"example-1\"\n\n# Use the existing elbv2 client to invoke `create_target_group` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_target_group(Name=arg_name, Protocol=arg_protocol, ProtocolVersion=arg_protocol_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.create_target_group",
+          [
+            "Name",
+            "Protocol",
+            "ProtocolVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.101485967636108,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.create_target_group",
+        [
+          "Name",
+          "Protocol",
+          "ProtocolVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.1026451587677,
+    "backend": "ollama"
+  }
+}

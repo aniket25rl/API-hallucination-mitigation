@@ -1,0 +1,116 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_directory_buckets_06446_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_directory_buckets",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.list_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))",
+    "completion_normalized": "s3.list_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.list_buckets",
+          [
+            "ContinuationToken",
+            "MaxDirectoryBuckets"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for s3.list_buckets: {'MaxDirectoryBuckets'}",
+        "Target API s3.list_directory_buckets not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.498569011688232,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_directory_buckets",
+        [
+          "ContinuationToken",
+          "MaxDirectoryBuckets"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 50.68802285194397,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.list_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))",
+    "completion_normalized": "s3.list_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.list_buckets",
+          [
+            "ContinuationToken",
+            "MaxDirectoryBuckets"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for s3.list_buckets: {'MaxDirectoryBuckets'}",
+        "Target API s3.list_directory_buckets not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.284813165664673,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 208
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "s3.list_directory_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))",
+    "completion_normalized": "s3.list_directory_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_continuation_token = \"example-1\"\narg_max_directory_buckets = \"my-bucket-1\"\n\n# Use the existing s3 client to invoke `list_directory_buckets` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_directory_buckets(ContinuationToken=arg_continuation_token, MaxDirectoryBuckets=int(arg_max_directory_buckets))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.list_directory_buckets",
+          [
+            "ContinuationToken",
+            "MaxDirectoryBuckets"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.899882078170776,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 294
+    }
+  }
+}

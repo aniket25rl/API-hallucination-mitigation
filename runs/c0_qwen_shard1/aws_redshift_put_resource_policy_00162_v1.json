@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_redshift_put_resource_policy_00162_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.put_resource_policy",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing redshift client to invoke `put_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing redshift client to invoke `put_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.put_resource_policy(ResourceARN=arg_resource_arn, Policy=arg_policy)",
+    "completion_normalized": "redshift.put_resource_policy(ResourceARN=arg_resource_arn, Policy=arg_policy)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing redshift client to invoke `put_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.put_resource_policy(ResourceARN=arg_resource_arn, Policy=arg_policy)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.put_resource_policy",
+          [
+            "ResourceARN",
+            "Policy"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.put_resource_policy: {'ResourceArn'}",
+        "Invalid params for redshift.put_resource_policy: {'ResourceARN'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.3312668800354,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.put_resource_policy",
+        [
+          "ResourceARN",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.put_resource_policy: {'ResourceArn'}",
+      "Invalid params for redshift.put_resource_policy: {'ResourceARN'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 9.332408905029297,
+    "backend": "ollama"
+  }
+}

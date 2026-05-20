@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_capacity_reservation_attributes_02957_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_capacity_reservation_attributes",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\ncapacity_reservation_specification = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_instance_capacity_reservation_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\ncapacity_reservation_specification = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_instance_capacity_reservation_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_capacity_reservation_attributes(InstanceID=instance_id, CapacityReservationSpecification={'CapacityReservationTarget': {'CapacityReservationID': capacity_reservation_specification}}, DryRun=dry_run)",
+    "completion_normalized": "ec2.modify_instance_capacity_reservation_attributes(InstanceID=instance_id, CapacityReservationSpecification={'CapacityReservationTarget': {'CapacityReservationID': capacity_reservation_specification}}, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"i-0123456789abc000\"\ncapacity_reservation_specification = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_instance_capacity_reservation_attributes` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_capacity_reservation_attributes(InstanceID=instance_id, CapacityReservationSpecification={'CapacityReservationTarget': {'CapacityReservationID': capacity_reservation_specification}}, DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_instance_capacity_reservation_attributes",
+          [
+            "InstanceID",
+            "CapacityReservationSpecification",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.modify_instance_capacity_reservation_attributes: {'InstanceId'}",
+        "Invalid params for ec2.modify_instance_capacity_reservation_attributes: {'InstanceID'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.49782395362854,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_instance_capacity_reservation_attributes",
+        [
+          "InstanceID",
+          "CapacityReservationSpecification",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.modify_instance_capacity_reservation_attributes: {'InstanceId'}",
+      "Invalid params for ec2.modify_instance_capacity_reservation_attributes: {'InstanceID'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.49921417236328,
+    "backend": "ollama"
+  }
+}

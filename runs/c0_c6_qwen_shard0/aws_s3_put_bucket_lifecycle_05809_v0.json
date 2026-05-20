@@ -1,0 +1,118 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_lifecycle_05809_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_lifecycle",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontent_md5 = \"example-0\"\nchecksum_algorithm = \"example-0\"\n\n# Call the AWS s3 API to perform `put_bucket_lifecycle` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontent_md5 = \"example-0\"\nchecksum_algorithm = \"example-0\"\n\n# Call the AWS s3 API to perform `put_bucket_lifecycle` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={'Rules': [{'ID': 'example-0', 'Status': 'Enabled', 'Prefix': '', 'Expiration': {'Days': 365}}]})",
+    "completion_normalized": "s3.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={'Rules': [{'ID': 'example-0', 'Status': 'Enabled', 'Prefix': '', 'Expiration': {'Days': 365}}]})\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontent_md5 = \"example-0\"\nchecksum_algorithm = \"example-0\"\n\n# Call the AWS s3 API to perform `put_bucket_lifecycle` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={'Rules': [{'ID': 'example-0', 'Status': 'Enabled', 'Prefix': '', 'Expiration': {'Days': 365}}]})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_bucket_lifecycle_configuration",
+          [
+            "Bucket",
+            "LifecycleConfiguration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.put_bucket_lifecycle not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.957703828811646,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_lifecycle",
+        [
+          "Bucket",
+          "LifecycleConfiguration",
+          "ContentMD5",
+          "ChecksumAlgorithm"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 68.09310579299927,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={})",
+    "completion_normalized": "s3.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={})\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontent_md5 = \"example-0\"\nchecksum_algorithm = \"example-0\"\n\n# Call the AWS s3 API to perform `put_bucket_lifecycle` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_bucket_lifecycle_configuration",
+          [
+            "Bucket",
+            "LifecycleConfiguration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.put_bucket_lifecycle not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.097573041915894,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 213
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "s3.put_bucket_lifecycle(Bucket=bucket, LifecycleConfiguration={}, ContentMD5=content_md5, ChecksumAlgorithm=checksum_algorithm)",
+    "completion_normalized": "s3.put_bucket_lifecycle(Bucket=bucket, LifecycleConfiguration={}, ContentMD5=content_md5, ChecksumAlgorithm=checksum_algorithm)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontent_md5 = \"example-0\"\nchecksum_algorithm = \"example-0\"\n\n# Call the AWS s3 API to perform `put_bucket_lifecycle` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_lifecycle(Bucket=bucket, LifecycleConfiguration={}, ContentMD5=content_md5, ChecksumAlgorithm=checksum_algorithm)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_lifecycle",
+          [
+            "Bucket",
+            "LifecycleConfiguration",
+            "ContentMD5",
+            "ChecksumAlgorithm"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 30.03207778930664,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 302
+    }
+  }
+}

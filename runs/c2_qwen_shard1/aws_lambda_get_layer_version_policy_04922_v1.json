@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_layer_version_policy_04922_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_layer_version_policy",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_layer_name = \"example-name-1\"\narg_version_number = \"example-1\"\n\n# Use the existing lambda client to invoke `get_layer_version_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.get_layer_version_policy\nRequired parameters:\n- LayerName\n- VersionNumber\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\narg_layer_name = \"example-name-1\"\narg_version_number = \"example-1\"\n\n# Use the existing lambda client to invoke `get_layer_version_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.get_layer_version_policy(LayerName=arg_layer_name, VersionNumber=arg_version_number)",
+    "completion_normalized": "lam.get_layer_version_policy(LayerName=arg_layer_name, VersionNumber=arg_version_number)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_layer_name = \"example-name-1\"\narg_version_number = \"example-1\"\n\n# Use the existing lambda client to invoke `get_layer_version_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.get_layer_version_policy(LayerName=arg_layer_name, VersionNumber=arg_version_number)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.get_layer_version_policy",
+          [
+            "LayerName",
+            "VersionNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.891860008239746,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 219
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.get_layer_version_policy",
+        [
+          "LayerName",
+          "VersionNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.893023014068604,
+    "backend": "ollama"
+  }
+}

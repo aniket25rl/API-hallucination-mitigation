@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_id_format_00126_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_id_format",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\narg_use_long_ids = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\narg_use_long_ids = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_id_format(InstanceId=arg_resource, UseLongIds=arg_use_long_ids)",
+    "completion_normalized": "ec2.modify_id_format(InstanceId=arg_resource, UseLongIds=arg_use_long_ids)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\narg_use_long_ids = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_id_format(InstanceId=arg_resource, UseLongIds=arg_use_long_ids)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_id_format",
+          [
+            "InstanceId",
+            "UseLongIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.modify_id_format: {'Resource'}",
+        "Invalid params for ec2.modify_id_format: {'InstanceId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.516509056091309,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_id_format",
+        [
+          "Resource",
+          "UseLongIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 21.062188863754272,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.modify_id_format(Resource='example-1', UseLongIds=True)",
+    "completion_normalized": "ec2.modify_id_format(Resource='example-1', UseLongIds=True)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\narg_use_long_ids = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_id_format(Resource='example-1', UseLongIds=True)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_id_format",
+          [
+            "Resource",
+            "UseLongIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.544257879257202,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 283
+    }
+  }
+}

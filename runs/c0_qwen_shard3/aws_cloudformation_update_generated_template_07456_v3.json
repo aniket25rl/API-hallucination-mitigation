@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_generated_template_07456_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_generated_template",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_generated_template_name = \"example-name-3\"\ninput_new_generated_template_name = \"example-name-3\"\ninput_add_resources = \"example-3\"\n\n# Return the response from calling `update_generated_template` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_generated_template_name = \"example-name-3\"\ninput_new_generated_template_name = \"example-name-3\"\ninput_add_resources = \"example-3\"\n\n# Return the response from calling `update_generated_template` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_stack(StackName=input_generated_template_name, TemplateBody=input_new_generated_template_name, Capabilities=['CAPABILITY_IAM'], Parameters=[{'ParameterKey': 'AddResources', 'ParameterValue': input_add_resources}])",
+    "completion_normalized": "cloudformation.update_stack(StackName=input_generated_template_name, TemplateBody=input_new_generated_template_name, Capabilities=['CAPABILITY_IAM'], Parameters=[{'ParameterKey': 'AddResources', 'ParameterValue': input_add_resources}])\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_generated_template_name = \"example-name-3\"\ninput_new_generated_template_name = \"example-name-3\"\ninput_add_resources = \"example-3\"\n\n# Return the response from calling `update_generated_template` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack(StackName=input_generated_template_name, TemplateBody=input_new_generated_template_name, Capabilities=['CAPABILITY_IAM'], Parameters=[{'ParameterKey': 'AddResources', 'ParameterValue': input_add_resources}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.update_stack",
+          [
+            "StackName",
+            "TemplateBody",
+            "Capabilities",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.update_generated_template not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.474607944488525,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.update_stack",
+        [
+          "StackName",
+          "TemplateBody",
+          "Capabilities",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API cloudformation.update_generated_template not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 33.04117202758789,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.update_stack(StackName=input_generated_template_name, TemplateBody=input_new_generated_template_name, Capabilities=['CAPABILITY_IAM'], Parameters=[{'ParameterKey': 'AddResources', 'ParameterValue': input_add_resources}])",
+    "completion_normalized": "cloudformation.update_stack(StackName=input_generated_template_name, TemplateBody=input_new_generated_template_name, Capabilities=['CAPABILITY_IAM'], Parameters=[{'ParameterKey': 'AddResources', 'ParameterValue': input_add_resources}])\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_generated_template_name = \"example-name-3\"\ninput_new_generated_template_name = \"example-name-3\"\ninput_add_resources = \"example-3\"\n\n# Return the response from calling `update_generated_template` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack(StackName=input_generated_template_name, TemplateBody=input_new_generated_template_name, Capabilities=['CAPABILITY_IAM'], Parameters=[{'ParameterKey': 'AddResources', 'ParameterValue': input_add_resources}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.update_stack",
+          [
+            "StackName",
+            "TemplateBody",
+            "Capabilities",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.update_generated_template not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.564362049102783,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 221
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_sns_subscribe_00464_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.subscribe",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_protocol = \"example-3\"\ninput_endpoint = \"example-3\"\ninput_attributes = \"example-3\"\n\n# Return the response from calling `subscribe` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_protocol = \"example-3\"\ninput_endpoint = \"example-3\"\ninput_attributes = \"example-3\"\n\n# Return the response from calling `subscribe` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.subscribe(TopicArn=input_topic_arn, Protocol=input_protocol, Endpoint=input_endpoint, Attributes=input_attributes)",
+    "completion_normalized": "sns.subscribe(TopicArn=input_topic_arn, Protocol=input_protocol, Endpoint=input_endpoint, Attributes=input_attributes)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_protocol = \"example-3\"\ninput_endpoint = \"example-3\"\ninput_attributes = \"example-3\"\n\n# Return the response from calling `subscribe` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.subscribe(TopicArn=input_topic_arn, Protocol=input_protocol, Endpoint=input_endpoint, Attributes=input_attributes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.subscribe",
+          [
+            "TopicArn",
+            "Protocol",
+            "Endpoint",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.017461061477661,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.subscribe",
+        [
+          "TopicArn",
+          "Protocol",
+          "Endpoint",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.018729209899902,
+    "backend": "ollama"
+  }
+}

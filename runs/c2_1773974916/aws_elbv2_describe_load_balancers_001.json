@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_load_balancers_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_load_balancers",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\n# Describe application/network load balancers.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.describe_load_balancers\nRequired parameters:\n- None\nOptional parameters:\n- LoadBalancerArns\n- Names\n- Marker\n- PageSize\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\n# Describe application/network load balancers.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nelbv2.describe_load_balancers()\n```",
+    "completion_normalized": "elbv2.describe_load_balancers()\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\n# Describe application/network load balancers.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.describe_load_balancers()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.describe_load_balancers",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.5113332271575928,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.describe_load_balancers",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.512024164199829,
+    "backend": "ollama"
+  }
+}

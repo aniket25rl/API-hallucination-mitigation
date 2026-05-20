@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ssm_register_task_with_maintenance_window_248",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.register_task_with_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id = \"example-id\"\ntask_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntask_type = \"example\"\n\n# Call the AWS ssm API to perform `register_task_with_maintenance_window` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ssm.register_task_with_maintenance_window(\n    WindowId=window_id,\n    TaskArn=task_arn,\n    TaskType=task_type\n)\n",
+  "completion_normalized": "ssm.register_task_with_maintenance_window(\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id = \"example-id\"\ntask_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntask_type = \"example\"\n\n# Call the AWS ssm API to perform `register_task_with_maintenance_window` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.register_task_with_maintenance_window(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.080840826034546,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 47,
+    "prompt_eval_count": 223
+  }
+}

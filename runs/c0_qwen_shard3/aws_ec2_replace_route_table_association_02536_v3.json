@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_replace_route_table_association_02536_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.replace_route_table_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_association_id = \"example-id-3\"\ninput_route_table_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `replace_route_table_association` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_association_id = \"example-id-3\"\ninput_route_table_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `replace_route_table_association` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.replace_route_table_association(ReplaceRouteTableAssociationRequest={'AssociationId': input_association_id, 'RouteTableId': input_route_table_id}, DryRun=input_dry_run)",
+    "completion_normalized": "ec2.replace_route_table_association(ReplaceRouteTableAssociationRequest={'AssociationId': input_association_id, 'RouteTableId': input_route_table_id}, DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_association_id = \"example-id-3\"\ninput_route_table_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `replace_route_table_association` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.replace_route_table_association(ReplaceRouteTableAssociationRequest={'AssociationId': input_association_id, 'RouteTableId': input_route_table_id}, DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.replace_route_table_association",
+          [
+            "ReplaceRouteTableAssociationRequest",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.replace_route_table_association: {'RouteTableId', 'AssociationId'}",
+        "Invalid params for ec2.replace_route_table_association: {'ReplaceRouteTableAssociationRequest'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.329151153564453,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.replace_route_table_association",
+        [
+          "ReplaceRouteTableAssociationRequest",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.replace_route_table_association: {'RouteTableId', 'AssociationId'}",
+      "Invalid params for ec2.replace_route_table_association: {'ReplaceRouteTableAssociationRequest'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.33044195175171,
+    "backend": "ollama"
+  }
+}

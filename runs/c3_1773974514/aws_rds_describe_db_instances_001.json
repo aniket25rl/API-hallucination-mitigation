@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_instances_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_instances",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\n# Describe RDS DB instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_instances\nRequired parameters:\n- None\nOptional parameters:\n- DBInstanceIdentifier\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"rds.describe_db_instances\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\n# Describe RDS DB instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"rds.describe_db_instances\", \"kwargs\": {}}",
+    "completion_normalized": "rds.describe_db_instances()\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\n# Describe RDS DB instances.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.describe_db_instances()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_instances",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9806411266326904,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 265
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_instances",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9813997745513916,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_change_set_252",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_change_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.create_change_set\nRequired parameters:\n- StackName\n- ChangeSetName\nOptional parameters:\n- TemplateBody\n- TemplateURL\n- UsePreviousTemplate\n- Parameters\n- Capabilities\n- ResourceTypes\n- RoleARN\n- RollbackConfiguration\n- NotificationARNs\n- Tags\n- ClientToken\n- Description\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = cloudformation.create_change_set(\n    StackName=stack_name,\n    ChangeSetName=change_set_name\n)\n",
+    "completion_normalized": "cloudformation.create_change_set(\n    StackName=stack_name,\n    ChangeSetName=change_set_name\n)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_change_set(\n    StackName=stack_name,\n    ChangeSetName=change_set_name\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.create_change_set",
+          [
+            "StackName",
+            "ChangeSetName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.578552722930908,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 387
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.create_change_set",
+        [
+          "StackName",
+          "ChangeSetName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.57950496673584,
+    "backend": "ollama"
+  }
+}

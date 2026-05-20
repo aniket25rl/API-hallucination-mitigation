@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_acl_405",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_acl",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_acl` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.put_bucket_acl(Bucket=bucket, ACL='public-read')",
+  "completion_normalized": "s3.put_bucket_acl(Bucket=bucket, ACL='public-read')\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_acl` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_acl(Bucket=bucket, ACL='public-read')\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_acl",
+        [
+          "Bucket",
+          "ACL"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7884137630462646,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 107
+  }
+}

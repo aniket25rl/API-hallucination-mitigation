@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_inventory_configuration_417",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_inventory_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.put_bucket_inventory_configuration(Bucket=bucket, Id=id, InventoryConfiguration=inventory_configuration)",
+  "completion_normalized": "s3.put_bucket_inventory_configuration(Bucket=bucket, Id=id, InventoryConfiguration=inventory_configuration)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_inventory_configuration(Bucket=bucket, Id=id, InventoryConfiguration=inventory_configuration)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_inventory_configuration",
+        [
+          "Bucket",
+          "Id",
+          "InventoryConfiguration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.887598991394043,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 120
+  }
+}

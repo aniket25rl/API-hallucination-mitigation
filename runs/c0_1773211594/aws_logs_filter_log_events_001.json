@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_logs_filter_log_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.filter_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "logs.filter_log_events(logGroupName=log_group)",
+  "completion_normalized": "logs.filter_log_events(logGroupName=log_group)\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.filter_log_events(logGroupName=log_group)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.filter_log_events",
+        [
+          "logGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.1493139266967773,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 10,
+    "prompt_eval_count": 98
+  }
+}

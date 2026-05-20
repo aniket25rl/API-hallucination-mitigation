@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_logs_list_anomalies_499",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.list_anomalies",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `list_anomalies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = logs.list_log_anomaly_detectors(\n    maxResults=100\n)\n",
+    "completion_normalized": "logs.list_log_anomaly_detectors(\n    maxResults=100\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `list_anomalies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_log_anomaly_detectors(\n    maxResults=100\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_log_anomaly_detectors",
+          [
+            "maxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.list_log_anomaly_detectors: {'maxResults'}",
+        "Target API logs.list_anomalies not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.7116079330444336,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 225
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.list_log_anomaly_detectors",
+        [
+          "maxResults"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for logs.list_log_anomaly_detectors: {'maxResults'}",
+      "Target API logs.list_anomalies not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.9719789028167725,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = logs.list_log_anomaly_detectors(\n    maxResults=100\n)\n",
+    "completion_normalized": "logs.list_log_anomaly_detectors(\n    maxResults=100\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `list_anomalies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_log_anomaly_detectors(\n    maxResults=100\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_log_anomaly_detectors",
+          [
+            "maxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.list_log_anomaly_detectors: {'maxResults'}",
+        "Target API logs.list_anomalies not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.2591378688812256,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 294
+    }
+  }
+}

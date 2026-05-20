@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_method_response_06578_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_method_response",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\narg_status_code = \"example-1\"\narg_patch_operations = \"example-1\"\n\n# Use the existing apigateway client to invoke `update_method_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.update_method_response\nRequired parameters:\n- restApiId\n- resourceId\n- httpMethod\n- statusCode\nOptional parameters:\n- patchOperations\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\narg_status_code = \"example-1\"\narg_patch_operations = \"example-1\"\n\n# Use the existing apigateway client to invoke `update_method_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.update_method_response(restApiId=arg_rest_api_id, resourceId=arg_resource_id, httpMethod=arg_http_method, statusCode=arg_status_code, patchOperations=arg_patch_operations)",
+    "completion_normalized": "apigateway.update_method_response(restApiId=arg_rest_api_id, resourceId=arg_resource_id, httpMethod=arg_http_method, statusCode=arg_status_code, patchOperations=arg_patch_operations)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_resource_id = \"example-id-1\"\narg_http_method = \"example-1\"\narg_status_code = \"example-1\"\narg_patch_operations = \"example-1\"\n\n# Use the existing apigateway client to invoke `update_method_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_method_response(restApiId=arg_rest_api_id, resourceId=arg_resource_id, httpMethod=arg_http_method, statusCode=arg_status_code, patchOperations=arg_patch_operations)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.update_method_response",
+          [
+            "restApiId",
+            "resourceId",
+            "httpMethod",
+            "statusCode",
+            "patchOperations"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.43020796775818,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 262
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.update_method_response",
+        [
+          "restApiId",
+          "resourceId",
+          "httpMethod",
+          "statusCode",
+          "patchOperations"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.43095827102661,
+    "backend": "ollama"
+  }
+}

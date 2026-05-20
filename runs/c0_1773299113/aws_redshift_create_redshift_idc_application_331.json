@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_redshift_idc_application_331",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_redshift_idc_application",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "redshift.create_redshift_idc_application(\n    IdcInstanceArn=idc_instance_arn,\n    IdcApplicationName=redshift_idc_application_name,\n    IdcDisplayName=idc_display_name,\n    IamRoleArn=iam_role_arn\n)",
+    "completion_normalized": "redshift.create_redshift_idc_application(\n    IdcInstanceArn=idc_instance_arn,\n    IdcApplicationName=redshift_idc_application_name,\n    IdcDisplayName=idc_display_name,\n    IamRoleArn=iam_role_arn\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nidc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\nredshift_idc_application_name = \"example-name\"\nidc_display_name = \"example-name\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_redshift_idc_application` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_redshift_idc_application(\n    IdcInstanceArn=idc_instance_arn,\n    IdcApplicationName=redshift_idc_application_name,\n    IdcDisplayName=idc_display_name,\n    IamRoleArn=iam_role_arn\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.create_redshift_idc_application",
+          [
+            "IdcInstanceArn",
+            "IdcApplicationName",
+            "IdcDisplayName",
+            "IamRoleArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.create_redshift_idc_application: {'RedshiftIdcApplicationName'}",
+        "Invalid params for redshift.create_redshift_idc_application: {'IdcApplicationName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.01882791519165,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 228
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.create_redshift_idc_application",
+        [
+          "IdcInstanceArn",
+          "IdcApplicationName",
+          "IdcDisplayName",
+          "IamRoleArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.create_redshift_idc_application: {'RedshiftIdcApplicationName'}",
+      "Invalid params for redshift.create_redshift_idc_application: {'IdcApplicationName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 8.019759893417358,
+    "backend": "ollama"
+  }
+}

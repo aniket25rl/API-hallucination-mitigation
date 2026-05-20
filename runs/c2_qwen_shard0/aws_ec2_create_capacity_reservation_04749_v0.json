@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_capacity_reservation_04749_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_capacity_reservation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type = \"example-0\"\ninstance_platform = \"example-0\"\ninstance_count = 1\nclient_token = \"example-0\"\navailability_zone = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_capacity_reservation\nRequired parameters:\n- InstanceType\n- InstancePlatform\n- InstanceCount\nOptional parameters:\n- ClientToken\n- AvailabilityZone\n- AvailabilityZoneId\n- Tenancy\n- EbsOptimized\n- EphemeralStorage\n- EndDate\n- EndDateType\n- InstanceMatchCriteria\n- TagSpecifications\n- DryRun\n- OutpostArn\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type = \"example-0\"\ninstance_platform = \"example-0\"\ninstance_count = 1\nclient_token = \"example-0\"\navailability_zone = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_capacity_reservation(InstanceType=instance_type, InstancePlatform=instance_platform, InstanceCount=instance_count, ClientToken=client_token, AvailabilityZone=availability_zone)",
+    "completion_normalized": "ec2.create_capacity_reservation(InstanceType=instance_type, InstancePlatform=instance_platform, InstanceCount=instance_count, ClientToken=client_token, AvailabilityZone=availability_zone)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_type = \"example-0\"\ninstance_platform = \"example-0\"\ninstance_count = 1\nclient_token = \"example-0\"\navailability_zone = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_capacity_reservation` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_capacity_reservation(InstanceType=instance_type, InstancePlatform=instance_platform, InstanceCount=instance_count, ClientToken=client_token, AvailabilityZone=availability_zone)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_capacity_reservation",
+          [
+            "InstanceType",
+            "InstancePlatform",
+            "InstanceCount",
+            "ClientToken",
+            "AvailabilityZone"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.80045199394226,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 299
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_capacity_reservation",
+        [
+          "InstanceType",
+          "InstancePlatform",
+          "InstanceCount",
+          "ClientToken",
+          "AvailabilityZone"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.801836013793945,
+    "backend": "ollama"
+  }
+}

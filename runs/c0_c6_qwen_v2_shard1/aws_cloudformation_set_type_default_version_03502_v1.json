@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_set_type_default_version_03502_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.set_type_default_version",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_type = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_default_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_type = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_default_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.set_type_default_version(TypeArn=arg_arn, TypeName=arg_type)",
+    "completion_normalized": "cloudformation.set_type_default_version(TypeArn=arg_arn, TypeName=arg_type)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_type = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_default_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.set_type_default_version(TypeArn=arg_arn, TypeName=arg_type)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.set_type_default_version",
+          [
+            "TypeArn",
+            "TypeName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for cloudformation.set_type_default_version: {'TypeArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.849362134933472,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.set_type_default_version",
+        [
+          "TypeArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for cloudformation.set_type_default_version: {'TypeArn'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 28.96334195137024,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudformation.set_type_default_version(TypeArn=arg_arn)",
+    "completion_normalized": "cloudformation.set_type_default_version(TypeArn=arg_arn)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_type = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_default_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.set_type_default_version(TypeArn=arg_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.set_type_default_version",
+          [
+            "TypeArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for cloudformation.set_type_default_version: {'TypeArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.112301111221313,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 341
+    }
+  }
+}

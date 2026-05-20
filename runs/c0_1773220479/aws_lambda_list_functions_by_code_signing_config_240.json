@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_functions_by_code_signing_config_240",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_functions_by_code_signing_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn)\n",
+    "completion_normalized": "lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_functions_by_code_signing_config",
+          [
+            "CodeSigningConfigArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.5421741008758545,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 268
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_functions_by_code_signing_config",
+        [
+          "CodeSigningConfigArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.542943000793457,
+    "backend": "ollama"
+  }
+}

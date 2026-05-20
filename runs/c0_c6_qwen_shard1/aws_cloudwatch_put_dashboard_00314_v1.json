@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_dashboard_00314_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_dashboard",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_dashboard_name = \"example-name-1\"\narg_dashboard_body = b\"hello-1\"\n\n# Use the existing cloudwatch client to invoke `put_dashboard` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_dashboard_name = \"example-name-1\"\narg_dashboard_body = b\"hello-1\"\n\n# Use the existing cloudwatch client to invoke `put_dashboard` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_dashboard(DashboardName=arg_dashboard_name, DashboardBody=arg_dashboard_body)",
+    "completion_normalized": "cloudwatch.put_dashboard(DashboardName=arg_dashboard_name, DashboardBody=arg_dashboard_body)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_dashboard_name = \"example-name-1\"\narg_dashboard_body = b\"hello-1\"\n\n# Use the existing cloudwatch client to invoke `put_dashboard` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_dashboard(DashboardName=arg_dashboard_name, DashboardBody=arg_dashboard_body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_dashboard",
+          [
+            "DashboardName",
+            "DashboardBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.722934007644653,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_dashboard",
+        [
+          "DashboardName",
+          "DashboardBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 18.724071264266968,
+    "backend": "ollama"
+  }
+}

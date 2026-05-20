@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_rds_enable_http_endpoint_161",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.enable_http_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `enable_http_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.enable_http_endpoint(ARN=resource_arn)",
+  "completion_normalized": "rds.enable_http_endpoint(ARN=resource_arn)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `enable_http_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.enable_http_endpoint(ARN=resource_arn)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.enable_http_endpoint",
+        [
+          "ARN"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for rds.enable_http_endpoint: {'ResourceArn'}",
+      "Invalid params for rds.enable_http_endpoint: {'ARN'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.63580322265625,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 129
+  }
+}

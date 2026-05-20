@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_document_00439_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent_val = \"example-2\"\nname_val = \"example-name-2\"\nrequires_val = \"example-2\"\nattachments_val = \"example-2\"\n\n# Write the boto3 client call for `create_document` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent_val = \"example-2\"\nname_val = \"example-name-2\"\nrequires_val = \"example-2\"\nattachments_val = \"example-2\"\n\n# Write the boto3 client call for `create_document` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_document(Name=name_val, Content=content_val, DocumentType='Automation', DocumentFormat='YAML', Requires=[{'Name': requires_val}], Attachments=[{'Key': 'SourceUrl', 'Value': attachments_val}])",
+    "completion_normalized": "ssm.create_document(Name=name_val, Content=content_val, DocumentType='Automation', DocumentFormat='YAML', Requires=[{'Name': requires_val}], Attachments=[{'Key': 'SourceUrl', 'Value': attachments_val}])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent_val = \"example-2\"\nname_val = \"example-name-2\"\nrequires_val = \"example-2\"\nattachments_val = \"example-2\"\n\n# Write the boto3 client call for `create_document` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_document(Name=name_val, Content=content_val, DocumentType='Automation', DocumentFormat='YAML', Requires=[{'Name': requires_val}], Attachments=[{'Key': 'SourceUrl', 'Value': attachments_val}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_document",
+          [
+            "Name",
+            "Content",
+            "DocumentType",
+            "DocumentFormat",
+            "Requires",
+            "Attachments"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.099191904067993,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_document",
+        [
+          "Name",
+          "Content",
+          "DocumentType",
+          "DocumentFormat",
+          "Requires",
+          "Attachments"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.100499391555786,
+    "backend": "ollama"
+  }
+}

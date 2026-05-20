@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_document_05448_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_version_name = \"example-name-3\"\n\n# Return the response from calling `describe_document` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_version_name = \"example-name-3\"\n\n# Return the response from calling `describe_document` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_document(Name=input_name, DocumentVersion=input_document_version, VersionName=input_version_name)",
+    "completion_normalized": "ssm.describe_document(Name=input_name, DocumentVersion=input_document_version, VersionName=input_version_name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_version_name = \"example-name-3\"\n\n# Return the response from calling `describe_document` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_document(Name=input_name, DocumentVersion=input_document_version, VersionName=input_version_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_document",
+          [
+            "Name",
+            "DocumentVersion",
+            "VersionName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.417374849319458,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_document",
+        [
+          "Name",
+          "DocumentVersion",
+          "VersionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.418367862701416,
+    "backend": "ollama"
+  }
+}

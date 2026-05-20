@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_kms_encrypt_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.encrypt",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kms.encrypt(KeyId=key_id, Plaintext=plaintext)['CiphertextBlob']",
+  "completion_normalized": "kms.encrypt(KeyId=key_id, Plaintext=plaintext)['CiphertextBlob']\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.encrypt(KeyId=key_id, Plaintext=plaintext)['CiphertextBlob']\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "kms.encrypt",
+        [
+          "KeyId",
+          "Plaintext"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: kms.encrypt"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.4456610679626465,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 103
+  }
+}

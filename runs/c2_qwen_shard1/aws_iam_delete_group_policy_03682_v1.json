@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_group_policy_03682_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_group_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_group_name = \"example-name-1\"\narg_policy_name = \"example-name-1\"\n\n# Use the existing iam client to invoke `delete_group_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.delete_group_policy\nRequired parameters:\n- GroupName\n- PolicyName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\narg_group_name = \"example-name-1\"\narg_policy_name = \"example-name-1\"\n\n# Use the existing iam client to invoke `delete_group_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_group_policy(GroupName=arg_group_name, PolicyName=arg_policy_name)",
+    "completion_normalized": "iam.delete_group_policy(GroupName=arg_group_name, PolicyName=arg_policy_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_group_name = \"example-name-1\"\narg_policy_name = \"example-name-1\"\n\n# Use the existing iam client to invoke `delete_group_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_group_policy(GroupName=arg_group_name, PolicyName=arg_policy_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_group_policy",
+          [
+            "GroupName",
+            "PolicyName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.205275058746338,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 218
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_group_policy",
+        [
+          "GroupName",
+          "PolicyName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.205919981002808,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_start_metric_streams_209",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.start_metric_streams",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnames = \"example\"\n\n# Call the AWS cloudwatch API to perform `start_metric_streams` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudwatch.start_metric_streams(StreamName=names)",
+  "completion_normalized": "cloudwatch.start_metric_streams(StreamName=names)\n",
+  "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnames = \"example\"\n\n# Call the AWS cloudwatch API to perform `start_metric_streams` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudwatch.start_metric_streams(StreamName=names)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudwatch.start_metric_streams",
+        [
+          "StreamName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for cloudwatch.start_metric_streams: {'Names'}",
+      "Invalid params for cloudwatch.start_metric_streams: {'StreamName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.290686845779419,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 105
+  }
+}

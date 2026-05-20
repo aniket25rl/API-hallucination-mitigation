@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_scan_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.scan",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "response = dynamodb.scan(TableName=table)",
+  "completion_normalized": "dynamodb.scan(TableName=table)\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Scan the table (no filters).\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.scan(TableName=table)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.scan",
+        [
+          "TableName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: dynamodb.scan"
+    ]
+  },
+  "meta": {
+    "latency_s": 0.9409620761871338,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 108
+  }
+}

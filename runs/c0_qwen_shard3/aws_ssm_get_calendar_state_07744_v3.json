@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_calendar_state_07744_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_calendar_state",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_calendar_names = \"arn:aws:service:region:123456789012:resource/example\"\ninput_at_time = \"example-3\"\n\n# Return the response from calling `get_calendar_state` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_calendar_names = \"arn:aws:service:region:123456789012:resource/example\"\ninput_at_time = \"example-3\"\n\n# Return the response from calling `get_calendar_state` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_calendar_state(CalendarNames=[input_calendar_names], AtTime=input_at_time)",
+    "completion_normalized": "ssm.get_calendar_state(CalendarNames=[input_calendar_names], AtTime=input_at_time)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_calendar_names = \"arn:aws:service:region:123456789012:resource/example\"\ninput_at_time = \"example-3\"\n\n# Return the response from calling `get_calendar_state` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_calendar_state(CalendarNames=[input_calendar_names], AtTime=input_at_time)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_calendar_state",
+          [
+            "CalendarNames",
+            "AtTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.665266275405884,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_calendar_state",
+        [
+          "CalendarNames",
+          "AtTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.66591477394104,
+    "backend": "ollama"
+  }
+}

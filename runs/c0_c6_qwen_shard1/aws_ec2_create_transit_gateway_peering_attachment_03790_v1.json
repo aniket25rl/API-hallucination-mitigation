@@ -1,0 +1,66 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_peering_attachment_03790_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_peering_attachment",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_id = \"example-id-1\"\narg_peer_transit_gateway_id = \"example-id-1\"\narg_peer_account_id = \"example-id-1\"\narg_peer_region = \"example-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_transit_gateway_peering_attachment` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_id = \"example-id-1\"\narg_peer_transit_gateway_id = \"example-id-1\"\narg_peer_account_id = \"example-id-1\"\narg_peer_region = \"example-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_transit_gateway_peering_attachment` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_peering_attachment(TransitGatewayId=arg_transit_gateway_id, PeerTransitGatewayId=arg_peer_transit_gateway_id, PeerAccountId=arg_peer_account_id, PeerRegion=arg_peer_region, Options=arg_options, TagSpecifications=arg_tag_specifications)",
+    "completion_normalized": "ec2.create_transit_gateway_peering_attachment(TransitGatewayId=arg_transit_gateway_id, PeerTransitGatewayId=arg_peer_transit_gateway_id, PeerAccountId=arg_peer_account_id, PeerRegion=arg_peer_region, Options=arg_options, TagSpecifications=arg_tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_id = \"example-id-1\"\narg_peer_transit_gateway_id = \"example-id-1\"\narg_peer_account_id = \"example-id-1\"\narg_peer_region = \"example-1\"\narg_options = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_transit_gateway_peering_attachment` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_peering_attachment(TransitGatewayId=arg_transit_gateway_id, PeerTransitGatewayId=arg_peer_transit_gateway_id, PeerAccountId=arg_peer_account_id, PeerRegion=arg_peer_region, Options=arg_options, TagSpecifications=arg_tag_specifications)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_peering_attachment",
+          [
+            "TransitGatewayId",
+            "PeerTransitGatewayId",
+            "PeerAccountId",
+            "PeerRegion",
+            "Options",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.644083976745605,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 212
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_peering_attachment",
+        [
+          "TransitGatewayId",
+          "PeerTransitGatewayId",
+          "PeerAccountId",
+          "PeerRegion",
+          "Options",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 18.6455659866333,
+    "backend": "ollama"
+  }
+}

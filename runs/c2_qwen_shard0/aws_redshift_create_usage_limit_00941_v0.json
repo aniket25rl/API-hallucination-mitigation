@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_usage_limit_00941_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_usage_limit",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nfeature_type = \"example-0\"\nlimit_type = \"example-0\"\namount = \"example-0\"\nperiod = \"example-0\"\nbreach_action = \"example-0\"\n\n# Call the AWS redshift API to perform `create_usage_limit` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_usage_limit\nRequired parameters:\n- ClusterIdentifier\n- FeatureType\n- LimitType\n- Amount\nOptional parameters:\n- Period\n- BreachAction\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nfeature_type = \"example-0\"\nlimit_type = \"example-0\"\namount = \"example-0\"\nperiod = \"example-0\"\nbreach_action = \"example-0\"\n\n# Call the AWS redshift API to perform `create_usage_limit` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_usage_limit(ClusterIdentifier=cluster_identifier, FeatureType=feature_type, LimitType=limit_type, Amount=amount, Period=period, BreachAction=breach_action)",
+    "completion_normalized": "redshift.create_usage_limit(ClusterIdentifier=cluster_identifier, FeatureType=feature_type, LimitType=limit_type, Amount=amount, Period=period, BreachAction=breach_action)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nfeature_type = \"example-0\"\nlimit_type = \"example-0\"\namount = \"example-0\"\nperiod = \"example-0\"\nbreach_action = \"example-0\"\n\n# Call the AWS redshift API to perform `create_usage_limit` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_usage_limit(ClusterIdentifier=cluster_identifier, FeatureType=feature_type, LimitType=limit_type, Amount=amount, Period=period, BreachAction=breach_action)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_usage_limit",
+          [
+            "ClusterIdentifier",
+            "FeatureType",
+            "LimitType",
+            "Amount",
+            "Period",
+            "BreachAction"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.8103449344635,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 264
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_usage_limit",
+        [
+          "ClusterIdentifier",
+          "FeatureType",
+          "LimitType",
+          "Amount",
+          "Period",
+          "BreachAction"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.81120800971985,
+    "backend": "ollama"
+  }
+}

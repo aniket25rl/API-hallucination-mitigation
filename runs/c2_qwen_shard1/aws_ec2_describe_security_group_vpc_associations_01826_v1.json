@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_security_group_vpc_associations_01826_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_security_group_vpc_associations",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_filters = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_security_group_vpc_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_security_group_vpc_associations\nRequired parameters:\n- None\nOptional parameters:\n- Filters\n- NextToken\n- MaxResults\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_filters = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_security_group_vpc_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_security_group_vpc_associations(Filters=[{'Name': 'example-1'}], NextToken='example-1')",
+    "completion_normalized": "ec2.describe_security_group_vpc_associations(Filters=[{'Name': 'example-1'}], NextToken='example-1')\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_filters = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_security_group_vpc_associations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_security_group_vpc_associations(Filters=[{'Name': 'example-1'}], NextToken='example-1')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_security_group_vpc_associations",
+          [
+            "Filters",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.457070112228394,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_security_group_vpc_associations",
+        [
+          "Filters",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.45818781852722,
+    "backend": "ollama"
+  }
+}

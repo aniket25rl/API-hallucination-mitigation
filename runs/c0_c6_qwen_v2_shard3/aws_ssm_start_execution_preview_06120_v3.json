@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_execution_preview_06120_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_execution_preview",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_document_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_execution_inputs = \"example-3\"\n\n# Return the response from calling `start_execution_preview` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_document_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_execution_inputs = \"example-3\"\n\n# Return the response from calling `start_execution_preview` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_execution_preview(DocumentName=input_document_name, DocumentVersion=input_document_version, Inputs=input_execution_inputs)",
+    "completion_normalized": "ssm.start_execution_preview(DocumentName=input_document_name, DocumentVersion=input_document_version, Inputs=input_execution_inputs)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_document_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_execution_inputs = \"example-3\"\n\n# Return the response from calling `start_execution_preview` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_execution_preview(DocumentName=input_document_name, DocumentVersion=input_document_version, Inputs=input_execution_inputs)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.start_execution_preview",
+          [
+            "DocumentName",
+            "DocumentVersion",
+            "Inputs"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ssm.start_execution_preview: {'Inputs'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.458045244216919,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_execution_preview",
+        [
+          "DocumentName",
+          "DocumentVersion",
+          "ExecutionInputs"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 28.945260047912598,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.start_execution_preview(DocumentName=input_document_name, DocumentVersion=input_document_version, ExecutionInputs=input_execution_inputs)",
+    "completion_normalized": "ssm.start_execution_preview(DocumentName=input_document_name, DocumentVersion=input_document_version, ExecutionInputs=input_execution_inputs)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_document_name = \"example-name-3\"\ninput_document_version = \"example-document-content\"\ninput_execution_inputs = \"example-3\"\n\n# Return the response from calling `start_execution_preview` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_execution_preview(DocumentName=input_document_name, DocumentVersion=input_document_version, ExecutionInputs=input_execution_inputs)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_execution_preview",
+          [
+            "DocumentName",
+            "DocumentVersion",
+            "ExecutionInputs"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.48483681678772,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 336
+    }
+  }
+}

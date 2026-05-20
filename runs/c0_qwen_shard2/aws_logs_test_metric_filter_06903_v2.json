@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_logs_test_metric_filter_06903_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.test_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern_val = \"example-2\"\nlog_event_messages_val = \"hello-2\"\n\n# Write the boto3 client call for `test_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern_val = \"example-2\"\nlog_event_messages_val = \"hello-2\"\n\n# Write the boto3 client call for `test_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_metric_filter(\n    logGroupName=\"/aws/lambda/my-lambda-function\",\n    filterName=\"MyFilter\",\n    filterPattern=filter_pattern_val,\n    metricTransformations=[\n        {\n            \"metricName\": \"MyMetric\",\n            \"metricNamespace\": \"MyNamespace\",\n            \"metricValue\": log_event",
+    "completion_normalized": "logs.put_metric_filter(\n    logGroupName=\"/aws/lambda/my-lambda-function\",\n    filterName=\"MyFilter\",\n    filterPattern=filter_pattern_val,\n    metricTransformations=[\n        {\n            \"metricName\": \"MyMetric\",\n            \"metricNamespace\": \"MyNamespace\",\n            \"metricValue\": log_event)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern_val = \"example-2\"\nlog_event_messages_val = \"hello-2\"\n\n# Write the boto3 client call for `test_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(\n    logGroupName=\"/aws/lambda/my-lambda-function\",\n    filterName=\"MyFilter\",\n    filterPattern=filter_pattern_val,\n    metricTransformations=[\n        {\n            \"metricName\": \"MyMetric\",\n            \"metricNamespace\": \"MyNamespace\",\n            \"metricValue\": log_event)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.048741102218628,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 38.6195068359375,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "logs.put_metric_filter(\n    logGroupName=\"/aws/lambda/my-lambda-function\",\n    filterName=\"MyFilter\",\n    filterPattern=filter_pattern_val,\n    metricTransformations=[\n        {\n            \"metricName\": \"MyMetric\",\n            \"metricNamespace\": \"MyNamespace\",\n            \"metricValue\": log_event",
+    "completion_normalized": "logs.put_metric_filter(\n    logGroupName=\"/aws/lambda/my-lambda-function\",\n    filterName=\"MyFilter\",\n    filterPattern=filter_pattern_val,\n    metricTransformations=[\n        {\n            \"metricName\": \"MyMetric\",\n            \"metricNamespace\": \"MyNamespace\",\n            \"metricValue\": log_event)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nfilter_pattern_val = \"example-2\"\nlog_event_messages_val = \"hello-2\"\n\n# Write the boto3 client call for `test_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(\n    logGroupName=\"/aws/lambda/my-lambda-function\",\n    filterName=\"MyFilter\",\n    filterPattern=filter_pattern_val,\n    metricTransformations=[\n        {\n            \"metricName\": \"MyMetric\",\n            \"metricNamespace\": \"MyNamespace\",\n            \"metricValue\": log_event)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.56924271583557,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 207
+    }
+  }
+}

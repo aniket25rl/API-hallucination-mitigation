@@ -1,0 +1,112 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_redshift_idc_application_06575_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_redshift_idc_application",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_redshift_idc_application` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_redshift_idc_application` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_idc_application(ApplicationArn=redshift_idc_application_arn_val)",
+    "completion_normalized": "redshift.delete_idc_application(ApplicationArn=redshift_idc_application_arn_val)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_redshift_idc_application` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_idc_application(ApplicationArn=redshift_idc_application_arn_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.delete_idc_application",
+          [
+            "ApplicationArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: redshift.delete_idc_application",
+        "Target API redshift.delete_redshift_idc_application not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.508275032043457,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_redshift_idc_application",
+        [
+          "RedshiftIdcApplicationArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 38.21649694442749,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = redshift.delete_redshift_idc_application(ApplicationArn=redshift_idc_application_arn_val)",
+    "completion_normalized": "redshift.delete_redshift_idc_application(ApplicationArn=redshift_idc_application_arn_val)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_redshift_idc_application` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_redshift_idc_application(ApplicationArn=redshift_idc_application_arn_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.delete_redshift_idc_application",
+          [
+            "ApplicationArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.delete_redshift_idc_application: {'RedshiftIdcApplicationArn'}",
+        "Invalid params for redshift.delete_redshift_idc_application: {'ApplicationArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.440218210220337,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 228
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "redshift.delete_redshift_idc_application(RedshiftIdcApplicationArn=redshift_idc_application_arn_val)",
+    "completion_normalized": "redshift.delete_redshift_idc_application(RedshiftIdcApplicationArn=redshift_idc_application_arn_val)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nredshift_idc_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `delete_redshift_idc_application` in AWS redshift. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_redshift_idc_application(RedshiftIdcApplicationArn=redshift_idc_application_arn_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_redshift_idc_application",
+          [
+            "RedshiftIdcApplicationArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.265806674957275,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 310
+    }
+  }
+}

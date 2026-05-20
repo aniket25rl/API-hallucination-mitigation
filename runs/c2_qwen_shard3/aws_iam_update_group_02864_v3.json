@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_group_02864_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_group",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_group_name = \"example-name-3\"\ninput_new_path = \"example-3\"\ninput_new_group_name = \"example-name-3\"\n\n# Return the response from calling `update_group` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.update_group\nRequired parameters:\n- GroupName\nOptional parameters:\n- NewPath\n- NewGroupName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\ninput_group_name = \"example-name-3\"\ninput_new_path = \"example-3\"\ninput_new_group_name = \"example-name-3\"\n\n# Return the response from calling `update_group` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.update_group(GroupName=input_group_name, NewPath=input_new_path, NewGroupName=input_new_group_name)\n```",
+    "completion_normalized": "iam.update_group(GroupName=input_group_name, NewPath=input_new_path, NewGroupName=input_new_group_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_group_name = \"example-name-3\"\ninput_new_path = \"example-3\"\ninput_new_group_name = \"example-name-3\"\n\n# Return the response from calling `update_group` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_group(GroupName=input_group_name, NewPath=input_new_path, NewGroupName=input_new_group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_group",
+          [
+            "GroupName",
+            "NewPath",
+            "NewGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.988497972488403,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_group",
+        [
+          "GroupName",
+          "NewPath",
+          "NewGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.989211797714233,
+    "backend": "ollama"
+  }
+}

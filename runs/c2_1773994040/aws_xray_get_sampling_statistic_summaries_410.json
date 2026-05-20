@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_sampling_statistic_summaries_410",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_sampling_statistic_summaries",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\n\n# Call the AWS xray API to perform `get_sampling_statistic_summaries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.get_sampling_statistic_summaries\nRequired parameters:\n- None\nOptional parameters:\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\n\n# Call the AWS xray API to perform `get_sampling_statistic_summaries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = xray.get_sampling_statistic_summaries()\n",
+    "completion_normalized": "xray.get_sampling_statistic_summaries()\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\n\n# Call the AWS xray API to perform `get_sampling_statistic_summaries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.get_sampling_statistic_summaries()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.get_sampling_statistic_summaries",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.8537819385528564,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 315
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.get_sampling_statistic_summaries",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.854628086090088,
+    "backend": "ollama"
+  }
+}

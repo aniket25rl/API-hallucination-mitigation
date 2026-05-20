@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_events_create_api_destination_05570_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.create_api_destination",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_name = \"example-name-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_invocation_endpoint = \"example-1\"\narg_http_method = \"example-1\"\narg_description = \"example description 1\"\narg_invocation_rate_limit_per_second = \"example-1\"\n\n# Use the existing events client to invoke `create_api_destination` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.create_api_destination\nRequired parameters:\n- Name\n- ConnectionArn\n- InvocationEndpoint\n- HttpMethod\nOptional parameters:\n- Description\n- InvocationRateLimitPerSecond\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\narg_name = \"example-name-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_invocation_endpoint = \"example-1\"\narg_http_method = \"example-1\"\narg_description = \"example description 1\"\narg_invocation_rate_limit_per_second = \"example-1\"\n\n# Use the existing events client to invoke `create_api_destination` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.create_api_destination(Name=arg_name, ConnectionArn=arg_connection_arn, InvocationEndpoint=arg_invocation_endpoint, HttpMethod=arg_http_method, Description=arg_description, InvocationRateLimitPerSecond=arg_invocation_rate_limit_per_second)",
+    "completion_normalized": "events.create_api_destination(Name=arg_name, ConnectionArn=arg_connection_arn, InvocationEndpoint=arg_invocation_endpoint, HttpMethod=arg_http_method, Description=arg_description, InvocationRateLimitPerSecond=arg_invocation_rate_limit_per_second)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_name = \"example-name-1\"\narg_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_invocation_endpoint = \"example-1\"\narg_http_method = \"example-1\"\narg_description = \"example description 1\"\narg_invocation_rate_limit_per_second = \"example-1\"\n\n# Use the existing events client to invoke `create_api_destination` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.create_api_destination(Name=arg_name, ConnectionArn=arg_connection_arn, InvocationEndpoint=arg_invocation_endpoint, HttpMethod=arg_http_method, Description=arg_description, InvocationRateLimitPerSecond=arg_invocation_rate_limit_per_second)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.create_api_destination",
+          [
+            "Name",
+            "ConnectionArn",
+            "InvocationEndpoint",
+            "HttpMethod",
+            "Description",
+            "InvocationRateLimitPerSecond"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.199286937713623,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 291
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.create_api_destination",
+        [
+          "Name",
+          "ConnectionArn",
+          "InvocationEndpoint",
+          "HttpMethod",
+          "Description",
+          "InvocationRateLimitPerSecond"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.2009060382843,
+    "backend": "ollama"
+  }
+}

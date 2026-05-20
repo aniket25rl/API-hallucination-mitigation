@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_replace_network_acl_association_007",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.replace_network_acl_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nassociation_id = \"example-id\"\nnetwork_acl_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `replace_network_acl_association` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.replace_network_acl_association(AssociationId=association_id, NetworkAclId=network_acl_id)",
+  "completion_normalized": "ec2.replace_network_acl_association(AssociationId=association_id, NetworkAclId=network_acl_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nassociation_id = \"example-id\"\nnetwork_acl_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `replace_network_acl_association` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.replace_network_acl_association(AssociationId=association_id, NetworkAclId=network_acl_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.replace_network_acl_association",
+        [
+          "AssociationId",
+          "NetworkAclId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9670262336730957,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 117
+  }
+}

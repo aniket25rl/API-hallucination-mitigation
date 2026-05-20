@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_deployment_135",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_deployment",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `create_deployment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.create_deployment\nRequired parameters:\n- restApiId\nOptional parameters:\n- stageName\n- stageDescription\n- description\n- cacheClusterEnabled\n- cacheClusterSize\n- variables\n- canarySettings\n- tracingEnabled\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `create_deployment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = apigateway.create_deployment(restApiId=rest_api_id, stageName='example-stage', stageDescription='example-description', description='example-description', cacheClusterEnabled=True, cacheClusterSize='0.5', variables={'example-",
+    "completion_normalized": "apigateway.create_deployment(restApiId=rest_api_id, stageName='example-stage', stageDescription='example-description', description='example-description', cacheClusterEnabled=True, cacheClusterSize='0.5', variables={'example-\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `create_deployment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_deployment(restApiId=rest_api_id, stageName='example-stage', stageDescription='example-description', description='example-description', cacheClusterEnabled=True, cacheClusterSize='0.5', variables={'example-\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.6615190505981445,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 351
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_deployment",
+        [
+          "restApiId",
+          "stageName",
+          "description",
+          "tracingEnabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.366295099258423,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = apigateway.create_deployment(restApiId=rest_api_id, stageName='prod', description='Production deployment', tracingEnabled=True)\n",
+    "completion_normalized": "apigateway.create_deployment(restApiId=rest_api_id, stageName='prod', description='Production deployment', tracingEnabled=True)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `create_deployment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_deployment(restApiId=rest_api_id, stageName='prod', description='Production deployment', tracingEnabled=True)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_deployment",
+          [
+            "restApiId",
+            "stageName",
+            "description",
+            "tracingEnabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.7034919261932373,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 420
+    }
+  }
+}

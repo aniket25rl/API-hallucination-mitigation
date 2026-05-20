@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_start_network_insights_access_scope_analysis_04844_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.start_network_insights_access_scope_analysis",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_insights_access_scope_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `start_network_insights_access_scope_analysis` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.start_network_insights_access_scope_analysis\nRequired parameters:\n- NetworkInsightsAccessScopeId\n- ClientToken\nOptional parameters:\n- DryRun\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_insights_access_scope_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `start_network_insights_access_scope_analysis` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.start_network_insights_access_scope_analysis(NetworkInsightsAccessScopeId=input_network_insights_access_scope_id, ClientToken=input_client_token, DryRun=input_dry_run, TagSpecifications=input_tag_specifications)",
+    "completion_normalized": "ec2.start_network_insights_access_scope_analysis(NetworkInsightsAccessScopeId=input_network_insights_access_scope_id, ClientToken=input_client_token, DryRun=input_dry_run, TagSpecifications=input_tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_insights_access_scope_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `start_network_insights_access_scope_analysis` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.start_network_insights_access_scope_analysis(NetworkInsightsAccessScopeId=input_network_insights_access_scope_id, ClientToken=input_client_token, DryRun=input_dry_run, TagSpecifications=input_tag_specifications)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.start_network_insights_access_scope_analysis",
+          [
+            "NetworkInsightsAccessScopeId",
+            "ClientToken",
+            "DryRun",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.423128128051758,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 273
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.start_network_insights_access_scope_analysis",
+        [
+          "NetworkInsightsAccessScopeId",
+          "ClientToken",
+          "DryRun",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.425246953964233,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_ec2_associate_security_group_vpc_218",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.associate_security_group_vpc",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ngroup_id = \"example-id\"\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `associate_security_group_vpc` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.associate_security_group_with_vpc(GroupId=group_id, VpcId=vpc_id)",
+  "completion_normalized": "ec2.associate_security_group_with_vpc(GroupId=group_id, VpcId=vpc_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ngroup_id = \"example-id\"\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `associate_security_group_vpc` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.associate_security_group_with_vpc(GroupId=group_id, VpcId=vpc_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.associate_security_group_with_vpc",
+        [
+          "GroupId",
+          "VpcId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: ec2.associate_security_group_with_vpc",
+      "Target API ec2.associate_security_group_vpc not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.9537529945373535,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 23,
+    "prompt_eval_count": 117
+  }
+}

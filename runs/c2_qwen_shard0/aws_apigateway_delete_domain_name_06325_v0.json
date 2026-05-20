@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_delete_domain_name_06325_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.delete_domain_name",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name-0\"\ndomain_name_id = \"example-id-0\"\n\n# Call the AWS apigateway API to perform `delete_domain_name` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.delete_domain_name\nRequired parameters:\n- domainName\nOptional parameters:\n- domainNameId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name-0\"\ndomain_name_id = \"example-id-0\"\n\n# Call the AWS apigateway API to perform `delete_domain_name` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.delete_domain_name(domainName=domain_name, domainNameId=domain_name_id)",
+    "completion_normalized": "apigateway.delete_domain_name(domainName=domain_name, domainNameId=domain_name_id)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name-0\"\ndomain_name_id = \"example-id-0\"\n\n# Call the AWS apigateway API to perform `delete_domain_name` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.delete_domain_name(domainName=domain_name, domainNameId=domain_name_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.delete_domain_name",
+          [
+            "domainName",
+            "domainNameId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.136363983154297,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.delete_domain_name",
+        [
+          "domainName",
+          "domainNameId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.139148712158203,
+    "backend": "ollama"
+  }
+}

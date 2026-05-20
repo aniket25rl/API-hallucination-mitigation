@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_custom_domain_association_05552_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_custom_domain_association",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_custom_domain_name = \"example-name-3\"\ninput_custom_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `modify_custom_domain_association` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_custom_domain_name = \"example-name-3\"\ninput_custom_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `modify_custom_domain_association` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_custom_domain_association(\n    CustomDomainName=input_custom_domain_name,\n    CustomDomainCertificateArn=input_custom_domain_certificate_arn,\n    ClusterIdentifier=input_cluster_identifier\n)",
+    "completion_normalized": "redshift.modify_custom_domain_association(\n    CustomDomainName=input_custom_domain_name,\n    CustomDomainCertificateArn=input_custom_domain_certificate_arn,\n    ClusterIdentifier=input_cluster_identifier\n)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_custom_domain_name = \"example-name-3\"\ninput_custom_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `modify_custom_domain_association` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_custom_domain_association(\n    CustomDomainName=input_custom_domain_name,\n    CustomDomainCertificateArn=input_custom_domain_certificate_arn,\n    ClusterIdentifier=input_cluster_identifier\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_custom_domain_association",
+          [
+            "CustomDomainName",
+            "CustomDomainCertificateArn",
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.141146898269653,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_custom_domain_association",
+        [
+          "CustomDomainName",
+          "CustomDomainCertificateArn",
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.14241099357605,
+    "backend": "ollama"
+  }
+}

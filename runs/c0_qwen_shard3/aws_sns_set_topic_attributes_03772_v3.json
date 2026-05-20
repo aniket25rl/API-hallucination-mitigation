@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_topic_attributes_03772_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_topic_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_attribute_name = \"example-name-3\"\ninput_attribute_value = \"example-3\"\n\n# Return the response from calling `set_topic_attributes` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_attribute_name = \"example-name-3\"\ninput_attribute_value = \"example-3\"\n\n# Return the response from calling `set_topic_attributes` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.set_topic_attributes(TopicArn=input_topic_arn, AttributeName=input_attribute_name, AttributeValue=input_attribute_value)",
+    "completion_normalized": "sns.set_topic_attributes(TopicArn=input_topic_arn, AttributeName=input_attribute_name, AttributeValue=input_attribute_value)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_attribute_name = \"example-name-3\"\ninput_attribute_value = \"example-3\"\n\n# Return the response from calling `set_topic_attributes` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.set_topic_attributes(TopicArn=input_topic_arn, AttributeName=input_attribute_name, AttributeValue=input_attribute_value)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.set_topic_attributes",
+          [
+            "TopicArn",
+            "AttributeName",
+            "AttributeValue"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.799718856811523,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.set_topic_attributes",
+        [
+          "TopicArn",
+          "AttributeName",
+          "AttributeValue"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.800945281982422,
+    "backend": "ollama"
+  }
+}

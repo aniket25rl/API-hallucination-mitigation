@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_events_update_endpoint_459",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.update_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: events.update_endpoint\nRequired parameters:\n- Name\nOptional parameters:\n- Description\n- RoutingConfig\n- ReplicationConfig\n- EventBuses\n- RoleArn\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"events.update_endpoint\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nevents.update_endpoint(Name=name)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.8149890899658203,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 325
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.update_endpoint",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.393692255020142,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"events.update_endpoint\",\n  \"kwargs\": {\n    \"Name\": \"example-name\"\n  }\n}\n```",
+    "completion_normalized": "events.update_endpoint(Name=example-name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.update_endpoint(Name=example-name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.update_endpoint",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.5777809619903564,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 380
+    }
+  }
+}

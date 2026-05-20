@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_role_policy_121",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_role_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\npolicy_name = \"example-name\"\npolicy_document = \"example\"\n\n# Call the AWS iam API to perform `put_role_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\niam.put_role_policy(RoleName=role_name, PolicyName=policy_name, PolicyDocument=policy_document)\n```",
+  "completion_normalized": "iam.put_role_policy(RoleName=role_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\npolicy_name = \"example-name\"\npolicy_document = \"example\"\n\n# Call the AWS iam API to perform `put_role_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.put_role_policy(RoleName=role_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_role_policy",
+        [
+          "RoleName",
+          "PolicyName",
+          "PolicyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.149077892303467,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 117
+  }
+}

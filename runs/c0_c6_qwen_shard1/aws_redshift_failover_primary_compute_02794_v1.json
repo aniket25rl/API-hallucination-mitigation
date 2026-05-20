@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_redshift_failover_primary_compute_02794_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.failover_primary_compute",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `failover_primary_compute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `failover_primary_compute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.failover_db_cluster(ClusterIdentifier=arg_cluster_identifier)",
+    "completion_normalized": "redshift.failover_db_cluster(ClusterIdentifier=arg_cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `failover_primary_compute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.failover_db_cluster(ClusterIdentifier=arg_cluster_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.failover_db_cluster",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: redshift.failover_db_cluster",
+        "Target API redshift.failover_primary_compute not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.964493036270142,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 147
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.failover_primary_compute",
+        [
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 22.609544038772583,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = redshift.failover_primary_compute(ClusterIdentifier=arg_cluster_identifier)",
+    "completion_normalized": "redshift.failover_primary_compute(ClusterIdentifier=arg_cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `failover_primary_compute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.failover_primary_compute(ClusterIdentifier=arg_cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.failover_primary_compute",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.643712997436523,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 196
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_add_tags_to_stream_107",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.add_tags_to_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.add_tags_to_stream\nRequired parameters:\n- Tags\nOptional parameters:\n- StreamName\n- StreamARN\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = kinesis.add_tags_to_stream(Tags=tags)\n",
+    "completion_normalized": "kinesis.add_tags_to_stream(Tags=tags)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntags = \"example\"\n\n# Call the AWS kinesis API to perform `add_tags_to_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.add_tags_to_stream(Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.add_tags_to_stream",
+          [
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.5061209201812744,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 324
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.add_tags_to_stream",
+        [
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.5069310665130615,
+    "backend": "ollama"
+  }
+}

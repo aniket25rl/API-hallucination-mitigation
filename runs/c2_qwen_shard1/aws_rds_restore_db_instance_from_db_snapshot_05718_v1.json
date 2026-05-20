@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_from_db_snapshot_05718_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_from_db_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_dbsnapshot_identifier = \"example-1\"\narg_dbinstance_class = \"example-1\"\n\n# Use the existing rds client to invoke `restore_db_instance_from_db_snapshot` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.restore_db_instance_from_db_snapshot\nRequired parameters:\n- DBInstanceIdentifier\nOptional parameters:\n- DBSnapshotIdentifier\n- DBInstanceClass\n- Port\n- AvailabilityZone\n- DBSubnetGroupName\n- MultiAZ\n- PubliclyAccessible\n- AutoMinorVersionUpgrade\n- LicenseModel\n- DBName\n- Engine\n- Iops\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_dbsnapshot_identifier = \"example-1\"\narg_dbinstance_class = \"example-1\"\n\n# Use the existing rds client to invoke `restore_db_instance_from_db_snapshot` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_from_db_snapshot(DBInstanceIdentifier=arg_dbinstance_identifier, DBSnapshotIdentifier=arg_dbsnapshot_identifier, DBInstanceClass=arg_dbinstance_class)",
+    "completion_normalized": "rds.restore_db_instance_from_db_snapshot(DBInstanceIdentifier=arg_dbinstance_identifier, DBSnapshotIdentifier=arg_dbsnapshot_identifier, DBInstanceClass=arg_dbinstance_class)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_dbsnapshot_identifier = \"example-1\"\narg_dbinstance_class = \"example-1\"\n\n# Use the existing rds client to invoke `restore_db_instance_from_db_snapshot` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_from_db_snapshot(DBInstanceIdentifier=arg_dbinstance_identifier, DBSnapshotIdentifier=arg_dbsnapshot_identifier, DBInstanceClass=arg_dbinstance_class)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_instance_from_db_snapshot",
+          [
+            "DBInstanceIdentifier",
+            "DBSnapshotIdentifier",
+            "DBInstanceClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.828749895095825,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 301
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_instance_from_db_snapshot",
+        [
+          "DBInstanceIdentifier",
+          "DBSnapshotIdentifier",
+          "DBInstanceClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.83025312423706,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_query_results_02646_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_query_results",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_query_results(QueryId=arg_query_id)",
+    "completion_normalized": "logs.get_query_results(QueryId=arg_query_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_query_results(QueryId=arg_query_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_query_results",
+          [
+            "QueryId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_query_results: {'queryId'}",
+        "Invalid params for logs.get_query_results: {'QueryId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.969313859939575,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 144
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.get_query_results",
+        [
+          "QueryId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.get_query_results: {'queryId'}",
+      "Invalid params for logs.get_query_results: {'QueryId'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 25.364206075668335,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.get_query_results(QueryId=arg_query_id)",
+    "completion_normalized": "logs.get_query_results(QueryId=arg_query_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_query_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_query_results` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_query_results(QueryId=arg_query_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_query_results",
+          [
+            "QueryId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_query_results: {'queryId'}",
+        "Invalid params for logs.get_query_results: {'QueryId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.393040180206299,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 292
+    }
+  }
+}

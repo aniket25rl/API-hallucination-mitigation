@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_capacity_reservation_fleet_03778_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_capacity_reservation_fleet",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_instance_type_specifications = \"example-1\"\narg_total_target_capacity = \"example-1\"\narg_allocation_strategy = \"example-1\"\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_capacity_reservation_fleet` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_capacity_reservation_fleet\nRequired parameters:\n- InstanceTypeSpecifications\n- TotalTargetCapacity\nOptional parameters:\n- AllocationStrategy\n- ClientToken\n- Tenancy\n- EndDate\n- InstanceMatchCriteria\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_instance_type_specifications = \"example-1\"\narg_total_target_capacity = \"example-1\"\narg_allocation_strategy = \"example-1\"\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_capacity_reservation_fleet` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_capacity_reservation_fleet(InstanceTypeSpecifications=[arg_instance_type_specifications], TotalTargetCapacity=arg_total_target_capacity, AllocationStrategy=arg_allocation_strategy, ClientToken=arg_client_token)",
+    "completion_normalized": "ec2.create_capacity_reservation_fleet(InstanceTypeSpecifications=[arg_instance_type_specifications], TotalTargetCapacity=arg_total_target_capacity, AllocationStrategy=arg_allocation_strategy, ClientToken=arg_client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_instance_type_specifications = \"example-1\"\narg_total_target_capacity = \"example-1\"\narg_allocation_strategy = \"example-1\"\narg_client_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_capacity_reservation_fleet` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_capacity_reservation_fleet(InstanceTypeSpecifications=[arg_instance_type_specifications], TotalTargetCapacity=arg_total_target_capacity, AllocationStrategy=arg_allocation_strategy, ClientToken=arg_client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_capacity_reservation_fleet",
+          [
+            "InstanceTypeSpecifications",
+            "TotalTargetCapacity",
+            "AllocationStrategy",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.36786723136902,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 273
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_capacity_reservation_fleet",
+        [
+          "InstanceTypeSpecifications",
+          "TotalTargetCapacity",
+          "AllocationStrategy",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.369184970855713,
+    "backend": "ollama"
+  }
+}

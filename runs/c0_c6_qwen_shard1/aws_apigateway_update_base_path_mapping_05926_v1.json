@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_base_path_mapping_05926_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_base_path_mapping",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name = \"example-name-1\"\narg_base_path = \"example-1\"\narg_domain_name_id = \"example-id-1\"\narg_patch_operations = \"example-1\"\n\n# Use the existing apigateway client to invoke `update_base_path_mapping` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name = \"example-name-1\"\narg_base_path = \"example-1\"\narg_domain_name_id = \"example-id-1\"\narg_patch_operations = \"example-1\"\n\n# Use the existing apigateway client to invoke `update_base_path_mapping` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.update_base_path_mapping(\n    domainName=arg_domain_name,\n    basePath=arg_base_path,\n    patchOperations=[\n        {\n            \"op\": \"replace\",\n            \"path\": \"/basePath\",\n            \"value\": arg_base_path\n        }\n    ]\n)",
+    "completion_normalized": "apigateway.update_base_path_mapping(\n    domainName=arg_domain_name,\n    basePath=arg_base_path,\n    patchOperations=[\n        {\n            \"op\": \"replace\",\n            \"path\": \"/basePath\",\n            \"value\": arg_base_path\n        }\n    ]\n)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_domain_name = \"example-name-1\"\narg_base_path = \"example-1\"\narg_domain_name_id = \"example-id-1\"\narg_patch_operations = \"example-1\"\n\n# Use the existing apigateway client to invoke `update_base_path_mapping` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_base_path_mapping(\n    domainName=arg_domain_name,\n    basePath=arg_base_path,\n    patchOperations=[\n        {\n            \"op\": \"replace\",\n            \"path\": \"/basePath\",\n            \"value\": arg_base_path\n        }\n    ]\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.update_base_path_mapping",
+          [
+            "domainName",
+            "basePath",
+            "patchOperations"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.351607084274292,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.update_base_path_mapping",
+        [
+          "domainName",
+          "basePath",
+          "patchOperations"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 17.35274314880371,
+    "backend": "ollama"
+  }
+}

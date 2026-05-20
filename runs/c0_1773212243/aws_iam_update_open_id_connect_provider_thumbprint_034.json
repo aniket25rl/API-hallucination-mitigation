@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_open_id_connect_provider_thumbprint_034",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_open_id_connect_provider_thumbprint",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nthumbprint_list = \"example\"\n\n# Call the AWS iam API to perform `update_open_id_connect_provider_thumbprint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\niam.update_open_id_connect_provider_thumbprint(OpenIDConnectProviderArn=open_idconnect_provider_arn, ThumbprintList=[thumbprint_list])\n```",
+  "completion_normalized": "iam.update_open_id_connect_provider_thumbprint(OpenIDConnectProviderArn=open_idconnect_provider_arn, ThumbprintList=[thumbprint_list])\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nthumbprint_list = \"example\"\n\n# Call the AWS iam API to perform `update_open_id_connect_provider_thumbprint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.update_open_id_connect_provider_thumbprint(OpenIDConnectProviderArn=open_idconnect_provider_arn, ThumbprintList=[thumbprint_list])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_open_id_connect_provider_thumbprint",
+        [
+          "OpenIDConnectProviderArn",
+          "ThumbprintList"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.798943042755127,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 34,
+    "prompt_eval_count": 140
+  }
+}

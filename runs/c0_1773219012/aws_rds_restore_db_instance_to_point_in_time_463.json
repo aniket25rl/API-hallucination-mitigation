@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_to_point_in_time_463",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_to_point_in_time",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `restore_db_instance_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_to_point_in_time(\n    DBInstanceIdentifier=target_dbinstance_identifier,\n    SourceDBInstanceIdentifier=target_dbinstance_identifier,\n    RestoreTime=datetime.datetime.now(),\n    UseLatestRestorableTime=True\n)",
+    "completion_normalized": "rds.restore_db_instance_to_point_in_time(\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `restore_db_instance_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_to_point_in_time(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.912395000457764,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.239010095596313,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.restore_db_instance_to_point_in_time(\n    SourceDBInstanceIdentifier=target_dbinstance_identifier,\n    TargetDBInstanceIdentifier=target_dbinstance_identifier + \"_restored\",\n    RestoreTime=datetime.datetime.now(datetime.timezone.utc),\n    UseLatestRestorableTime=False\n)",
+    "completion_normalized": "rds.restore_db_instance_to_point_in_time(\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `restore_db_instance_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_to_point_in_time(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.325812101364136,
+      "done_reason": "stop",
+      "eval_count": 56,
+      "prompt_eval_count": 208
+    }
+  }
+}

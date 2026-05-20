@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_log_stream_393",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_log_stream",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "logs.delete_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)",
+    "completion_normalized": "logs.delete_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.delete_log_stream",
+          [
+            "logGroupName",
+            "logStreamName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.7041471004486084,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.delete_log_stream",
+        [
+          "logGroupName",
+          "logStreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.7049648761749268,
+    "backend": "ollama"
+  }
+}

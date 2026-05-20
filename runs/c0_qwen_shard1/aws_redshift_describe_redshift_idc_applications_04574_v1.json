@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_redshift_idc_applications_04574_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_redshift_idc_applications",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_redshift_idc_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_max_records = \"example-1\"\n\n# Use the existing redshift client to invoke `describe_redshift_idc_applications` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_redshift_idc_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_max_records = \"example-1\"\n\n# Use the existing redshift client to invoke `describe_redshift_idc_applications` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_redshift_idc_applications(ApplicationARNs=[arg_redshift_idc_application_arn], MaxRecords=int(arg_max_records))",
+    "completion_normalized": "redshift.describe_redshift_idc_applications(ApplicationARNs=[arg_redshift_idc_application_arn], MaxRecords=int(arg_max_records))\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_redshift_idc_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_max_records = \"example-1\"\n\n# Use the existing redshift client to invoke `describe_redshift_idc_applications` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_redshift_idc_applications(ApplicationARNs=[arg_redshift_idc_application_arn], MaxRecords=int(arg_max_records))\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.describe_redshift_idc_applications",
+          [
+            "ApplicationARNs",
+            "MaxRecords"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for redshift.describe_redshift_idc_applications: {'ApplicationARNs'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.32518219947815,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.describe_redshift_idc_applications",
+        [
+          "ApplicationARNs",
+          "MaxRecords"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for redshift.describe_redshift_idc_applications: {'ApplicationARNs'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.326420783996582,
+    "backend": "ollama"
+  }
+}

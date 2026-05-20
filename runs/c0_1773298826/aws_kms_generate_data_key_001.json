@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_data_key_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_data_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\n\n# Generate a data key (KeySpec='AES_256').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = kms.generate_data_key(KeyId=key_id, KeySpec='AES_256')\n",
+    "completion_normalized": "kms.generate_data_key(KeyId=key_id, KeySpec='AES_256')\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\n\n# Generate a data key (KeySpec='AES_256').\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.generate_data_key(KeyId=key_id, KeySpec='AES_256')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.generate_data_key",
+          [
+            "KeyId",
+            "KeySpec"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.9446649551391602,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.generate_data_key",
+        [
+          "KeyId",
+          "KeySpec"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.944843053817749,
+    "backend": "ollama"
+  }
+}

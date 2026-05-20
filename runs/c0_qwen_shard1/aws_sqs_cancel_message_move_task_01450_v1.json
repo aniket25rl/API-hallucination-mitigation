@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_sqs_cancel_message_move_task_01450_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.cancel_message_move_task",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_task_handle = \"example-1\"\n\n# Use the existing sqs client to invoke `cancel_message_move_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_task_handle = \"example-1\"\n\n# Use the existing sqs client to invoke `cancel_message_move_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.cancel_message_move_task(QueueUrl=\"example-queue-url\", TaskHandle=arg_task_handle)",
+    "completion_normalized": "sqs.cancel_message_move_task(QueueUrl=\"example-queue-url\", TaskHandle=arg_task_handle)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_task_handle = \"example-1\"\n\n# Use the existing sqs client to invoke `cancel_message_move_task` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.cancel_message_move_task(QueueUrl=\"example-queue-url\", TaskHandle=arg_task_handle)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sqs.cancel_message_move_task",
+          [
+            "QueueUrl",
+            "TaskHandle"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for sqs.cancel_message_move_task: {'QueueUrl'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.022827863693237,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 147
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "sqs.cancel_message_move_task",
+        [
+          "QueueUrl",
+          "TaskHandle"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for sqs.cancel_message_move_task: {'QueueUrl'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 28.0240478515625,
+    "backend": "ollama"
+  }
+}

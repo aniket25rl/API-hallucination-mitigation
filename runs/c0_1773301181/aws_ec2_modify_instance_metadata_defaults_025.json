@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_metadata_defaults_025",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_metadata_defaults",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    Options={\n        'HttpTokens': 'required',\n        'HttpEndpoint': 'enabled',\n        'HttpPutResponseHopLimit': 2\n    }\n)",
+    "completion_normalized": "ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    Options={\n        'HttpTokens': 'required',\n        'HttpEndpoint': 'enabled',\n        'HttpPutResponseHopLimit': 2\n    }\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    Options={\n        'HttpTokens': 'required',\n        'HttpEndpoint': 'enabled',\n        'HttpPutResponseHopLimit': 2\n    }\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_instance_metadata_options",
+          [
+            "InstanceId",
+            "Options"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.modify_instance_metadata_options: {'Options'}",
+        "Target API ec2.modify_instance_metadata_defaults not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.57348895072937,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 228
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_instance_metadata_options",
+        [
+          "InstanceId",
+          "InstanceMetadataTags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API ec2.modify_instance_metadata_defaults not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.751753807067871,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    InstanceMetadataTags='enabled'\n)\n",
+    "completion_normalized": "ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    InstanceMetadataTags='enabled'\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_metadata_options(\n    InstanceId='instance-id',\n    InstanceMetadataTags='enabled'\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_instance_metadata_options",
+          [
+            "InstanceId",
+            "InstanceMetadataTags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API ec2.modify_instance_metadata_defaults not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.1766719818115234,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 297
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_db_proxy_endpoint_00734_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_db_proxy_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_endpoint_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `delete_db_proxy_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_endpoint_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `delete_db_proxy_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_db_proxy_endpoint(DBProxyEndpointName=arg_dbproxy_endpoint_name)",
+    "completion_normalized": "rds.delete_db_proxy_endpoint(DBProxyEndpointName=arg_dbproxy_endpoint_name)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbproxy_endpoint_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `delete_db_proxy_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_proxy_endpoint(DBProxyEndpointName=arg_dbproxy_endpoint_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.delete_db_proxy_endpoint",
+          [
+            "DBProxyEndpointName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.458698987960815,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_db_proxy_endpoint",
+        [
+          "DBProxyEndpointName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.459652185440063,
+    "backend": "ollama"
+  }
+}

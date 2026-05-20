@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_reset_network_interface_attribute_01968_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.reset_network_interface_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_interface_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\ninput_source_dest_check = \"example-3\"\n\n# Return the response from calling `reset_network_interface_attribute` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.reset_network_interface_attribute\nRequired parameters:\n- NetworkInterfaceId\nOptional parameters:\n- DryRun\n- SourceDestCheck\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_interface_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\ninput_source_dest_check = \"example-3\"\n\n# Return the response from calling `reset_network_interface_attribute` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.reset_network_interface_attribute(NetworkInterfaceId=input_network_interface_id, DryRun=input_dry_run, SourceDestCheck=input_source_dest_check)",
+    "completion_normalized": "ec2.reset_network_interface_attribute(NetworkInterfaceId=input_network_interface_id, DryRun=input_dry_run, SourceDestCheck=input_source_dest_check)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_network_interface_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\ninput_source_dest_check = \"example-3\"\n\n# Return the response from calling `reset_network_interface_attribute` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.reset_network_interface_attribute(NetworkInterfaceId=input_network_interface_id, DryRun=input_dry_run, SourceDestCheck=input_source_dest_check)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.reset_network_interface_attribute",
+          [
+            "NetworkInterfaceId",
+            "DryRun",
+            "SourceDestCheck"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.43291211128235,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.reset_network_interface_attribute",
+        [
+          "NetworkInterfaceId",
+          "DryRun",
+          "SourceDestCheck"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.43421697616577,
+    "backend": "ollama"
+  }
+}

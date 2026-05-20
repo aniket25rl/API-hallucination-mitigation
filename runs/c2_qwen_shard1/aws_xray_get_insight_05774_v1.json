@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_insight_05774_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_insight",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_insight_id = \"example-id-1\"\n\n# Use the existing xray client to invoke `get_insight` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.get_insight\nRequired parameters:\n- InsightId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\narg_insight_id = \"example-id-1\"\n\n# Use the existing xray client to invoke `get_insight` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.get_insight(InsightId=arg_insight_id)",
+    "completion_normalized": "xray.get_insight(InsightId=arg_insight_id)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_insight_id = \"example-id-1\"\n\n# Use the existing xray client to invoke `get_insight` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.get_insight(InsightId=arg_insight_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.get_insight",
+          [
+            "InsightId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.056846141815186,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 209
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.get_insight",
+        [
+          "InsightId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.05796980857849,
+    "backend": "ollama"
+  }
+}

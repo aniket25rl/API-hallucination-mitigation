@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_layer_version_by_arn_02997_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_layer_version_by_arn",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `get_layer_version_by_arn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `get_layer_version_by_arn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.get_layer_version_by_arn(LayerVersionArn=arn)",
+    "completion_normalized": "lam.get_layer_version_by_arn(LayerVersionArn=arn)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `get_layer_version_by_arn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.get_layer_version_by_arn(LayerVersionArn=arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.get_layer_version_by_arn",
+          [
+            "LayerVersionArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for lambda.get_layer_version_by_arn: {'Arn'}",
+        "Invalid params for lambda.get_layer_version_by_arn: {'LayerVersionArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.838144063949585,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.get_layer_version_by_arn",
+        [
+          "Arn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 30.00132417678833,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "lam.get_layer_version_by_arn(Arn=arn)",
+    "completion_normalized": "lam.get_layer_version_by_arn(Arn=arn)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `get_layer_version_by_arn` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.get_layer_version_by_arn(Arn=arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.get_layer_version_by_arn",
+          [
+            "Arn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.16111183166504,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 317
+    }
+  }
+}

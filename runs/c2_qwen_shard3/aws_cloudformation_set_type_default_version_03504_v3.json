@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_set_type_default_version_03504_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.set_type_default_version",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_type = \"example-3\"\n\n# Return the response from calling `set_type_default_version` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.set_type_default_version\nRequired parameters:\n- None\nOptional parameters:\n- Arn\n- Type\n- TypeName\n- VersionId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_type = \"example-3\"\n\n# Return the response from calling `set_type_default_version` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.set_type_default_version(Arn=input_arn, Type=input_type)",
+    "completion_normalized": "cloudformation.set_type_default_version(Arn=input_arn, Type=input_type)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_type = \"example-3\"\n\n# Return the response from calling `set_type_default_version` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.set_type_default_version(Arn=input_arn, Type=input_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.set_type_default_version",
+          [
+            "Arn",
+            "Type"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.695889949798584,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 249
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.set_type_default_version",
+        [
+          "Arn",
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.696990966796875,
+    "backend": "ollama"
+  }
+}

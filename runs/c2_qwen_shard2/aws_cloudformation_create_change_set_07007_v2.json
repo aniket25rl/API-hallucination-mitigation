@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_change_set_07007_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_change_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\nchange_set_name_val = \"example-name-2\"\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `create_change_set` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.create_change_set\nRequired parameters:\n- StackName\n- ChangeSetName\nOptional parameters:\n- TemplateBody\n- TemplateURL\n- UsePreviousTemplate\n- Parameters\n- Capabilities\n- ResourceTypes\n- RoleARN\n- RollbackConfiguration\n- NotificationARNs\n- Tags\n- ClientToken\n- Description\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\nchange_set_name_val = \"example-name-2\"\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `create_change_set` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.create_change_set(StackName=stack_name_val, ChangeSetName=change_set_name_val, TemplateBody=template_body_val.decode('utf-8'))",
+    "completion_normalized": "cloudformation.create_change_set(StackName=stack_name_val, ChangeSetName=change_set_name_val, TemplateBody=template_body_val.decode('utf-8'))\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\nchange_set_name_val = \"example-name-2\"\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `create_change_set` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_change_set(StackName=stack_name_val, ChangeSetName=change_set_name_val, TemplateBody=template_body_val.decode('utf-8'))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.create_change_set",
+          [
+            "StackName",
+            "ChangeSetName",
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.365412950515747,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 294
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.create_change_set",
+        [
+          "StackName",
+          "ChangeSetName",
+          "TemplateBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.366771936416626,
+    "backend": "ollama"
+  }
+}

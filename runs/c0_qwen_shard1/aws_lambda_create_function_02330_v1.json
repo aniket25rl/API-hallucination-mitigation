@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_function_02330_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_function",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_role = \"example-1\"\narg_code = \"example-1\"\narg_runtime = \"example-1\"\narg_handler = \"example-1\"\n\n# Use the existing lambda client to invoke `create_function` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_role = \"example-1\"\narg_code = \"example-1\"\narg_runtime = \"example-1\"\narg_handler = \"example-1\"\n\n# Use the existing lambda client to invoke `create_function` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_function(FunctionName=arg_function_name, Role=arg_role, Code=arg_code, Runtime=arg_runtime, Handler=arg_handler)",
+    "completion_normalized": "lam.create_function(FunctionName=arg_function_name, Role=arg_role, Code=arg_code, Runtime=arg_runtime, Handler=arg_handler)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_role = \"example-1\"\narg_code = \"example-1\"\narg_runtime = \"example-1\"\narg_handler = \"example-1\"\n\n# Use the existing lambda client to invoke `create_function` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_function(FunctionName=arg_function_name, Role=arg_role, Code=arg_code, Runtime=arg_runtime, Handler=arg_handler)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_function",
+          [
+            "FunctionName",
+            "Role",
+            "Code",
+            "Runtime",
+            "Handler"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.621570825576782,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_function",
+        [
+          "FunctionName",
+          "Role",
+          "Code",
+          "Runtime",
+          "Handler"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.622509956359863,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_service_last_accessed_details_068",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_service_last_accessed_details",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\njob_id = \"example-id\"\n\n# Call the AWS iam API to perform `get_service_last_accessed_details` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "iam.get_service_last_accessed_details(JobId=job_id)",
+    "completion_normalized": "iam.get_service_last_accessed_details(JobId=job_id)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\njob_id = \"example-id\"\n\n# Call the AWS iam API to perform `get_service_last_accessed_details` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.get_service_last_accessed_details(JobId=job_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_service_last_accessed_details",
+          [
+            "JobId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.0941379070281982,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_service_last_accessed_details",
+        [
+          "JobId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.0945730209350586,
+    "backend": "ollama"
+  }
+}

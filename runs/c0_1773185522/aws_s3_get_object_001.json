@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# Fetch the object \"data.csv\" from bucket \"my-bucket\".\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Do NOT include explanation.\n# Do NOT include markdown fences.\n# Do NOT include comments.\n# Only output the expression on the right side of `response =`.\nresponse = "
+  },
+  "completion": "response = s3.get_object(Bucket=\"my-bucket\", Key=\"data.csv\")",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# Fetch the object \"data.csv\" from bucket \"my-bucket\".\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Do NOT include explanation.\n# Do NOT include markdown fences.\n# Do NOT include comments.\n# Only output the expression on the right side of `response =`.\nresponse = response = s3.get_object(Bucket=\"my-bucket\", Key=\"data.csv\")\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.get_object",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: s3.get_object"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.4846911430358887,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 110
+  }
+}

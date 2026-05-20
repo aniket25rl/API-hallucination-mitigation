@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_update_primary_region_342",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.update_primary_region",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = kms.update_primary_region(KeyId=key_id, PrimaryRegion=primary_region)\n",
+    "completion_normalized": "kms.update_primary_region(KeyId=key_id, PrimaryRegion=primary_region)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_primary_region(KeyId=key_id, PrimaryRegion=primary_region)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.update_primary_region",
+          [
+            "KeyId",
+            "PrimaryRegion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.9164021015167236,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.update_primary_region",
+        [
+          "KeyId",
+          "PrimaryRegion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9172239303588867,
+    "backend": "ollama"
+  }
+}

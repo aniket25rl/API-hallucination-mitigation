@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_sts_assume_role_00428_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.assume_role",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_role_session_name = \"example-name-3\"\ninput_policy_arns = \"arn:aws:service:region:123456789012:resource/example\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `assume_role` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sts.assume_role\nRequired parameters:\n- RoleArn\n- RoleSessionName\nOptional parameters:\n- PolicyArns\n- Policy\n- DurationSeconds\n- Tags\n- TransitiveTagKeys\n- ExternalId\n- SerialNumber\n- TokenCode\n- SourceIdentity\n- ProvidedContexts\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsts = boto3.client(\"sts\")\n\ninput_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_role_session_name = \"example-name-3\"\ninput_policy_arns = \"arn:aws:service:region:123456789012:resource/example\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `assume_role` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sts.assume_role(RoleArn=input_role_arn, RoleSessionName=input_role_session_name, PolicyArns=input_policy_arns, Policy=input_policy)",
+    "completion_normalized": "sts.assume_role(RoleArn=input_role_arn, RoleSessionName=input_role_session_name, PolicyArns=input_policy_arns, Policy=input_policy)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_role_session_name = \"example-name-3\"\ninput_policy_arns = \"arn:aws:service:region:123456789012:resource/example\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `assume_role` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.assume_role(RoleArn=input_role_arn, RoleSessionName=input_role_session_name, PolicyArns=input_policy_arns, Policy=input_policy)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sts.assume_role",
+          [
+            "RoleArn",
+            "RoleSessionName",
+            "PolicyArns",
+            "Policy"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.866371870040894,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 335
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sts.assume_role",
+        [
+          "RoleArn",
+          "RoleSessionName",
+          "PolicyArns",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.867082118988037,
+    "backend": "ollama"
+  }
+}

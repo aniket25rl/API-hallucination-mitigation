@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_random_02193_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_random",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nnumber_of_bytes = \"example-0\"\ncustom_key_store_id = \"example-id-0\"\n\n# Call the AWS kms API to perform `generate_random` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nnumber_of_bytes = \"example-0\"\ncustom_key_store_id = \"example-id-0\"\n\n# Call the AWS kms API to perform `generate_random` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.generate_random(numberOfBytes=int(number_of_bytes), CustomKeyStoreId=custom_key_store_id)",
+    "completion_normalized": "kms.generate_random(numberOfBytes=int(number_of_bytes), CustomKeyStoreId=custom_key_store_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nnumber_of_bytes = \"example-0\"\ncustom_key_store_id = \"example-id-0\"\n\n# Call the AWS kms API to perform `generate_random` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.generate_random(numberOfBytes=int(number_of_bytes), CustomKeyStoreId=custom_key_store_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.generate_random",
+          [
+            "numberOfBytes",
+            "CustomKeyStoreId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for kms.generate_random: {'numberOfBytes'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.995642900466919,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "kms.generate_random",
+        [
+          "numberOfBytes",
+          "CustomKeyStoreId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for kms.generate_random: {'numberOfBytes'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.99669623374939,
+    "backend": "ollama"
+  }
+}

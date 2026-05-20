@@ -1,0 +1,80 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_connection_status_315",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_connection_status",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example\"\n\n# Call the AWS ssm API to perform `get_connection_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.describe_instance_information(Filters=[{'Key': 'tag:Name', 'Values': [target]}])",
+    "completion_normalized": "ssm.describe_instance_information(Filters=[{'Key': 'tag:Name', 'Values': [target]}])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example\"\n\n# Call the AWS ssm API to perform `get_connection_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_instance_information(Filters=[{'Key': 'tag:Name', 'Values': [target]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.describe_instance_information",
+          [
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API ssm.get_connection_status not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.5880701541900635,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_connection_status",
+        [
+          "Target"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.397825002670288,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.get_connection_status(Target=target)",
+    "completion_normalized": "ssm.get_connection_status(Target=target)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ntarget = \"example\"\n\n# Call the AWS ssm API to perform `get_connection_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_connection_status(Target=target)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_connection_status",
+          [
+            "Target"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.807859182357788,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 201
+    }
+  }
+}

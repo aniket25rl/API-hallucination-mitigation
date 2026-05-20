@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_service_linked_role_03856_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_service_linked_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_awsservice_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_custom_suffix = \"example-3\"\n\n# Return the response from calling `create_service_linked_role` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_awsservice_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_custom_suffix = \"example-3\"\n\n# Return the response from calling `create_service_linked_role` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_service_linked_role(AWSServiceName=input_awsservice_name, Description=input_description, CustomSuffix=input_custom_suffix)",
+    "completion_normalized": "iam.create_service_linked_role(AWSServiceName=input_awsservice_name, Description=input_description, CustomSuffix=input_custom_suffix)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_awsservice_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_custom_suffix = \"example-3\"\n\n# Return the response from calling `create_service_linked_role` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_service_linked_role(AWSServiceName=input_awsservice_name, Description=input_description, CustomSuffix=input_custom_suffix)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_service_linked_role",
+          [
+            "AWSServiceName",
+            "Description",
+            "CustomSuffix"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.847686052322388,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_service_linked_role",
+        [
+          "AWSServiceName",
+          "Description",
+          "CustomSuffix"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 16.848864793777466,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_launch_template_versions_02797_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_launch_template_versions",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nversions = \"example-0\"\ndry_run = \"example-0\"\nlaunch_template_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `delete_launch_template_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nversions = \"example-0\"\ndry_run = \"example-0\"\nlaunch_template_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `delete_launch_template_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_launch_template_versions(LaunchTemplateId=launch_template_id, Versions=versions, DryRun=dry_run)",
+    "completion_normalized": "ec2.delete_launch_template_versions(LaunchTemplateId=launch_template_id, Versions=versions, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nversions = \"example-0\"\ndry_run = \"example-0\"\nlaunch_template_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `delete_launch_template_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_launch_template_versions(LaunchTemplateId=launch_template_id, Versions=versions, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_launch_template_versions",
+          [
+            "LaunchTemplateId",
+            "Versions",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.451916217803955,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_launch_template_versions",
+        [
+          "LaunchTemplateId",
+          "Versions",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.453243970870972,
+    "backend": "ollama"
+  }
+}

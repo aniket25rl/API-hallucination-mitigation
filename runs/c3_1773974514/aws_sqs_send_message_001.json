@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sqs_send_message_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.send_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.send_message\nRequired parameters:\n- QueueUrl\n- MessageBody\nOptional parameters:\n- DelaySeconds\n- MessageAttributes\n- MessageSystemAttributes\n- MessageDeduplicationId\n- MessageGroupId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"sqs.send_message\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"sqs.send_message\", \"kwargs\": {\"QueueUrl\": \"queue_url\", \"MessageBody\": \"message_body\"}}",
+    "completion_normalized": "sqs.send_message(QueueUrl=queue_url, MessageBody=message_body)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nmessage_body = \"hello\"\n\n# Send a message to the SQS queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.send_message(QueueUrl=queue_url, MessageBody=message_body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.send_message",
+          [
+            "QueueUrl",
+            "MessageBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9331111907958984,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 318
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.send_message",
+        [
+          "QueueUrl",
+          "MessageBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9340150356292725,
+    "backend": "ollama"
+  }
+}

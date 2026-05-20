@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_delete_listener_002",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.delete_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `delete_listener` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "elbv2.delete_listener(ListenerArn=listener_arn)",
+  "completion_normalized": "elbv2.delete_listener(ListenerArn=listener_arn)\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `delete_listener` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.delete_listener(ListenerArn=listener_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.delete_listener",
+        [
+          "ListenerArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.4139070510864258,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 14,
+    "prompt_eval_count": 131
+  }
+}

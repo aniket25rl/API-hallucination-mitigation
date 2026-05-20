@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_change_set_252",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_change_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = cloudformation.create_change_set(\n    StackName=stack_name,\n    ChangeSetName=change_set_name,\n    TemplateBody=template_body,\n    Parameters=parameters,\n    Capabilities=['CAPABILITY_IAM'],\n    Change",
+  "completion_normalized": "cloudformation.create_change_set(\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.create_change_set(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.121105909347534,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 189
+  }
+}

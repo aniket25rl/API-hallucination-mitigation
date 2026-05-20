@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_add_role_to_db_instance_04599_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.add_role_to_db_instance",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nfeature_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_role_to_db_instance` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.add_role_to_db_instance\nRequired parameters:\n- DBInstanceIdentifier\n- RoleArn\n- FeatureName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nfeature_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_role_to_db_instance` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.add_role_to_db_instance(DBInstanceIdentifier=dbinstance_identifier_val, RoleArn=role_arn_val, FeatureName=feature_name_val)",
+    "completion_normalized": "rds.add_role_to_db_instance(DBInstanceIdentifier=dbinstance_identifier_val, RoleArn=role_arn_val, FeatureName=feature_name_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nfeature_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `add_role_to_db_instance` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.add_role_to_db_instance(DBInstanceIdentifier=dbinstance_identifier_val, RoleArn=role_arn_val, FeatureName=feature_name_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.add_role_to_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "RoleArn",
+            "FeatureName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 34.38549995422363,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 279
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.add_role_to_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "RoleArn",
+          "FeatureName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 34.386900901794434,
+    "backend": "ollama"
+  }
+}

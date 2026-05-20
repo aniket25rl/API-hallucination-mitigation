@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_provision_public_ipv4_pool_cidr_291",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.provision_public_ipv4_pool_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.provision_public_ipv4_pool_cidr\nRequired parameters:\n- IpamPoolId\n- PoolId\n- NetmaskLength\nOptional parameters:\n- DryRun\n- NetworkBorderGroup\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.provision_public_ipv4_pool_cidr(IpamPoolId=ipam_pool_id, PoolId=pool_id, NetmaskLength=netmask_length)\n",
+    "completion_normalized": "ec2.provision_public_ipv4_pool_cidr(IpamPoolId=ipam_pool_id, PoolId=pool_id, NetmaskLength=netmask_length)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.provision_public_ipv4_pool_cidr(IpamPoolId=ipam_pool_id, PoolId=pool_id, NetmaskLength=netmask_length)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.provision_public_ipv4_pool_cidr",
+          [
+            "IpamPoolId",
+            "PoolId",
+            "NetmaskLength"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.103960990905762,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 375
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.provision_public_ipv4_pool_cidr",
+        [
+          "IpamPoolId",
+          "PoolId",
+          "NetmaskLength"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.104948997497559,
+    "backend": "ollama"
+  }
+}

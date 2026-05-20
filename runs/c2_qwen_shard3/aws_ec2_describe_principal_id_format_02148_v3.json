@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_principal_id_format_02148_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_principal_id_format",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_resources = \"example-3\"\n\n# Return the response from calling `describe_principal_id_format` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_principal_id_format\nRequired parameters:\n- None\nOptional parameters:\n- DryRun\n- Resources\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_resources = \"example-3\"\n\n# Return the response from calling `describe_principal_id_format` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_principal_id_format(DryRun=input_dry_run, Resources=input_resources)",
+    "completion_normalized": "ec2.describe_principal_id_format(DryRun=input_dry_run, Resources=input_resources)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_resources = \"example-3\"\n\n# Return the response from calling `describe_principal_id_format` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_principal_id_format(DryRun=input_dry_run, Resources=input_resources)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_principal_id_format",
+          [
+            "DryRun",
+            "Resources"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.97900676727295,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 232
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_principal_id_format",
+        [
+          "DryRun",
+          "Resources"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.980077028274536,
+    "backend": "ollama"
+  }
+}

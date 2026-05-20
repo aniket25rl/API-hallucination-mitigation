@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_ecr_upload_layer_part_03953_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.upload_layer_part",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nupload_id = \"example-id-0\"\npart_first_byte = \"example-0\"\npart_last_byte = \"example-0\"\nlayer_part_blob = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `upload_layer_part` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nupload_id = \"example-id-0\"\npart_first_byte = \"example-0\"\npart_last_byte = \"example-0\"\nlayer_part_blob = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `upload_layer_part` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.upload_layer_part(repositoryName=repository_name, uploadId=upload_id, partFirstByte=int(part_first_byte), partLastByte=int(part_last_byte), layerPartBlob=layer_part_blob, registryId=registry_id)",
+    "completion_normalized": "ecr.upload_layer_part(repositoryName=repository_name, uploadId=upload_id, partFirstByte=int(part_first_byte), partLastByte=int(part_last_byte), layerPartBlob=layer_part_blob, registryId=registry_id)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nupload_id = \"example-id-0\"\npart_first_byte = \"example-0\"\npart_last_byte = \"example-0\"\nlayer_part_blob = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `upload_layer_part` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.upload_layer_part(repositoryName=repository_name, uploadId=upload_id, partFirstByte=int(part_first_byte), partLastByte=int(part_last_byte), layerPartBlob=layer_part_blob, registryId=registry_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.upload_layer_part",
+          [
+            "repositoryName",
+            "uploadId",
+            "partFirstByte",
+            "partLastByte",
+            "layerPartBlob",
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.526394844055176,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 191
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.upload_layer_part",
+        [
+          "repositoryName",
+          "uploadId",
+          "partFirstByte",
+          "partLastByte",
+          "layerPartBlob",
+          "registryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 21.527815103530884,
+    "backend": "ollama"
+  }
+}

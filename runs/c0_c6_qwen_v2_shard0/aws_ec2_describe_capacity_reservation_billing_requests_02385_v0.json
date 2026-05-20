@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_capacity_reservation_billing_requests_02385_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_capacity_reservation_billing_requests",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nrole = \"example-0\"\ncapacity_reservation_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_capacity_reservation_billing_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nrole = \"example-0\"\ncapacity_reservation_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_capacity_reservation_billing_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_capacity_reservation_billing_requests(\n    CapacityReservationId=capacity_reservation_ids,\n    NextToken=next_token,\n    Filters=[{'Name': 'instance-type', 'Values': [role]}]\n)",
+    "completion_normalized": "ec2.describe_capacity_reservation_billing_requests(\n    CapacityReservationId=capacity_reservation_ids,\n    NextToken=next_token,\n    Filters=[{'Name': 'instance-type', 'Values': [role]}]\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nrole = \"example-0\"\ncapacity_reservation_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_capacity_reservation_billing_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_capacity_reservation_billing_requests(\n    CapacityReservationId=capacity_reservation_ids,\n    NextToken=next_token,\n    Filters=[{'Name': 'instance-type', 'Values': [role]}]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_capacity_reservation_billing_requests",
+          [
+            "CapacityReservationId",
+            "NextToken",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.describe_capacity_reservation_billing_requests: {'Role'}",
+        "Invalid params for ec2.describe_capacity_reservation_billing_requests: {'CapacityReservationId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.516185998916626,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.describe_capacity_reservation_billing_requests",
+        [
+          "CapacityReservationIds",
+          "NextToken",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.describe_capacity_reservation_billing_requests: {'Role'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 43.051998138427734,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.describe_capacity_reservation_billing_requests(CapacityReservationIds=[capacity_reservation_ids], NextToken=next_token, Filters=[{'Name': 'instance-type', 'Values': [role]}])",
+    "completion_normalized": "ec2.describe_capacity_reservation_billing_requests(CapacityReservationIds=[capacity_reservation_ids], NextToken=next_token, Filters=[{'Name': 'instance-type', 'Values': [role]}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nrole = \"example-0\"\ncapacity_reservation_ids = \"example-0\"\nnext_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_capacity_reservation_billing_requests` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_capacity_reservation_billing_requests(CapacityReservationIds=[capacity_reservation_ids], NextToken=next_token, Filters=[{'Name': 'instance-type', 'Values': [role]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_capacity_reservation_billing_requests",
+          [
+            "CapacityReservationIds",
+            "NextToken",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.describe_capacity_reservation_billing_requests: {'Role'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.530776023864746,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 364
+    }
+  }
+}

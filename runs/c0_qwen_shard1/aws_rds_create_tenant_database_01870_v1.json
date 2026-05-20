@@ -1,0 +1,104 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_tenant_database_01870_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_username = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_character_set_name = \"example-name-1\"\narg_nchar_character_set_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `create_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_username = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_character_set_name = \"example-name-1\"\narg_nchar_character_set_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `create_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_instance(\n    DBInstanceIdentifier=arg_dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=arg_master_username,\n    MasterUserPassword=arg_master_user_password",
+    "completion_normalized": "rds.create_db_instance(\n    DBInstanceIdentifier=arg_dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=arg_master_username,\n    MasterUserPassword=arg_master_user_password)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_username = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_character_set_name = \"example-name-1\"\narg_nchar_character_set_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `create_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance(\n    DBInstanceIdentifier=arg_dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=arg_master_username,\n    MasterUserPassword=arg_master_user_password)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.create_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "AllocatedStorage",
+            "DBInstanceClass",
+            "Engine",
+            "EngineVersion",
+            "MasterUsername",
+            "MasterUserPassword"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.create_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.842989921569824,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 217
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.create_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "AllocatedStorage",
+          "DBInstanceClass",
+          "Engine",
+          "MasterUsername",
+          "MasterUserPassword",
+          "DBName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API rds.create_tenant_database not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 47.45627689361572,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.create_db_instance(\n    DBInstanceIdentifier=arg_dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    MasterUsername=arg_master_username,\n    MasterUserPassword=arg_master_user_password,\n    DBName=arg",
+    "completion_normalized": "rds.create_db_instance(\n    DBInstanceIdentifier=arg_dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    MasterUsername=arg_master_username,\n    MasterUserPassword=arg_master_user_password,\n    DBName=arg)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_master_username = \"example-name-1\"\narg_master_user_password = \"example-1\"\narg_character_set_name = \"example-name-1\"\narg_nchar_character_set_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `create_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance(\n    DBInstanceIdentifier=arg_dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    MasterUsername=arg_master_username,\n    MasterUserPassword=arg_master_user_password,\n    DBName=arg)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.create_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "AllocatedStorage",
+            "DBInstanceClass",
+            "Engine",
+            "MasterUsername",
+            "MasterUserPassword",
+            "DBName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.create_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.610893726348877,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 266
+    }
+  }
+}

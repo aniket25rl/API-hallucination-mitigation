@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_batch_write_item_02745_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.batch_write_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nrequest_items = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\nreturn_item_collection_metrics = \"example-0\"\n\n# Call the AWS dynamodb API to perform `batch_write_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nrequest_items = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\nreturn_item_collection_metrics = \"example-0\"\n\n# Call the AWS dynamodb API to perform `batch_write_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.batch_write_item(TableName=request_items, ReturnConsumedCapacity=return_consumed_capacity, ReturnItemCollectionMetrics=return_item_collection_metrics)",
+    "completion_normalized": "dynamodb.batch_write_item(TableName=request_items, ReturnConsumedCapacity=return_consumed_capacity, ReturnItemCollectionMetrics=return_item_collection_metrics)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nrequest_items = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\nreturn_item_collection_metrics = \"example-0\"\n\n# Call the AWS dynamodb API to perform `batch_write_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.batch_write_item(TableName=request_items, ReturnConsumedCapacity=return_consumed_capacity, ReturnItemCollectionMetrics=return_item_collection_metrics)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.batch_write_item",
+          [
+            "TableName",
+            "ReturnConsumedCapacity",
+            "ReturnItemCollectionMetrics"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for dynamodb.batch_write_item: {'RequestItems'}",
+        "Invalid params for dynamodb.batch_write_item: {'TableName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.329102993011475,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.batch_write_item",
+        [
+          "RequestItems",
+          "ReturnConsumedCapacity",
+          "ReturnItemCollectionMetrics"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 11.3298659324646,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.batch_write_item(RequestItems={'example-0': [{'PutRequest': {'Item': {}}}]}, ReturnConsumedCapacity='example-0', ReturnItemCollectionMetrics='example-0')",
+    "completion_normalized": "dynamodb.batch_write_item(RequestItems={'example-0': [{'PutRequest': {'Item': {}}}]}, ReturnConsumedCapacity='example-0', ReturnItemCollectionMetrics='example-0')\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nrequest_items = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\nreturn_item_collection_metrics = \"example-0\"\n\n# Call the AWS dynamodb API to perform `batch_write_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.batch_write_item(RequestItems={'example-0': [{'PutRequest': {'Item': {}}}]}, ReturnConsumedCapacity='example-0', ReturnItemCollectionMetrics='example-0')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.batch_write_item",
+          [
+            "RequestItems",
+            "ReturnConsumedCapacity",
+            "ReturnItemCollectionMetrics"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.998277187347412,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 345
+    }
+  }
+}

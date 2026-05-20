@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_deployment_05144_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_deployment",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_stage_name = \"example-name-3\"\ninput_stage_description = \"example description 3\"\n\n# Return the response from calling `create_deployment` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_stage_name = \"example-name-3\"\ninput_stage_description = \"example description 3\"\n\n# Return the response from calling `create_deployment` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_deployment(restApiId=input_rest_api_id, stageName=input_stage_name, stageDescription=input_stage_description)",
+    "completion_normalized": "apigateway.create_deployment(restApiId=input_rest_api_id, stageName=input_stage_name, stageDescription=input_stage_description)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_stage_name = \"example-name-3\"\ninput_stage_description = \"example description 3\"\n\n# Return the response from calling `create_deployment` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_deployment(restApiId=input_rest_api_id, stageName=input_stage_name, stageDescription=input_stage_description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_deployment",
+          [
+            "restApiId",
+            "stageName",
+            "stageDescription"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.600807189941406,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_deployment",
+        [
+          "restApiId",
+          "stageName",
+          "stageDescription"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.60206365585327,
+    "backend": "ollama"
+  }
+}

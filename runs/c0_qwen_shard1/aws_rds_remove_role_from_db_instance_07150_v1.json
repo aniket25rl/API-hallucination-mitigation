@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_remove_role_from_db_instance_07150_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.remove_role_from_db_instance",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_feature_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `remove_role_from_db_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_feature_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `remove_role_from_db_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.remove_role_from_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, FeatureName=arg_feature_name, RoleArn=arg_role_arn)",
+    "completion_normalized": "rds.remove_role_from_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, FeatureName=arg_feature_name, RoleArn=arg_role_arn)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_feature_name = \"example-name-1\"\n\n# Use the existing rds client to invoke `remove_role_from_db_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.remove_role_from_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, FeatureName=arg_feature_name, RoleArn=arg_role_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.remove_role_from_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "FeatureName",
+            "RoleArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.439406871795654,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 202
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.remove_role_from_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "FeatureName",
+          "RoleArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.440545082092285,
+    "backend": "ollama"
+  }
+}

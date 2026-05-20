@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_xray_batch_get_traces_03840_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.batch_get_traces",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_trace_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `batch_get_traces` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.batch_get_traces\nRequired parameters:\n- TraceIds\nOptional parameters:\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\ninput_trace_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `batch_get_traces` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.batch_get_traces(TraceIds=[input_trace_ids], NextToken=input_next_token)",
+    "completion_normalized": "xray.batch_get_traces(TraceIds=[input_trace_ids], NextToken=input_next_token)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_trace_ids = \"example-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `batch_get_traces` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.batch_get_traces(TraceIds=[input_trace_ids], NextToken=input_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.batch_get_traces",
+          [
+            "TraceIds",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.219401121139526,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 222
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.batch_get_traces",
+        [
+          "TraceIds",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.22052311897278,
+    "backend": "ollama"
+  }
+}

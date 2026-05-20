@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_log_events_01231_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nlog_stream_name_val = \"example-name-2\"\nlog_events_val = \"example-2\"\nsequence_token_val = \"example-2\"\nentity_val = \"example-2\"\n\n# Write the boto3 client call for `put_log_events` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_log_events\nRequired parameters:\n- logGroupName\n- logStreamName\n- logEvents\nOptional parameters:\n- sequenceToken\n- entity\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nlog_stream_name_val = \"example-name-2\"\nlog_events_val = \"example-2\"\nsequence_token_val = \"example-2\"\nentity_val = \"example-2\"\n\n# Write the boto3 client call for `put_log_events` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_log_events(logGroupName=log_group_name_val, logStreamName=log_stream_name_val, logEvents=log_events_val, sequenceToken=sequence_token_val, entity=entity_val)",
+    "completion_normalized": "logs.put_log_events(logGroupName=log_group_name_val, logStreamName=log_stream_name_val, logEvents=log_events_val, sequenceToken=sequence_token_val, entity=entity_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nlog_stream_name_val = \"example-name-2\"\nlog_events_val = \"example-2\"\nsequence_token_val = \"example-2\"\nentity_val = \"example-2\"\n\n# Write the boto3 client call for `put_log_events` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_log_events(logGroupName=log_group_name_val, logStreamName=log_stream_name_val, logEvents=log_events_val, sequenceToken=sequence_token_val, entity=entity_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_log_events",
+          [
+            "logGroupName",
+            "logStreamName",
+            "logEvents",
+            "sequenceToken",
+            "entity"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.911895036697388,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_log_events",
+        [
+          "logGroupName",
+          "logStreamName",
+          "logEvents",
+          "sequenceToken",
+          "entity"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.91331934928894,
+    "backend": "ollama"
+  }
+}

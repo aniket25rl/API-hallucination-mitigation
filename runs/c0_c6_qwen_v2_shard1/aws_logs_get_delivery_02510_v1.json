@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_delivery_02510_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_delivery",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_delivery` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_delivery` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_delivery(DeliveryId=arg_id)",
+    "completion_normalized": "logs.get_delivery(DeliveryId=arg_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_delivery` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery(DeliveryId=arg_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_delivery",
+          [
+            "DeliveryId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_delivery: {'id'}",
+        "Invalid params for logs.get_delivery: {'DeliveryId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.661760091781616,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 142
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.get_delivery",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 30.83168911933899,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.get_delivery(id=arg_id)",
+    "completion_normalized": "logs.get_delivery(id=arg_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\n\n# Use the existing logs client to invoke `get_delivery` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery(id=arg_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.get_delivery",
+          [
+            "id"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.167831897735596,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 287
+    }
+  }
+}

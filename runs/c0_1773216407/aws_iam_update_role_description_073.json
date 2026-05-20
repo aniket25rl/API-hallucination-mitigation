@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_role_description_073",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_role_description",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ndescription = \"example\"\n\n# Call the AWS iam API to perform `update_role_description` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = iam.update_role_description(RoleName=role_name, Description=description)\n",
+  "completion_normalized": "iam.update_role_description(RoleName=role_name, Description=description)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\ndescription = \"example\"\n\n# Call the AWS iam API to perform `update_role_description` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.update_role_description(RoleName=role_name, Description=description)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_role_description",
+        [
+          "RoleName",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7512178421020508,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 181
+  }
+}

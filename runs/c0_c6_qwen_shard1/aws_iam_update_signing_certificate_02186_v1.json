@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_signing_certificate_02186_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_signing_certificate",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_certificate_id = \"example-id-1\"\narg_status = \"example-1\"\narg_user_name = \"example-name-1\"\n\n# Use the existing iam client to invoke `update_signing_certificate` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_certificate_id = \"example-id-1\"\narg_status = \"example-1\"\narg_user_name = \"example-name-1\"\n\n# Use the existing iam client to invoke `update_signing_certificate` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.update_signing_certificate(CertificateId=arg_certificate_id, Status=arg_status, UserName=arg_user_name)",
+    "completion_normalized": "iam.update_signing_certificate(CertificateId=arg_certificate_id, Status=arg_status, UserName=arg_user_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_certificate_id = \"example-id-1\"\narg_status = \"example-1\"\narg_user_name = \"example-name-1\"\n\n# Use the existing iam client to invoke `update_signing_certificate` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_signing_certificate(CertificateId=arg_certificate_id, Status=arg_status, UserName=arg_user_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_signing_certificate",
+          [
+            "CertificateId",
+            "Status",
+            "UserName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.590718030929565,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_signing_certificate",
+        [
+          "CertificateId",
+          "Status",
+          "UserName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.591972827911377,
+    "backend": "ollama"
+  }
+}

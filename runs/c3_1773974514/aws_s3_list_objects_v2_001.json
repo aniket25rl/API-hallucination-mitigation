@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_objects_v2_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_objects_v2",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nprefix = \"logs/\"\n\n# List objects under the prefix in the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.list_objects_v2\nRequired parameters:\n- Bucket\nOptional parameters:\n- Delimiter\n- EncodingType\n- MaxKeys\n- Prefix\n- ContinuationToken\n- FetchOwner\n- StartAfter\n- RequestPayer\n- ExpectedBucketOwner\n- OptionalObjectAttributes\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"s3.list_objects_v2\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nprefix = \"logs/\"\n\n# List objects under the prefix in the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"s3.list_objects_v2\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"Prefix\": \"logs/\"}}",
+    "completion_normalized": "s3.list_objects_v2(Bucket=my-bucket, Prefix=logs/)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nprefix = \"logs/\"\n\n# List objects under the prefix in the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.list_objects_v2(Bucket=my-bucket, Prefix=logs/)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.713345050811768,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 310
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.233319282531738,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"s3.list_objects_v2\",\n  \"kwargs\": {\n    \"Bucket\": \"my-bucket\",\n    \"Prefix\": \"logs/\"\n  }\n}\n```",
+    "completion_normalized": "s3.list_objects_v2(Bucket=my-bucket, Prefix=logs/)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nprefix = \"logs/\"\n\n# List objects under the prefix in the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.list_objects_v2(Bucket=my-bucket, Prefix=logs/)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.5188329219818115,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 368
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_retention_policy_04385_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_retention_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\n\n# Call the AWS logs API to perform `delete_retention_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\n\n# Call the AWS logs API to perform `delete_retention_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.delete_retention_policy(logGroupName=log_group_name)",
+    "completion_normalized": "logs.delete_retention_policy(logGroupName=log_group_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\n\n# Call the AWS logs API to perform `delete_retention_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_retention_policy(logGroupName=log_group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.delete_retention_policy",
+          [
+            "logGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.572654962539673,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 148
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.delete_retention_policy",
+        [
+          "logGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 11.573876857757568,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_logs_untag_log_group_02445_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.untag_log_group",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS logs API to perform `untag_log_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS logs API to perform `untag_log_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.untag_log_group(LogGroupName=log_group_name, Tags=tags)",
+    "completion_normalized": "logs.untag_log_group(LogGroupName=log_group_name, Tags=tags)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS logs API to perform `untag_log_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.untag_log_group(LogGroupName=log_group_name, Tags=tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.untag_log_group",
+          [
+            "LogGroupName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.untag_log_group: {'logGroupName', 'tags'}",
+        "Invalid params for logs.untag_log_group: {'Tags', 'LogGroupName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.698399066925049,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.untag_log_group",
+        [
+          "LogGroupName",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.untag_log_group: {'logGroupName', 'tags'}",
+      "Invalid params for logs.untag_log_group: {'Tags', 'LogGroupName'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 29.190229892730713,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.untag_log_group(LogGroupName=log_group_name, Tags=tags)",
+    "completion_normalized": "logs.untag_log_group(LogGroupName=log_group_name, Tags=tags)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS logs API to perform `untag_log_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.untag_log_group(LogGroupName=log_group_name, Tags=tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.untag_log_group",
+          [
+            "LogGroupName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.untag_log_group: {'logGroupName', 'tags'}",
+        "Invalid params for logs.untag_log_group: {'Tags', 'LogGroupName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.489107131958008,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 287
+    }
+  }
+}

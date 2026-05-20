@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_redshift_pause_cluster_009",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.pause_cluster",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `pause_cluster` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.pause_cluster(ClusterIdentifier=cluster_identifier)",
+  "completion_normalized": "redshift.pause_cluster(ClusterIdentifier=cluster_identifier)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `pause_cluster` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.pause_cluster(ClusterIdentifier=cluster_identifier)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.pause_cluster",
+        [
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.1162700653076172,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 105
+  }
+}

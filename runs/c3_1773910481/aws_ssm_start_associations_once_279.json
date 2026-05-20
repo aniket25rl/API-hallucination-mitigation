@@ -1,0 +1,45 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_associations_once_279",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_associations_once",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_ids = \"example\"\n\n# Call the AWS ssm API to perform `start_associations_once` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.start_associations_once\nRequired parameters:\n- AssociationIds\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ssm.start_associations_once\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_ids = \"example\"\n\n# Call the AWS ssm API to perform `start_associations_once` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"ssm.start_associations_once\", \"kwargs\": {\"AssociationIds\": association_ids}})",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_ids = \"example\"\n\n# Call the AWS ssm API to perform `start_associations_once` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Expecting value: line 1 column 69 (char 68)"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.6645610332489014,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 319
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Expecting value: line 1 column 69 (char 68)"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.664806842803955,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_attribute_104",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_attribute(InstanceId=instance_id, Attribute='instanceType', Value='t2.micro')",
+    "completion_normalized": "ec2.modify_instance_attribute(InstanceId=instance_id, Attribute='instanceType', Value='t2.micro')\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_attribute(InstanceId=instance_id, Attribute='instanceType', Value='t2.micro')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_instance_attribute",
+          [
+            "InstanceId",
+            "Attribute",
+            "Value"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.451629161834717,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_attribute",
+        [
+          "InstanceId",
+          "Attribute",
+          "Value"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.4524600505828857,
+    "backend": "ollama"
+  }
+}

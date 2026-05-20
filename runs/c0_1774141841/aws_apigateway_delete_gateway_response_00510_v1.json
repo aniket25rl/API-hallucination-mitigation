@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_delete_gateway_response_00510_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.delete_gateway_response",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_response_type = \"example-1\"\n\n# Use the existing apigateway client to invoke `delete_gateway_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_response_type = \"example-1\"\n\n# Use the existing apigateway client to invoke `delete_gateway_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.delete_gateway_response(RestApiId=arg_rest_api_id, ResponseType=arg_response_type)",
+    "completion_normalized": "apigateway.delete_gateway_response(RestApiId=arg_rest_api_id, ResponseType=arg_response_type)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_response_type = \"example-1\"\n\n# Use the existing apigateway client to invoke `delete_gateway_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.delete_gateway_response(RestApiId=arg_rest_api_id, ResponseType=arg_response_type)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.delete_gateway_response",
+          [
+            "RestApiId",
+            "ResponseType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.delete_gateway_response: {'responseType', 'restApiId'}",
+        "Invalid params for apigateway.delete_gateway_response: {'ResponseType', 'RestApiId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.342834949493408,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.delete_gateway_response",
+        [
+          "RestApiId",
+          "ResponseType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.delete_gateway_response: {'responseType', 'restApiId'}",
+      "Invalid params for apigateway.delete_gateway_response: {'ResponseType', 'RestApiId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.3439600467681885,
+    "backend": "ollama"
+  }
+}

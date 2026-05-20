@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_delivery_source_03836_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_delivery_source",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_delivery_source\nRequired parameters:\n- name\n- resourceArn\n- logType\nOptional parameters:\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_delivery_source(\n    name=input_name,\n    resourceArn=input_resource_arn,\n    logType=input_log_type,\n    tags=input_tags\n)",
+    "completion_normalized": "logs.put_delivery_source(\n    name=input_name,\n    resourceArn=input_resource_arn,\n    logType=input_log_type,\n    tags=input_tags\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_source(\n    name=input_name,\n    resourceArn=input_resource_arn,\n    logType=input_log_type,\n    tags=input_tags\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_delivery_source",
+          [
+            "name",
+            "resourceArn",
+            "logType",
+            "tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.529900789260864,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 268
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_delivery_source",
+        [
+          "name",
+          "resourceArn",
+          "logType",
+          "tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.530933141708374,
+    "backend": "ollama"
+  }
+}

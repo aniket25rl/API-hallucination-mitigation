@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_logging_317",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_logging",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nbucket_logging_status = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_logging` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.put_bucket_logging(Bucket=bucket, BucketLoggingStatus=bucket_logging_status)",
+  "completion_normalized": "s3.put_bucket_logging(Bucket=bucket, BucketLoggingStatus=bucket_logging_status)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nbucket_logging_status = \"my-bucket\"\n\n# Call the AWS s3 API to perform `put_bucket_logging` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_logging(Bucket=bucket, BucketLoggingStatus=bucket_logging_status)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_logging",
+        [
+          "Bucket",
+          "BucketLoggingStatus"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.011121988296509,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 116
+  }
+}

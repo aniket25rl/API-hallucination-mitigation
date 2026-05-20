@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_ssm_deregister_managed_instance_01658_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.deregister_managed_instance",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_instance_id = \"i-0123456789abc001\"\n\n# Use the existing ssm client to invoke `deregister_managed_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_instance_id = \"i-0123456789abc001\"\n\n# Use the existing ssm client to invoke `deregister_managed_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.deregister_managed_instance(InstanceId=arg_instance_id)",
+    "completion_normalized": "ssm.deregister_managed_instance(InstanceId=arg_instance_id)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_instance_id = \"i-0123456789abc001\"\n\n# Use the existing ssm client to invoke `deregister_managed_instance` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.deregister_managed_instance(InstanceId=arg_instance_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.deregister_managed_instance",
+          [
+            "InstanceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.072621822357178,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.deregister_managed_instance",
+        [
+          "InstanceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.073632955551147,
+    "backend": "ollama"
+  }
+}

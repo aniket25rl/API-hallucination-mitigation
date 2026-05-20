@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_ipam_099",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_ipam",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `create_ipam` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_ipam(Cidr='10.0.0.0/16', Description='My IPAM')",
+  "completion_normalized": "ec2.create_ipam(Cidr='10.0.0.0/16', Description='My IPAM')\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `create_ipam` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_ipam(Cidr='10.0.0.0/16', Description='My IPAM')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_ipam",
+        [
+          "Cidr",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.create_ipam: {'Cidr'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.2059731483459473,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 100
+  }
+}

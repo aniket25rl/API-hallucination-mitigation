@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_traffic_mirror_session_381",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_traffic_mirror_session",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\ntraffic_mirror_target_id = \"example-id\"\ntraffic_mirror_filter_id = \"example-id\"\nsession_number = \"example\"\n\n# Call the AWS ec2 API to perform `create_traffic_mirror_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.create_traffic_mirror_session(NetworkInterfaceId=network_interface_id, TrafficMirrorTargetId=traffic_mirror_target_id, TrafficMirrorFilterId=traffic_mirror_filter_id, SessionNumber=int(session_number))",
+    "completion_normalized": "ec2.create_traffic_mirror_session(NetworkInterfaceId=network_interface_id, TrafficMirrorTargetId=traffic_mirror_target_id, TrafficMirrorFilterId=traffic_mirror_filter_id, SessionNumber=int(session_number))\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id\"\ntraffic_mirror_target_id = \"example-id\"\ntraffic_mirror_filter_id = \"example-id\"\nsession_number = \"example\"\n\n# Call the AWS ec2 API to perform `create_traffic_mirror_session` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_traffic_mirror_session(NetworkInterfaceId=network_interface_id, TrafficMirrorTargetId=traffic_mirror_target_id, TrafficMirrorFilterId=traffic_mirror_filter_id, SessionNumber=int(session_number))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_traffic_mirror_session",
+          [
+            "NetworkInterfaceId",
+            "TrafficMirrorTargetId",
+            "TrafficMirrorFilterId",
+            "SessionNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.447564125061035,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_traffic_mirror_session",
+        [
+          "NetworkInterfaceId",
+          "TrafficMirrorTargetId",
+          "TrafficMirrorFilterId",
+          "SessionNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.448422908782959,
+    "backend": "ollama"
+  }
+}

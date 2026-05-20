@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_policy_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_policy",
+    "prompt": "import boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_bucket_policy\nRequired parameters:\n- Bucket\n- Policy\nOptional parameters:\n- ContentMD5\n- ChecksumAlgorithm\n- ConfirmRemoveSelfBucketAccess\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"s3.put_bucket_policy\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```json\n{\"api\": \"s3.put_bucket_policy\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"Policy\": policy_str}}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API s3.put_bucket_policy not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.379027843475342,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 317
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API s3.put_bucket_policy not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.436564922332764,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\"api\": \"s3.put_bucket_policy\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"Policy\": policy_str}}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\nimport json\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\npolicy = {\"Version\": \"2012-10-17\", \"Statement\": []}\npolicy_str = json.dumps(policy)\n\n# Set a (minimal) bucket policy document.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API s3.put_bucket_policy not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.055577039718628,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 374
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_cors_02927_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_cors",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncorsconfiguration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_cors` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_bucket_cors\nRequired parameters:\n- Bucket\n- CORSConfiguration\nOptional parameters:\n- ContentMD5\n- ChecksumAlgorithm\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncorsconfiguration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_cors` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_cors(Bucket=bucket_val, CORSConfiguration=corsconfiguration_val, ContentMD5=content_md5_val, ChecksumAlgorithm=checksum_algorithm_val)",
+    "completion_normalized": "s3.put_bucket_cors(Bucket=bucket_val, CORSConfiguration=corsconfiguration_val, ContentMD5=content_md5_val, ChecksumAlgorithm=checksum_algorithm_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncorsconfiguration_val = \"example-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_cors` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_cors(Bucket=bucket_val, CORSConfiguration=corsconfiguration_val, ContentMD5=content_md5_val, ChecksumAlgorithm=checksum_algorithm_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_cors",
+          [
+            "Bucket",
+            "CORSConfiguration",
+            "ContentMD5",
+            "ChecksumAlgorithm"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.484682321548462,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 258
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_cors",
+        [
+          "Bucket",
+          "CORSConfiguration",
+          "ContentMD5",
+          "ChecksumAlgorithm"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.48551893234253,
+    "backend": "ollama"
+  }
+}

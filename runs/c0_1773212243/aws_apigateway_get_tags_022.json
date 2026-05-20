@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_tags_022",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_tags",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS apigateway API to perform `get_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.get_tags(Resource=resource_arn)",
+  "completion_normalized": "apigateway.get_tags(Resource=resource_arn)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS apigateway API to perform `get_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_tags(Resource=resource_arn)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_tags",
+        [
+          "Resource"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.get_tags: {'resourceArn'}",
+      "Invalid params for apigateway.get_tags: {'Resource'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.267812967300415,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 131
+  }
+}

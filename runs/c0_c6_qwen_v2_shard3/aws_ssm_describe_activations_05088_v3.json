@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_activations_05088_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_activations",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_activations` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_activations` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_activations(Filters=[{'Key': 'example-3', 'Values': ['example-3']}], MaxResults=input_max_results)",
+    "completion_normalized": "ssm.describe_activations(Filters=[{'Key': 'example-3', 'Values': ['example-3']}], MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `describe_activations` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_activations(Filters=[{'Key': 'example-3', 'Values': ['example-3']}], MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_activations",
+          [
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.11344289779663,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_activations",
+        [
+          "Filters",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.115116119384766,
+    "backend": "ollama"
+  }
+}

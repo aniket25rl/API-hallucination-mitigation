@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_endpoint_07260_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_route_server_id = \"example-id-3\"\ninput_subnet_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `create_route_server_endpoint` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_route_server_endpoint\nRequired parameters:\n- RouteServerId\n- SubnetId\nOptional parameters:\n- ClientToken\n- DryRun\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_route_server_id = \"example-id-3\"\ninput_subnet_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `create_route_server_endpoint` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_route_server_endpoint(RouteServerId=input_route_server_id, SubnetId=input_subnet_id, ClientToken=input_client_token, DryRun=input_dry_run)",
+    "completion_normalized": "ec2.create_route_server_endpoint(RouteServerId=input_route_server_id, SubnetId=input_subnet_id, ClientToken=input_client_token, DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_route_server_id = \"example-id-3\"\ninput_subnet_id = \"example-id-3\"\ninput_client_token = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `create_route_server_endpoint` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_server_endpoint(RouteServerId=input_route_server_id, SubnetId=input_subnet_id, ClientToken=input_client_token, DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_route_server_endpoint",
+          [
+            "RouteServerId",
+            "SubnetId",
+            "ClientToken",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.032792806625366,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 258
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_server_endpoint",
+        [
+          "RouteServerId",
+          "SubnetId",
+          "ClientToken",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.0342800617218,
+    "backend": "ollama"
+  }
+}

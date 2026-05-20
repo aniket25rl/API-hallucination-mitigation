@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_function_event_invoke_config_01982_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_function_event_invoke_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_qualifier = \"example-1\"\narg_maximum_retry_attempts = \"example-1\"\n\n# Use the existing lambda client to invoke `update_function_event_invoke_config` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.update_function_event_invoke_config\nRequired parameters:\n- FunctionName\nOptional parameters:\n- Qualifier\n- MaximumRetryAttempts\n- MaximumEventAgeInSeconds\n- DestinationConfig\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_qualifier = \"example-1\"\narg_maximum_retry_attempts = \"example-1\"\n\n# Use the existing lambda client to invoke `update_function_event_invoke_config` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_function_event_invoke_config(FunctionName=arg_function_name, Qualifier=arg_qualifier, MaximumRetryAttempts=arg_maximum_retry_attempts)",
+    "completion_normalized": "lam.update_function_event_invoke_config(FunctionName=arg_function_name, Qualifier=arg_qualifier, MaximumRetryAttempts=arg_maximum_retry_attempts)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_qualifier = \"example-1\"\narg_maximum_retry_attempts = \"example-1\"\n\n# Use the existing lambda client to invoke `update_function_event_invoke_config` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_function_event_invoke_config(FunctionName=arg_function_name, Qualifier=arg_qualifier, MaximumRetryAttempts=arg_maximum_retry_attempts)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_function_event_invoke_config",
+          [
+            "FunctionName",
+            "Qualifier",
+            "MaximumRetryAttempts"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.630448818206787,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_function_event_invoke_config",
+        [
+          "FunctionName",
+          "Qualifier",
+          "MaximumRetryAttempts"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.631351947784424,
+    "backend": "ollama"
+  }
+}

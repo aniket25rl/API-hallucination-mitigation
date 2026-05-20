@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_describe_alarms_for_metric_03731_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.describe_alarms_for_metric",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_name_val = \"example-name-2\"\nnamespace_val = \"example-2\"\nstatistic_val = \"example-2\"\nextended_statistic_val = \"example-2\"\n\n# Write the boto3 client call for `describe_alarms_for_metric` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudwatch.describe_alarms_for_metric\nRequired parameters:\n- MetricName\n- Namespace\nOptional parameters:\n- Statistic\n- ExtendedStatistic\n- Dimensions\n- Period\n- Unit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_name_val = \"example-name-2\"\nnamespace_val = \"example-2\"\nstatistic_val = \"example-2\"\nextended_statistic_val = \"example-2\"\n\n# Write the boto3 client call for `describe_alarms_for_metric` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.describe_alarms_for_metric(MetricName=metric_name_val, Namespace=namespace_val, Statistic=statistic_val, ExtendedStatistic=extended_statistic_val)",
+    "completion_normalized": "cloudwatch.describe_alarms_for_metric(MetricName=metric_name_val, Namespace=namespace_val, Statistic=statistic_val, ExtendedStatistic=extended_statistic_val)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_name_val = \"example-name-2\"\nnamespace_val = \"example-2\"\nstatistic_val = \"example-2\"\nextended_statistic_val = \"example-2\"\n\n# Write the boto3 client call for `describe_alarms_for_metric` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.describe_alarms_for_metric(MetricName=metric_name_val, Namespace=namespace_val, Statistic=statistic_val, ExtendedStatistic=extended_statistic_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.describe_alarms_for_metric",
+          [
+            "MetricName",
+            "Namespace",
+            "Statistic",
+            "ExtendedStatistic"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.479994297027588,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.describe_alarms_for_metric",
+        [
+          "MetricName",
+          "Namespace",
+          "Statistic",
+          "ExtendedStatistic"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.48088812828064,
+    "backend": "ollama"
+  }
+}

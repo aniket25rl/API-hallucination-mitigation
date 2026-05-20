@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_inventory_07446_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_inventory",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_type_name = \"example-name-1\"\narg_schema_delete_option = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ssm client to invoke `delete_inventory` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.delete_inventory\nRequired parameters:\n- TypeName\nOptional parameters:\n- SchemaDeleteOption\n- DryRun\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_type_name = \"example-name-1\"\narg_schema_delete_option = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ssm client to invoke `delete_inventory` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_inventory(TypeName=arg_type_name, SchemaDeleteOption=arg_schema_delete_option, DryRun=arg_dry_run)",
+    "completion_normalized": "ssm.delete_inventory(TypeName=arg_type_name, SchemaDeleteOption=arg_schema_delete_option, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_type_name = \"example-name-1\"\narg_schema_delete_option = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ssm client to invoke `delete_inventory` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_inventory(TypeName=arg_type_name, SchemaDeleteOption=arg_schema_delete_option, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_inventory",
+          [
+            "TypeName",
+            "SchemaDeleteOption",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.69886803627014,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_inventory",
+        [
+          "TypeName",
+          "SchemaDeleteOption",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.69954800605774,
+    "backend": "ollama"
+  }
+}

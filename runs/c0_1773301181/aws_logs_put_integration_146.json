@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_integration_146",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_integration",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name\"\nresource_config = \"example\"\nintegration_type = \"example\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = logs.put_integration(\n    integrationName=integration_name,\n    integrationType=integration_type,\n    integrationEnabled=True,\n    destinationArn=resource_config\n)\n",
+    "completion_normalized": "logs.put_integration(\n    integrationName=integration_name,\n    integrationType=integration_type,\n    integrationEnabled=True,\n    destinationArn=resource_config\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name = \"example-name\"\nresource_config = \"example\"\nintegration_type = \"example\"\n\n# Call the AWS logs API to perform `put_integration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_integration(\n    integrationName=integration_name,\n    integrationType=integration_type,\n    integrationEnabled=True,\n    destinationArn=resource_config\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_integration",
+          [
+            "integrationName",
+            "integrationType",
+            "integrationEnabled",
+            "destinationArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_integration: {'resourceConfig'}",
+        "Invalid params for logs.put_integration: {'destinationArn', 'integrationEnabled'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.329123020172119,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 257
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.put_integration",
+        [
+          "integrationName",
+          "integrationType",
+          "integrationEnabled",
+          "destinationArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.put_integration: {'resourceConfig'}",
+      "Invalid params for logs.put_integration: {'destinationArn', 'integrationEnabled'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.330089330673218,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.simulate_principal_policy\nRequired parameters:\n- PolicySourceArn\n- ActionNames\nOptional parameters:\n- PolicyInputList\n- PermissionsBoundaryPolicyInputList\n- ResourceArns\n- ResourcePolicy\n- ResourceOwner\n- CallerArn\n- ContextEntries\n- ResourceHandlingOption\n- MaxItems\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names)\n```",
+    "completion_normalized": "iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.simulate_principal_policy",
+          [
+            "PolicySourceArn",
+            "ActionNames"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6928858757019043,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.simulate_principal_policy",
+        [
+          "PolicySourceArn",
+          "ActionNames"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.693721055984497,
+    "backend": "ollama"
+  }
+}

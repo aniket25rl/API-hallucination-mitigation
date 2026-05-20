@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_copy_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.copy_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.copy(copy_source, dst_bucket, dst_key)",
+  "completion_normalized": "s3.copy(copy_source, dst_bucket, dst_key)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nsrc_bucket = \"my-bucket\"\nsrc_key = \"data.csv\"\ndst_bucket = \"my-bucket\"\ndst_key = \"archive/data.csv\"\ncopy_source = {\"Bucket\": src_bucket, \"Key\": src_key}\n\n# Copy an object to a new key in the same bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.copy(copy_source, dst_bucket, dst_key)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.copy",
+        []
+      ]
+    ],
+    "issues": [
+      "Non-existent API: s3.copy",
+      "Target API s3.copy_object not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.3454558849334717,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 140
+  }
+}

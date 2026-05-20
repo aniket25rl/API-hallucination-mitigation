@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_alarm_328",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_alarm",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name\"\nevaluation_periods = \"example\"\ncomparison_operator = \"example\"\n\n# Call the AWS cloudwatch API to perform `put_metric_alarm` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = cloudwatch.put_metric_alarm(\n    AlarmName=alarm_name,\n    EvaluationPeriods=evaluation_periods,\n    ComparisonOperator=comparison_operator\n)\n",
+    "completion_normalized": "cloudwatch.put_metric_alarm(\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name\"\nevaluation_periods = \"example\"\ncomparison_operator = \"example\"\n\n# Call the AWS cloudwatch API to perform `put_metric_alarm` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_metric_alarm(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.99820613861084,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 262
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.024574279785156,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudwatch.put_metric_alarm(\n    AlarmName=alarm_name,\n    EvaluationPeriods=evaluation_periods,\n    ComparisonOperator=comparison_operator,\n    # ...\n)\n",
+    "completion_normalized": "cloudwatch.put_metric_alarm(\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name\"\nevaluation_periods = \"example\"\ncomparison_operator = \"example\"\n\n# Call the AWS cloudwatch API to perform `put_metric_alarm` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_metric_alarm(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.025515079498291,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 331
+    }
+  }
+}

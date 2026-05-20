@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_03742_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\narg_detector_name = \"example-name-1\"\narg_evaluation_frequency = \"example-1\"\n\n# Use the existing logs client to invoke `create_log_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.create_log_anomaly_detector\nRequired parameters:\n- logGroupArnList\nOptional parameters:\n- detectorName\n- evaluationFrequency\n- filterPattern\n- kmsKeyId\n- anomalyVisibilityTime\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\narg_detector_name = \"example-name-1\"\narg_evaluation_frequency = \"example-1\"\n\n# Use the existing logs client to invoke `create_log_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_log_anomaly_detector(logGroupArnList=[arg_log_group_arn_list], detectorName=arg_detector_name, evaluationFrequency=arg_evaluation_frequency)",
+    "completion_normalized": "logs.create_log_anomaly_detector(logGroupArnList=[arg_log_group_arn_list], detectorName=arg_detector_name, evaluationFrequency=arg_evaluation_frequency)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\narg_detector_name = \"example-name-1\"\narg_evaluation_frequency = \"example-1\"\n\n# Use the existing logs client to invoke `create_log_anomaly_detector` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(logGroupArnList=[arg_log_group_arn_list], detectorName=arg_detector_name, evaluationFrequency=arg_evaluation_frequency)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.create_log_anomaly_detector",
+          [
+            "logGroupArnList",
+            "detectorName",
+            "evaluationFrequency"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.468520164489746,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 272
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.create_log_anomaly_detector",
+        [
+          "logGroupArnList",
+          "detectorName",
+          "evaluationFrequency"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.469401836395264,
+    "backend": "ollama"
+  }
+}

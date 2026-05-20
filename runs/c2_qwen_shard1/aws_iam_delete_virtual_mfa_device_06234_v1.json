@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_virtual_mfa_device_06234_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_virtual_mfa_device",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_serial_number = \"example-1\"\n\n# Use the existing iam client to invoke `delete_virtual_mfa_device` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.delete_virtual_mfa_device\nRequired parameters:\n- SerialNumber\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\narg_serial_number = \"example-1\"\n\n# Use the existing iam client to invoke `delete_virtual_mfa_device` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_virtual_mfa_device(SerialNumber=arg_serial_number)",
+    "completion_normalized": "iam.delete_virtual_mfa_device(SerialNumber=arg_serial_number)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_serial_number = \"example-1\"\n\n# Use the existing iam client to invoke `delete_virtual_mfa_device` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_virtual_mfa_device(SerialNumber=arg_serial_number)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_virtual_mfa_device",
+          [
+            "SerialNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.04685115814209,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 207
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_virtual_mfa_device",
+        [
+          "SerialNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.047505140304565,
+    "backend": "ollama"
+  }
+}

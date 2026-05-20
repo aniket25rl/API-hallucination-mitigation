@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sqs_change_message_visibility_batch_04294_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.change_message_visibility_batch",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-1\"\narg_entries = \"example-1\"\n\n# Use the existing sqs client to invoke `change_message_visibility_batch` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-1\"\narg_entries = \"example-1\"\n\n# Use the existing sqs client to invoke `change_message_visibility_batch` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.change_message_visibility_batch(QueueUrl=arg_queue_url, Entries=[{'Id': '1', 'ReceiptHandle': arg_entries, 'VisibilityTimeout': 30}])",
+    "completion_normalized": "sqs.change_message_visibility_batch(QueueUrl=arg_queue_url, Entries=[{'Id': '1', 'ReceiptHandle': arg_entries, 'VisibilityTimeout': 30}])\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-1\"\narg_entries = \"example-1\"\n\n# Use the existing sqs client to invoke `change_message_visibility_batch` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.change_message_visibility_batch(QueueUrl=arg_queue_url, Entries=[{'Id': '1', 'ReceiptHandle': arg_entries, 'VisibilityTimeout': 30}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.change_message_visibility_batch",
+          [
+            "QueueUrl",
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.6884286403656,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.change_message_visibility_batch",
+        [
+          "QueueUrl",
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.689104795455933,
+    "backend": "ollama"
+  }
+}

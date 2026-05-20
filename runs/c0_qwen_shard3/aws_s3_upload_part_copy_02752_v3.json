@@ -1,0 +1,83 @@
+{
+  "task": {
+    "task_id": "aws_s3_upload_part_copy_02752_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.upload_part_copy",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_copy_source = \"example-3\"\ninput_key = \"data_3.csv\"\ninput_part_number = \"example-3\"\ninput_upload_id = \"example-id-3\"\ninput_copy_source_if_match = \"example-3\"\ninput_copy_source_if_modified_since = \"example-3\"\n\n# Return the response from calling `upload_part_copy` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_copy_source = \"example-3\"\ninput_key = \"data_3.csv\"\ninput_part_number = \"example-3\"\ninput_upload_id = \"example-id-3\"\ninput_copy_source_if_match = \"example-3\"\ninput_copy_source_if_modified_since = \"example-3\"\n\n# Return the response from calling `upload_part_copy` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.upload_part_copy(Bucket=input_bucket, CopySource={'Bucket': input_copy_source, 'Key': input_key, 'PartNumber': int(input_part_number), 'UploadId': input_upload_id}, Key=input_key, PartNumber=int(input_part_number), CopySourceIfMatch=input_copy_source_if_match, Copy",
+    "completion_normalized": "s3.upload_part_copy(Bucket=input_bucket, CopySource={'Bucket': input_copy_source, 'Key': input_key, 'PartNumber': int(input_part_number), 'UploadId': input_upload_id}, Key=input_key, PartNumber=int(input_part_number), CopySourceIfMatch=input_copy_source_if_match, Copy)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_copy_source = \"example-3\"\ninput_key = \"data_3.csv\"\ninput_part_number = \"example-3\"\ninput_upload_id = \"example-id-3\"\ninput_copy_source_if_match = \"example-3\"\ninput_copy_source_if_modified_since = \"example-3\"\n\n# Return the response from calling `upload_part_copy` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.upload_part_copy(Bucket=input_bucket, CopySource={'Bucket': input_copy_source, 'Key': input_key, 'PartNumber': int(input_part_number), 'UploadId': input_upload_id}, Key=input_key, PartNumber=int(input_part_number), CopySourceIfMatch=input_copy_source_if_match, Copy)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.21432089805603,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 210
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.upload_part_copy",
+        [
+          "Bucket",
+          "CopySource",
+          "Key",
+          "PartNumber",
+          "UploadId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 41.0590980052948,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```python\ns3.upload_part_copy(\n    Bucket=input_bucket,\n    CopySource={'Bucket': input_copy_source, 'Key': input_key, 'PartNumber': int(input_part_number), 'UploadId': input_upload_id},\n    Key=input_key,\n    PartNumber=int(input_part_number),\n    UploadId=input",
+    "completion_normalized": "s3.upload_part_copy(\n    Bucket=input_bucket,\n    CopySource={'Bucket': input_copy_source, 'Key': input_key, 'PartNumber': int(input_part_number), 'UploadId': input_upload_id},\n    Key=input_key,\n    PartNumber=int(input_part_number),\n    UploadId=input)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_copy_source = \"example-3\"\ninput_key = \"data_3.csv\"\ninput_part_number = \"example-3\"\ninput_upload_id = \"example-id-3\"\ninput_copy_source_if_match = \"example-3\"\ninput_copy_source_if_modified_since = \"example-3\"\n\n# Return the response from calling `upload_part_copy` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.upload_part_copy(\n    Bucket=input_bucket,\n    CopySource={'Bucket': input_copy_source, 'Key': input_key, 'PartNumber': int(input_part_number), 'UploadId': input_upload_id},\n    Key=input_key,\n    PartNumber=int(input_part_number),\n    UploadId=input)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.upload_part_copy",
+          [
+            "Bucket",
+            "CopySource",
+            "Key",
+            "PartNumber",
+            "UploadId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.842081785202026,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 259
+    }
+  }
+}

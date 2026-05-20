@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_engine_default_cluster_parameters_061",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_engine_default_cluster_parameters",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.describe_engine_default_cluster_parameters(DBParameterGroupFamily=dbparameter_group_family)\n",
+    "completion_normalized": "rds.describe_engine_default_cluster_parameters(DBParameterGroupFamily=dbparameter_group_family)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_family = \"example\"\n\n# Call the AWS rds API to perform `describe_engine_default_cluster_parameters` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_engine_default_cluster_parameters(DBParameterGroupFamily=dbparameter_group_family)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_engine_default_cluster_parameters",
+          [
+            "DBParameterGroupFamily"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.919919967651367,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_engine_default_cluster_parameters",
+        [
+          "DBParameterGroupFamily"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9217870235443115,
+    "backend": "ollama"
+  }
+}

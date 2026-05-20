@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_bundle_instance_480",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.bundle_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\nstorage = \"example\"\n\n# Call the AWS ec2 API to perform `bundle_instance` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.bundle_instance(InstanceId=instance_id, Storage=storage)\n",
+    "completion_normalized": "ec2.bundle_instance(InstanceId=instance_id, Storage=storage)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\nstorage = \"example\"\n\n# Call the AWS ec2 API to perform `bundle_instance` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.bundle_instance(InstanceId=instance_id, Storage=storage)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.bundle_instance",
+          [
+            "InstanceId",
+            "Storage"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.085408926010132,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.bundle_instance",
+        [
+          "InstanceId",
+          "Storage"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.0861289501190186,
+    "backend": "ollama"
+  }
+}

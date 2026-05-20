@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_image_attribute_00913_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_image_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nattribute = \"example-0\"\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_image_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nattribute = \"example-0\"\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_image_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_image_attribute(InstanceId=image_id, Attribute=attribute, DryRun=dry_run)",
+    "completion_normalized": "ec2.describe_image_attribute(InstanceId=image_id, Attribute=attribute, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nattribute = \"example-0\"\nimage_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_image_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_image_attribute(InstanceId=image_id, Attribute=attribute, DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_image_attribute",
+          [
+            "InstanceId",
+            "Attribute",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.describe_image_attribute: {'ImageId'}",
+        "Invalid params for ec2.describe_image_attribute: {'InstanceId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.394662857055664,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.describe_image_attribute",
+        [
+          "InstanceId",
+          "Attribute",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.describe_image_attribute: {'ImageId'}",
+      "Invalid params for ec2.describe_image_attribute: {'InstanceId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.39516806602478,
+    "backend": "ollama"
+  }
+}

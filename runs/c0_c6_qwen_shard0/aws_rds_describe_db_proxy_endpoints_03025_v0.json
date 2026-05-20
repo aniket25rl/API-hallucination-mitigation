@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_proxy_endpoints_03025_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_proxy_endpoints",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name-0\"\ndbproxy_endpoint_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `describe_db_proxy_endpoints` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name-0\"\ndbproxy_endpoint_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `describe_db_proxy_endpoints` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_proxy_endpoints(DBProxyEndpointName=dbproxy_endpoint_name)",
+    "completion_normalized": "rds.describe_db_proxy_endpoints(DBProxyEndpointName=dbproxy_endpoint_name)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name-0\"\ndbproxy_endpoint_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `describe_db_proxy_endpoints` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_proxy_endpoints(DBProxyEndpointName=dbproxy_endpoint_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_proxy_endpoints",
+          [
+            "DBProxyEndpointName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.540510892868042,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_proxy_endpoints",
+        [
+          "DBProxyEndpointName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.541692018508911,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "task": {
+    "task_id": "aws_sts_get_caller_identity_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.get_caller_identity",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\n# Get the AWS account/ARN of the current caller identity.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = sts.get_caller_identity()\n",
+    "completion_normalized": "sts.get_caller_identity()\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\n# Get the AWS account/ARN of the current caller identity.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sts.get_caller_identity()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sts.get_caller_identity",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.0567779541015625,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sts.get_caller_identity",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.057466983795166,
+    "backend": "ollama"
+  }
+}

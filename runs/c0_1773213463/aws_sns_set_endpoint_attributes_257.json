@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_endpoint_attributes_257",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_endpoint_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nendpoint_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_endpoint_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sns.set_endpoint_attributes(EndpointArn=endpoint_arn, Attributes=attributes)",
+  "completion_normalized": "sns.set_endpoint_attributes(EndpointArn=endpoint_arn, Attributes=attributes)\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nendpoint_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_endpoint_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.set_endpoint_attributes(EndpointArn=endpoint_arn, Attributes=attributes)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.set_endpoint_attributes",
+        [
+          "EndpointArn",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8207359313964844,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 131
+  }
+}

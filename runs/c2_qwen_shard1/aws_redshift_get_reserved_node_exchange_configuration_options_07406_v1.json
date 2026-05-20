@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_get_reserved_node_exchange_configuration_options_07406_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.get_reserved_node_exchange_configuration_options",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_action_type = \"example-1\"\narg_cluster_identifier = \"example-1\"\narg_snapshot_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `get_reserved_node_exchange_configuration_options` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.get_reserved_node_exchange_configuration_options\nRequired parameters:\n- ActionType\nOptional parameters:\n- ClusterIdentifier\n- SnapshotIdentifier\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_action_type = \"example-1\"\narg_cluster_identifier = \"example-1\"\narg_snapshot_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `get_reserved_node_exchange_configuration_options` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.get_reserved_node_exchange_configuration_options(ActionType=arg_action_type, ClusterIdentifier=arg_cluster_identifier, SnapshotIdentifier=arg_snapshot_identifier)",
+    "completion_normalized": "redshift.get_reserved_node_exchange_configuration_options(ActionType=arg_action_type, ClusterIdentifier=arg_cluster_identifier, SnapshotIdentifier=arg_snapshot_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_action_type = \"example-1\"\narg_cluster_identifier = \"example-1\"\narg_snapshot_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `get_reserved_node_exchange_configuration_options` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.get_reserved_node_exchange_configuration_options(ActionType=arg_action_type, ClusterIdentifier=arg_cluster_identifier, SnapshotIdentifier=arg_snapshot_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.get_reserved_node_exchange_configuration_options",
+          [
+            "ActionType",
+            "ClusterIdentifier",
+            "SnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.93460488319397,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 242
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.get_reserved_node_exchange_configuration_options",
+        [
+          "ActionType",
+          "ClusterIdentifier",
+          "SnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.935641050338745,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_versioning_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_versioning",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Enable versioning on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = s3.put_bucket_versioning(\n    Bucket=bucket,\n    VersioningConfiguration={\n        'Status': 'Enabled'\n    }\n)\n",
+    "completion_normalized": "s3.put_bucket_versioning(\n    Bucket=bucket,\n    VersioningConfiguration={\n        'Status': 'Enabled'\n    }\n)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Enable versioning on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_versioning(\n    Bucket=bucket,\n    VersioningConfiguration={\n        'Status': 'Enabled'\n    }\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.put_bucket_versioning",
+          [
+            "Bucket",
+            "VersioningConfiguration"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.2090792655944824,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.put_bucket_versioning",
+        [
+          "Bucket",
+          "VersioningConfiguration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.2098398208618164,
+    "backend": "ollama"
+  }
+}

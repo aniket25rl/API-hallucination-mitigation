@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_from_s3_04604_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_from_s3",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_source_engine = \"example-3\"\ninput_source_engine_version = \"example-3\"\ninput_s3_bucket_name = \"my-bucket-3\"\ninput_s3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `restore_db_instance_from_s3` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.restore_db_instance_from_s3\nRequired parameters:\n- DBInstanceIdentifier\n- DBInstanceClass\n- Engine\n- SourceEngine\n- SourceEngineVersion\n- S3BucketName\n- S3IngestionRoleArn\nOptional parameters:\n- DBName\n- AllocatedStorage\n- MasterUsername\n- MasterUserPassword\n- DBSecurityGroups\n- VpcSecurityGroupIds\n- AvailabilityZone\n- DBSubnetGroupName\n- PreferredMaintenanceWindow\n- DBParameterGroupName\n- BackupRetentionPeriod\n- PreferredBackupWindow\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_source_engine = \"example-3\"\ninput_source_engine_version = \"example-3\"\ninput_s3_bucket_name = \"my-bucket-3\"\ninput_s3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `restore_db_instance_from_s3` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=input_dbinstance_identifier,\n    DBInstanceClass=input_dbinstance_class,\n    Engine=input_engine,\n    SourceEngine=input_source_engine,\n    SourceEngineVersion=input_source_engine_version,\n    S3BucketName=input_s3_bucket_name,\n    S3Ingest",
+    "completion_normalized": "rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=input_dbinstance_identifier,\n    DBInstanceClass=input_dbinstance_class,\n    Engine=input_engine,\n    SourceEngine=input_source_engine,\n    SourceEngineVersion=input_source_engine_version,\n    S3BucketName=input_s3_bucket_name,\n    S3Ingest)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_source_engine = \"example-3\"\ninput_source_engine_version = \"example-3\"\ninput_s3_bucket_name = \"my-bucket-3\"\ninput_s3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `restore_db_instance_from_s3` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_from_s3(\n    DBInstanceIdentifier=input_dbinstance_identifier,\n    DBInstanceClass=input_dbinstance_class,\n    Engine=input_engine,\n    SourceEngine=input_source_engine,\n    SourceEngineVersion=input_source_engine_version,\n    S3BucketName=input_s3_bucket_name,\n    S3Ingest)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 27.531595945358276,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 425
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_instance_from_s3",
+        [
+          "DBInstanceIdentifier",
+          "DBInstanceClass",
+          "Engine",
+          "SourceEngine",
+          "SourceEngineVersion",
+          "S3BucketName",
+          "S3IngestionRoleArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 59.578092098236084,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.restore_db_instance_from_s3(DBInstanceIdentifier=input_dbinstance_identifier, DBInstanceClass=input_dbinstance_class, Engine=input_engine, SourceEngine=input_source_engine, SourceEngineVersion=input_source_engine_version, S3BucketName=input_s3_bucket_name, S3IngestionRoleArn=input_s3",
+    "completion_normalized": "rds.restore_db_instance_from_s3(DBInstanceIdentifier=input_dbinstance_identifier, DBInstanceClass=input_dbinstance_class, Engine=input_engine, SourceEngine=input_source_engine, SourceEngineVersion=input_source_engine_version, S3BucketName=input_s3_bucket_name, S3IngestionRoleArn=input_s3)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_source_engine = \"example-3\"\ninput_source_engine_version = \"example-3\"\ninput_s3_bucket_name = \"my-bucket-3\"\ninput_s3_ingestion_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `restore_db_instance_from_s3` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_from_s3(DBInstanceIdentifier=input_dbinstance_identifier, DBInstanceClass=input_dbinstance_class, Engine=input_engine, SourceEngine=input_source_engine, SourceEngineVersion=input_source_engine_version, S3BucketName=input_s3_bucket_name, S3IngestionRoleArn=input_s3)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_instance_from_s3",
+          [
+            "DBInstanceIdentifier",
+            "DBInstanceClass",
+            "Engine",
+            "SourceEngine",
+            "SourceEngineVersion",
+            "S3BucketName",
+            "S3IngestionRoleArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 32.043802976608276,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 474
+    }
+  }
+}

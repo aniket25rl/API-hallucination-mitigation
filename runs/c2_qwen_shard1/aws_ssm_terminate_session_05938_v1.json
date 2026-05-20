@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_terminate_session_05938_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.terminate_session",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_session_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `terminate_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.terminate_session\nRequired parameters:\n- SessionId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_session_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `terminate_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.terminate_session(SessionId=arg_session_id)",
+    "completion_normalized": "ssm.terminate_session(SessionId=arg_session_id)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_session_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `terminate_session` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.terminate_session(SessionId=arg_session_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.terminate_session",
+          [
+            "SessionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.15199303627014,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.terminate_session",
+        [
+          "SessionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.152976036071777,
+    "backend": "ollama"
+  }
+}

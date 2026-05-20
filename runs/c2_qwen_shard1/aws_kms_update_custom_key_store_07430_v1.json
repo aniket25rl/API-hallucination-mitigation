@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_update_custom_key_store_07430_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.update_custom_key_store",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_custom_key_store_id = \"example-id-1\"\narg_new_custom_key_store_name = \"example-name-1\"\narg_key_store_password = \"example-1\"\n\n# Use the existing kms client to invoke `update_custom_key_store` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.update_custom_key_store\nRequired parameters:\n- CustomKeyStoreId\nOptional parameters:\n- NewCustomKeyStoreName\n- KeyStorePassword\n- CloudHsmClusterId\n- XksProxyUriEndpoint\n- XksProxyUriPath\n- XksProxyVpcEndpointServiceName\n- XksProxyAuthenticationCredential\n- XksProxyConnectivity\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\narg_custom_key_store_id = \"example-id-1\"\narg_new_custom_key_store_name = \"example-name-1\"\narg_key_store_password = \"example-1\"\n\n# Use the existing kms client to invoke `update_custom_key_store` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.update_custom_key_store(CustomKeyStoreId=arg_custom_key_store_id, NewCustomKeyStoreName=arg_new_custom_key_store_name, KeyStorePassword=arg_key_store_password)",
+    "completion_normalized": "kms.update_custom_key_store(CustomKeyStoreId=arg_custom_key_store_id, NewCustomKeyStoreName=arg_new_custom_key_store_name, KeyStorePassword=arg_key_store_password)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_custom_key_store_id = \"example-id-1\"\narg_new_custom_key_store_name = \"example-name-1\"\narg_key_store_password = \"example-1\"\n\n# Use the existing kms client to invoke `update_custom_key_store` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_custom_key_store(CustomKeyStoreId=arg_custom_key_store_id, NewCustomKeyStoreName=arg_new_custom_key_store_name, KeyStorePassword=arg_key_store_password)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.update_custom_key_store",
+          [
+            "CustomKeyStoreId",
+            "NewCustomKeyStoreName",
+            "KeyStorePassword"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.316592931747437,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 289
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.update_custom_key_store",
+        [
+          "CustomKeyStoreId",
+          "NewCustomKeyStoreName",
+          "KeyStorePassword"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.317620754241943,
+    "backend": "ollama"
+  }
+}

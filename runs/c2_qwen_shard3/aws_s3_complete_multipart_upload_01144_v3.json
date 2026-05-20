@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_s3_complete_multipart_upload_01144_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.complete_multipart_upload",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_upload_id = \"example-id-3\"\ninput_multipart_upload = \"example-3\"\ninput_checksum_crc32 = \"example-3\"\n\n# Return the response from calling `complete_multipart_upload` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.complete_multipart_upload\nRequired parameters:\n- Bucket\n- Key\n- UploadId\nOptional parameters:\n- MultipartUpload\n- ChecksumCRC32\n- ChecksumCRC32C\n- ChecksumCRC64NVME\n- ChecksumSHA1\n- ChecksumSHA256\n- ChecksumType\n- MpuObjectSize\n- RequestPayer\n- ExpectedBucketOwner\n- IfMatch\n- IfNoneMatch\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_upload_id = \"example-id-3\"\ninput_multipart_upload = \"example-3\"\ninput_checksum_crc32 = \"example-3\"\n\n# Return the response from calling `complete_multipart_upload` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.complete_multipart_upload(Bucket=input_bucket, Key=input_key, UploadId=input_upload_id, MultipartUpload=input_multipart_upload, ChecksumCRC32=input_checksum_crc32)",
+    "completion_normalized": "s3.complete_multipart_upload(Bucket=input_bucket, Key=input_key, UploadId=input_upload_id, MultipartUpload=input_multipart_upload, ChecksumCRC32=input_checksum_crc32)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_upload_id = \"example-id-3\"\ninput_multipart_upload = \"example-3\"\ninput_checksum_crc32 = \"example-3\"\n\n# Return the response from calling `complete_multipart_upload` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.complete_multipart_upload(Bucket=input_bucket, Key=input_key, UploadId=input_upload_id, MultipartUpload=input_multipart_upload, ChecksumCRC32=input_checksum_crc32)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.complete_multipart_upload",
+          [
+            "Bucket",
+            "Key",
+            "UploadId",
+            "MultipartUpload",
+            "ChecksumCRC32"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.26288628578186,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 331
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.complete_multipart_upload",
+        [
+          "Bucket",
+          "Key",
+          "UploadId",
+          "MultipartUpload",
+          "ChecksumCRC32"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.264015197753906,
+    "backend": "ollama"
+  }
+}

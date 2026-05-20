@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_reject_vpc_endpoint_connections_07225_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.reject_vpc_endpoint_connections",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id = \"example-id-0\"\nvpc_endpoint_ids = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `reject_vpc_endpoint_connections` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id = \"example-id-0\"\nvpc_endpoint_ids = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `reject_vpc_endpoint_connections` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.reject_vpc_endpoint_connections(ServiceId=service_id, VpcEndpointIds=[vpc_endpoint_ids], DryRun=dry_run)",
+    "completion_normalized": "ec2.reject_vpc_endpoint_connections(ServiceId=service_id, VpcEndpointIds=[vpc_endpoint_ids], DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nservice_id = \"example-id-0\"\nvpc_endpoint_ids = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `reject_vpc_endpoint_connections` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.reject_vpc_endpoint_connections(ServiceId=service_id, VpcEndpointIds=[vpc_endpoint_ids], DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.reject_vpc_endpoint_connections",
+          [
+            "ServiceId",
+            "VpcEndpointIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.969188928604126,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.reject_vpc_endpoint_connections",
+        [
+          "ServiceId",
+          "VpcEndpointIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 4.970059871673584,
+    "backend": "ollama"
+  }
+}

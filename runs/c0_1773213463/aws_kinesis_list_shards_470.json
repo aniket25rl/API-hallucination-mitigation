@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_list_shards_470",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.list_shards",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `list_shards` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kinesis.list_shards(StreamName=\"your_stream_name\")",
+  "completion_normalized": "kinesis.list_shards(StreamName=\"your_stream_name\")\n",
+  "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `list_shards` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kinesis.list_shards(StreamName=\"your_stream_name\")\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.list_shards",
+        [
+          "StreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.5961778163909912,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 100
+  }
+}

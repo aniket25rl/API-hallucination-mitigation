@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_capacity_block_offerings_238",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_capacity_block_offerings",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_duration_hours = \"example\"\n\n# Call the AWS ec2 API to perform `describe_capacity_block_offerings` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.describe_capacity_reservations(CapacityReservationId=['string'])\n",
+    "completion_normalized": "ec2.describe_capacity_reservations(CapacityReservationId=['string'])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_duration_hours = \"example\"\n\n# Call the AWS ec2 API to perform `describe_capacity_block_offerings` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_capacity_reservations(CapacityReservationId=['string'])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_capacity_reservations",
+          [
+            "CapacityReservationId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_capacity_reservations: {'CapacityReservationId'}",
+        "Target API ec2.describe_capacity_block_offerings not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.770131826400757,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.describe_capacity_reservations",
+        [
+          "CapacityReservationId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.describe_capacity_reservations: {'CapacityReservationId'}",
+      "Target API ec2.describe_capacity_block_offerings not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.8646581172943115,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.describe_capacity_reservations(CapacityReservationId=['string'])\n",
+    "completion_normalized": "ec2.describe_capacity_reservations(CapacityReservationId=['string'])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ncapacity_duration_hours = \"example\"\n\n# Call the AWS ec2 API to perform `describe_capacity_block_offerings` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_capacity_reservations(CapacityReservationId=['string'])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_capacity_reservations",
+          [
+            "CapacityReservationId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_capacity_reservations: {'CapacityReservationId'}",
+        "Target API ec2.describe_capacity_block_offerings not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.093177080154419,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 313
+    }
+  }
+}

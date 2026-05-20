@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_07144_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_policy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_action_names = \"example-3\"\ninput_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_permissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `simulate_principal_policy` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_policy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_action_names = \"example-3\"\ninput_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_permissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `simulate_principal_policy` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.simulate_principal_policy(Principal=input_policy_source_arn, ActionNames=[input_action_names], PolicyInputList=[input_policy_input_list], PermissionsBoundaryPolicyInputList=[input_permissions_boundary_policy_input_list])\n```",
+    "completion_normalized": "iam.simulate_principal_policy(Principal=input_policy_source_arn, ActionNames=[input_action_names], PolicyInputList=[input_policy_input_list], PermissionsBoundaryPolicyInputList=[input_permissions_boundary_policy_input_list])\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_policy_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_action_names = \"example-3\"\ninput_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_permissions_boundary_policy_input_list = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `simulate_principal_policy` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.simulate_principal_policy(Principal=input_policy_source_arn, ActionNames=[input_action_names], PolicyInputList=[input_policy_input_list], PermissionsBoundaryPolicyInputList=[input_permissions_boundary_policy_input_list])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.simulate_principal_policy",
+          [
+            "Principal",
+            "ActionNames",
+            "PolicyInputList",
+            "PermissionsBoundaryPolicyInputList"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for iam.simulate_principal_policy: {'PolicySourceArn'}",
+        "Invalid params for iam.simulate_principal_policy: {'Principal'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.783595085144043,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 229
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.simulate_principal_policy",
+        [
+          "Principal",
+          "ActionNames",
+          "PolicyInputList",
+          "PermissionsBoundaryPolicyInputList"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for iam.simulate_principal_policy: {'PolicySourceArn'}",
+      "Invalid params for iam.simulate_principal_policy: {'Principal'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.785141706466675,
+    "backend": "ollama"
+  }
+}

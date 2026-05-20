@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sqs_get_queue_attributes_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.get_queue_attributes",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Get the queue attributes.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.get_queue_attributes\nRequired parameters:\n- QueueUrl\nOptional parameters:\n- AttributeNames\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Get the queue attributes.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = sqs.get_queue_attributes(QueueUrl=queue_url)\n",
+    "completion_normalized": "sqs.get_queue_attributes(QueueUrl=queue_url)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Get the queue attributes.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.get_queue_attributes(QueueUrl=queue_url)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.get_queue_attributes",
+          [
+            "QueueUrl"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.9092040061950684,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 270
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.get_queue_attributes",
+        [
+          "QueueUrl"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.910071849822998,
+    "backend": "ollama"
+  }
+}

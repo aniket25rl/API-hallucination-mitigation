@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sts_get_access_key_info_07425_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.get_access_key_info",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\naccess_key_id = \"example-id-0\"\n\n# Call the AWS sts API to perform `get_access_key_info` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sts.get_access_key_info\nRequired parameters:\n- AccessKeyId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsts = boto3.client(\"sts\")\n\naccess_key_id = \"example-id-0\"\n\n# Call the AWS sts API to perform `get_access_key_info` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sts.get_access_key_info(AccessKeyId=access_key_id)",
+    "completion_normalized": "sts.get_access_key_info(AccessKeyId=access_key_id)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\naccess_key_id = \"example-id-0\"\n\n# Call the AWS sts API to perform `get_access_key_info` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.get_access_key_info(AccessKeyId=access_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sts.get_access_key_info",
+          [
+            "AccessKeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.98399519920349,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sts.get_access_key_info",
+        [
+          "AccessKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.984995126724243,
+    "backend": "ollama"
+  }
+}

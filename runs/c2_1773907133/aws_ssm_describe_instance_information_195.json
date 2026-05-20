@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_instance_information_195",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_instance_information",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `describe_instance_information` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.describe_instance_information\nRequired parameters:\n- None\nOptional parameters:\n- InstanceInformationFilterList\n- Filters\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `describe_instance_information` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ssm.describe_instance_information())\n",
+    "completion_normalized": "ssm.describe_instance_information())\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `describe_instance_information` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_instance_information())\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.5632550716400146,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 320
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_instance_information",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 3.6476681232452393,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.describe_instance_information()\n",
+    "completion_normalized": "ssm.describe_instance_information()\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\n\n# Call the AWS ssm API to perform `describe_instance_information` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_instance_information()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_instance_information",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.0833799839019775,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 389
+    }
+  }
+}

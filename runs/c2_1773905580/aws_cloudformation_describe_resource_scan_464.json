@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_resource_scan_464",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_resource_scan",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nresource_scan_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `describe_resource_scan` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.describe_resource_scan\nRequired parameters:\n- ResourceScanId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nresource_scan_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `describe_resource_scan` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.describe_resource_scan(ResourceScanId=resource_scan_id)",
+    "completion_normalized": "cloudformation.describe_resource_scan(ResourceScanId=resource_scan_id)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nresource_scan_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `describe_resource_scan` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.describe_resource_scan(ResourceScanId=resource_scan_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.describe_resource_scan",
+          [
+            "ResourceScanId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.693567991256714,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 214
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_resource_scan",
+        [
+          "ResourceScanId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.6946816444396973,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_log_stream_393",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_log_stream",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.delete_log_stream\nRequired parameters:\n- logGroupName\n- logStreamName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"logs.delete_log_stream\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"logs.delete_log_stream\", \"kwargs\": {\"logGroupName\": \"/aws/lambda/my-function\", \"logStreamName\": \"example-name\"}}",
+    "completion_normalized": "logs.delete_log_stream(logGroupName=/aws/lambda/my-function, logStreamName=example-name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_log_stream(logGroupName=/aws/lambda/my-function, logStreamName=example-name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.888422966003418,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 329
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 12.79849886894226,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"logs.delete_log_stream\",\n  \"kwargs\": {\n    \"logGroupName\": \"/aws/lambda/my-function\",\n    \"logStreamName\": \"example-name\"\n  }\n}\n```",
+    "completion_normalized": "logs.delete_log_stream(logGroupName=/aws/lambda/my-function, logStreamName=example-name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function\"\nlog_stream_name = \"example-name\"\n\n# Call the AWS logs API to perform `delete_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_log_stream(logGroupName=/aws/lambda/my-function, logStreamName=example-name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.909075975418091,
+      "done_reason": "stop",
+      "eval_count": 46,
+      "prompt_eval_count": 385
+    }
+  }
+}

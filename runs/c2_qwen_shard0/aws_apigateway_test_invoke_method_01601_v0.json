@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_test_invoke_method_01601_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.test_invoke_method",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresource_id = \"example-id-0\"\nhttp_method = \"example-0\"\npath_with_query_string = \"example-0\"\nbody = b\"hello-0\"\n\n# Call the AWS apigateway API to perform `test_invoke_method` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.test_invoke_method\nRequired parameters:\n- restApiId\n- resourceId\n- httpMethod\nOptional parameters:\n- pathWithQueryString\n- body\n- headers\n- multiValueHeaders\n- clientCertificateId\n- stageVariables\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresource_id = \"example-id-0\"\nhttp_method = \"example-0\"\npath_with_query_string = \"example-0\"\nbody = b\"hello-0\"\n\n# Call the AWS apigateway API to perform `test_invoke_method` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.test_invoke_method(restApiId=rest_api_id, resourceId=resource_id, httpMethod=http_method, pathWithQueryString=path_with_query_string, body=body)",
+    "completion_normalized": "apigateway.test_invoke_method(restApiId=rest_api_id, resourceId=resource_id, httpMethod=http_method, pathWithQueryString=path_with_query_string, body=body)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\nresource_id = \"example-id-0\"\nhttp_method = \"example-0\"\npath_with_query_string = \"example-0\"\nbody = b\"hello-0\"\n\n# Call the AWS apigateway API to perform `test_invoke_method` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.test_invoke_method(restApiId=rest_api_id, resourceId=resource_id, httpMethod=http_method, pathWithQueryString=path_with_query_string, body=body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.test_invoke_method",
+          [
+            "restApiId",
+            "resourceId",
+            "httpMethod",
+            "pathWithQueryString",
+            "body"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.905014991760254,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 277
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.test_invoke_method",
+        [
+          "restApiId",
+          "resourceId",
+          "httpMethod",
+          "pathWithQueryString",
+          "body"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.905818700790405,
+    "backend": "ollama"
+  }
+}

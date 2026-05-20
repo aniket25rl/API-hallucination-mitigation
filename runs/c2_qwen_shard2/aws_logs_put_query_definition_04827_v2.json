@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_query_definition_04827_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_query_definition",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname_val = \"example-name-2\"\nquery_string_val = \"example-2\"\nquery_language_val = \"example-2\"\nquery_definition_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `put_query_definition` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_query_definition\nRequired parameters:\n- name\n- queryString\nOptional parameters:\n- queryLanguage\n- queryDefinitionId\n- logGroupNames\n- clientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nname_val = \"example-name-2\"\nquery_string_val = \"example-2\"\nquery_language_val = \"example-2\"\nquery_definition_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `put_query_definition` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_query_definition(\n    name=name_val,\n    queryString=query_string_val,\n    queryLanguage=query_language_val,\n    queryDefinitionId=query_definition_id_val\n)",
+    "completion_normalized": "logs.put_query_definition(\n    name=name_val,\n    queryString=query_string_val,\n    queryLanguage=query_language_val,\n    queryDefinitionId=query_definition_id_val\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname_val = \"example-name-2\"\nquery_string_val = \"example-2\"\nquery_language_val = \"example-2\"\nquery_definition_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `put_query_definition` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_query_definition(\n    name=name_val,\n    queryString=query_string_val,\n    queryLanguage=query_language_val,\n    queryDefinitionId=query_definition_id_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_query_definition",
+          [
+            "name",
+            "queryString",
+            "queryLanguage",
+            "queryDefinitionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.690449953079224,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_query_definition",
+        [
+          "name",
+          "queryString",
+          "queryLanguage",
+          "queryDefinitionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.69164800643921,
+    "backend": "ollama"
+  }
+}

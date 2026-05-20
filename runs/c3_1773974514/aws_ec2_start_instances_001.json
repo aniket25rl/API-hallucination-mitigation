@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_start_instances_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.start_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Start the instance.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.start_instances\nRequired parameters:\n- InstanceIds\nOptional parameters:\n- AdditionalInfo\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.start_instances\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Start the instance.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"ec2.start_instances\", \"kwargs\": {\"InstanceIds\": instance_ids}}",
+    "completion_normalized": "{\"api\": \"ec2.start_instances\", \"kwargs\": {\"InstanceIds\": instance_ids}}\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Start the instance.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"ec2.start_instances\", \"kwargs\": {\"InstanceIds\": instance_ids}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API ec2.start_instances not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.5257070064544678,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 274
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API ec2.start_instances not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.183098077774048,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\"api\": \"ec2.start_instances\", \"kwargs\": {\"InstanceIds\": instance_ids}}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Start the instance.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API ec2.start_instances not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.6559479236602783,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 330
+    }
+  }
+}

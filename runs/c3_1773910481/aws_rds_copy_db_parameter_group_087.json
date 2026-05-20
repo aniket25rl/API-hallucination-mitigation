@@ -1,0 +1,79 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_parameter_group_087",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.copy_db_parameter_group\nRequired parameters:\n- SourceDBParameterGroupIdentifier\n- TargetDBParameterGroupIdentifier\n- TargetDBParameterGroupDescription\nOptional parameters:\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"rds.copy_db_parameter_group\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nrds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier, TargetDBParameterGroupDescription=target_dbparameter_group_description)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.628503084182739,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 357
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.copy_db_parameter_group",
+        [
+          "SourceDBParameterGroupIdentifier",
+          "TargetDBParameterGroupIdentifier",
+          "TargetDBParameterGroupDescription"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.849432706832886,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"rds.copy_db_parameter_group\",\n  \"kwargs\": {\n    \"SourceDBParameterGroupIdentifier\": \"example\",\n    \"TargetDBParameterGroupIdentifier\": \"example\",\n    \"TargetDBParameterGroupDescription\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=example, TargetDBParameterGroupIdentifier=example, TargetDBParameterGroupDescription=example)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=example, TargetDBParameterGroupIdentifier=example, TargetDBParameterGroupDescription=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.copy_db_parameter_group",
+          [
+            "SourceDBParameterGroupIdentifier",
+            "TargetDBParameterGroupIdentifier",
+            "TargetDBParameterGroupDescription"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.219624996185303,
+      "done_reason": "stop",
+      "eval_count": 59,
+      "prompt_eval_count": 415
+    }
+  }
+}

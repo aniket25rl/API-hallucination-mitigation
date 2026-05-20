@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_export_190",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_export",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\nexport_type = \"example\"\n\n# Call the AWS apigateway API to perform `get_export` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\napigateway.get_export(restApiId=rest_api_id, stageName=stage_name, exportType=export_type)\n```",
+  "completion_normalized": "apigateway.get_export(restApiId=rest_api_id, stageName=stage_name, exportType=export_type)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\nexport_type = \"example\"\n\n# Call the AWS apigateway API to perform `get_export` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_export(restApiId=rest_api_id, stageName=stage_name, exportType=export_type)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_export",
+        [
+          "restApiId",
+          "stageName",
+          "exportType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.7279529571533203,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 123
+  }
+}

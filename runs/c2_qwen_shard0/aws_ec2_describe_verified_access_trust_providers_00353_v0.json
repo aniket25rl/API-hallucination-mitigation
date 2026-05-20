@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_verified_access_trust_providers_00353_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_verified_access_trust_providers",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_trust_provider_ids = \"example-0\"\nmax_results = 10\n\n# Call the AWS ec2 API to perform `describe_verified_access_trust_providers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_verified_access_trust_providers\nRequired parameters:\n- None\nOptional parameters:\n- VerifiedAccessTrustProviderIds\n- MaxResults\n- NextToken\n- Filters\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_trust_provider_ids = \"example-0\"\nmax_results = 10\n\n# Call the AWS ec2 API to perform `describe_verified_access_trust_providers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_verified_access_trust_providers(VerifiedAccessTrustProviderIds=[verified_access_trust_provider_ids], MaxResults=max_results)",
+    "completion_normalized": "ec2.describe_verified_access_trust_providers(VerifiedAccessTrustProviderIds=[verified_access_trust_provider_ids], MaxResults=max_results)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_trust_provider_ids = \"example-0\"\nmax_results = 10\n\n# Call the AWS ec2 API to perform `describe_verified_access_trust_providers` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_verified_access_trust_providers(VerifiedAccessTrustProviderIds=[verified_access_trust_provider_ids], MaxResults=max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_verified_access_trust_providers",
+          [
+            "VerifiedAccessTrustProviderIds",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.683551788330078,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_verified_access_trust_providers",
+        [
+          "VerifiedAccessTrustProviderIds",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.684186220169067,
+    "backend": "ollama"
+  }
+}

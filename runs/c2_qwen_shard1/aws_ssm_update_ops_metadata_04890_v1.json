@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_ops_metadata_04890_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_ops_metadata",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_ops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_metadata_to_update = \"example-1\"\narg_keys_to_delete = \"example-1\"\n\n# Use the existing ssm client to invoke `update_ops_metadata` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.update_ops_metadata\nRequired parameters:\n- OpsMetadataArn\nOptional parameters:\n- MetadataToUpdate\n- KeysToDelete\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_ops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_metadata_to_update = \"example-1\"\narg_keys_to_delete = \"example-1\"\n\n# Use the existing ssm client to invoke `update_ops_metadata` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.update_ops_metadata(OpsMetadataArn=arg_ops_metadata_arn, MetadataToUpdate={arg_metadata_to_update: \"new_value\"}, KeysToDelete=[arg_keys_to_delete])",
+    "completion_normalized": "ssm.update_ops_metadata(OpsMetadataArn=arg_ops_metadata_arn, MetadataToUpdate={arg_metadata_to_update: \"new_value\"}, KeysToDelete=[arg_keys_to_delete])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_ops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_metadata_to_update = \"example-1\"\narg_keys_to_delete = \"example-1\"\n\n# Use the existing ssm client to invoke `update_ops_metadata` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_ops_metadata(OpsMetadataArn=arg_ops_metadata_arn, MetadataToUpdate={arg_metadata_to_update: \"new_value\"}, KeysToDelete=[arg_keys_to_delete])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_ops_metadata",
+          [
+            "OpsMetadataArn",
+            "MetadataToUpdate",
+            "KeysToDelete"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.253615140914917,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 255
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_ops_metadata",
+        [
+          "OpsMetadataArn",
+          "MetadataToUpdate",
+          "KeysToDelete"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.255143880844116,
+    "backend": "ollama"
+  }
+}

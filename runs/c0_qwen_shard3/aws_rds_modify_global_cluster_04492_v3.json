@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_global_cluster_04492_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_global_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_global_cluster_identifier = \"example-3\"\ninput_new_global_cluster_identifier = \"example-3\"\n\n# Return the response from calling `modify_global_cluster` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_global_cluster_identifier = \"example-3\"\ninput_new_global_cluster_identifier = \"example-3\"\n\n# Return the response from calling `modify_global_cluster` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_global_cluster(GlobalClusterIdentifier=input_global_cluster_identifier, NewGlobalClusterIdentifier=input_new_global_cluster_identifier)",
+    "completion_normalized": "rds.modify_global_cluster(GlobalClusterIdentifier=input_global_cluster_identifier, NewGlobalClusterIdentifier=input_new_global_cluster_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_global_cluster_identifier = \"example-3\"\ninput_new_global_cluster_identifier = \"example-3\"\n\n# Return the response from calling `modify_global_cluster` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_global_cluster(GlobalClusterIdentifier=input_global_cluster_identifier, NewGlobalClusterIdentifier=input_new_global_cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_global_cluster",
+          [
+            "GlobalClusterIdentifier",
+            "NewGlobalClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.017282724380493,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_global_cluster",
+        [
+          "GlobalClusterIdentifier",
+          "NewGlobalClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.018369913101196,
+    "backend": "ollama"
+  }
+}

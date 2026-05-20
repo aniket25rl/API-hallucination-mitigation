@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_integrations_05370_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_integrations",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_integration_identifier = \"example-1\"\narg_filters = \"example-1\"\n\n# Use the existing rds client to invoke `describe_integrations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_integration_identifier = \"example-1\"\narg_filters = \"example-1\"\n\n# Use the existing rds client to invoke `describe_integrations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_integrations(IntegrationIdentifier=arg_integration_identifier, Filters=arg_filters)",
+    "completion_normalized": "rds.describe_integrations(IntegrationIdentifier=arg_integration_identifier, Filters=arg_filters)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_integration_identifier = \"example-1\"\narg_filters = \"example-1\"\n\n# Use the existing rds client to invoke `describe_integrations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_integrations(IntegrationIdentifier=arg_integration_identifier, Filters=arg_filters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_integrations",
+          [
+            "IntegrationIdentifier",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.445341110229492,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_integrations",
+        [
+          "IntegrationIdentifier",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.44641399383545,
+    "backend": "ollama"
+  }
+}

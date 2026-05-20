@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ecr_put_lifecycle_policy_163",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.put_lifecycle_policy",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nlifecycle_policy_text = \"example\"\n\n# Call the AWS ecr API to perform `put_lifecycle_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.put_lifecycle_policy\nRequired parameters:\n- repositoryName\n- lifecyclePolicyText\nOptional parameters:\n- registryId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nlifecycle_policy_text = \"example\"\n\n# Call the AWS ecr API to perform `put_lifecycle_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.put_lifecycle_policy(\n    repositoryName=repository_name, \n    lifecyclePolicyText=lifecycle_policy_text\n)\n",
+    "completion_normalized": "ecr.put_lifecycle_policy(\n    repositoryName=repository_name, \n    lifecyclePolicyText=lifecycle_policy_text\n)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nlifecycle_policy_text = \"example\"\n\n# Call the AWS ecr API to perform `put_lifecycle_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.put_lifecycle_policy(\n    repositoryName=repository_name, \n    lifecyclePolicyText=lifecycle_policy_text\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.put_lifecycle_policy",
+          [
+            "repositoryName",
+            "lifecyclePolicyText"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.063251256942749,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 344
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.put_lifecycle_policy",
+        [
+          "repositoryName",
+          "lifecyclePolicyText"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.064091920852661,
+    "backend": "ollama"
+  }
+}

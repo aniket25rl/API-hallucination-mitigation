@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_copy_snapshot_460",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.copy_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_region = \"example\"\nsource_snapshot_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `copy_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.copy_snapshot(SourceRegion=source_region, SourceSnapshotId=source_snapshot_id)",
+    "completion_normalized": "ec2.copy_snapshot(SourceRegion=source_region, SourceSnapshotId=source_snapshot_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_region = \"example\"\nsource_snapshot_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `copy_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.copy_snapshot(SourceRegion=source_region, SourceSnapshotId=source_snapshot_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.copy_snapshot",
+          [
+            "SourceRegion",
+            "SourceSnapshotId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.2852718830108643,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.copy_snapshot",
+        [
+          "SourceRegion",
+          "SourceSnapshotId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.286086082458496,
+    "backend": "ollama"
+  }
+}

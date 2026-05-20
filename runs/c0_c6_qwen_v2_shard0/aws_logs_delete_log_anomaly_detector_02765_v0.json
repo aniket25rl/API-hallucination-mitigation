@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_log_anomaly_detector_02765_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `delete_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `delete_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.delete_log_anomaly_detector(DetectorArn=anomaly_detector_arn)",
+    "completion_normalized": "logs.delete_log_anomaly_detector(DetectorArn=anomaly_detector_arn)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `delete_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_log_anomaly_detector(DetectorArn=anomaly_detector_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.delete_log_anomaly_detector",
+          [
+            "DetectorArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.delete_log_anomaly_detector: {'anomalyDetectorArn'}",
+        "Invalid params for logs.delete_log_anomaly_detector: {'DetectorArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.840670824050903,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.delete_log_anomaly_detector",
+        [
+          "anomalyDetectorArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 29.43850588798523,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.delete_log_anomaly_detector(anomalyDetectorArn=anomaly_detector_arn)",
+    "completion_normalized": "logs.delete_log_anomaly_detector(anomalyDetectorArn=anomaly_detector_arn)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `delete_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.delete_log_anomaly_detector(anomalyDetectorArn=anomaly_detector_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.delete_log_anomaly_detector",
+          [
+            "anomalyDetectorArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.595829010009766,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 325
+    }
+  }
+}

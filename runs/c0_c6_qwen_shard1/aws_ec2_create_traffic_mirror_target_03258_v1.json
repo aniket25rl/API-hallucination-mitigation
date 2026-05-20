@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_traffic_mirror_target_03258_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_traffic_mirror_target",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_interface_id = \"example-id-1\"\narg_network_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_target` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_interface_id = \"example-id-1\"\narg_network_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_target` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_traffic_mirror_target(NetworkInterfaceId=arg_network_interface_id, NetworkLoadBalancerArn=arg_network_load_balancer_arn)",
+    "completion_normalized": "ec2.create_traffic_mirror_target(NetworkInterfaceId=arg_network_interface_id, NetworkLoadBalancerArn=arg_network_load_balancer_arn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_network_interface_id = \"example-id-1\"\narg_network_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_target` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_traffic_mirror_target(NetworkInterfaceId=arg_network_interface_id, NetworkLoadBalancerArn=arg_network_load_balancer_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_traffic_mirror_target",
+          [
+            "NetworkInterfaceId",
+            "NetworkLoadBalancerArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.939401149749756,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_traffic_mirror_target",
+        [
+          "NetworkInterfaceId",
+          "NetworkLoadBalancerArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.940862894058228,
+    "backend": "ollama"
+  }
+}

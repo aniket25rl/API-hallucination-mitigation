@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_set_type_configuration_07554_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.set_type_configuration",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_configuration = \"example-1\"\narg_type_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_configuration_alias = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.set_type_configuration\nRequired parameters:\n- Configuration\nOptional parameters:\n- TypeArn\n- ConfigurationAlias\n- TypeName\n- Type\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_configuration = \"example-1\"\narg_type_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_configuration_alias = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.set_type_configuration(Configuration=arg_configuration, TypeArn=arg_type_arn, ConfigurationAlias=arg_configuration_alias)",
+    "completion_normalized": "cloudformation.set_type_configuration(Configuration=arg_configuration, TypeArn=arg_type_arn, ConfigurationAlias=arg_configuration_alias)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_configuration = \"example-1\"\narg_type_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_configuration_alias = \"example-1\"\n\n# Use the existing cloudformation client to invoke `set_type_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.set_type_configuration(Configuration=arg_configuration, TypeArn=arg_type_arn, ConfigurationAlias=arg_configuration_alias)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.set_type_configuration",
+          [
+            "Configuration",
+            "TypeArn",
+            "ConfigurationAlias"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.4186110496521,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 255
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.set_type_configuration",
+        [
+          "Configuration",
+          "TypeArn",
+          "ConfigurationAlias"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.4201180934906,
+    "backend": "ollama"
+  }
+}

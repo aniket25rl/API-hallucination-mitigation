@@ -1,0 +1,121 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_route_server_06687_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_route_server",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id_val = \"example-id-2\"\npersist_routes_val = \"example-2\"\npersist_routes_duration_val = 1\n\n# Write the boto3 client call for `modify_route_server` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id_val = \"example-id-2\"\npersist_routes_val = \"example-2\"\npersist_routes_duration_val = 1\n\n# Write the boto3 client call for `modify_route_server` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_route_server_route(routeServerId=route_server_id_val, routeTableId=persist_routes_val, routeDuration=persist_routes_duration_val)",
+    "completion_normalized": "ec2.modify_route_server_route(routeServerId=route_server_id_val, routeTableId=persist_routes_val, routeDuration=persist_routes_duration_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id_val = \"example-id-2\"\npersist_routes_val = \"example-2\"\npersist_routes_duration_val = 1\n\n# Write the boto3 client call for `modify_route_server` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_route_server_route(routeServerId=route_server_id_val, routeTableId=persist_routes_val, routeDuration=persist_routes_duration_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_route_server_route",
+          [
+            "routeServerId",
+            "routeTableId",
+            "routeDuration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: ec2.modify_route_server_route",
+        "Target API ec2.modify_route_server not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.847100257873535,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_route_server",
+        [
+          "RouteServerId",
+          "PersistRoutes",
+          "PersistRoutesDuration"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 49.12572884559631,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.modify_route_server_route(routeServerId=route_server_id_val, routeTableId=persist_routes_val, routeDuration=persist_routes_duration_val)",
+    "completion_normalized": "ec2.modify_route_server_route(routeServerId=route_server_id_val, routeTableId=persist_routes_val, routeDuration=persist_routes_duration_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id_val = \"example-id-2\"\npersist_routes_val = \"example-2\"\npersist_routes_duration_val = 1\n\n# Write the boto3 client call for `modify_route_server` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_route_server_route(routeServerId=route_server_id_val, routeTableId=persist_routes_val, routeDuration=persist_routes_duration_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_route_server_route",
+          [
+            "routeServerId",
+            "routeTableId",
+            "routeDuration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: ec2.modify_route_server_route",
+        "Target API ec2.modify_route_server not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.22216010093689,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 219
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.modify_route_server(RouteServerId=route_server_id_val, PersistRoutes=persist_routes_val, PersistRoutesDuration=persist_routes_duration_val)",
+    "completion_normalized": "ec2.modify_route_server(RouteServerId=route_server_id_val, PersistRoutes=persist_routes_val, PersistRoutesDuration=persist_routes_duration_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id_val = \"example-id-2\"\npersist_routes_val = \"example-2\"\npersist_routes_duration_val = 1\n\n# Write the boto3 client call for `modify_route_server` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_route_server(RouteServerId=route_server_id_val, PersistRoutes=persist_routes_val, PersistRoutesDuration=persist_routes_duration_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_route_server",
+          [
+            "RouteServerId",
+            "PersistRoutes",
+            "PersistRoutesDuration"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.05366086959839,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 359
+    }
+  }
+}

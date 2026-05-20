@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_instance_connect_endpoint_036",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_instance_connect_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_connect_endpoint_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_instance_connect_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.delete_instance_connect_endpoint(InstanceConnectEndpointId=instance_connect_endpoint_id)",
+    "completion_normalized": "ec2.delete_instance_connect_endpoint(InstanceConnectEndpointId=instance_connect_endpoint_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_connect_endpoint_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_instance_connect_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_instance_connect_endpoint(InstanceConnectEndpointId=instance_connect_endpoint_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_instance_connect_endpoint",
+          [
+            "InstanceConnectEndpointId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.6804111003875732,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_instance_connect_endpoint",
+        [
+          "InstanceConnectEndpointId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.6810667514801025,
+    "backend": "ollama"
+  }
+}

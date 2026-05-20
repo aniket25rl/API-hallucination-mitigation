@@ -1,0 +1,122 @@
+{
+  "task": {
+    "task_id": "aws_s3_write_get_object_response_03394_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.write_get_object_response",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_request_route = \"example-1\"\narg_request_token = \"example-1\"\narg_body = b\"hello-1\"\narg_status_code = \"example-1\"\n\n# Use the existing s3 client to invoke `write_get_object_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_request_route = \"example-1\"\narg_request_token = \"example-1\"\narg_body = b\"hello-1\"\narg_status_code = \"example-1\"\n\n# Use the existing s3 client to invoke `write_get_object_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_object(Bucket=arg_request_route, Key=arg_request_token, Body=arg_body)",
+    "completion_normalized": "s3.put_object(Bucket=arg_request_route, Key=arg_request_token, Body=arg_body)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_request_route = \"example-1\"\narg_request_token = \"example-1\"\narg_body = b\"hello-1\"\narg_status_code = \"example-1\"\n\n# Use the existing s3 client to invoke `write_get_object_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_object(Bucket=arg_request_route, Key=arg_request_token, Body=arg_body)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_object",
+          [
+            "Bucket",
+            "Key",
+            "Body"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.write_get_object_response not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.251641750335693,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.write_get_object_response",
+        [
+          "RequestRoute",
+          "RequestToken",
+          "Body",
+          "StatusCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 50.334808111190796,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_object(Bucket=arg_request_route, Key=arg_request_token, Body=arg_body, ContentType='text/plain')",
+    "completion_normalized": "s3.put_object(Bucket=arg_request_route, Key=arg_request_token, Body=arg_body, ContentType='text/plain')\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_request_route = \"example-1\"\narg_request_token = \"example-1\"\narg_body = b\"hello-1\"\narg_status_code = \"example-1\"\n\n# Use the existing s3 client to invoke `write_get_object_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_object(Bucket=arg_request_route, Key=arg_request_token, Body=arg_body, ContentType='text/plain')\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_object",
+          [
+            "Bucket",
+            "Key",
+            "Body",
+            "ContentType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.write_get_object_response not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.265053272247314,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 223
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "s3.write_get_object_response(RequestRoute=arg_request_route, RequestToken=arg_request_token, Body=arg_body, StatusCode=arg_status_code)",
+    "completion_normalized": "s3.write_get_object_response(RequestRoute=arg_request_route, RequestToken=arg_request_token, Body=arg_body, StatusCode=arg_status_code)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\narg_request_route = \"example-1\"\narg_request_token = \"example-1\"\narg_body = b\"hello-1\"\narg_status_code = \"example-1\"\n\n# Use the existing s3 client to invoke `write_get_object_response` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.write_get_object_response(RequestRoute=arg_request_route, RequestToken=arg_request_token, Body=arg_body, StatusCode=arg_status_code)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.write_get_object_response",
+          [
+            "RequestRoute",
+            "RequestToken",
+            "Body",
+            "StatusCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.814608812332153,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 525
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_delivery_destination_06532_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_delivery_destination",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_delivery_destination_configuration = \"example-3\"\ninput_output_format = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_destination` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_delivery_destination\nRequired parameters:\n- name\n- deliveryDestinationConfiguration\nOptional parameters:\n- outputFormat\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_delivery_destination_configuration = \"example-3\"\ninput_output_format = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_destination` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_delivery_destination(\n    name=input_name,\n    deliveryDestinationConfiguration=input_delivery_destination_configuration,\n    outputFormat=input_output_format,\n    tags=input_tags\n)",
+    "completion_normalized": "logs.put_delivery_destination(\n    name=input_name,\n    deliveryDestinationConfiguration=input_delivery_destination_configuration,\n    outputFormat=input_output_format,\n    tags=input_tags\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_delivery_destination_configuration = \"example-3\"\ninput_output_format = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_destination` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_destination(\n    name=input_name,\n    deliveryDestinationConfiguration=input_delivery_destination_configuration,\n    outputFormat=input_output_format,\n    tags=input_tags\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_delivery_destination",
+          [
+            "name",
+            "deliveryDestinationConfiguration",
+            "outputFormat",
+            "tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.356096029281616,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 249
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_delivery_destination",
+        [
+          "name",
+          "deliveryDestinationConfiguration",
+          "outputFormat",
+          "tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.357585906982422,
+    "backend": "ollama"
+  }
+}

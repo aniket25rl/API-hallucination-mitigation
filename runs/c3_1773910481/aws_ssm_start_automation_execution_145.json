@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_automation_execution_145",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_automation_execution",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name\"\n\n# Call the AWS ssm API to perform `start_automation_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.start_automation_execution\nRequired parameters:\n- DocumentName\nOptional parameters:\n- DocumentVersion\n- Parameters\n- ClientToken\n- Mode\n- TargetParameterName\n- Targets\n- TargetMaps\n- MaxConcurrency\n- MaxErrors\n- TargetLocations\n- Tags\n- AlarmConfiguration\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ssm.start_automation_execution\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name\"\n\n# Call the AWS ssm API to perform `start_automation_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nssm.start_automation_execution(DocumentName=document_name)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name\"\n\n# Call the AWS ssm API to perform `start_automation_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.6568410396575928,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 364
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_automation_execution",
+        [
+          "DocumentName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.7675461769104,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ssm.start_automation_execution\",\n  \"kwargs\": {\n    \"DocumentName\": \"example-name\"\n  }\n}\n```",
+    "completion_normalized": "ssm.start_automation_execution(DocumentName=example-name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name = \"example-name\"\n\n# Call the AWS ssm API to perform `start_automation_execution` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_automation_execution(DocumentName=example-name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_automation_execution",
+          [
+            "DocumentName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.1095399856567383,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 422
+    }
+  }
+}

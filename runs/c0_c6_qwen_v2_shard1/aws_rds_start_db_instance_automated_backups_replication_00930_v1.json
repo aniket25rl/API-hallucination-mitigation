@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_start_db_instance_automated_backups_replication_00930_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.start_db_instance_automated_backups_replication",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_dbinstance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_backup_retention_period = \"example-1\"\narg_kms_key_id = \"example-id-1\"\n\n# Use the existing rds client to invoke `start_db_instance_automated_backups_replication` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_dbinstance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_backup_retention_period = \"example-1\"\narg_kms_key_id = \"example-id-1\"\n\n# Use the existing rds client to invoke `start_db_instance_automated_backups_replication` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.start_db_instance_automated_backups_replication(SourceDBInstanceArn=arg_source_dbinstance_arn, BackupRetentionPeriod=int(arg_backup_retention_period), KmsKeyId=arg_kms_key_id)",
+    "completion_normalized": "rds.start_db_instance_automated_backups_replication(SourceDBInstanceArn=arg_source_dbinstance_arn, BackupRetentionPeriod=int(arg_backup_retention_period), KmsKeyId=arg_kms_key_id)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_source_dbinstance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_backup_retention_period = \"example-1\"\narg_kms_key_id = \"example-id-1\"\n\n# Use the existing rds client to invoke `start_db_instance_automated_backups_replication` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_db_instance_automated_backups_replication(SourceDBInstanceArn=arg_source_dbinstance_arn, BackupRetentionPeriod=int(arg_backup_retention_period), KmsKeyId=arg_kms_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.start_db_instance_automated_backups_replication",
+          [
+            "SourceDBInstanceArn",
+            "BackupRetentionPeriod",
+            "KmsKeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.573497772216797,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 199
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.start_db_instance_automated_backups_replication",
+        [
+          "SourceDBInstanceArn",
+          "BackupRetentionPeriod",
+          "KmsKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.574596166610718,
+    "backend": "ollama"
+  }
+}

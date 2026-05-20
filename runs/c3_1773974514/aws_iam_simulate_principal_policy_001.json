@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.simulate_principal_policy\nRequired parameters:\n- PolicySourceArn\n- ActionNames\nOptional parameters:\n- PolicyInputList\n- PermissionsBoundaryPolicyInputList\n- ResourceArns\n- ResourcePolicy\n- ResourceOwner\n- CallerArn\n- ContextEntries\n- ResourceHandlingOption\n- MaxItems\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"iam.simulate_principal_policy\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"iam.simulate_principal_policy\", \"kwargs\": {\"PolicySourceArn\": policy_source_arn, \"ActionNames\": action_names}}",
+    "completion_normalized": "{\"api\": \"iam.simulate_principal_policy\", \"kwargs\": {\"PolicySourceArn\": policy_source_arn, \"ActionNames\": action_names}}\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"iam.simulate_principal_policy\", \"kwargs\": {\"PolicySourceArn\": policy_source_arn, \"ActionNames\": action_names}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API iam.simulate_principal_policy not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.793875217437744,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 341
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API iam.simulate_principal_policy not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 11.330608129501343,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"iam.simulate_principal_policy\",\n  \"kwargs\": {\n    \"PolicySourceArn\": \"arn:aws:iam::123456789012:user/Alice\",\n    \"ActionNames\": [\"s3:ListBucket\"]\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API iam.simulate_principal_policy not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.534894943237305,
+      "done_reason": "stop",
+      "eval_count": 66,
+      "prompt_eval_count": 398
+    }
+  }
+}

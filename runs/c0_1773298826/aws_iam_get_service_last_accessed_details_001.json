@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_service_last_accessed_details_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_service_last_accessed_details",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\njob_id = \"EXAMPLE_JOB_ID\"\n\n# Retrieve the service last accessed details for the given job id.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = iam.get_service_last_accessed_details(JobId=job_id)\n",
+    "completion_normalized": "iam.get_service_last_accessed_details(JobId=job_id)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\njob_id = \"EXAMPLE_JOB_ID\"\n\n# Retrieve the service last accessed details for the given job id.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.get_service_last_accessed_details(JobId=job_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_service_last_accessed_details",
+          [
+            "JobId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.6598427295684814,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_service_last_accessed_details",
+        [
+          "JobId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.6604900360107422,
+    "backend": "ollama"
+  }
+}

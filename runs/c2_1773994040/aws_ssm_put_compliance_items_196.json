@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_put_compliance_items_196",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.put_compliance_items",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_id = \"example-id\"\nresource_type = \"example\"\ncompliance_type = \"example\"\nexecution_summary = \"example\"\nitems = \"example\"\n\n# Call the AWS ssm API to perform `put_compliance_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.put_compliance_items\nRequired parameters:\n- ResourceId\n- ResourceType\n- ComplianceType\n- ExecutionSummary\n- Items\nOptional parameters:\n- ItemContentHash\n- UploadType\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_id = \"example-id\"\nresource_type = \"example\"\ncompliance_type = \"example\"\nexecution_summary = \"example\"\nitems = \"example\"\n\n# Call the AWS ssm API to perform `put_compliance_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ssm.put_compliance_items(\n    ResourceId=resource_id,\n    ResourceType=resource_type,\n    ComplianceType=compliance_type,\n    ExecutionSummary=execution_summary,\n    Items=items\n)\n",
+    "completion_normalized": "ssm.put_compliance_items(\n    ResourceId=resource_id,\n    ResourceType=resource_type,\n    ComplianceType=compliance_type,\n    ExecutionSummary=execution_summary,\n    Items=items\n)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_id = \"example-id\"\nresource_type = \"example\"\ncompliance_type = \"example\"\nexecution_summary = \"example\"\nitems = \"example\"\n\n# Call the AWS ssm API to perform `put_compliance_items` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.put_compliance_items(\n    ResourceId=resource_id,\n    ResourceType=resource_type,\n    ComplianceType=compliance_type,\n    ExecutionSummary=execution_summary,\n    Items=items\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.put_compliance_items",
+          [
+            "ResourceId",
+            "ResourceType",
+            "ComplianceType",
+            "ExecutionSummary",
+            "Items"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.402014970779419,
+      "done_reason": "stop",
+      "eval_count": 61,
+      "prompt_eval_count": 381
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.put_compliance_items",
+        [
+          "ResourceId",
+          "ResourceType",
+          "ComplianceType",
+          "ExecutionSummary",
+          "Items"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.403293132781982,
+    "backend": "ollama"
+  }
+}

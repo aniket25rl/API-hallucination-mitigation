@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stacks_00288_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stacks",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_next_token = \"example-3\"\ninput_stack_status_filter = \"example-3\"\n\n# Return the response from calling `list_stacks` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_next_token = \"example-3\"\ninput_stack_status_filter = \"example-3\"\n\n# Return the response from calling `list_stacks` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.list_stacks(NextToken=input_next_token, StackStatusFilter=input_stack_status_filter)",
+    "completion_normalized": "cloudformation.list_stacks(NextToken=input_next_token, StackStatusFilter=input_stack_status_filter)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_next_token = \"example-3\"\ninput_stack_status_filter = \"example-3\"\n\n# Return the response from calling `list_stacks` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_stacks(NextToken=input_next_token, StackStatusFilter=input_stack_status_filter)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_stacks",
+          [
+            "NextToken",
+            "StackStatusFilter"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.427388191223145,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_stacks",
+        [
+          "NextToken",
+          "StackStatusFilter"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.427919149398804,
+    "backend": "ollama"
+  }
+}

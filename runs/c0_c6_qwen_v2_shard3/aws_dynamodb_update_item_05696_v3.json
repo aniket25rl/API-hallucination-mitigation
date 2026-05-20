@@ -1,0 +1,81 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_05696_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_attribute_updates = \"example-3\"\ninput_expected = \"example-3\"\n\n# Return the response from calling `update_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_attribute_updates = \"example-3\"\ninput_expected = \"example-3\"\n\n# Return the response from calling `update_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.update_item(TableName=input_table_name, Key={\"id\": {\"S\": input_key}}, AttributeUpdates={\"example-3\": {\"Action\": \"PUT\", \"Value\": {\"S\": input_attribute_updates}}}, Expected={\"example-3\": {\"ComparisonOperator\": \"EQ\", \"AttributeValueList\": [{\"S\":",
+    "completion_normalized": "dynamodb.update_item(TableName=input_table_name, Key={\"id\": {\"S\": input_key}}, AttributeUpdates={\"example-3\": {\"Action\": \"PUT\", \"Value\": {\"S\": input_attribute_updates}}}, Expected={\"example-3\": {\"ComparisonOperator\": \"EQ\", \"AttributeValueList\": [{\"S\":)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_attribute_updates = \"example-3\"\ninput_expected = \"example-3\"\n\n# Return the response from calling `update_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_item(TableName=input_table_name, Key={\"id\": {\"S\": input_key}}, AttributeUpdates={\"example-3\": {\"Action\": \"PUT\", \"Value\": {\"S\": input_attribute_updates}}}, Expected={\"example-3\": {\"ComparisonOperator\": \"EQ\", \"AttributeValueList\": [{\"S\":)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.09117317199707,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_item",
+        [
+          "TableName",
+          "Key",
+          "AttributeUpdates"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 38.51948595046997,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = dynamodb.update_item(TableName=input_table_name, Key={'data_3.csv': {'S': input_key}}, AttributeUpdates={'example-3': {'Action': 'PUT', 'Value': {'S': input_attribute_updates}}}, Expected={'example-3': {'ComparisonOperator': 'EQ', 'AttributeValue",
+    "completion_normalized": "dynamodb.update_item(TableName=input_table_name, Key={'data_3.csv': {'S': input_key}}, AttributeUpdates={'example-3': {'Action': 'PUT', 'Value': {'S': input_attribute_updates}}})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_attribute_updates = \"example-3\"\ninput_expected = \"example-3\"\n\n# Return the response from calling `update_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_item(TableName=input_table_name, Key={'data_3.csv': {'S': input_key}}, AttributeUpdates={'example-3': {'Action': 'PUT', 'Value': {'S': input_attribute_updates}}})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.update_item",
+          [
+            "TableName",
+            "Key",
+            "AttributeUpdates"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.426085233688354,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 222
+    }
+  }
+}

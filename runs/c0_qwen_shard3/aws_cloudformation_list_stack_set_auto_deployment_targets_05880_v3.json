@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stack_set_auto_deployment_targets_05880_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stack_set_auto_deployment_targets",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_stack_set_auto_deployment_targets` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_stack_set_auto_deployment_targets` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.list_stack_set_auto_deployment_targets(StackSetName=input_stack_set_name, NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "cloudformation.list_stack_set_auto_deployment_targets(StackSetName=input_stack_set_name, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_stack_set_auto_deployment_targets` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_stack_set_auto_deployment_targets(StackSetName=input_stack_set_name, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_stack_set_auto_deployment_targets",
+          [
+            "StackSetName",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.673716068267822,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_stack_set_auto_deployment_targets",
+        [
+          "StackSetName",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.674927949905396,
+    "backend": "ollama"
+  }
+}

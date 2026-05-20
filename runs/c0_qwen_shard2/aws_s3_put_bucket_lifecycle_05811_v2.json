@@ -1,0 +1,73 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_lifecycle_05811_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_lifecycle",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_lifecycle` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_lifecycle` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_lifecycle_configuration(Bucket=bucket_val, LifecycleConfiguration={'Rules': [{'ID': 'example-2', 'Filter': {'Prefix': ''}, 'Status': 'Enabled', 'Transitions': [{'Days': 365, 'StorageClass': 'GLACIER'}]}]})",
+    "completion_normalized": "s3.put_bucket_lifecycle_configuration(Bucket=bucket_val, LifecycleConfiguration={'Rules': [{'ID': 'example-2', 'Filter': {'Prefix': ''}, 'Status': 'Enabled', 'Transitions': [{'Days': 365, 'StorageClass': 'GLACIER'}]}]})\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_lifecycle` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_lifecycle_configuration(Bucket=bucket_val, LifecycleConfiguration={'Rules': [{'ID': 'example-2', 'Filter': {'Prefix': ''}, 'Status': 'Enabled', 'Transitions': [{'Days': 365, 'StorageClass': 'GLACIER'}]}]})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_bucket_lifecycle_configuration",
+          [
+            "Bucket",
+            "LifecycleConfiguration"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.put_bucket_lifecycle not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.10885190963745,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 34.066072940826416,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_bucket_lifecycle_configuration(Bucket=bucket_val, LifecycleConfiguration={'Rules': [{'ID': 'example-2', 'Filter': {'Prefix': ''}, 'Status': 'Enabled', 'Transitions': [{'Days': 365, 'StorageClass': 'GLACIER'}]}",
+    "completion_normalized": "s3.put_bucket_lifecycle_configuration(Bucket=bucket_val, LifecycleConfiguration={'Rules': [{'ID': 'example-2', 'Filter': {'Prefix': ''}, 'Status': 'Enabled', 'Transitions': [{'Days': 365, 'StorageClass': 'GLACIER'}]})\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\ncontent_md5_val = \"example-2\"\nchecksum_algorithm_val = \"example-2\"\n\n# Write the boto3 client call for `put_bucket_lifecycle` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_lifecycle_configuration(Bucket=bucket_val, LifecycleConfiguration={'Rules': [{'ID': 'example-2', 'Filter': {'Prefix': ''}, 'Status': 'Enabled', 'Transitions': [{'Days': 365, 'StorageClass': 'GLACIER'}]})\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.95509696006775,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 221
+    }
+  }
+}

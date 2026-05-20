@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_put_events_00205_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.put_events",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nentries = \"example-0\"\nendpoint_id = \"example-id-0\"\n\n# Call the AWS events API to perform `put_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\nentries = \"example-0\"\nendpoint_id = \"example-id-0\"\n\n# Call the AWS events API to perform `put_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.put_events(Entries=[{\"Source\": entries, \"DetailType\": \"ExampleEvent\", \"Detail\": \"{}\", \"EventBusName\": endpoint_id}])",
+    "completion_normalized": "events.put_events(Entries=[{\"Source\": entries, \"DetailType\": \"ExampleEvent\", \"Detail\": \"{}\", \"EventBusName\": endpoint_id}])\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nentries = \"example-0\"\nendpoint_id = \"example-id-0\"\n\n# Call the AWS events API to perform `put_events` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.put_events(Entries=[{\"Source\": entries, \"DetailType\": \"ExampleEvent\", \"Detail\": \"{}\", \"EventBusName\": endpoint_id}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.put_events",
+          [
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.725954055786133,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.put_events",
+        [
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.727147102355957,
+    "backend": "ollama"
+  }
+}

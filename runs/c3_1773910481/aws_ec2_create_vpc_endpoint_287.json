@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_endpoint_287",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_vpc_endpoint\nRequired parameters:\n- VpcId\nOptional parameters:\n- DryRun\n- VpcEndpointType\n- ServiceName\n- PolicyDocument\n- RouteTableIds\n- SubnetIds\n- SecurityGroupIds\n- IpAddressType\n- DnsOptions\n- ClientToken\n- PrivateDnsEnabled\n- TagSpecifications\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.create_vpc_endpoint\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.create_vpc_endpoint(VpcId=vpc_id)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.5716707706451416,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 378
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Unterminated string starting at: line 8 column 23 (char 238)"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 14.920645236968994,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.create_vpc_endpoint\",\n  \"kwargs\": {\n    \"VpcId\": \"example-id\",\n    \"DryRun\": \"False\",\n    \"VpcEndpointType\": \"Interface\",\n    \"ServiceName\": \"com.amazonaws.vpce.us-west-2.vpce-svc-0123456789abcdef0\",\n    \"PolicyDocument\": \"{\\\"Version\\\":\\\"2012-10-17\\\",\\\"Statement\\\":[{\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":\\\"*\\\",\\\"Action\\\":\\\"ec2:DescribeInstances\\\",\\\"Resource\\\":\\\"*\\\"}]}",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_vpc_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Unterminated string starting at: line 8 column 23 (char 238)"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.348430156707764,
+      "done_reason": "length",
+      "eval_count": 128,
+      "prompt_eval_count": 436
+    }
+  }
+}

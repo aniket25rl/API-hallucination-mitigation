@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_logs_list_log_groups_for_query_05404_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.list_log_groups_for_query",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_id = \"example-id-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_log_groups_for_query` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_id = \"example-id-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_log_groups_for_query` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.list_log_groups_for_query(QueryId=input_query_id, NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "logs.list_log_groups_for_query(QueryId=input_query_id, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_id = \"example-id-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_log_groups_for_query` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_log_groups_for_query(QueryId=input_query_id, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_log_groups_for_query",
+          [
+            "QueryId",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.list_log_groups_for_query: {'queryId'}",
+        "Invalid params for logs.list_log_groups_for_query: {'QueryId', 'MaxResults', 'NextToken'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.860346794128418,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.list_log_groups_for_query",
+        [
+          "QueryId",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.list_log_groups_for_query: {'queryId'}",
+      "Invalid params for logs.list_log_groups_for_query: {'QueryId', 'MaxResults', 'NextToken'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 28.365684032440186,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.list_log_groups_for_query(QueryId=input_query_id, NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "logs.list_log_groups_for_query(QueryId=input_query_id, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_id = \"example-id-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_log_groups_for_query` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_log_groups_for_query(QueryId=input_query_id, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_log_groups_for_query",
+          [
+            "QueryId",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.list_log_groups_for_query: {'queryId'}",
+        "Invalid params for logs.list_log_groups_for_query: {'QueryId', 'MaxResults', 'NextToken'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.503143787384033,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 303
+    }
+  }
+}

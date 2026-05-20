@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_flush_stage_cache_357",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.flush_stage_cache",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `flush_stage_cache` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = apigateway.flush_stage_cache(restApiId=rest_api_id, stageName=stage_name)\n",
+    "completion_normalized": "apigateway.flush_stage_cache(restApiId=rest_api_id, stageName=stage_name)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nstage_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `flush_stage_cache` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.flush_stage_cache(restApiId=rest_api_id, stageName=stage_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.flush_stage_cache",
+          [
+            "restApiId",
+            "stageName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.578505039215088,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.flush_stage_cache",
+        [
+          "restApiId",
+          "stageName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.5794031620025635,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_delivery_destination_02469_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_delivery_destination",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.get_delivery_destination\nRequired parameters:\n- name\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_delivery_destination(Name=name)",
+    "completion_normalized": "logs.get_delivery_destination(Name=name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery_destination(Name=name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_delivery_destination",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_delivery_destination: {'name'}",
+        "Invalid params for logs.get_delivery_destination: {'Name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.918117761611938,
+      "done_reason": "stop",
+      "eval_count": 8,
+      "prompt_eval_count": 201
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.get_delivery_destination",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.get_delivery_destination: {'name'}",
+      "Invalid params for logs.get_delivery_destination: {'Name'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.918864965438843,
+    "backend": "ollama"
+  }
+}

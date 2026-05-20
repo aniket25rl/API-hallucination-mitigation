@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_send_command_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.send_command",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Send a command to run 'echo hello'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.send_command\nRequired parameters:\n- DocumentName\nOptional parameters:\n- InstanceIds\n- Targets\n- DocumentVersion\n- DocumentHash\n- DocumentHashType\n- TimeoutSeconds\n- Comment\n- Parameters\n- OutputS3Region\n- OutputS3BucketName\n- OutputS3KeyPrefix\n- MaxConcurrency\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Send a command to run 'echo hello'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ssm.send_command(\n    DocumentName='AWS-RunShellScript',\n    InstanceIds=instance_ids,\n    Comment='Run a shell script',\n    Parameters={\n        'commands': ['echo hello']\n    }\n)",
+    "completion_normalized": "ssm.send_command(\n    DocumentName='AWS-RunShellScript',\n    InstanceIds=instance_ids,\n    Comment='Run a shell script',\n    Parameters={\n        'commands': ['echo hello']\n    }\n)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_ids = [\"i-0123456789abcdef0\"]\n\n# Send a command to run 'echo hello'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.send_command(\n    DocumentName='AWS-RunShellScript',\n    InstanceIds=instance_ids,\n    Comment='Run a shell script',\n    Parameters={\n        'commands': ['echo hello']\n    }\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.send_command",
+          [
+            "DocumentName",
+            "InstanceIds",
+            "Comment",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.066427230834961,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 316
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.send_command",
+        [
+          "DocumentName",
+          "InstanceIds",
+          "Comment",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.06763482093811,
+    "backend": "ollama"
+  }
+}

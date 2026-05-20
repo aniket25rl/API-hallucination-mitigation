@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_function_event_invoke_config_033",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_function_event_invoke_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `update_function_event_invoke_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "```python\nlam.update_function_event_invoke_config(\n    FunctionName=function_name,\n    InvocationType='Event'\n)\n```\n",
+    "completion_normalized": "lam.update_function_event_invoke_config(\n    FunctionName=function_name,\n    InvocationType='Event'\n)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `update_function_event_invoke_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_function_event_invoke_config(\n    FunctionName=function_name,\n    InvocationType='Event'\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.update_function_event_invoke_config",
+          [
+            "FunctionName",
+            "InvocationType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for lambda.update_function_event_invoke_config: {'InvocationType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.645015001296997,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.update_function_event_invoke_config",
+        [
+          "FunctionName",
+          "InvocationType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for lambda.update_function_event_invoke_config: {'InvocationType'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.645862340927124,
+    "backend": "ollama"
+  }
+}

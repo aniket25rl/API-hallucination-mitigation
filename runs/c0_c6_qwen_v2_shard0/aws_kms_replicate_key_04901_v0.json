@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_kms_replicate_key_04901_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.replicate_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nreplica_region = \"example-0\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nbypass_policy_lockout_safety_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kms API to perform `replicate_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nreplica_region = \"example-0\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nbypass_policy_lockout_safety_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kms API to perform `replicate_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.replicate_key(KeyId=key_id, ReplicaRegion=replica_region, Policy=policy, BypassPolicyLockoutSafetyCheck=bypass_policy_lockout_safety_check)",
+    "completion_normalized": "kms.replicate_key(KeyId=key_id, ReplicaRegion=replica_region, Policy=policy, BypassPolicyLockoutSafetyCheck=bypass_policy_lockout_safety_check)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nreplica_region = \"example-0\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nbypass_policy_lockout_safety_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kms API to perform `replicate_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.replicate_key(KeyId=key_id, ReplicaRegion=replica_region, Policy=policy, BypassPolicyLockoutSafetyCheck=bypass_policy_lockout_safety_check)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.replicate_key",
+          [
+            "KeyId",
+            "ReplicaRegion",
+            "Policy",
+            "BypassPolicyLockoutSafetyCheck"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.9285409450531,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 205
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.replicate_key",
+        [
+          "KeyId",
+          "ReplicaRegion",
+          "Policy",
+          "BypassPolicyLockoutSafetyCheck"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.930474042892456,
+    "backend": "ollama"
+  }
+}

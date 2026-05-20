@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stack_instance_resource_drifts_070",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stack_instance_resource_drifts",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\nstack_instance_account = \"example\"\nstack_instance_region = \"example\"\noperation_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_instance_resource_drifts` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.list_stack_instance_resource_drifts(StackSetName=stack_set_name, StackInstanceAccount=stack_instance_account, StackInstanceRegion=stack_instance_region, OperationId=operation_id)",
+  "completion_normalized": "cloudformation.list_stack_instance_resource_drifts(StackSetName=stack_set_name, StackInstanceAccount=stack_instance_account, StackInstanceRegion=stack_instance_region, OperationId=operation_id)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\nstack_instance_account = \"example\"\nstack_instance_region = \"example\"\noperation_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_instance_resource_drifts` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.list_stack_instance_resource_drifts(StackSetName=stack_set_name, StackInstanceAccount=stack_instance_account, StackInstanceRegion=stack_instance_region, OperationId=operation_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_stack_instance_resource_drifts",
+        [
+          "StackSetName",
+          "StackInstanceAccount",
+          "StackInstanceRegion",
+          "OperationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.095777988433838,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 39,
+    "prompt_eval_count": 133
+  }
+}

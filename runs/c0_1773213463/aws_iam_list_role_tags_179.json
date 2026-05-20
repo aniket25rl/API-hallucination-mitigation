@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_role_tags_179",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_role_tags",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `list_role_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "iam.list_role_tags(RoleName=role_name)",
+  "completion_normalized": "iam.list_role_tags(RoleName=role_name)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `list_role_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.list_role_tags(RoleName=role_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_role_tags",
+        [
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.3155510425567627,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 104
+  }
+}

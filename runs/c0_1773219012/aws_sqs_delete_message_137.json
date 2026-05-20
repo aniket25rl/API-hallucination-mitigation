@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sqs_delete_message_137",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.delete_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\n\n# Call the AWS sqs API to perform `delete_message` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=receipt_handle)",
+    "completion_normalized": "sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=receipt_handle)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\n\n# Call the AWS sqs API to perform `delete_message` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=receipt_handle)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.delete_message",
+          [
+            "QueueUrl",
+            "ReceiptHandle"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.4123151302337646,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 181
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.delete_message",
+        [
+          "QueueUrl",
+          "ReceiptHandle"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.4131557941436768,
+    "backend": "ollama"
+  }
+}

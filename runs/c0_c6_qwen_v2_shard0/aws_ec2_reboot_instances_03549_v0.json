@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_reboot_instances_03549_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.reboot_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abc000\"]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `reboot_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abc000\"]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `reboot_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.reboot_instances(InstanceIds=instance_ids, DryRun=dry_run)",
+    "completion_normalized": "ec2.reboot_instances(InstanceIds=instance_ids, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_ids = [\"i-0123456789abc000\"]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `reboot_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.reboot_instances(InstanceIds=instance_ids, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.reboot_instances",
+          [
+            "InstanceIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.722078800201416,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.reboot_instances",
+        [
+          "InstanceIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.722733974456787,
+    "backend": "ollama"
+  }
+}

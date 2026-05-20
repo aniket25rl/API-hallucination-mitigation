@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_sqs_add_permission_07019_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.add_permission",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nlabel_val = \"example-2\"\nawsaccount_ids_val = 1\nactions_val = \"example-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nlabel_val = \"example-2\"\nawsaccount_ids_val = 1\nactions_val = \"example-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.add_permission(QueueUrl=queue_url_val, Label=label_val, AWSAccountIds=[str(awsaccount_ids_val)], Actions=[actions_val])",
+    "completion_normalized": "sqs.add_permission(QueueUrl=queue_url_val, Label=label_val, AWSAccountIds=[str(awsaccount_ids_val)], Actions=[actions_val])\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nlabel_val = \"example-2\"\nawsaccount_ids_val = 1\nactions_val = \"example-2\"\n\n# Write the boto3 client call for `add_permission` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.add_permission(QueueUrl=queue_url_val, Label=label_val, AWSAccountIds=[str(awsaccount_ids_val)], Actions=[actions_val])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.add_permission",
+          [
+            "QueueUrl",
+            "Label",
+            "AWSAccountIds",
+            "Actions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.351650953292847,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 199
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.add_permission",
+        [
+          "QueueUrl",
+          "Label",
+          "AWSAccountIds",
+          "Actions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.35251784324646,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_connect_peer_06906_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_connect_peer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_inside_cidr_blocks = \"example-1\"\narg_transit_gateway_address = \"example-1\"\narg_bgp_options = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_transit_gateway_connect_peer\nRequired parameters:\n- TransitGatewayAttachmentId\n- PeerAddress\n- InsideCidrBlocks\nOptional parameters:\n- TransitGatewayAddress\n- BgpOptions\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_inside_cidr_blocks = \"example-1\"\narg_transit_gateway_address = \"example-1\"\narg_bgp_options = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_connect_peer(TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, PeerAddress=arg_peer_address, InsideCidrBlocks=[arg_inside_cidr_blocks], TransitGatewayAddress=arg_transit_gateway_address, BgpOptions=arg_bgp_options)",
+    "completion_normalized": "ec2.create_transit_gateway_connect_peer(TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, PeerAddress=arg_peer_address, InsideCidrBlocks=[arg_inside_cidr_blocks], TransitGatewayAddress=arg_transit_gateway_address, BgpOptions=arg_bgp_options)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_transit_gateway_attachment_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_inside_cidr_blocks = \"example-1\"\narg_transit_gateway_address = \"example-1\"\narg_bgp_options = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_transit_gateway_connect_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_connect_peer(TransitGatewayAttachmentId=arg_transit_gateway_attachment_id, PeerAddress=arg_peer_address, InsideCidrBlocks=[arg_inside_cidr_blocks], TransitGatewayAddress=arg_transit_gateway_address, BgpOptions=arg_bgp_options)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_connect_peer",
+          [
+            "TransitGatewayAttachmentId",
+            "PeerAddress",
+            "InsideCidrBlocks",
+            "TransitGatewayAddress",
+            "BgpOptions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.597883939743042,
+      "done_reason": "stop",
+      "eval_count": 61,
+      "prompt_eval_count": 286
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_connect_peer",
+        [
+          "TransitGatewayAttachmentId",
+          "PeerAddress",
+          "InsideCidrBlocks",
+          "TransitGatewayAddress",
+          "BgpOptions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.598763942718506,
+    "backend": "ollama"
+  }
+}

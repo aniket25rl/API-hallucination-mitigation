@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_enable_insight_rules_01325_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.enable_insight_rules",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_names = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `enable_insight_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_names = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `enable_insight_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.enable_insight_rules(Names=[rule_names])",
+    "completion_normalized": "cloudwatch.enable_insight_rules(Names=[rule_names])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_names = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `enable_insight_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.enable_insight_rules(Names=[rule_names])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.enable_insight_rules",
+          [
+            "Names"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for cloudwatch.enable_insight_rules: {'RuleNames'}",
+        "Invalid params for cloudwatch.enable_insight_rules: {'Names'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.634097814559937,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.enable_insight_rules",
+        [
+          "RuleNames"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 21.347320079803467,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudwatch.enable_insight_rules(RuleNames=[rule_names])",
+    "completion_normalized": "cloudwatch.enable_insight_rules(RuleNames=[rule_names])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nrule_names = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `enable_insight_rules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.enable_insight_rules(RuleNames=[rule_names])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.enable_insight_rules",
+          [
+            "RuleNames"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.711503982543945,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 263
+    }
+  }
+}

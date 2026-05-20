@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_import_rest_api_05246_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.import_rest_api",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_body = b\"hello-1\"\narg_fail_on_warnings = \"arn:aws:service:region:123456789012:resource/example\"\narg_parameters = \"example-1\"\n\n# Use the existing apigateway client to invoke `import_rest_api` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_body = b\"hello-1\"\narg_fail_on_warnings = \"arn:aws:service:region:123456789012:resource/example\"\narg_parameters = \"example-1\"\n\n# Use the existing apigateway client to invoke `import_rest_api` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.import_rest_api(body=arg_body, failOnWarnings=arg_fail_on_warnings, parameters=arg_parameters)",
+    "completion_normalized": "apigateway.import_rest_api(body=arg_body, failOnWarnings=arg_fail_on_warnings, parameters=arg_parameters)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_body = b\"hello-1\"\narg_fail_on_warnings = \"arn:aws:service:region:123456789012:resource/example\"\narg_parameters = \"example-1\"\n\n# Use the existing apigateway client to invoke `import_rest_api` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.import_rest_api(body=arg_body, failOnWarnings=arg_fail_on_warnings, parameters=arg_parameters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.import_rest_api",
+          [
+            "body",
+            "failOnWarnings",
+            "parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.035268068313599,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.import_rest_api",
+        [
+          "body",
+          "failOnWarnings",
+          "parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.03602385520935,
+    "backend": "ollama"
+  }
+}

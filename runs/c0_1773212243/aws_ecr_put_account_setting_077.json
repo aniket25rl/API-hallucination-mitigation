@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ecr_put_account_setting_077",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.put_account_setting",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name\"\nvalue = \"example\"\n\n# Call the AWS ecr API to perform `put_account_setting` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ecr.put_account_setting(name=name, value=value)",
+  "completion_normalized": "ecr.put_account_setting(name=name, value=value)\n",
+  "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nname = \"example-name\"\nvalue = \"example\"\n\n# Call the AWS ecr API to perform `put_account_setting` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ecr.put_account_setting(name=name, value=value)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.put_account_setting",
+        [
+          "name",
+          "value"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.2961299419403076,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 111
+  }
+}

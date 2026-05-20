@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stack_set_auto_deployment_targets_323",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stack_set_auto_deployment_targets",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `list_stack_set_auto_deployment_targets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.list_stack_set_auto_deployment_targets(StackSetName=stack_set_name)\n",
+    "completion_normalized": "cloudformation.list_stack_set_auto_deployment_targets(StackSetName=stack_set_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `list_stack_set_auto_deployment_targets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_stack_set_auto_deployment_targets(StackSetName=stack_set_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_stack_set_auto_deployment_targets",
+          [
+            "StackSetName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.990553140640259,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_stack_set_auto_deployment_targets",
+        [
+          "StackSetName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.994180202484131,
+    "backend": "ollama"
+  }
+}

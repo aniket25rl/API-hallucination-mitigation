@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_network_interface_attribute_07055_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_network_interface_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\nena_srd_specification_val = \"example-2\"\nenable_primary_ipv6_val = \"example-2\"\n\n# Write the boto3 client call for `modify_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\nena_srd_specification_val = \"example-2\"\nenable_primary_ipv6_val = \"example-2\"\n\n# Write the boto3 client call for `modify_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, EnaSrdSpecification={'EnaSrdEnabled': True}, EnablePrimaryIpv6=enable_primary_ipv6_val)",
+    "completion_normalized": "ec2.modify_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, EnaSrdSpecification={'EnaSrdEnabled': True}, EnablePrimaryIpv6=enable_primary_ipv6_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id_val = \"example-id-2\"\nena_srd_specification_val = \"example-2\"\nenable_primary_ipv6_val = \"example-2\"\n\n# Write the boto3 client call for `modify_network_interface_attribute` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_network_interface_attribute(NetworkInterfaceId=network_interface_id_val, EnaSrdSpecification={'EnaSrdEnabled': True}, EnablePrimaryIpv6=enable_primary_ipv6_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_network_interface_attribute",
+          [
+            "NetworkInterfaceId",
+            "EnaSrdSpecification",
+            "EnablePrimaryIpv6"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.671174049377441,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_network_interface_attribute",
+        [
+          "NetworkInterfaceId",
+          "EnaSrdSpecification",
+          "EnablePrimaryIpv6"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 14.672442197799683,
+    "backend": "ollama"
+  }
+}

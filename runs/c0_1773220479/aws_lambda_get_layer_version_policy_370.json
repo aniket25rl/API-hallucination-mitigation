@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_layer_version_policy_370",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_layer_version_policy",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name\"\nversion_number = \"example\"\n\n# Call the AWS lambda API to perform `get_layer_version_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = lam.get_layer_version_policy(LayerName=layer_name, VersionNumber=version_number)\n",
+    "completion_normalized": "lam.get_layer_version_policy(LayerName=layer_name, VersionNumber=version_number)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name\"\nversion_number = \"example\"\n\n# Call the AWS lambda API to perform `get_layer_version_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.get_layer_version_policy(LayerName=layer_name, VersionNumber=version_number)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.get_layer_version_policy",
+          [
+            "LayerName",
+            "VersionNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.7092177867889404,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.get_layer_version_policy",
+        [
+          "LayerName",
+          "VersionNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.710078001022339,
+    "backend": "ollama"
+  }
+}

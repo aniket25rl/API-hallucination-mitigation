@@ -1,0 +1,32 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_log_groups_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_log_groups",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n# Describe CloudWatch log groups.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "logs.describe_log_groups()",
+  "completion_normalized": "logs.describe_log_groups()\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n# Describe CloudWatch log groups.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.describe_log_groups()\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_log_groups",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 0.7031450271606445,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 6,
+    "prompt_eval_count": 86
+  }
+}

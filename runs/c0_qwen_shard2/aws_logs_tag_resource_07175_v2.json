@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_logs_tag_resource_07175_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.tag_resource",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.tag_resource(ResourceArn=resource_arn_val, Tags=tags_val)",
+    "completion_normalized": "logs.tag_resource(ResourceArn=resource_arn_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `tag_resource` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.tag_resource(ResourceArn=resource_arn_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.tag_resource",
+          [
+            "ResourceArn",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.tag_resource: {'tags', 'resourceArn'}",
+        "Invalid params for logs.tag_resource: {'Tags', 'ResourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.561751127243042,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.tag_resource",
+        [
+          "ResourceArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.tag_resource: {'tags', 'resourceArn'}",
+      "Invalid params for logs.tag_resource: {'Tags', 'ResourceArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.562931060791016,
+    "backend": "ollama"
+  }
+}

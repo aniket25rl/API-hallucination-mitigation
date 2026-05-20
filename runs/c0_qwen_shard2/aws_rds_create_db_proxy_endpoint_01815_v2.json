@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_proxy_endpoint_01815_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_proxy_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\ndbproxy_endpoint_name_val = \"example-name-2\"\nvpc_subnet_ids_val = \"example-2\"\nvpc_security_group_ids_val = \"example-2\"\ntarget_role_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_proxy_endpoint` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\ndbproxy_endpoint_name_val = \"example-name-2\"\nvpc_subnet_ids_val = \"example-2\"\nvpc_security_group_ids_val = \"example-2\"\ntarget_role_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_proxy_endpoint` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_proxy_endpoint(\n    DBProxyName=dbproxy_name_val,\n    DBProxyEndpointName=dbproxy_endpoint_name_val,\n    VpcSubnetIds=[vpc_subnet_ids_val],\n    VpcSecurityGroupIds=[vpc_security_group_ids_val],\n    TargetRole=target_role_val\n)",
+    "completion_normalized": "rds.create_db_proxy_endpoint(\n    DBProxyName=dbproxy_name_val,\n    DBProxyEndpointName=dbproxy_endpoint_name_val,\n    VpcSubnetIds=[vpc_subnet_ids_val],\n    VpcSecurityGroupIds=[vpc_security_group_ids_val],\n    TargetRole=target_role_val\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\ndbproxy_endpoint_name_val = \"example-name-2\"\nvpc_subnet_ids_val = \"example-2\"\nvpc_security_group_ids_val = \"example-2\"\ntarget_role_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_proxy_endpoint` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_proxy_endpoint(\n    DBProxyName=dbproxy_name_val,\n    DBProxyEndpointName=dbproxy_endpoint_name_val,\n    VpcSubnetIds=[vpc_subnet_ids_val],\n    VpcSecurityGroupIds=[vpc_security_group_ids_val],\n    TargetRole=target_role_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_proxy_endpoint",
+          [
+            "DBProxyName",
+            "DBProxyEndpointName",
+            "VpcSubnetIds",
+            "VpcSecurityGroupIds",
+            "TargetRole"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.8971688747406,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 198
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_proxy_endpoint",
+        [
+          "DBProxyName",
+          "DBProxyEndpointName",
+          "VpcSubnetIds",
+          "VpcSecurityGroupIds",
+          "TargetRole"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.897956132888794,
+    "backend": "ollama"
+  }
+}

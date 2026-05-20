@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disable_image_deregistration_protection_117",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disable_image_deregistration_protection",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.deregister_image(ImageId=image_id)\n",
+  "completion_normalized": "ec2.deregister_image(ImageId=image_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.deregister_image(ImageId=image_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.deregister_image",
+        [
+          "ImageId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API ec2.disable_image_deregistration_protection not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.6557598114013672,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 181
+  }
+}

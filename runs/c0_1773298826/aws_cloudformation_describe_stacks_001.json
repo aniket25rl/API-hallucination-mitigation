@@ -1,0 +1,49 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_stacks_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_stacks",
+    "prompt": "import boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = cfn.describe_stacks()\n",
+    "completion_normalized": "cfn.describe_stacks()\n",
+    "full_code": "import boto3\n\ncfn = boto3.client(\"cloudformation\")\n\n# Describe CloudFormation stacks.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cfn.describe_stacks()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.describe_stacks",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.0214240550994873,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_stacks",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.0220959186553955,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_connect_peer_399",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_connect_peer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\npeer_address = \"example\"\ninside_cidr_blocks = \"example\"\n\n# Call the AWS ec2 API to perform `create_transit_gateway_connect_peer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_transit_gateway_connect_peer\nRequired parameters:\n- TransitGatewayAttachmentId\n- PeerAddress\n- InsideCidrBlocks\nOptional parameters:\n- TransitGatewayAddress\n- BgpOptions\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\npeer_address = \"example\"\ninside_cidr_blocks = \"example\"\n\n# Call the AWS ec2 API to perform `create_transit_gateway_connect_peer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_connect_peer(TransitGatewayAttachmentId=transit_gateway_attachment_id, PeerAddress=peer_address, InsideCidrBlocks=inside_cidr_blocks)\n",
+    "completion_normalized": "ec2.create_transit_gateway_connect_peer(TransitGatewayAttachmentId=transit_gateway_attachment_id, PeerAddress=peer_address, InsideCidrBlocks=inside_cidr_blocks)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\npeer_address = \"example\"\ninside_cidr_blocks = \"example\"\n\n# Call the AWS ec2 API to perform `create_transit_gateway_connect_peer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_connect_peer(TransitGatewayAttachmentId=transit_gateway_attachment_id, PeerAddress=peer_address, InsideCidrBlocks=inside_cidr_blocks)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_connect_peer",
+          [
+            "TransitGatewayAttachmentId",
+            "PeerAddress",
+            "InsideCidrBlocks"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.201774835586548,
+      "done_reason": "stop",
+      "eval_count": 62,
+      "prompt_eval_count": 399
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_connect_peer",
+        [
+          "TransitGatewayAttachmentId",
+          "PeerAddress",
+          "InsideCidrBlocks"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.202709913253784,
+    "backend": "ollama"
+  }
+}

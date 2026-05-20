@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_type_versions_377",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_type_versions",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.list_type_versions(Type='AWS::CloudFormation::CustomResource::TypeName')\n",
+    "completion_normalized": "cloudformation.list_type_versions(Type='AWS::CloudFormation::CustomResource::TypeName')\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `list_type_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_type_versions(Type='AWS::CloudFormation::CustomResource::TypeName')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_type_versions",
+          [
+            "Type"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.6775529384613037,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 225
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_type_versions",
+        [
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.6783370971679688,
+    "backend": "ollama"
+  }
+}

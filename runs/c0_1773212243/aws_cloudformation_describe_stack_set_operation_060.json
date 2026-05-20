@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_stack_set_operation_060",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_stack_set_operation",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\noperation_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `describe_stack_set_operation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.describe_stack_set_operation(StackSetName=stack_set_name, OperationId=operation_id)",
+  "completion_normalized": "cloudformation.describe_stack_set_operation(StackSetName=stack_set_name, OperationId=operation_id)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\noperation_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `describe_stack_set_operation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.describe_stack_set_operation(StackSetName=stack_set_name, OperationId=operation_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_stack_set_operation",
+        [
+          "StackSetName",
+          "OperationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.6225478649139404,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 116
+  }
+}

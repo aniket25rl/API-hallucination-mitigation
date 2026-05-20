@@ -1,0 +1,45 @@
+{
+  "task": {
+    "task_id": "aws_iam_untag_open_id_connect_provider_255",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.untag_open_id_connect_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_open_id_connect_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.untag_open_id_connect_provider\nRequired parameters:\n- OpenIDConnectProviderArn\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"iam.untag_open_id_connect_provider\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_open_id_connect_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"iam.untag_open_id_connect_provider\", \"kwargs\": {\"OpenIDConnectProviderArn\": \"arn:aws:service:region:123456789012:resource/example\", \"TagKeys\": [\"example\"]}}",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys = \"example\"\n\n# Call the AWS iam API to perform `untag_open_id_connect_provider` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "All kwarg values must be strings representing Python expressions"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.357876777648926,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 361
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "All kwarg values must be strings representing Python expressions"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 7.358266830444336,
+    "backend": "ollama"
+  }
+}

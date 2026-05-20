@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_remove_tags_from_resource_02975_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.remove_tags_from_resource",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_type_val = \"example-2\"\nresource_id_val = \"example-id-2\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `remove_tags_from_resource` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_type_val = \"example-2\"\nresource_id_val = \"example-id-2\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `remove_tags_from_resource` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.remove_tags_from_resource(ResourceType=resource_type_val, ResourceId=resource_id_val, TagKeys=tag_keys_val)",
+    "completion_normalized": "ssm.remove_tags_from_resource(ResourceType=resource_type_val, ResourceId=resource_id_val, TagKeys=tag_keys_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_type_val = \"example-2\"\nresource_id_val = \"example-id-2\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `remove_tags_from_resource` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.remove_tags_from_resource(ResourceType=resource_type_val, ResourceId=resource_id_val, TagKeys=tag_keys_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.remove_tags_from_resource",
+          [
+            "ResourceType",
+            "ResourceId",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.548277139663696,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.remove_tags_from_resource",
+        [
+          "ResourceType",
+          "ResourceId",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.549487113952637,
+    "backend": "ollama"
+  }
+}

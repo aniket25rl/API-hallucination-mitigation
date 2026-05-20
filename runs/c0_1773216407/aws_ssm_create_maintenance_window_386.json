@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_maintenance_window_386",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ssm.create_maintenance_window(\n    Name=name,\n    Schedule=schedule,\n    Duration=duration,\n    Cutoff=cutoff,\n    AllowUnassociatedTargets=allow_unassociated_targets\n)\n",
+  "completion_normalized": "ssm.create_maintenance_window(\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.create_maintenance_window(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.434436798095703,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 62,
+    "prompt_eval_count": 215
+  }
+}

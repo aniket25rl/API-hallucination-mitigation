@@ -1,0 +1,102 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_volume_06968_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_volume",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_availability_zone = \"example-3\"\ninput_image = \"example-3\"\ninput_volume = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_volume` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_availability_zone = \"example-3\"\ninput_image = \"example-3\"\ninput_volume = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_volume` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.import_volume(AvailabilityZone=input_availability_zone, ImageId=input_image, VolumeSize=input_volume, DryRun=input_dry_run, Description=input_description)",
+    "completion_normalized": "ec2.import_volume(AvailabilityZone=input_availability_zone, ImageId=input_image, VolumeSize=input_volume, DryRun=input_dry_run, Description=input_description)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_availability_zone = \"example-3\"\ninput_image = \"example-3\"\ninput_volume = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_volume` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_volume(AvailabilityZone=input_availability_zone, ImageId=input_image, VolumeSize=input_volume, DryRun=input_dry_run, Description=input_description)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.import_volume",
+          [
+            "AvailabilityZone",
+            "ImageId",
+            "VolumeSize",
+            "DryRun",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.import_volume: {'Image', 'Volume'}",
+        "Invalid params for ec2.import_volume: {'VolumeSize', 'ImageId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.323426961898804,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.import_volume",
+        [
+          "AvailabilityZone",
+          "Image",
+          "VolumeSize",
+          "DryRun",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.import_volume: {'Volume'}",
+      "Invalid params for ec2.import_volume: {'VolumeSize'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 37.96944189071655,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.import_volume(AvailabilityZone=input_availability_zone, Image=input_image, VolumeSize=input_volume, DryRun=input_dry_run, Description=input_description)",
+    "completion_normalized": "ec2.import_volume(AvailabilityZone=input_availability_zone, Image=input_image, VolumeSize=input_volume, DryRun=input_dry_run, Description=input_description)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_availability_zone = \"example-3\"\ninput_image = \"example-3\"\ninput_volume = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_description = \"example description 3\"\n\n# Return the response from calling `import_volume` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_volume(AvailabilityZone=input_availability_zone, Image=input_image, VolumeSize=input_volume, DryRun=input_dry_run, Description=input_description)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.import_volume",
+          [
+            "AvailabilityZone",
+            "Image",
+            "VolumeSize",
+            "DryRun",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.import_volume: {'Volume'}",
+        "Invalid params for ec2.import_volume: {'VolumeSize'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.643136024475098,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 334
+    }
+  }
+}

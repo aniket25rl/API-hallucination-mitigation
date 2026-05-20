@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_patch_baseline_406",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_patch_baseline",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nssm.create_patch_baseline(Name=name, OperatingSystem=0)\n```",
+  "completion_normalized": "ssm.create_patch_baseline(Name=name, OperatingSystem=0)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.create_patch_baseline(Name=name, OperatingSystem=0)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_patch_baseline",
+        [
+          "Name",
+          "OperatingSystem"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8222572803497314,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 106
+  }
+}

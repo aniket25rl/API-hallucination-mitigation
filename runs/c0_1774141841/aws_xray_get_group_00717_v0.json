@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_xray_get_group_00717_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.get_group",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ngroup_name = \"example-name-0\"\ngroup_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS xray API to perform `get_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\ngroup_name = \"example-name-0\"\ngroup_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS xray API to perform `get_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.get_group(Name=group_name)",
+    "completion_normalized": "xray.get_group(Name=group_name)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ngroup_name = \"example-name-0\"\ngroup_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS xray API to perform `get_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.get_group(Name=group_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "xray.get_group",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for xray.get_group: {'Name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.236569881439209,
+      "done_reason": "stop",
+      "eval_count": 10,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "xray.get_group",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for xray.get_group: {'Name'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.23760724067688,
+    "backend": "ollama"
+  }
+}

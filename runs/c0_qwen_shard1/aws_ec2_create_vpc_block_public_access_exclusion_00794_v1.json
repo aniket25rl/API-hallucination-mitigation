@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_block_public_access_exclusion_00794_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_block_public_access_exclusion",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\narg_subnet_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\narg_subnet_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_vpc_block_public_access_exclusion(InternetGatewayExclusionMode=arg_internet_gateway_exclusion_mode, DryRun=arg_dry_run, SubnetId=arg_subnet_id)",
+    "completion_normalized": "ec2.create_vpc_block_public_access_exclusion(InternetGatewayExclusionMode=arg_internet_gateway_exclusion_mode, DryRun=arg_dry_run, SubnetId=arg_subnet_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\narg_subnet_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_block_public_access_exclusion(InternetGatewayExclusionMode=arg_internet_gateway_exclusion_mode, DryRun=arg_dry_run, SubnetId=arg_subnet_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpc_block_public_access_exclusion",
+          [
+            "InternetGatewayExclusionMode",
+            "DryRun",
+            "SubnetId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.648930072784424,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpc_block_public_access_exclusion",
+        [
+          "InternetGatewayExclusionMode",
+          "DryRun",
+          "SubnetId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.650072813034058,
+    "backend": "ollama"
+  }
+}

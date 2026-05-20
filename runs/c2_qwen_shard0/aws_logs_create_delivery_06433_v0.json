@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_delivery_06433_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_delivery",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name = \"example-name-0\"\ndelivery_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields = \"example-0\"\nfield_delimiter = \"example-0\"\n\n# Call the AWS logs API to perform `create_delivery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.create_delivery\nRequired parameters:\n- deliverySourceName\n- deliveryDestinationArn\nOptional parameters:\n- recordFields\n- fieldDelimiter\n- s3DeliveryConfiguration\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name = \"example-name-0\"\ndelivery_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields = \"example-0\"\nfield_delimiter = \"example-0\"\n\n# Call the AWS logs API to perform `create_delivery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_delivery(deliverySourceName=delivery_source_name, deliveryDestinationArn=delivery_destination_arn, recordFields=record_fields, fieldDelimiter=field_delimiter)",
+    "completion_normalized": "logs.create_delivery(deliverySourceName=delivery_source_name, deliveryDestinationArn=delivery_destination_arn, recordFields=record_fields, fieldDelimiter=field_delimiter)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ndelivery_source_name = \"example-name-0\"\ndelivery_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\nrecord_fields = \"example-0\"\nfield_delimiter = \"example-0\"\n\n# Call the AWS logs API to perform `create_delivery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_delivery(deliverySourceName=delivery_source_name, deliveryDestinationArn=delivery_destination_arn, recordFields=record_fields, fieldDelimiter=field_delimiter)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.create_delivery",
+          [
+            "deliverySourceName",
+            "deliveryDestinationArn",
+            "recordFields",
+            "fieldDelimiter"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.01841378211975,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 269
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.create_delivery",
+        [
+          "deliverySourceName",
+          "deliveryDestinationArn",
+          "recordFields",
+          "fieldDelimiter"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.019690990447998,
+    "backend": "ollama"
+  }
+}

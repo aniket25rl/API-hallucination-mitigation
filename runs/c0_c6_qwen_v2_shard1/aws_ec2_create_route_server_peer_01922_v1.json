@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_peer_01922_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_peer",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_bgp_options = \"example-1\"\narg_dry_run = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_route_server_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_bgp_options = \"example-1\"\narg_dry_run = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_route_server_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_route_server_peer(RouteServerEndpointId=arg_route_server_endpoint_id, PeerAddress=arg_peer_address, BgpOptions=arg_bgp_options, DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)",
+    "completion_normalized": "ec2.create_route_server_peer(RouteServerEndpointId=arg_route_server_endpoint_id, PeerAddress=arg_peer_address, BgpOptions=arg_bgp_options, DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_route_server_endpoint_id = \"example-id-1\"\narg_peer_address = \"example-1\"\narg_bgp_options = \"example-1\"\narg_dry_run = \"example-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing ec2 client to invoke `create_route_server_peer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_server_peer(RouteServerEndpointId=arg_route_server_endpoint_id, PeerAddress=arg_peer_address, BgpOptions=arg_bgp_options, DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_route_server_peer",
+          [
+            "RouteServerEndpointId",
+            "PeerAddress",
+            "BgpOptions",
+            "DryRun",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.655378818511963,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 197
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_server_peer",
+        [
+          "RouteServerEndpointId",
+          "PeerAddress",
+          "BgpOptions",
+          "DryRun",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.65700888633728,
+    "backend": "ollama"
+  }
+}

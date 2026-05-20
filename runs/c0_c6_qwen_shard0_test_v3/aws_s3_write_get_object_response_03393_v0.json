@@ -1,0 +1,121 @@
+{
+  "task": {
+    "task_id": "aws_s3_write_get_object_response_03393_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.write_get_object_response",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nrequest_route = \"example-0\"\nrequest_token = \"example-0\"\nbody = b\"hello-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS s3 API to perform `write_get_object_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nrequest_route = \"example-0\"\nrequest_token = \"example-0\"\nbody = b\"hello-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS s3 API to perform `write_get_object_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.put_object(Bucket=request_route, Key=request_token, Body=body)",
+    "completion_normalized": "s3.put_object(Bucket=request_route, Key=request_token, Body=body)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nrequest_route = \"example-0\"\nrequest_token = \"example-0\"\nbody = b\"hello-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS s3 API to perform `write_get_object_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_object(Bucket=request_route, Key=request_token, Body=body)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_object",
+          [
+            "Bucket",
+            "Key",
+            "Body"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.write_get_object_response not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6275410652160645,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.write_get_object_response",
+        [
+          "RequestRoute",
+          "RequestToken",
+          "StatusCode",
+          "Body"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.831698894500732,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_object(Bucket=request_route, Key=request_token, Body=body)",
+    "completion_normalized": "s3.put_object(Bucket=request_route, Key=request_token, Body=body)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nrequest_route = \"example-0\"\nrequest_token = \"example-0\"\nbody = b\"hello-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS s3 API to perform `write_get_object_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_object(Bucket=request_route, Key=request_token, Body=body)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "s3.put_object",
+          [
+            "Bucket",
+            "Key",
+            "Body"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API s3.write_get_object_response not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.746385097503662,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 219
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "s3.write_get_object_response(RequestRoute=request_route, RequestToken=request_token, StatusCode=status_code, Body=body)",
+    "completion_normalized": "s3.write_get_object_response(RequestRoute=request_route, RequestToken=request_token, StatusCode=status_code, Body=body)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nrequest_route = \"example-0\"\nrequest_token = \"example-0\"\nbody = b\"hello-0\"\nstatus_code = \"example-0\"\n\n# Call the AWS s3 API to perform `write_get_object_response` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.write_get_object_response(RequestRoute=request_route, RequestToken=request_token, StatusCode=status_code, Body=body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.write_get_object_response",
+          [
+            "RequestRoute",
+            "RequestToken",
+            "StatusCode",
+            "Body"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.453873157501221,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 511
+    }
+  }
+}

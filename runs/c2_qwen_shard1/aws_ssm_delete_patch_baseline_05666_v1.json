@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_patch_baseline_05666_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_patch_baseline",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_baseline_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `delete_patch_baseline` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.delete_patch_baseline\nRequired parameters:\n- BaselineId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_baseline_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `delete_patch_baseline` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_patch_baseline(BaselineId=arg_baseline_id)",
+    "completion_normalized": "ssm.delete_patch_baseline(BaselineId=arg_baseline_id)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_baseline_id = \"example-id-1\"\n\n# Use the existing ssm client to invoke `delete_patch_baseline` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_patch_baseline(BaselineId=arg_baseline_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_patch_baseline",
+          [
+            "BaselineId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.884707927703857,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 209
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_patch_baseline",
+        [
+          "BaselineId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.885613679885864,
+    "backend": "ollama"
+  }
+}

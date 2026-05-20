@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_traffic_policy_06195_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_traffic_policy",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nname_val = \"example-name-2\"\ndocument_val = \"example-document-content\"\ncomment_val = \"example-2\"\n\n# Write the boto3 client call for `create_traffic_policy` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.create_traffic_policy\nRequired parameters:\n- Name\n- Document\nOptional parameters:\n- Comment\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\nname_val = \"example-name-2\"\ndocument_val = \"example-document-content\"\ncomment_val = \"example-2\"\n\n# Write the boto3 client call for `create_traffic_policy` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.create_traffic_policy(Name=name_val, Document=document_val, Comment=comment_val)",
+    "completion_normalized": "route53.create_traffic_policy(Name=name_val, Document=document_val, Comment=comment_val)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nname_val = \"example-name-2\"\ndocument_val = \"example-document-content\"\ncomment_val = \"example-2\"\n\n# Write the boto3 client call for `create_traffic_policy` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_traffic_policy(Name=name_val, Document=document_val, Comment=comment_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.create_traffic_policy",
+          [
+            "Name",
+            "Document",
+            "Comment"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.277894973754883,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 234
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.create_traffic_policy",
+        [
+          "Name",
+          "Document",
+          "Comment"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.279008150100708,
+    "backend": "ollama"
+  }
+}

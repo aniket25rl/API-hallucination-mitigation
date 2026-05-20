@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_data_key_06857_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_data_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nencryption_context = \"example-0\"\nnumber_of_bytes = \"example-0\"\n\n# Call the AWS kms API to perform `generate_data_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nencryption_context = \"example-0\"\nnumber_of_bytes = \"example-0\"\n\n# Call the AWS kms API to perform `generate_data_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.generate_data_key(KeyId=key_id, EncryptionContext=encryption_context, NumberOfBytes=int(number_of_bytes))",
+    "completion_normalized": "kms.generate_data_key(KeyId=key_id, EncryptionContext=encryption_context, NumberOfBytes=int(number_of_bytes))\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nencryption_context = \"example-0\"\nnumber_of_bytes = \"example-0\"\n\n# Call the AWS kms API to perform `generate_data_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.generate_data_key(KeyId=key_id, EncryptionContext=encryption_context, NumberOfBytes=int(number_of_bytes))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.generate_data_key",
+          [
+            "KeyId",
+            "EncryptionContext",
+            "NumberOfBytes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.673710107803345,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.generate_data_key",
+        [
+          "KeyId",
+          "EncryptionContext",
+          "NumberOfBytes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 11.675096988677979,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_scheduled_action_351",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_scheduled_action",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nscheduled_action_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_scheduled_action` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = redshift.delete_scheduled_action(ScheduledActionName=scheduled_action_name)\n",
+  "completion_normalized": "redshift.delete_scheduled_action(ScheduledActionName=scheduled_action_name)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nscheduled_action_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_scheduled_action` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.delete_scheduled_action(ScheduledActionName=scheduled_action_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_scheduled_action",
+        [
+          "ScheduledActionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.0217390060424805,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 178
+  }
+}

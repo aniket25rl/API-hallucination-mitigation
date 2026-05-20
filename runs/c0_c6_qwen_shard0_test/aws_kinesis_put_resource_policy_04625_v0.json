@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_put_resource_policy_04625_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.put_resource_policy",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kinesis API to perform `put_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kinesis API to perform `put_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.put_resource_policy(ARN=resource_arn, Policy=policy)",
+    "completion_normalized": "kinesis.put_resource_policy(ARN=resource_arn, Policy=policy)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kinesis API to perform `put_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.put_resource_policy(ARN=resource_arn, Policy=policy)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kinesis.put_resource_policy",
+          [
+            "ARN",
+            "Policy"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for kinesis.put_resource_policy: {'ResourceARN'}",
+        "Invalid params for kinesis.put_resource_policy: {'ARN'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.785649299621582,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.put_resource_policy",
+        [
+          "ResourceARN",
+          "Policy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 5.778489828109741,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "kinesis.put_resource_policy(ResourceARN=resource_arn, Policy=policy)",
+    "completion_normalized": "kinesis.put_resource_policy(ResourceARN=resource_arn, Policy=policy)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\npolicy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS kinesis API to perform `put_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.put_resource_policy(ResourceARN=resource_arn, Policy=policy)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.put_resource_policy",
+          [
+            "ResourceARN",
+            "Policy"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.991063117980957,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 311
+    }
+  }
+}

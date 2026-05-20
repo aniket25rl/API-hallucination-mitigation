@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_route53_get_health_check_status_06714_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.get_health_check_status",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_health_check_id = \"example-id-1\"\n\n# Use the existing route53 client to invoke `get_health_check_status` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_health_check_id = \"example-id-1\"\n\n# Use the existing route53 client to invoke `get_health_check_status` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.get_health_check_status(HealthCheckId=arg_health_check_id)",
+    "completion_normalized": "route53.get_health_check_status(HealthCheckId=arg_health_check_id)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\narg_health_check_id = \"example-id-1\"\n\n# Use the existing route53 client to invoke `get_health_check_status` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.get_health_check_status(HealthCheckId=arg_health_check_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.get_health_check_status",
+          [
+            "HealthCheckId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.561356782913208,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.get_health_check_status",
+        [
+          "HealthCheckId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.562225103378296,
+    "backend": "ollama"
+  }
+}

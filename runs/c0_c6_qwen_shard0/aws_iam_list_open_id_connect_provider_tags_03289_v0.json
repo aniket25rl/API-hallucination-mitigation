@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_open_id_connect_provider_tags_03289_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_open_id_connect_provider_tags",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmarker = \"example-0\"\nmax_items = \"example-0\"\n\n# Call the AWS iam API to perform `list_open_id_connect_provider_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmarker = \"example-0\"\nmax_items = \"example-0\"\n\n# Call the AWS iam API to perform `list_open_id_connect_provider_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_open_id_connect_provider_tags(OpenIDConnectProviderArn=open_idconnect_provider_arn, Marker=marker, MaxItems=max_items)",
+    "completion_normalized": "iam.list_open_id_connect_provider_tags(OpenIDConnectProviderArn=open_idconnect_provider_arn, Marker=marker, MaxItems=max_items)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmarker = \"example-0\"\nmax_items = \"example-0\"\n\n# Call the AWS iam API to perform `list_open_id_connect_provider_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_open_id_connect_provider_tags(OpenIDConnectProviderArn=open_idconnect_provider_arn, Marker=marker, MaxItems=max_items)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_open_id_connect_provider_tags",
+          [
+            "OpenIDConnectProviderArn",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.428427934646606,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_open_id_connect_provider_tags",
+        [
+          "OpenIDConnectProviderArn",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.429183959960938,
+    "backend": "ollama"
+  }
+}

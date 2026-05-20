@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_attribute_104",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.modify_instance_attribute(InstanceId=instance_id, DisableApiTermination={'Value': True})\n",
+  "completion_normalized": "ec2.modify_instance_attribute(InstanceId=instance_id, DisableApiTermination={'Value': True})\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_attribute` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.modify_instance_attribute(InstanceId=instance_id, DisableApiTermination={'Value': True})\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_instance_attribute",
+        [
+          "InstanceId",
+          "DisableApiTermination"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.967302083969116,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 32,
+    "prompt_eval_count": 176
+  }
+}

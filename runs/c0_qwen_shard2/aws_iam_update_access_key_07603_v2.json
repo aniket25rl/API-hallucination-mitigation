@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_access_key_07603_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_access_key",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\naccess_key_id_val = \"example-id-2\"\nstatus_val = \"example-2\"\nuser_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `update_access_key` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\naccess_key_id_val = \"example-id-2\"\nstatus_val = \"example-2\"\nuser_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `update_access_key` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.update_access_key(UserName=user_name_val, AccessKeyId=access_key_id_val, Status=status_val)",
+    "completion_normalized": "iam.update_access_key(UserName=user_name_val, AccessKeyId=access_key_id_val, Status=status_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\naccess_key_id_val = \"example-id-2\"\nstatus_val = \"example-2\"\nuser_name_val = \"example-name-2\"\n\n# Write the boto3 client call for `update_access_key` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_access_key(UserName=user_name_val, AccessKeyId=access_key_id_val, Status=status_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_access_key",
+          [
+            "UserName",
+            "AccessKeyId",
+            "Status"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.276340007781982,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_access_key",
+        [
+          "UserName",
+          "AccessKeyId",
+          "Status"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.277048826217651,
+    "backend": "ollama"
+  }
+}

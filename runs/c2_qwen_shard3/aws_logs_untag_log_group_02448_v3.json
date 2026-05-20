@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_untag_log_group_02448_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.untag_log_group",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `untag_log_group` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.untag_log_group\nRequired parameters:\n- logGroupName\n- tags\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `untag_log_group` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.untag_log_group(logGroupName=input_log_group_name, tags=input_tags)",
+    "completion_normalized": "logs.untag_log_group(logGroupName=input_log_group_name, tags=input_tags)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_name = \"/aws/lambda/my-function-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `untag_log_group` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.untag_log_group(logGroupName=input_log_group_name, tags=input_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.untag_log_group",
+          [
+            "logGroupName",
+            "tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.17091703414917,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.untag_log_group",
+        [
+          "logGroupName",
+          "tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.172054052352905,
+    "backend": "ollama"
+  }
+}

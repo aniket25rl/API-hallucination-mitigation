@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_start_stream_encryption_07745_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.start_stream_encryption",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example-0\"\nkey_id = \"example-id-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example-0\"\nkey_id = \"example-id-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.start_stream_encryption(StreamName=stream_name, EncryptionType=encryption_type, KeyId=key_id)",
+    "completion_normalized": "kinesis.start_stream_encryption(StreamName=stream_name, EncryptionType=encryption_type, KeyId=key_id)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nencryption_type = \"example-0\"\nkey_id = \"example-id-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `start_stream_encryption` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.start_stream_encryption(StreamName=stream_name, EncryptionType=encryption_type, KeyId=key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.start_stream_encryption",
+          [
+            "StreamName",
+            "EncryptionType",
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.370264053344727,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 193
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.start_stream_encryption",
+        [
+          "StreamName",
+          "EncryptionType",
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 7.37103009223938,
+    "backend": "ollama"
+  }
+}

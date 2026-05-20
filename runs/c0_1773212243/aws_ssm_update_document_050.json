@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_document_050",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_document",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example\"\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `update_document` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nssm.update_document(Name=name, Content=content)\n```",
+  "completion_normalized": "ssm.update_document(Name=name, Content=content)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ncontent = \"example\"\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `update_document` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.update_document(Name=name, Content=content)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_document",
+        [
+          "Name",
+          "Content"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.3831861019134521,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 110
+  }
+}

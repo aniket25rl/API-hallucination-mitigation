@@ -1,0 +1,116 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_certificates_07707_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_certificates",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ncertificate_identifier_val = \"example-2\"\nremove_customer_override_val = \"example-2\"\n\n# Write the boto3 client call for `modify_certificates` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ncertificate_identifier_val = \"example-2\"\nremove_customer_override_val = \"example-2\"\n\n# Write the boto3 client call for `modify_certificates` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_certificate(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)",
+    "completion_normalized": "rds.modify_db_certificate(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ncertificate_identifier_val = \"example-2\"\nremove_customer_override_val = \"example-2\"\n\n# Write the boto3 client call for `modify_certificates` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_certificate(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.modify_db_certificate",
+          [
+            "CertificateIdentifier",
+            "RemoveCustomerOverride"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: rds.modify_db_certificate",
+        "Target API rds.modify_certificates not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.360383033752441,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_certificates",
+        [
+          "CertificateIdentifier",
+          "RemoveCustomerOverride"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 41.321314096450806,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.modify_db_certificate(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)",
+    "completion_normalized": "rds.modify_db_certificate(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ncertificate_identifier_val = \"example-2\"\nremove_customer_override_val = \"example-2\"\n\n# Write the boto3 client call for `modify_certificates` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_certificate(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.modify_db_certificate",
+          [
+            "CertificateIdentifier",
+            "RemoveCustomerOverride"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: rds.modify_db_certificate",
+        "Target API rds.modify_certificates not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.837007761001587,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 210
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.modify_certificates(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)",
+    "completion_normalized": "rds.modify_certificates(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ncertificate_identifier_val = \"example-2\"\nremove_customer_override_val = \"example-2\"\n\n# Write the boto3 client call for `modify_certificates` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_certificates(CertificateIdentifier=certificate_identifier_val, RemoveCustomerOverride=remove_customer_override_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_certificates",
+          [
+            "CertificateIdentifier",
+            "RemoveCustomerOverride"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.119529008865356,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 292
+    }
+  }
+}

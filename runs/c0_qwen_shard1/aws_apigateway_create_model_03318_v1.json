@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_model_03318_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_model",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_name = \"example-name-1\"\narg_content_type = \"example-1\"\narg_description = \"example description 1\"\narg_schema = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_model` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_name = \"example-name-1\"\narg_content_type = \"example-1\"\narg_description = \"example description 1\"\narg_schema = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_model` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_model(restApiId=arg_rest_api_id, name=arg_name, contentType=arg_content_type, description=arg_description, schema=arg_schema)",
+    "completion_normalized": "apigateway.create_model(restApiId=arg_rest_api_id, name=arg_name, contentType=arg_content_type, description=arg_description, schema=arg_schema)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_name = \"example-name-1\"\narg_content_type = \"example-1\"\narg_description = \"example description 1\"\narg_schema = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_model` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_model(restApiId=arg_rest_api_id, name=arg_name, contentType=arg_content_type, description=arg_description, schema=arg_schema)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_model",
+          [
+            "restApiId",
+            "name",
+            "contentType",
+            "description",
+            "schema"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.025642156600952,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_model",
+        [
+          "restApiId",
+          "name",
+          "contentType",
+          "description",
+          "schema"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.026387929916382,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_function_concurrency_289",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_function_concurrency",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `get_function_concurrency` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = lam.get_function_concurrency(FunctionName=function_name)\n",
+  "completion_normalized": "lam.get_function_concurrency(FunctionName=function_name)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `get_function_concurrency` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.get_function_concurrency(FunctionName=function_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.get_function_concurrency",
+        [
+          "FunctionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8109350204467773,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 174
+  }
+}

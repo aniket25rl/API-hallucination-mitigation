@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ec2_disable_image_deregistration_protection_117",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.disable_image_deregistration_protection",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])",
+    "completion_normalized": "ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_image_attribute",
+          [
+            "ImageId",
+            "Attribute",
+            "BlockDeviceMappings"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.modify_image_attribute: {'BlockDeviceMappings'}",
+        "Target API ec2.disable_image_deregistration_protection not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.530699968338013,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_image_attribute",
+        [
+          "ImageId",
+          "Attribute",
+          "BlockDeviceMappings"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.modify_image_attribute: {'BlockDeviceMappings'}",
+      "Target API ec2.disable_image_deregistration_protection not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.314066171646118,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])",
+    "completion_normalized": "ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `disable_image_deregistration_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_image_attribute(ImageId=image_id, Attribute='blockDeviceMapping', BlockDeviceMappings=[{'DeviceName': '/dev/sda1', 'Ebs': {'DeleteOnTermination': True}}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_image_attribute",
+          [
+            "ImageId",
+            "Attribute",
+            "BlockDeviceMappings"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.modify_image_attribute: {'BlockDeviceMappings'}",
+        "Target API ec2.disable_image_deregistration_protection not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.781794786453247,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 207
+    }
+  }
+}

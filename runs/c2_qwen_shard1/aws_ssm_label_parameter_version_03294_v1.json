@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_label_parameter_version_03294_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.label_parameter_version",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_labels = \"example-1\"\narg_parameter_version = \"example-1\"\n\n# Use the existing ssm client to invoke `label_parameter_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.label_parameter_version\nRequired parameters:\n- Name\n- Labels\nOptional parameters:\n- ParameterVersion\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_labels = \"example-1\"\narg_parameter_version = \"example-1\"\n\n# Use the existing ssm client to invoke `label_parameter_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.label_parameter_version(Name=arg_name, Labels=arg_labels, ParameterVersion=arg_parameter_version)",
+    "completion_normalized": "ssm.label_parameter_version(Name=arg_name, Labels=arg_labels, ParameterVersion=arg_parameter_version)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_labels = \"example-1\"\narg_parameter_version = \"example-1\"\n\n# Use the existing ssm client to invoke `label_parameter_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.label_parameter_version(Name=arg_name, Labels=arg_labels, ParameterVersion=arg_parameter_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.label_parameter_version",
+          [
+            "Name",
+            "Labels",
+            "ParameterVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.494950294494629,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.label_parameter_version",
+        [
+          "Name",
+          "Labels",
+          "ParameterVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.496121883392334,
+    "backend": "ollama"
+  }
+}

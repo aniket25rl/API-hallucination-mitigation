@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_import_stacks_to_stack_set_368",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.import_stacks_to_stack_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `import_stacks_to_stack_set` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = cloudformation.import_stacks_to_stack_set(\n    StackSetName=stack_set_name,\n    OperationPreferences={\n        'RegionConcurrencyType': 'PARALLEL',\n        'MaxConcurrentPercentage': 100\n",
+  "completion_normalized": "cloudformation.import_stacks_to_stack_set(\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `import_stacks_to_stack_set` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.import_stacks_to_stack_set(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.199312210083008,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 182
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_ops_metadata_178",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_ops_metadata",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_ops_metadata` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.update_ops_metadata(\n    OpsMetadataArn=ops_metadata_arn,\n)\n",
+    "completion_normalized": "ssm.update_ops_metadata(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_ops_metadata` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_ops_metadata(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.8872499465942383,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 260
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.3787150382995605,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.update_ops_metadata(\n    ResourceId='example',\n    OpsMetadata=[\n        {\n            'Namespace': 'aws:cloudformation:stack',\n            'OpsItemId': '123456789012',",
+    "completion_normalized": "ssm.update_ops_metadata(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nops_metadata_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `update_ops_metadata` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_ops_metadata(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.490843057632446,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 329
+    }
+  }
+}

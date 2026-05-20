@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_delete_stack_instances_118",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.delete_stack_instances",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\nregions = \"example\"\nretain_stacks = \"example\"\n\n# Call the AWS cloudformation API to perform `delete_stack_instances` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.delete_stack_instances(StackSetName=stack_set_name, Regions=[regions], RetainStacks=retain_stacks)",
+  "completion_normalized": "cloudformation.delete_stack_instances(StackSetName=stack_set_name, Regions=[regions], RetainStacks=retain_stacks)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\nregions = \"example\"\nretain_stacks = \"example\"\n\n# Call the AWS cloudformation API to perform `delete_stack_instances` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.delete_stack_instances(StackSetName=stack_set_name, Regions=[regions], RetainStacks=retain_stacks)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.delete_stack_instances",
+        [
+          "StackSetName",
+          "Regions",
+          "RetainStacks"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.0892457962036133,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 120
+  }
+}

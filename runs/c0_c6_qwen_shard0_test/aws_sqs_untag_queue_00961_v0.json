@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_sqs_untag_queue_00961_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.untag_queue",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-0\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS sqs API to perform `untag_queue` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-0\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS sqs API to perform `untag_queue` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.untag_queue(QueueUrl=queue_url, TagKeys=tag_keys)",
+    "completion_normalized": "sqs.untag_queue(QueueUrl=queue_url, TagKeys=tag_keys)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-0\"\ntag_keys = [\"env\", \"team\"]\n\n# Call the AWS sqs API to perform `untag_queue` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.untag_queue(QueueUrl=queue_url, TagKeys=tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.untag_queue",
+          [
+            "QueueUrl",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.086754083633423,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.untag_queue",
+        [
+          "QueueUrl",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 2.0877761840820312,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_describe_backup_04609_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.describe_backup",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nbackup_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `describe_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nbackup_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `describe_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.describe_backup(BACKUP_ARN=backup_arn)",
+    "completion_normalized": "dynamodb.describe_backup(BACKUP_ARN=backup_arn)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nbackup_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `describe_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_backup(BACKUP_ARN=backup_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.describe_backup",
+          [
+            "BACKUP_ARN"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for dynamodb.describe_backup: {'BackupArn'}",
+        "Invalid params for dynamodb.describe_backup: {'BACKUP_ARN'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.893481254577637,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.describe_backup",
+        [
+          "BACKUP_ARN"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for dynamodb.describe_backup: {'BackupArn'}",
+      "Invalid params for dynamodb.describe_backup: {'BACKUP_ARN'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 10.894501209259033,
+    "backend": "ollama"
+  }
+}

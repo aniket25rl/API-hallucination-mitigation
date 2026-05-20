@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_simulate_principal_policy_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.simulate_principal_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names)\n",
+    "completion_normalized": "iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_source_arn = \"arn:aws:iam::123456789012:user/Alice\"\naction_names = [\"s3:ListBucket\"]\n\n# Simulate whether the principal policy allows the action.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.simulate_principal_policy(PolicySourceArn=policy_source_arn, ActionNames=action_names)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.simulate_principal_policy",
+          [
+            "PolicySourceArn",
+            "ActionNames"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.1019890308380127,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.simulate_principal_policy",
+        [
+          "PolicySourceArn",
+          "ActionNames"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.102863073348999,
+    "backend": "ollama"
+  }
+}

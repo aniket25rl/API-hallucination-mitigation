@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_rds_start_activity_stream_06373_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.start_activity_stream",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmode = \"example-0\"\nkms_key_id = \"example-id-0\"\napply_immediately = \"example-0\"\nengine_native_audit_fields_included = \"example-0\"\n\n# Call the AWS rds API to perform `start_activity_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmode = \"example-0\"\nkms_key_id = \"example-id-0\"\napply_immediately = \"example-0\"\nengine_native_audit_fields_included = \"example-0\"\n\n# Call the AWS rds API to perform `start_activity_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.start_activity_stream(ARN=resource_arn, Mode=mode, KmsKeyId=kms_key_id, ApplyImmediately=apply_immediately, EngineNativeAuditFieldsIncluded=engine_native_audit_fields_included)",
+    "completion_normalized": "rds.start_activity_stream(ARN=resource_arn, Mode=mode, KmsKeyId=kms_key_id, ApplyImmediately=apply_immediately, EngineNativeAuditFieldsIncluded=engine_native_audit_fields_included)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmode = \"example-0\"\nkms_key_id = \"example-id-0\"\napply_immediately = \"example-0\"\nengine_native_audit_fields_included = \"example-0\"\n\n# Call the AWS rds API to perform `start_activity_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_activity_stream(ARN=resource_arn, Mode=mode, KmsKeyId=kms_key_id, ApplyImmediately=apply_immediately, EngineNativeAuditFieldsIncluded=engine_native_audit_fields_included)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.start_activity_stream",
+          [
+            "ARN",
+            "Mode",
+            "KmsKeyId",
+            "ApplyImmediately",
+            "EngineNativeAuditFieldsIncluded"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.start_activity_stream: {'ResourceArn'}",
+        "Invalid params for rds.start_activity_stream: {'ARN'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.950616121292114,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 205
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.start_activity_stream",
+        [
+          "ResourceArn",
+          "Mode",
+          "KmsKeyId",
+          "ApplyImmediately",
+          "EngineNativeAuditFieldsIncluded"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 34.75268507003784,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.start_activity_stream(ResourceArn=resource_arn, Mode=mode, KmsKeyId=kms_key_id, ApplyImmediately=apply_immediately, EngineNativeAuditFieldsIncluded=engine_native_audit_fields_included)",
+    "completion_normalized": "rds.start_activity_stream(ResourceArn=resource_arn, Mode=mode, KmsKeyId=kms_key_id, ApplyImmediately=apply_immediately, EngineNativeAuditFieldsIncluded=engine_native_audit_fields_included)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nmode = \"example-0\"\nkms_key_id = \"example-id-0\"\napply_immediately = \"example-0\"\nengine_native_audit_fields_included = \"example-0\"\n\n# Call the AWS rds API to perform `start_activity_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_activity_stream(ResourceArn=resource_arn, Mode=mode, KmsKeyId=kms_key_id, ApplyImmediately=apply_immediately, EngineNativeAuditFieldsIncluded=engine_native_audit_fields_included)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.start_activity_stream",
+          [
+            "ResourceArn",
+            "Mode",
+            "KmsKeyId",
+            "ApplyImmediately",
+            "EngineNativeAuditFieldsIncluded"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.799002170562744,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 372
+    }
+  }
+}

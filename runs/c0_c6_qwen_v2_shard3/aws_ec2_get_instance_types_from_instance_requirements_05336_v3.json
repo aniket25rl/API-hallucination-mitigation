@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_instance_types_from_instance_requirements_05336_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_instance_types_from_instance_requirements",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_architecture_types = \"example-3\"\ninput_virtualization_types = \"example-3\"\ninput_instance_requirements = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_instance_types_from_instance_requirements` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_architecture_types = \"example-3\"\ninput_virtualization_types = \"example-3\"\ninput_instance_requirements = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_instance_types_from_instance_requirements` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_instance_types_from_instance_requirements(\n    ArchitectureTypes=[input_architecture_types],\n    VirtualizationTypes=[input_virtualization_types],\n    InstanceRequirements=input_instance_requirements,\n    DryRun=input_dry_run,\n    MaxResults=input_max_results\n)",
+    "completion_normalized": "ec2.get_instance_types_from_instance_requirements(\n    ArchitectureTypes=[input_architecture_types],\n    VirtualizationTypes=[input_virtualization_types],\n    InstanceRequirements=input_instance_requirements,\n    DryRun=input_dry_run,\n    MaxResults=input_max_results\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_architecture_types = \"example-3\"\ninput_virtualization_types = \"example-3\"\ninput_instance_requirements = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_instance_types_from_instance_requirements` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_instance_types_from_instance_requirements(\n    ArchitectureTypes=[input_architecture_types],\n    VirtualizationTypes=[input_virtualization_types],\n    InstanceRequirements=input_instance_requirements,\n    DryRun=input_dry_run,\n    MaxResults=input_max_results\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_instance_types_from_instance_requirements",
+          [
+            "ArchitectureTypes",
+            "VirtualizationTypes",
+            "InstanceRequirements",
+            "DryRun",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.250754117965698,
+      "done_reason": "stop",
+      "eval_count": 52,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_instance_types_from_instance_requirements",
+        [
+          "ArchitectureTypes",
+          "VirtualizationTypes",
+          "InstanceRequirements",
+          "DryRun",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.252293109893799,
+    "backend": "ollama"
+  }
+}

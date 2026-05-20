@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_functions_by_code_signing_config_240",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_functions_by_code_signing_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nlam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn)\n```",
+  "completion_normalized": "lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ncode_signing_config_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS lambda API to perform `list_functions_by_code_signing_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.list_functions_by_code_signing_config(CodeSigningConfigArn=code_signing_config_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_functions_by_code_signing_config",
+        [
+          "CodeSigningConfigArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.3133389949798584,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 133
+  }
+}

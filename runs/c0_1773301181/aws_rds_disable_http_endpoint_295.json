@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_rds_disable_http_endpoint_295",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.disable_http_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `disable_http_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.disable_db_instance_public_endpoint(DBInstanceIdentifier=resource_arn)\n",
+    "completion_normalized": "rds.disable_db_instance_public_endpoint(DBInstanceIdentifier=resource_arn)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `disable_http_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.disable_db_instance_public_endpoint(DBInstanceIdentifier=resource_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.disable_db_instance_public_endpoint",
+          [
+            "DBInstanceIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: rds.disable_db_instance_public_endpoint",
+        "Target API rds.disable_http_endpoint not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.8407111167907715,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.disable_db_instance_public_endpoint",
+        [
+          "DBInstanceIdentifier"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: rds.disable_db_instance_public_endpoint",
+      "Target API rds.disable_http_endpoint not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.204218864440918,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.disable_db_instance_public_endpoint(DBInstanceIdentifier=resource_arn)\n",
+    "completion_normalized": "rds.disable_db_instance_public_endpoint(DBInstanceIdentifier=resource_arn)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS rds API to perform `disable_http_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.disable_db_instance_public_endpoint(DBInstanceIdentifier=resource_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.disable_db_instance_public_endpoint",
+          [
+            "DBInstanceIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: rds.disable_db_instance_public_endpoint",
+        "Target API rds.disable_http_endpoint not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.361435890197754,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 328
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_cluster_snapshot_128",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_cluster_snapshot",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsnapshot_identifier = \"example\"\n\n# Call the AWS redshift API to perform `modify_cluster_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = redshift.modify_cluster_snapshot(SnapshotIdentifier=snapshot_identifier)\n",
+    "completion_normalized": "redshift.modify_cluster_snapshot(SnapshotIdentifier=snapshot_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsnapshot_identifier = \"example\"\n\n# Call the AWS redshift API to perform `modify_cluster_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_cluster_snapshot(SnapshotIdentifier=snapshot_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_cluster_snapshot",
+          [
+            "SnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.758932113647461,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 237
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_cluster_snapshot",
+        [
+          "SnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.7596659660339355,
+    "backend": "ollama"
+  }
+}

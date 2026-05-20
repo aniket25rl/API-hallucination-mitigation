@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_delete_dashboards_00692_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.delete_dashboards",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_dashboard_names = \"example-3\"\n\n# Return the response from calling `delete_dashboards` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_dashboard_names = \"example-3\"\n\n# Return the response from calling `delete_dashboards` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.delete_dashboards(DashboardNames=[input_dashboard_names])",
+    "completion_normalized": "cloudwatch.delete_dashboards(DashboardNames=[input_dashboard_names])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_dashboard_names = \"example-3\"\n\n# Return the response from calling `delete_dashboards` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.delete_dashboards(DashboardNames=[input_dashboard_names])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.delete_dashboards",
+          [
+            "DashboardNames"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.285148859024048,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.delete_dashboards",
+        [
+          "DashboardNames"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 10.286195993423462,
+    "backend": "ollama"
+  }
+}

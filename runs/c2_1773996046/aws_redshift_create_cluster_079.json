@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_cluster_079",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_cluster",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\nnode_type = \"example\"\nmaster_username = \"example-name\"\n\n# Call the AWS redshift API to perform `create_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_cluster\nRequired parameters:\n- ClusterIdentifier\n- NodeType\n- MasterUsername\nOptional parameters:\n- DBName\n- ClusterType\n- MasterUserPassword\n- ClusterSecurityGroups\n- VpcSecurityGroupIds\n- ClusterSubnetGroupName\n- AvailabilityZone\n- PreferredMaintenanceWindow\n- ClusterParameterGroupName\n- AutomatedSnapshotRetentionPeriod\n- ManualSnapshotRetentionPeriod\n- Port\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\nnode_type = \"example\"\nmaster_username = \"example-name\"\n\n# Call the AWS redshift API to perform `create_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_cluster(ClusterIdentifier=cluster_identifier, NodeType=node_type, MasterUsername=master_username)",
+    "completion_normalized": "redshift.create_cluster(ClusterIdentifier=cluster_identifier, NodeType=node_type, MasterUsername=master_username)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\nnode_type = \"example\"\nmaster_username = \"example-name\"\n\n# Call the AWS redshift API to perform `create_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_cluster(ClusterIdentifier=cluster_identifier, NodeType=node_type, MasterUsername=master_username)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_cluster",
+          [
+            "ClusterIdentifier",
+            "NodeType",
+            "MasterUsername"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.250602960586548,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 288
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_cluster",
+        [
+          "ClusterIdentifier",
+          "NodeType",
+          "MasterUsername"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.251685857772827,
+    "backend": "ollama"
+  }
+}

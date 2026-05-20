@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_client_vpn_client_certificate_revocation_list_308",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_client_vpn_client_certificate_revocation_list",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id\"\ncertificate_revocation_list = \"example\"\n\n# Call the AWS ec2 API to perform `import_client_vpn_client_certificate_revocation_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.import_client_vpn_client_certificate_revocation_list\nRequired parameters:\n- ClientVpnEndpointId\n- CertificateRevocationList\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.import_client_vpn_client_certificate_revocation_list\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id\"\ncertificate_revocation_list = \"example\"\n\n# Call the AWS ec2 API to perform `import_client_vpn_client_certificate_revocation_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.import_client_vpn_client_certificate_revocation_list(ClientVpnEndpointId=client_vpn_endpoint_id, CertificateRevocationList=certificate_revocation_list)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id\"\ncertificate_revocation_list = \"example\"\n\n# Call the AWS ec2 API to perform `import_client_vpn_client_certificate_revocation_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.427079916000366,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 356
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.import_client_vpn_client_certificate_revocation_list",
+        [
+          "ClientVpnEndpointId",
+          "CertificateRevocationList"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.676717042922974,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.import_client_vpn_client_certificate_revocation_list\",\n  \"kwargs\": {\n    \"ClientVpnEndpointId\": \"example-id\",\n    \"CertificateRevocationList\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "ec2.import_client_vpn_client_certificate_revocation_list(ClientVpnEndpointId=example-id, CertificateRevocationList=example)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nclient_vpn_endpoint_id = \"example-id\"\ncertificate_revocation_list = \"example\"\n\n# Call the AWS ec2 API to perform `import_client_vpn_client_certificate_revocation_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_client_vpn_client_certificate_revocation_list(ClientVpnEndpointId=example-id, CertificateRevocationList=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.import_client_vpn_client_certificate_revocation_list",
+          [
+            "ClientVpnEndpointId",
+            "CertificateRevocationList"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.2485878467559814,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 419
+    }
+  }
+}

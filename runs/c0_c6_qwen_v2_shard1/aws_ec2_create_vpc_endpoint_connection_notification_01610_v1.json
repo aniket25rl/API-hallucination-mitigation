@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_vpc_endpoint_connection_notification_01610_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_vpc_endpoint_connection_notification",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_connection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_connection_events = \"example-1\"\narg_dry_run = \"example-1\"\narg_service_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_endpoint_connection_notification` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_connection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_connection_events = \"example-1\"\narg_dry_run = \"example-1\"\narg_service_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_endpoint_connection_notification` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_vpc_endpoint_connection_notification(\n    ConnectionNotificationArn=arg_connection_notification_arn,\n    ConnectionEvents=[arg_connection_events],\n    DryRun=arg_dry_run,\n    ServiceId=arg_service_id\n)",
+    "completion_normalized": "ec2.create_vpc_endpoint_connection_notification(\n    ConnectionNotificationArn=arg_connection_notification_arn,\n    ConnectionEvents=[arg_connection_events],\n    DryRun=arg_dry_run,\n    ServiceId=arg_service_id\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_connection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_connection_events = \"example-1\"\narg_dry_run = \"example-1\"\narg_service_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `create_vpc_endpoint_connection_notification` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_vpc_endpoint_connection_notification(\n    ConnectionNotificationArn=arg_connection_notification_arn,\n    ConnectionEvents=[arg_connection_events],\n    DryRun=arg_dry_run,\n    ServiceId=arg_service_id\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_vpc_endpoint_connection_notification",
+          [
+            "ConnectionNotificationArn",
+            "ConnectionEvents",
+            "DryRun",
+            "ServiceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.269349813461304,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_vpc_endpoint_connection_notification",
+        [
+          "ConnectionNotificationArn",
+          "ConnectionEvents",
+          "DryRun",
+          "ServiceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 16.27081298828125,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_generated_template_07453_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_generated_template",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.update_generated_template\nRequired parameters:\n- GeneratedTemplateName\nOptional parameters:\n- NewGeneratedTemplateName\n- AddResources\n- RemoveResources\n- RefreshAllResources\n- TemplateConfiguration\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_generated_template(GeneratedTemplateName=generated_template_name, NewGeneratedTemplateName=new_generated_template_name, AddResources=add_resources)",
+    "completion_normalized": "cloudformation.update_generated_template(GeneratedTemplateName=generated_template_name, NewGeneratedTemplateName=new_generated_template_name, AddResources=add_resources)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\nnew_generated_template_name = \"example-name-0\"\nadd_resources = \"example-0\"\n\n# Call the AWS cloudformation API to perform `update_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_generated_template(GeneratedTemplateName=generated_template_name, NewGeneratedTemplateName=new_generated_template_name, AddResources=add_resources)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_generated_template",
+          [
+            "GeneratedTemplateName",
+            "NewGeneratedTemplateName",
+            "AddResources"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.255277156829834,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 246
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_generated_template",
+        [
+          "GeneratedTemplateName",
+          "NewGeneratedTemplateName",
+          "AddResources"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.256365060806274,
+    "backend": "ollama"
+  }
+}

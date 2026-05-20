@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_customer_gateway_06764_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_customer_gateway",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_type = \"example-3\"\ninput_bgp_asn = \"example-3\"\ninput_public_ip = \"example-3\"\n\n# Return the response from calling `create_customer_gateway` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_type = \"example-3\"\ninput_bgp_asn = \"example-3\"\ninput_public_ip = \"example-3\"\n\n# Return the response from calling `create_customer_gateway` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_customer_gateway(Type=input_type, BgpAsn=input_bgp_asn, PublicIp=input_public_ip)",
+    "completion_normalized": "ec2.create_customer_gateway(Type=input_type, BgpAsn=input_bgp_asn, PublicIp=input_public_ip)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_type = \"example-3\"\ninput_bgp_asn = \"example-3\"\ninput_public_ip = \"example-3\"\n\n# Return the response from calling `create_customer_gateway` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_customer_gateway(Type=input_type, BgpAsn=input_bgp_asn, PublicIp=input_public_ip)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_customer_gateway",
+          [
+            "Type",
+            "BgpAsn",
+            "PublicIp"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.406239986419678,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_customer_gateway",
+        [
+          "Type",
+          "BgpAsn",
+          "PublicIp"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 17.40802502632141,
+    "backend": "ollama"
+  }
+}

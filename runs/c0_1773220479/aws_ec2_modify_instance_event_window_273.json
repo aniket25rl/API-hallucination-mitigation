@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_event_window_273",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_event_window",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id, EndDate='2022-12-31T23:59:59Z', EndTime='23:59', StartTime='",
+    "completion_normalized": "ec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id, EndDate='2022-12-31T23:59:59Z', EndTime='23:59', StartTime='\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id, EndDate='2022-12-31T23:59:59Z', EndTime='23:59', StartTime='\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.919493675231934,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.704493045806885,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id,\n                                            InstanceEventWindowName='string',\n                                            Description='string',\n                                            StartTime=datetime(2015, 1, 1),\n",
+    "completion_normalized": "ec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id,\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_event_window_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_event_window` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_instance_event_window(InstanceEventWindowId=instance_event_window_id,\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.784076929092407,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 313
+    }
+  }
+}

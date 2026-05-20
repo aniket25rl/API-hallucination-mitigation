@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_sqs_create_queue_01794_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.create_queue",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_name = \"example-name-1\"\narg_attributes = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing sqs client to invoke `create_queue` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_name = \"example-name-1\"\narg_attributes = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing sqs client to invoke `create_queue` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.create_queue(QueueName=arg_queue_name, Attributes=arg_attributes, Tags=arg_tags)",
+    "completion_normalized": "sqs.create_queue(QueueName=arg_queue_name, Attributes=arg_attributes, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_name = \"example-name-1\"\narg_attributes = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing sqs client to invoke `create_queue` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.create_queue(QueueName=arg_queue_name, Attributes=arg_attributes, Tags=arg_tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sqs.create_queue",
+          [
+            "QueueName",
+            "Attributes",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for sqs.create_queue: {'Tags'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.164079666137695,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "sqs.create_queue",
+        [
+          "QueueName",
+          "Attributes",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for sqs.create_queue: {'Tags'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 31.293236017227173,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "sqs.create_queue(QueueName=arg_queue_name, Attributes=arg_attributes, Tags=arg_tags)",
+    "completion_normalized": "sqs.create_queue(QueueName=arg_queue_name, Attributes=arg_attributes, Tags=arg_tags)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\narg_queue_name = \"example-name-1\"\narg_attributes = \"example-1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing sqs client to invoke `create_queue` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.create_queue(QueueName=arg_queue_name, Attributes=arg_attributes, Tags=arg_tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sqs.create_queue",
+          [
+            "QueueName",
+            "Attributes",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for sqs.create_queue: {'Tags'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.127586126327515,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 301
+    }
+  }
+}

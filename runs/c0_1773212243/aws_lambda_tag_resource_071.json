@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_lambda_tag_resource_071",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.tag_resource",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource = \"example\"\ntags = \"example\"\n\n# Call the AWS lambda API to perform `tag_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nlam.tag_resource(Resource=resource, Tags=[{'Key': 'example', 'Value': 'example'}])\n```",
+  "completion_normalized": "lam.tag_resource(Resource=resource, Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource = \"example\"\ntags = \"example\"\n\n# Call the AWS lambda API to perform `tag_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.tag_resource(Resource=resource, Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.tag_resource",
+        [
+          "Resource",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.0310568809509277,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 106
+  }
+}

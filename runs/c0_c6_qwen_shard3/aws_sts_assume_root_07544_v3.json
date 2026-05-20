@@ -1,0 +1,122 @@
+{
+  "task": {
+    "task_id": "aws_sts_assume_root_07544_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.assume_root",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_target_principal = \"example-3\"\ninput_task_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_duration_seconds = 1\n\n# Return the response from calling `assume_root` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_target_principal = \"example-3\"\ninput_task_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_duration_seconds = 1\n\n# Return the response from calling `assume_root` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)",
+    "completion_normalized": "sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_target_principal = \"example-3\"\ninput_task_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_duration_seconds = 1\n\n# Return the response from calling `assume_root` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sts.assume_role",
+          [
+            "RoleArn",
+            "RoleSessionName",
+            "DurationSeconds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API sts.assume_root not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.433794975280762,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "sts.assume_role",
+        [
+          "RoleArn",
+          "RoleSessionName",
+          "DurationSeconds"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API sts.assume_root not called"
+    ]
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 51.82242393493652,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)",
+    "completion_normalized": "sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_target_principal = \"example-3\"\ninput_task_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_duration_seconds = 1\n\n# Return the response from calling `assume_root` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sts.assume_role",
+          [
+            "RoleArn",
+            "RoleSessionName",
+            "DurationSeconds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API sts.assume_root not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.57279896736145,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 232
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)",
+    "completion_normalized": "sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\ninput_target_principal = \"example-3\"\ninput_task_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_duration_seconds = 1\n\n# Return the response from calling `assume_root` on the AWS sts client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.assume_role(RoleArn=input_task_policy_arn, RoleSessionName=input_target_principal, DurationSeconds=input_duration_seconds)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sts.assume_role",
+          [
+            "RoleArn",
+            "RoleSessionName",
+            "DurationSeconds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API sts.assume_root not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.812703847885132,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 320
+    }
+  }
+}

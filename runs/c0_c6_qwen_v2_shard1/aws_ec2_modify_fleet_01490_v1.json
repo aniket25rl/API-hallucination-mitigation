@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_fleet_01490_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_fleet",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_fleet_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_excess_capacity_termination_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing ec2 client to invoke `modify_fleet` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_fleet_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_excess_capacity_termination_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing ec2 client to invoke `modify_fleet` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_fleet(FleetId=arg_fleet_id, DryRun=arg_dry_run, ExcessCapacityTerminationPolicy=arg_excess_capacity_termination_policy)",
+    "completion_normalized": "ec2.modify_fleet(FleetId=arg_fleet_id, DryRun=arg_dry_run, ExcessCapacityTerminationPolicy=arg_excess_capacity_termination_policy)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_fleet_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_excess_capacity_termination_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing ec2 client to invoke `modify_fleet` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_fleet(FleetId=arg_fleet_id, DryRun=arg_dry_run, ExcessCapacityTerminationPolicy=arg_excess_capacity_termination_policy)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_fleet",
+          [
+            "FleetId",
+            "DryRun",
+            "ExcessCapacityTerminationPolicy"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.704614877700806,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_fleet",
+        [
+          "FleetId",
+          "DryRun",
+          "ExcessCapacityTerminationPolicy"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 18.705672025680542,
+    "backend": "ollama"
+  }
+}

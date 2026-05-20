@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_move_capacity_reservation_instances_050",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.move_capacity_reservation_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.move_capacity_reservation_instances\nRequired parameters:\n- SourceCapacityReservationId\n- DestinationCapacityReservationId\n- InstanceCount\nOptional parameters:\n- DryRun\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.move_capacity_reservation_instances(SourceCapacityReservationId=source_capacity_reservation_id, DestinationCapacityReservationId=destination_capacity_reservation_id, InstanceCount=instance_count)",
+    "completion_normalized": "ec2.move_capacity_reservation_instances(SourceCapacityReservationId=source_capacity_reservation_id, DestinationCapacityReservationId=destination_capacity_reservation_id, InstanceCount=instance_count)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_capacity_reservation_id = \"example-id\"\ndestination_capacity_reservation_id = \"example-id\"\ninstance_count = \"example\"\n\n# Call the AWS ec2 API to perform `move_capacity_reservation_instances` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.move_capacity_reservation_instances(SourceCapacityReservationId=source_capacity_reservation_id, DestinationCapacityReservationId=destination_capacity_reservation_id, InstanceCount=instance_count)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.move_capacity_reservation_instances",
+          [
+            "SourceCapacityReservationId",
+            "DestinationCapacityReservationId",
+            "InstanceCount"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.7408061027526855,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 248
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.move_capacity_reservation_instances",
+        [
+          "SourceCapacityReservationId",
+          "DestinationCapacityReservationId",
+          "InstanceCount"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.741938829421997,
+    "backend": "ollama"
+  }
+}

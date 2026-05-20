@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_addresses_attribute_05770_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_addresses_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_allocation_ids = \"example-1\"\narg_attribute = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_addresses_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.describe_addresses_attribute\nRequired parameters:\n- None\nOptional parameters:\n- AllocationIds\n- Attribute\n- NextToken\n- MaxResults\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_allocation_ids = \"example-1\"\narg_attribute = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_addresses_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_addresses_attribute(AllocationIds=[arg_allocation_ids], Attribute=arg_attribute)",
+    "completion_normalized": "ec2.describe_addresses_attribute(AllocationIds=[arg_allocation_ids], Attribute=arg_attribute)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_allocation_ids = \"example-1\"\narg_attribute = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_addresses_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_addresses_attribute(AllocationIds=[arg_allocation_ids], Attribute=arg_attribute)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_addresses_attribute",
+          [
+            "AllocationIds",
+            "Attribute"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.3284330368042,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_addresses_attribute",
+        [
+          "AllocationIds",
+          "Attribute"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.32951807975769,
+    "backend": "ollama"
+  }
+}

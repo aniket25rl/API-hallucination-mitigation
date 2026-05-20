@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_domain_name_114",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_domain_name",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `update_domain_name` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.update_domain_name(\n    domainName=domain_name,\n    patchOperations=[\n        {\n            \"op\": \"replace\",\n            \"path\": \"/domainNameConfigurations/0/endpointConfiguration/types\",\n            \"value\": [\"REGIONAL\"]\n        }\n    ]\n)",
+  "completion_normalized": "apigateway.update_domain_name(\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name = \"example-name\"\n\n# Call the AWS apigateway API to perform `update_domain_name` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.update_domain_name(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.7470550537109375,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 57,
+    "prompt_eval_count": 110
+  }
+}

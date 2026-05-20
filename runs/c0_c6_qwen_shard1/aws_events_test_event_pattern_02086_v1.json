@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_events_test_event_pattern_02086_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.test_event_pattern",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_pattern = \"example-1\"\narg_event = \"example-1\"\n\n# Use the existing events client to invoke `test_event_pattern` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_pattern = \"example-1\"\narg_event = \"example-1\"\n\n# Use the existing events client to invoke `test_event_pattern` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.test_event_pattern(EventPattern=arg_event_pattern, Event=arg_event)",
+    "completion_normalized": "events.test_event_pattern(EventPattern=arg_event_pattern, Event=arg_event)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_event_pattern = \"example-1\"\narg_event = \"example-1\"\n\n# Use the existing events client to invoke `test_event_pattern` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.test_event_pattern(EventPattern=arg_event_pattern, Event=arg_event)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.test_event_pattern",
+          [
+            "EventPattern",
+            "Event"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.198747158050537,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.test_event_pattern",
+        [
+          "EventPattern",
+          "Event"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 23.200212955474854,
+    "backend": "ollama"
+  }
+}

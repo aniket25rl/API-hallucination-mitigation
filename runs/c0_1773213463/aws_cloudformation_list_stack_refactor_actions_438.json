@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stack_refactor_actions_438",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stack_refactor_actions",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_refactor_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_refactor_actions` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.list_stack_refactor_actions(StackName=stack_refactor_id)",
+  "completion_normalized": "cloudformation.list_stack_refactor_actions(StackName=stack_refactor_id)\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_refactor_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_refactor_actions` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.list_stack_refactor_actions(StackName=stack_refactor_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.list_stack_refactor_actions",
+        [
+          "StackName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for cloudformation.list_stack_refactor_actions: {'StackRefactorId'}",
+      "Invalid params for cloudformation.list_stack_refactor_actions: {'StackName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.8697309494018555,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 111
+  }
+}

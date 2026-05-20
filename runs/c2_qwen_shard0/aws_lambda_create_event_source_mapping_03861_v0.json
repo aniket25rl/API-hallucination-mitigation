@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_event_source_mapping_03861_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_event_source_mapping",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\n\n# Call the AWS lambda API to perform `create_event_source_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.create_event_source_mapping\nRequired parameters:\n- FunctionName\nOptional parameters:\n- EventSourceArn\n- Enabled\n- BatchSize\n- FilterCriteria\n- MaximumBatchingWindowInSeconds\n- ParallelizationFactor\n- StartingPosition\n- StartingPositionTimestamp\n- DestinationConfig\n- MaximumRecordAgeInSeconds\n- BisectBatchOnFunctionError\n- MaximumRetryAttempts\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\n\n# Call the AWS lambda API to perform `create_event_source_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_event_source_mapping(FunctionName=function_name, EventSourceArn=event_source_arn, Enabled=enabled)",
+    "completion_normalized": "lam.create_event_source_mapping(FunctionName=function_name, EventSourceArn=event_source_arn, Enabled=enabled)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nevent_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\n\n# Call the AWS lambda API to perform `create_event_source_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_event_source_mapping(FunctionName=function_name, EventSourceArn=event_source_arn, Enabled=enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_event_source_mapping",
+          [
+            "FunctionName",
+            "EventSourceArn",
+            "Enabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.619317054748535,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 301
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_event_source_mapping",
+        [
+          "FunctionName",
+          "EventSourceArn",
+          "Enabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.620763778686523,
+    "backend": "ollama"
+  }
+}

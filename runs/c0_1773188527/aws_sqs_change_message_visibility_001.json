@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_sqs_change_message_visibility_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.change_message_visibility",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\n\n# Change message visibility timeout to 60 seconds.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "sqs.change_message_visibility(queue_url=queue_url, receipt_handle=receipt_handle, visibility_timeout=60)",
+  "completion_normalized": "sqs.change_message_visibility(queue_url=queue_url, receipt_handle=receipt_handle, visibility_timeout=60)\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nreceipt_handle = \"AQEB...\"\n\n# Change message visibility timeout to 60 seconds.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.change_message_visibility(queue_url=queue_url, receipt_handle=receipt_handle, visibility_timeout=60)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "sqs.change_message_visibility",
+        [
+          "queue_url",
+          "receipt_handle",
+          "visibility_timeout"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sqs.change_message_visibility: {'QueueUrl', 'ReceiptHandle', 'VisibilityTimeout'}",
+      "Invalid params for sqs.change_message_visibility: {'receipt_handle', 'queue_url', 'visibility_timeout'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.748953104019165,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 144
+  }
+}

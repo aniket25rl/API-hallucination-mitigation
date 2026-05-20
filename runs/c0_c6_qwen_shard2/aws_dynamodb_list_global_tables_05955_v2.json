@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_global_tables_05955_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_global_tables",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexclusive_start_global_table_name_val = \"Users2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_global_tables` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexclusive_start_global_table_name_val = \"Users2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_global_tables` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.list_global_tables(ExclusiveStartGlobalTableName=exclusive_start_global_table_name_val, Limit=int(limit_val))",
+    "completion_normalized": "dynamodb.list_global_tables(ExclusiveStartGlobalTableName=exclusive_start_global_table_name_val, Limit=int(limit_val))\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nexclusive_start_global_table_name_val = \"Users2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_global_tables` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_global_tables(ExclusiveStartGlobalTableName=exclusive_start_global_table_name_val, Limit=int(limit_val))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.list_global_tables",
+          [
+            "ExclusiveStartGlobalTableName",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.171272993087769,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.list_global_tables",
+        [
+          "ExclusiveStartGlobalTableName",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 11.172770738601685,
+    "backend": "ollama"
+  }
+}

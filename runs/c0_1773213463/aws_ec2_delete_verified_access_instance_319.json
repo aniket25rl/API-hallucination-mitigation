@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_verified_access_instance_319",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_verified_access_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_verified_access_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.delete_verified_access_instance(VerifiedAccessInstanceId=verified_access_instance_id)",
+  "completion_normalized": "ec2.delete_verified_access_instance(VerifiedAccessInstanceId=verified_access_instance_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_verified_access_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.delete_verified_access_instance(VerifiedAccessInstanceId=verified_access_instance_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_verified_access_instance",
+        [
+          "VerifiedAccessInstanceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7751221656799316,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 110
+  }
+}

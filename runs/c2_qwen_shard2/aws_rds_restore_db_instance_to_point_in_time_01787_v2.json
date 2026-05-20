@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_to_point_in_time_01787_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_to_point_in_time",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\nrestore_time_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_instance_to_point_in_time` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.restore_db_instance_to_point_in_time\nRequired parameters:\n- TargetDBInstanceIdentifier\nOptional parameters:\n- SourceDBInstanceIdentifier\n- RestoreTime\n- UseLatestRestorableTime\n- DBInstanceClass\n- Port\n- AvailabilityZone\n- DBSubnetGroupName\n- MultiAZ\n- PubliclyAccessible\n- AutoMinorVersionUpgrade\n- LicenseModel\n- DBName\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\nrestore_time_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_instance_to_point_in_time` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_to_point_in_time(TargetDBInstanceIdentifier=target_dbinstance_identifier_val, SourceDBInstanceIdentifier=source_dbinstance_identifier_val, RestoreTime=restore_time_val)",
+    "completion_normalized": "rds.restore_db_instance_to_point_in_time(TargetDBInstanceIdentifier=target_dbinstance_identifier_val, SourceDBInstanceIdentifier=source_dbinstance_identifier_val, RestoreTime=restore_time_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ntarget_dbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\nrestore_time_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_instance_to_point_in_time` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_to_point_in_time(TargetDBInstanceIdentifier=target_dbinstance_identifier_val, SourceDBInstanceIdentifier=source_dbinstance_identifier_val, RestoreTime=restore_time_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_instance_to_point_in_time",
+          [
+            "TargetDBInstanceIdentifier",
+            "SourceDBInstanceIdentifier",
+            "RestoreTime"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.306143045425415,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 327
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_instance_to_point_in_time",
+        [
+          "TargetDBInstanceIdentifier",
+          "SourceDBInstanceIdentifier",
+          "RestoreTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.306897163391113,
+    "backend": "ollama"
+  }
+}

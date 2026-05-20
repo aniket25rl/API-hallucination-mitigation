@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_xray_delete_resource_policy_01427_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.delete_resource_policy",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\npolicy_name_val = \"example-name-2\"\npolicy_revision_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `delete_resource_policy` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: xray.delete_resource_policy\nRequired parameters:\n- PolicyName\nOptional parameters:\n- PolicyRevisionId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nxray = boto3.client(\"xray\")\n\npolicy_name_val = \"example-name-2\"\npolicy_revision_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `delete_resource_policy` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.delete_resource_policy(PolicyName=policy_name_val, PolicyRevisionId=policy_revision_id_val)",
+    "completion_normalized": "xray.delete_resource_policy(PolicyName=policy_name_val, PolicyRevisionId=policy_revision_id_val)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\npolicy_name_val = \"example-name-2\"\npolicy_revision_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `delete_resource_policy` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.delete_resource_policy(PolicyName=policy_name_val, PolicyRevisionId=policy_revision_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.delete_resource_policy",
+          [
+            "PolicyName",
+            "PolicyRevisionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.611543893814087,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 226
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.delete_resource_policy",
+        [
+          "PolicyName",
+          "PolicyRevisionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.612595319747925,
+    "backend": "ollama"
+  }
+}

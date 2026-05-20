@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_bundle_instance_480",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.bundle_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\nstorage = \"example\"\n\n# Call the AWS ec2 API to perform `bundle_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.bundle_instance(InstanceId=instance_id, Storage=storage)\n",
+  "completion_normalized": "ec2.bundle_instance(InstanceId=instance_id, Storage=storage)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\nstorage = \"example\"\n\n# Call the AWS ec2 API to perform `bundle_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.bundle_instance(InstanceId=instance_id, Storage=storage)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.bundle_instance",
+        [
+          "InstanceId",
+          "Storage"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.520617961883545,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 181
+  }
+}

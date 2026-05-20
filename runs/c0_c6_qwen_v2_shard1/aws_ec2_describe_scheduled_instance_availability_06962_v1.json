@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_scheduled_instance_availability_06962_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_scheduled_instance_availability",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_first_slot_start_time_range = \"2026-03-10T00:00:00Z\"\narg_recurrence = \"example-1\"\narg_dry_run = \"example-1\"\narg_filters = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_scheduled_instance_availability` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_first_slot_start_time_range = \"2026-03-10T00:00:00Z\"\narg_recurrence = \"example-1\"\narg_dry_run = \"example-1\"\narg_filters = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_scheduled_instance_availability` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_scheduled_instance_availability(FirstSlotStartTimeRange={'StartDateTime': arg_first_slot_start_time_range}, Recurrence={'Frequency': arg_recurrence}, DryRun=arg_dry_run, Filters=[arg_filters])",
+    "completion_normalized": "ec2.describe_scheduled_instance_availability(FirstSlotStartTimeRange={'StartDateTime': arg_first_slot_start_time_range}, Recurrence={'Frequency': arg_recurrence}, DryRun=arg_dry_run, Filters=[arg_filters])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_first_slot_start_time_range = \"2026-03-10T00:00:00Z\"\narg_recurrence = \"example-1\"\narg_dry_run = \"example-1\"\narg_filters = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_scheduled_instance_availability` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_scheduled_instance_availability(FirstSlotStartTimeRange={'StartDateTime': arg_first_slot_start_time_range}, Recurrence={'Frequency': arg_recurrence}, DryRun=arg_dry_run, Filters=[arg_filters])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_scheduled_instance_availability",
+          [
+            "FirstSlotStartTimeRange",
+            "Recurrence",
+            "DryRun",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.58997392654419,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 196
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_scheduled_instance_availability",
+        [
+          "FirstSlotStartTimeRange",
+          "Recurrence",
+          "DryRun",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.592315912246704,
+    "backend": "ollama"
+  }
+}

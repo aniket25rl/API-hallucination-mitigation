@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_user_permissions_boundary_170",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_user_permissions_boundary",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npermissions_boundary = \"example\"\n\n# Call the AWS iam API to perform `put_user_permissions_boundary` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\niam.put_user_permissions_boundary(UserName=user_name, PermissionsBoundary=permissions_boundary)\n```",
+  "completion_normalized": "iam.put_user_permissions_boundary(UserName=user_name, PermissionsBoundary=permissions_boundary)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npermissions_boundary = \"example\"\n\n# Call the AWS iam API to perform `put_user_permissions_boundary` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.put_user_permissions_boundary(UserName=user_name, PermissionsBoundary=permissions_boundary)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_user_permissions_boundary",
+        [
+          "UserName",
+          "PermissionsBoundary"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9356873035430908,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 111
+  }
+}

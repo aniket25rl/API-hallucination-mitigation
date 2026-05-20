@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_server_certificate_00504_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_server_certificate",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_server_certificate_name = \"example-name-3\"\n\n# Return the response from calling `delete_server_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.delete_server_certificate\nRequired parameters:\n- ServerCertificateName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\ninput_server_certificate_name = \"example-name-3\"\n\n# Return the response from calling `delete_server_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_server_certificate(ServerCertificateName=input_server_certificate_name)",
+    "completion_normalized": "iam.delete_server_certificate(ServerCertificateName=input_server_certificate_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_server_certificate_name = \"example-name-3\"\n\n# Return the response from calling `delete_server_certificate` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_server_certificate(ServerCertificateName=input_server_certificate_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_server_certificate",
+          [
+            "ServerCertificateName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.61584186553955,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 209
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_server_certificate",
+        [
+          "ServerCertificateName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.61678171157837,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_delete_association_01911_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.delete_association",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname_val = \"example-name-2\"\ninstance_id_val = \"i-0123456789abc002\"\n\n# Write the boto3 client call for `delete_association` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname_val = \"example-name-2\"\ninstance_id_val = \"i-0123456789abc002\"\n\n# Write the boto3 client call for `delete_association` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.delete_association(Name=name_val, InstanceId=instance_id_val)",
+    "completion_normalized": "ssm.delete_association(Name=name_val, InstanceId=instance_id_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname_val = \"example-name-2\"\ninstance_id_val = \"i-0123456789abc002\"\n\n# Write the boto3 client call for `delete_association` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.delete_association(Name=name_val, InstanceId=instance_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.delete_association",
+          [
+            "Name",
+            "InstanceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.89871096611023,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.delete_association",
+        [
+          "Name",
+          "InstanceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.899735927581787,
+    "backend": "ollama"
+  }
+}

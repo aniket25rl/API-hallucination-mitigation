@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_signing_certificate_03189_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_signing_certificate",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ncertificate_id = \"example-id-0\"\nuser_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `delete_signing_certificate` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ncertificate_id = \"example-id-0\"\nuser_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `delete_signing_certificate` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_signing_certificate(UserName=user_name, CertificateId=certificate_id)",
+    "completion_normalized": "iam.delete_signing_certificate(UserName=user_name, CertificateId=certificate_id)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ncertificate_id = \"example-id-0\"\nuser_name = \"example-name-0\"\n\n# Call the AWS iam API to perform `delete_signing_certificate` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_signing_certificate(UserName=user_name, CertificateId=certificate_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_signing_certificate",
+          [
+            "UserName",
+            "CertificateId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.78118109703064,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_signing_certificate",
+        [
+          "UserName",
+          "CertificateId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.782111883163452,
+    "backend": "ollama"
+  }
+}

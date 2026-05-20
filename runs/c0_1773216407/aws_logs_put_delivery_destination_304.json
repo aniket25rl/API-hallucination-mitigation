@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_delivery_destination_304",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_delivery_destination",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\ndelivery_destination_configuration = \"example\"\n\n# Call the AWS logs API to perform `put_delivery_destination` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = logs.put_delivery_destination(\n    destinationName=name,\n    targetArn=delivery_destination_configuration,\n    roleArn='arn:aws:iam::123456789012:role/destination_",
+  "completion_normalized": "logs.put_delivery_destination(\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\ndelivery_destination_configuration = \"example\"\n\n# Call the AWS logs API to perform `put_delivery_destination` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.put_delivery_destination(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.45442795753479,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 188
+  }
+}

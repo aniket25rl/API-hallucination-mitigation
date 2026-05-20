@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_proxy_endpoint_07519_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_proxy_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_endpoint_name_val = \"example-name-2\"\nnew_dbproxy_endpoint_name_val = \"example-name-2\"\nvpc_security_group_ids_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_proxy_endpoint` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_endpoint_name_val = \"example-name-2\"\nnew_dbproxy_endpoint_name_val = \"example-name-2\"\nvpc_security_group_ids_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_proxy_endpoint` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_proxy_endpoint(DBProxyEndpointName=dbproxy_endpoint_name_val, NewDBProxyEndpointName=new_dbproxy_endpoint_name_val, VpcSecurityGroupIds=[vpc_security_group_ids_val])",
+    "completion_normalized": "rds.modify_db_proxy_endpoint(DBProxyEndpointName=dbproxy_endpoint_name_val, NewDBProxyEndpointName=new_dbproxy_endpoint_name_val, VpcSecurityGroupIds=[vpc_security_group_ids_val])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_endpoint_name_val = \"example-name-2\"\nnew_dbproxy_endpoint_name_val = \"example-name-2\"\nvpc_security_group_ids_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_proxy_endpoint` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_proxy_endpoint(DBProxyEndpointName=dbproxy_endpoint_name_val, NewDBProxyEndpointName=new_dbproxy_endpoint_name_val, VpcSecurityGroupIds=[vpc_security_group_ids_val])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_proxy_endpoint",
+          [
+            "DBProxyEndpointName",
+            "NewDBProxyEndpointName",
+            "VpcSecurityGroupIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.592741012573242,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_proxy_endpoint",
+        [
+          "DBProxyEndpointName",
+          "NewDBProxyEndpointName",
+          "VpcSecurityGroupIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 17.59343385696411,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_inventory_05260_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_inventory",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_filters = \"example-3\"\ninput_aggregators = \"example-3\"\n\n# Return the response from calling `get_inventory` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_filters = \"example-3\"\ninput_aggregators = \"example-3\"\n\n# Return the response from calling `get_inventory` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_inventory(Filters=[input_filters], Aggregators=[input_aggregators])",
+    "completion_normalized": "ssm.get_inventory(Filters=[input_filters], Aggregators=[input_aggregators])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_filters = \"example-3\"\ninput_aggregators = \"example-3\"\n\n# Return the response from calling `get_inventory` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_inventory(Filters=[input_filters], Aggregators=[input_aggregators])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_inventory",
+          [
+            "Filters",
+            "Aggregators"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.847194194793701,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_inventory",
+        [
+          "Filters",
+          "Aggregators"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.848336696624756,
+    "backend": "ollama"
+  }
+}

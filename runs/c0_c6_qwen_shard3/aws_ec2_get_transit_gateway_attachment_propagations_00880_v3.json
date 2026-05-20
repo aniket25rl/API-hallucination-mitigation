@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_transit_gateway_attachment_propagations_00880_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_transit_gateway_attachment_propagations",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_attachment_id = \"example-id-3\"\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_transit_gateway_attachment_propagations` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_attachment_id = \"example-id-3\"\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_transit_gateway_attachment_propagations` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_transit_gateway_attachment_propagations(TransitGatewayAttachmentId=input_transit_gateway_attachment_id, Filters=[input_filters], MaxResults=input_max_results)",
+    "completion_normalized": "ec2.get_transit_gateway_attachment_propagations(TransitGatewayAttachmentId=input_transit_gateway_attachment_id, Filters=[input_filters], MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_attachment_id = \"example-id-3\"\ninput_filters = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `get_transit_gateway_attachment_propagations` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_transit_gateway_attachment_propagations(TransitGatewayAttachmentId=input_transit_gateway_attachment_id, Filters=[input_filters], MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_transit_gateway_attachment_propagations",
+          [
+            "TransitGatewayAttachmentId",
+            "Filters",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.837836027145386,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_transit_gateway_attachment_propagations",
+        [
+          "TransitGatewayAttachmentId",
+          "Filters",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.839221954345703,
+    "backend": "ollama"
+  }
+}

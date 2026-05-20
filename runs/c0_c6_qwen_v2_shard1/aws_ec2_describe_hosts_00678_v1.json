@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_hosts_00678_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_hosts",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_host_ids = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_hosts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_host_ids = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_hosts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_hosts(HostIds=[arg_host_ids], NextToken=arg_next_token)",
+    "completion_normalized": "ec2.describe_hosts(HostIds=[arg_host_ids], NextToken=arg_next_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_host_ids = \"example-1\"\narg_next_token = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_hosts` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_hosts(HostIds=[arg_host_ids], NextToken=arg_next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_hosts",
+          [
+            "HostIds",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.861006021499634,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_hosts",
+        [
+          "HostIds",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.86221194267273,
+    "backend": "ollama"
+  }
+}

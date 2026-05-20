@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_hosted_zones_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_hosted_zones",
+    "prompt": "import boto3\n\nr53 = boto3.client(\"route53\")\n\n# List Route53 hosted zones.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.list_hosted_zones\nRequired parameters:\n- None\nOptional parameters:\n- Marker\n- MaxItems\n- DelegationSetId\n- HostedZoneType\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"route53.list_hosted_zones\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nr53 = boto3.client(\"route53\")\n\n# List Route53 hosted zones.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"route53.list_hosted_zones\", \"kwargs\": {}}",
+    "completion_normalized": "route53.list_hosted_zones()\n",
+    "full_code": "import boto3\n\nr53 = boto3.client(\"route53\")\n\n# List Route53 hosted zones.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = route53.list_hosted_zones()\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API route53.list_hosted_zones not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.1756021976470947,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 276
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API route53.list_hosted_zones not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.452988862991333,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "{\"api\": \"route53.list_hosted_zones\", \"kwargs\": {}}",
+    "completion_normalized": "route53.list_hosted_zones()\n",
+    "full_code": "import boto3\n\nr53 = boto3.client(\"route53\")\n\n# List Route53 hosted zones.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = route53.list_hosted_zones()\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API route53.list_hosted_zones not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.2764229774475098,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 335
+    }
+  }
+}

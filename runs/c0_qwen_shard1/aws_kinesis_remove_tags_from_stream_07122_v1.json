@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_remove_tags_from_stream_07122_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.remove_tags_from_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_tag_keys = [\"env\", \"team\"]\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `remove_tags_from_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_tag_keys = [\"env\", \"team\"]\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `remove_tags_from_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.remove_tags_from_stream(StreamName=arg_stream_name, TagKeys=arg_tag_keys)",
+    "completion_normalized": "kinesis.remove_tags_from_stream(StreamName=arg_stream_name, TagKeys=arg_tag_keys)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_tag_keys = [\"env\", \"team\"]\narg_stream_name = \"example-name-1\"\narg_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing kinesis client to invoke `remove_tags_from_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.remove_tags_from_stream(StreamName=arg_stream_name, TagKeys=arg_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.remove_tags_from_stream",
+          [
+            "StreamName",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.03583002090454,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.remove_tags_from_stream",
+        [
+          "StreamName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.0365092754364,
+    "backend": "ollama"
+  }
+}

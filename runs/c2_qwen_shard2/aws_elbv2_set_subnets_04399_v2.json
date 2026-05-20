@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_set_subnets_04399_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.set_subnets",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nsubnets_val = \"example-2\"\nsubnet_mappings_val = \"example-2\"\n\n# Write the boto3 client call for `set_subnets` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.set_subnets\nRequired parameters:\n- LoadBalancerArn\nOptional parameters:\n- Subnets\n- SubnetMappings\n- IpAddressType\n- EnablePrefixForIpv6SourceNat\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nsubnets_val = \"example-2\"\nsubnet_mappings_val = \"example-2\"\n\n# Write the boto3 client call for `set_subnets` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.set_subnets(LoadBalancerArn=load_balancer_arn_val, Subnets=[subnets_val], SubnetMappings=[subnet_mappings_val])",
+    "completion_normalized": "elbv2.set_subnets(LoadBalancerArn=load_balancer_arn_val, Subnets=[subnets_val], SubnetMappings=[subnet_mappings_val])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nsubnets_val = \"example-2\"\nsubnet_mappings_val = \"example-2\"\n\n# Write the boto3 client call for `set_subnets` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.set_subnets(LoadBalancerArn=load_balancer_arn_val, Subnets=[subnets_val], SubnetMappings=[subnet_mappings_val])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.set_subnets",
+          [
+            "LoadBalancerArn",
+            "Subnets",
+            "SubnetMappings"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.072957038879395,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 278
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.set_subnets",
+        [
+          "LoadBalancerArn",
+          "Subnets",
+          "SubnetMappings"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.074204921722412,
+    "backend": "ollama"
+  }
+}

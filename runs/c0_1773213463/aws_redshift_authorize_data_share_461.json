@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_redshift_authorize_data_share_461",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.authorize_data_share",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\nconsumer_identifier = \"example\"\n\n# Call the AWS redshift API to perform `authorize_data_share` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.authorize_data_share(DataShareArn=data_share_arn, ConsumerIdentifier=consumer_identifier)",
+  "completion_normalized": "redshift.authorize_data_share(DataShareArn=data_share_arn, ConsumerIdentifier=consumer_identifier)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\nconsumer_identifier = \"example\"\n\n# Call the AWS redshift API to perform `authorize_data_share` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.authorize_data_share(DataShareArn=data_share_arn, ConsumerIdentifier=consumer_identifier)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.authorize_data_share",
+        [
+          "DataShareArn",
+          "ConsumerIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.208571195602417,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 136
+  }
+}

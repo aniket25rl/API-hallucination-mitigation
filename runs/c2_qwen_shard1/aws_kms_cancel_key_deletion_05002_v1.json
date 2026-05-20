@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_cancel_key_deletion_05002_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.cancel_key_deletion",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\n\n# Use the existing kms client to invoke `cancel_key_deletion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.cancel_key_deletion\nRequired parameters:\n- KeyId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\n\n# Use the existing kms client to invoke `cancel_key_deletion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.cancel_key_deletion(KeyId=arg_key_id)",
+    "completion_normalized": "kms.cancel_key_deletion(KeyId=arg_key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\n\n# Use the existing kms client to invoke `cancel_key_deletion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.cancel_key_deletion(KeyId=arg_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.cancel_key_deletion",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.346951246261597,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 208
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.cancel_key_deletion",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.34842300415039,
+    "backend": "ollama"
+  }
+}

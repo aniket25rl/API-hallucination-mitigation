@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_resource_06984_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_resource",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_parent_id = \"example-id-3\"\ninput_path_part = \"example-3\"\n\n# Return the response from calling `create_resource` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.create_resource\nRequired parameters:\n- restApiId\n- parentId\n- pathPart\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_parent_id = \"example-id-3\"\ninput_path_part = \"example-3\"\n\n# Return the response from calling `create_resource` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_resource(restApiId=input_rest_api_id, parentId=input_parent_id, pathPart=input_path_part)",
+    "completion_normalized": "apigateway.create_resource(restApiId=input_rest_api_id, parentId=input_parent_id, pathPart=input_path_part)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_parent_id = \"example-id-3\"\ninput_path_part = \"example-3\"\n\n# Return the response from calling `create_resource` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_resource(restApiId=input_rest_api_id, parentId=input_parent_id, pathPart=input_path_part)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_resource",
+          [
+            "restApiId",
+            "parentId",
+            "pathPart"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.186845064163208,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_resource",
+        [
+          "restApiId",
+          "parentId",
+          "pathPart"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.18794083595276,
+    "backend": "ollama"
+  }
+}

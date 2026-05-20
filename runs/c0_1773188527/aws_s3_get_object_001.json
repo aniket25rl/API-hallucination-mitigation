@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Fetch the object from S3.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "s3.get_object(Bucket=bucket, Key=key)",
+  "completion_normalized": "s3.get_object(Bucket=bucket, Key=key)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Fetch the object from S3.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.get_object(Bucket=bucket, Key=key)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_object",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.218587875366211,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 116
+  }
+}

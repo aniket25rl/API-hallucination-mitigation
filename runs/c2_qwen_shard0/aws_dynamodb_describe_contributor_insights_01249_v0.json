@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_describe_contributor_insights_01249_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.describe_contributor_insights",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users0\"\nindex_name = \"example-name-0\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.describe_contributor_insights\nRequired parameters:\n- TableName\nOptional parameters:\n- IndexName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users0\"\nindex_name = \"example-name-0\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.describe_contributor_insights(TableName=table_name, IndexName=index_name)",
+    "completion_normalized": "dynamodb.describe_contributor_insights(TableName=table_name, IndexName=index_name)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users0\"\nindex_name = \"example-name-0\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_contributor_insights(TableName=table_name, IndexName=index_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.describe_contributor_insights",
+          [
+            "TableName",
+            "IndexName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.191749811172485,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 218
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.describe_contributor_insights",
+        [
+          "TableName",
+          "IndexName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.192609786987305,
+    "backend": "ollama"
+  }
+}

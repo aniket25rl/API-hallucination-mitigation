@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_transit_gateway_vpc_attachment_421",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_transit_gateway_vpc_attachment",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_transit_gateway_vpc_attachment` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)",
+  "completion_normalized": "ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_transit_gateway_vpc_attachment` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_transit_gateway_vpc_attachment",
+        [
+          "TransitGatewayAttachmentId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.2222461700439453,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 23,
+    "prompt_eval_count": 114
+  }
+}

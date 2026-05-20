@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_cluster_endpoint_03166_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_cluster_endpoint",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_dbcluster_endpoint_identifier = \"example-1\"\narg_endpoint_type = \"example-1\"\narg_static_members = \"example-1\"\narg_excluded_members = \"example-1\"\n\n# Use the existing rds client to invoke `create_db_cluster_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_cluster_endpoint\nRequired parameters:\n- DBClusterIdentifier\n- DBClusterEndpointIdentifier\n- EndpointType\nOptional parameters:\n- StaticMembers\n- ExcludedMembers\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_dbcluster_endpoint_identifier = \"example-1\"\narg_endpoint_type = \"example-1\"\narg_static_members = \"example-1\"\narg_excluded_members = \"example-1\"\n\n# Use the existing rds client to invoke `create_db_cluster_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_cluster_endpoint(DBClusterIdentifier=arg_dbcluster_identifier, DBClusterEndpointIdentifier=arg_dbcluster_endpoint_identifier, EndpointType=arg_endpoint_type, StaticMembers=arg_static_members, ExcludedMembers=arg_excluded_members)",
+    "completion_normalized": "rds.create_db_cluster_endpoint(DBClusterIdentifier=arg_dbcluster_identifier, DBClusterEndpointIdentifier=arg_dbcluster_endpoint_identifier, EndpointType=arg_endpoint_type, StaticMembers=arg_static_members, ExcludedMembers=arg_excluded_members)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_dbcluster_endpoint_identifier = \"example-1\"\narg_endpoint_type = \"example-1\"\narg_static_members = \"example-1\"\narg_excluded_members = \"example-1\"\n\n# Use the existing rds client to invoke `create_db_cluster_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_cluster_endpoint(DBClusterIdentifier=arg_dbcluster_identifier, DBClusterEndpointIdentifier=arg_dbcluster_endpoint_identifier, EndpointType=arg_endpoint_type, StaticMembers=arg_static_members, ExcludedMembers=arg_excluded_members)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_cluster_endpoint",
+          [
+            "DBClusterIdentifier",
+            "DBClusterEndpointIdentifier",
+            "EndpointType",
+            "StaticMembers",
+            "ExcludedMembers"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.316240072250366,
+      "done_reason": "stop",
+      "eval_count": 52,
+      "prompt_eval_count": 273
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_cluster_endpoint",
+        [
+          "DBClusterIdentifier",
+          "DBClusterEndpointIdentifier",
+          "EndpointType",
+          "StaticMembers",
+          "ExcludedMembers"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.317758083343506,
+    "backend": "ollama"
+  }
+}

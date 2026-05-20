@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ec2_provision_public_ipv4_pool_cidr_291",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.provision_public_ipv4_pool_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.provision_public_ipv4_pool_cidr(\n    DryRun=False,\n    PublicIpv4Pool=ipam_pool_id,\n    Cidr=netmask_length\n)\n",
+  "completion_normalized": "ec2.provision_public_ipv4_pool_cidr(\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id\"\npool_id = \"example-id\"\nnetmask_length = \"example\"\n\n# Call the AWS ec2 API to perform `provision_public_ipv4_pool_cidr` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.provision_public_ipv4_pool_cidr(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.834041118621826,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 56,
+    "prompt_eval_count": 209
+  }
+}

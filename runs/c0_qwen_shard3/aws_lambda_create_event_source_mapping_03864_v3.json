@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_event_source_mapping_03864_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_event_source_mapping",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_enabled = \"example-3\"\n\n# Return the response from calling `create_event_source_mapping` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_enabled = \"example-3\"\n\n# Return the response from calling `create_event_source_mapping` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_event_source_mapping(EventSourceArn=input_event_source_arn, FunctionName=input_function_name, Enabled=input_enabled)",
+    "completion_normalized": "lam.create_event_source_mapping(EventSourceArn=input_event_source_arn, FunctionName=input_function_name, Enabled=input_enabled)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_event_source_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_enabled = \"example-3\"\n\n# Return the response from calling `create_event_source_mapping` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_event_source_mapping(EventSourceArn=input_event_source_arn, FunctionName=input_function_name, Enabled=input_enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_event_source_mapping",
+          [
+            "EventSourceArn",
+            "FunctionName",
+            "Enabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.246623992919922,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_event_source_mapping",
+        [
+          "EventSourceArn",
+          "FunctionName",
+          "Enabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.24768304824829,
+    "backend": "ollama"
+  }
+}

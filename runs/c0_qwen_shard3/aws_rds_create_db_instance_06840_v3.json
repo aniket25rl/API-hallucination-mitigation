@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_instance_06840_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_instance",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `create_db_instance` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `create_db_instance` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_instance(\n    DBInstanceIdentifier=input_dbinstance_identifier,\n    DBInstanceClass=input_dbinstance_class,\n    Engine=input_engine,\n    AllocatedStorage=int(input_allocated_storage),\n    DBName=input_dbname\n)",
+    "completion_normalized": "rds.create_db_instance(\n    DBInstanceIdentifier=input_dbinstance_identifier,\n    DBInstanceClass=input_dbinstance_class,\n    Engine=input_engine,\n    AllocatedStorage=int(input_allocated_storage),\n    DBName=input_dbname\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbinstance_identifier = \"i-0123456789abc003\"\ninput_dbinstance_class = \"example-3\"\ninput_engine = \"example-3\"\ninput_dbname = \"example-name-3\"\ninput_allocated_storage = \"example-3\"\n\n# Return the response from calling `create_db_instance` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance(\n    DBInstanceIdentifier=input_dbinstance_identifier,\n    DBInstanceClass=input_dbinstance_class,\n    Engine=input_engine,\n    AllocatedStorage=int(input_allocated_storage),\n    DBName=input_dbname\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "DBInstanceClass",
+            "Engine",
+            "AllocatedStorage",
+            "DBName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.028159141540527,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 200
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "DBInstanceClass",
+          "Engine",
+          "AllocatedStorage",
+          "DBName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.029619932174683,
+    "backend": "ollama"
+  }
+}

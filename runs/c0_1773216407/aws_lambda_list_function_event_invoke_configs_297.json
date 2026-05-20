@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_function_event_invoke_configs_297",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_function_event_invoke_configs",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `list_function_event_invoke_configs` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = lam.list_function_event_invoke_configs(FunctionName=function_name)\n",
+  "completion_normalized": "lam.list_function_event_invoke_configs(FunctionName=function_name)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Call the AWS lambda API to perform `list_function_event_invoke_configs` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.list_function_event_invoke_configs(FunctionName=function_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_function_event_invoke_configs",
+        [
+          "FunctionName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.995481014251709,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 178
+  }
+}

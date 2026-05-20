@@ -1,0 +1,56 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_validate_template_06027_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.validate_template",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `validate_template` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `validate_template` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.validate_template(TemplateBody=template_body_val)",
+    "completion_normalized": "cloudformation.validate_template(TemplateBody=template_body_val)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ntemplate_body_val = b\"hello-2\"\ntemplate_url_val = \"example-2\"\n\n# Write the boto3 client call for `validate_template` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.validate_template(TemplateBody=template_body_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.validate_template",
+          [
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.16732406616211,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.validate_template",
+        [
+          "TemplateBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.168405055999756,
+    "backend": "ollama"
+  }
+}

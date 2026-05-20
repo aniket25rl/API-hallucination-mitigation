@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"tmp/to-delete.txt\"\n\n# Delete the object.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = s3.delete_object(Bucket=bucket, Key=key)\n",
+    "completion_normalized": "s3.delete_object(Bucket=bucket, Key=key)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"tmp/to-delete.txt\"\n\n# Delete the object.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.delete_object(Bucket=bucket, Key=key)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_object",
+          [
+            "Bucket",
+            "Key"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.3710260391235352,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_object",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.3718647956848145,
+    "backend": "ollama"
+  }
+}

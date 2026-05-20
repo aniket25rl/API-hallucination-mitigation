@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_list_resource_compliance_summaries_05979_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.list_resource_compliance_summaries",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nfilters_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_resource_compliance_summaries` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.list_resource_compliance_summaries\nRequired parameters:\n- None\nOptional parameters:\n- Filters\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nfilters_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_resource_compliance_summaries` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.list_resource_compliance_summaries(Filters=[{'Key': 'example-2', 'Values': ['example-2']}], NextToken='example-2', MaxResults=10)",
+    "completion_normalized": "ssm.list_resource_compliance_summaries(Filters=[{'Key': 'example-2', 'Values': ['example-2']}], NextToken='example-2', MaxResults=10)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nfilters_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_resource_compliance_summaries` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_resource_compliance_summaries(Filters=[{'Key': 'example-2', 'Values': ['example-2']}], NextToken='example-2', MaxResults=10)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.list_resource_compliance_summaries",
+          [
+            "Filters",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.754355907440186,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.list_resource_compliance_summaries",
+        [
+          "Filters",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.75508713722229,
+    "backend": "ollama"
+  }
+}

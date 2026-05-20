@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sns_list_tags_for_resource_04342_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.list_tags_for_resource",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sns client to invoke `list_tags_for_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sns client to invoke `list_tags_for_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.list_tags_for_resource(ResourceArn=arg_resource_arn)",
+    "completion_normalized": "sns.list_tags_for_resource(ResourceArn=arg_resource_arn)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sns client to invoke `list_tags_for_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.list_tags_for_resource(ResourceArn=arg_resource_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.list_tags_for_resource",
+          [
+            "ResourceArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.295878171920776,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.list_tags_for_resource",
+        [
+          "ResourceArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.296406030654907,
+    "backend": "ollama"
+  }
+}

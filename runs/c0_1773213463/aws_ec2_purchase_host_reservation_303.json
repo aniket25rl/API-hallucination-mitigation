@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_purchase_host_reservation_303",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.purchase_host_reservation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nhost_id_set = \"example\"\noffering_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `purchase_host_reservation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.purchase_host_reservation(HostIdSet=[host_id_set], OfferingId=offering_id)",
+  "completion_normalized": "ec2.purchase_host_reservation(HostIdSet=[host_id_set], OfferingId=offering_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nhost_id_set = \"example\"\noffering_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `purchase_host_reservation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.purchase_host_reservation(HostIdSet=[host_id_set], OfferingId=offering_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.purchase_host_reservation",
+        [
+          "HostIdSet",
+          "OfferingId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9539189338684082,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 115
+  }
+}

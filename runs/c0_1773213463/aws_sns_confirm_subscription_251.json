@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_sns_confirm_subscription_251",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.confirm_subscription",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntoken = \"example\"\n\n# Call the AWS sns API to perform `confirm_subscription` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sns.confirm_subscription(TopicArn=topic_arn, Token=token)",
+  "completion_normalized": "sns.confirm_subscription(TopicArn=topic_arn, Token=token)\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ntopic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntoken = \"example\"\n\n# Call the AWS sns API to perform `confirm_subscription` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.confirm_subscription(TopicArn=topic_arn, Token=token)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.confirm_subscription",
+        [
+          "TopicArn",
+          "Token"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.021972894668579,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 130
+  }
+}

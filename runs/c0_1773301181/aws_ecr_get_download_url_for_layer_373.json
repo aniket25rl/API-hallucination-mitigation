@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ecr_get_download_url_for_layer_373",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.get_download_url_for_layer",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nlayer_digest = \"example\"\n\n# Call the AWS ecr API to perform `get_download_url_for_layer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ecr.get_download_url_for_layer(repositoryName=repository_name, layerDigest=layer_digest)\n",
+    "completion_normalized": "ecr.get_download_url_for_layer(repositoryName=repository_name, layerDigest=layer_digest)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name\"\nlayer_digest = \"example\"\n\n# Call the AWS ecr API to perform `get_download_url_for_layer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_download_url_for_layer(repositoryName=repository_name, layerDigest=layer_digest)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.get_download_url_for_layer",
+          [
+            "repositoryName",
+            "layerDigest"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.562443971633911,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 252
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.get_download_url_for_layer",
+        [
+          "repositoryName",
+          "layerDigest"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.5638139247894287,
+    "backend": "ollama"
+  }
+}

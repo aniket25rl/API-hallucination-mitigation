@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_start_metric_streams_209",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.start_metric_streams",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnames = \"example\"\n\n# Call the AWS cloudwatch API to perform `start_metric_streams` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = cloudwatch.start_metric_stream(Name=names)\n",
+  "completion_normalized": "cloudwatch.start_metric_stream(Name=names)\n",
+  "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnames = \"example\"\n\n# Call the AWS cloudwatch API to perform `start_metric_streams` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudwatch.start_metric_stream(Name=names)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudwatch.start_metric_stream",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: cloudwatch.start_metric_stream",
+      "Target API cloudwatch.start_metric_streams not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.5529987812042236,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 172
+  }
+}

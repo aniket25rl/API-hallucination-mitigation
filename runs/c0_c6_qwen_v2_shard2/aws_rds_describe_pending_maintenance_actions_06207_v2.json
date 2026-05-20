@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_pending_maintenance_actions_06207_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_pending_maintenance_actions",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_pending_maintenance_actions` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_pending_maintenance_actions` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_pending_maintenance_actions(DependentServiceIdentifier=resource_identifier_val, Filters=[{'Name': 'resource_identifier', 'Values': [resource_identifier_val]}])",
+    "completion_normalized": "rds.describe_pending_maintenance_actions(DependentServiceIdentifier=resource_identifier_val, Filters=[{'Name': 'resource_identifier', 'Values': [resource_identifier_val]}])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_pending_maintenance_actions` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_pending_maintenance_actions(DependentServiceIdentifier=resource_identifier_val, Filters=[{'Name': 'resource_identifier', 'Values': [resource_identifier_val]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.describe_pending_maintenance_actions",
+          [
+            "DependentServiceIdentifier",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for rds.describe_pending_maintenance_actions: {'DependentServiceIdentifier'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.17772388458252,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_pending_maintenance_actions",
+        [
+          "ResourceIdentifier",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 26.090672969818115,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.describe_pending_maintenance_actions(ResourceIdentifier=resource_identifier_val, Filters=[{'Name': 'resource_identifier', 'Values': [resource_identifier_val]}])",
+    "completion_normalized": "rds.describe_pending_maintenance_actions(ResourceIdentifier=resource_identifier_val, Filters=[{'Name': 'resource_identifier', 'Values': [resource_identifier_val]}])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_pending_maintenance_actions` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_pending_maintenance_actions(ResourceIdentifier=resource_identifier_val, Filters=[{'Name': 'resource_identifier', 'Values': [resource_identifier_val]}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_pending_maintenance_actions",
+          [
+            "ResourceIdentifier",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.911088943481445,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 346
+    }
+  }
+}

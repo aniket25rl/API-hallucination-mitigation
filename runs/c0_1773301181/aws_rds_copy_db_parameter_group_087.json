@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_parameter_group_087",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.copy_db_parameter_group(\n    SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier,\n    TargetDBParameterGroupIdentifier=target_dbparameter<\uff5cbegin\u2581of\u2581sentence\uff5c>identifier,\n    TargetDBParameterGroupDescription=target_dbparameter_group_description\n)\n",
+    "completion_normalized": "rds.copy_db_parameter_group(\n    SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier,\n    TargetDBParameterGroupIdentifier=target_dbparameter<\uff5cbegin\u2581of\u2581sentence\uff5c>identifier,\n    TargetDBParameterGroupDescription=target_dbparameter_group_description\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_parameter_group(\n    SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier,\n    TargetDBParameterGroupIdentifier=target_dbparameter<\uff5cbegin\u2581of\u2581sentence\uff5c>identifier,\n    TargetDBParameterGroupDescription=target_dbparameter_group_description\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.991282224655151,
+      "done_reason": "stop",
+      "eval_count": 63,
+      "prompt_eval_count": 272
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.904314994812012,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.copy_db_parameter_group(\n    SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier,\n    TargetDBParameterGroupIdentifier=target_dbparameter<\uff5cbegin\u2581of\u2581sentence\uff5c>_dbparameter_group_identifier,\n    TargetDBParameterGroupDescription=target_dbparameter_",
+    "completion_normalized": "rds.copy_db_parameter_group(\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_identifier = \"example\"\ntarget_dbparameter_group_description = \"example\"\n\n# Call the AWS rds API to perform `copy_db_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_parameter_group(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.910959005355835,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 341
+    }
+  }
+}

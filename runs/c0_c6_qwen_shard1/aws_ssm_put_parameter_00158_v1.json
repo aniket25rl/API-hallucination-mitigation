@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_ssm_put_parameter_00158_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.put_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_value = \"example-1\"\narg_description = \"example description 1\"\narg_type = \"example-1\"\n\n# Use the existing ssm client to invoke `put_parameter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_value = \"example-1\"\narg_description = \"example description 1\"\narg_type = \"example-1\"\n\n# Use the existing ssm client to invoke `put_parameter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.put_parameter(Name=arg_name, Value=arg_value, Description=arg_description, Type=arg_type)",
+    "completion_normalized": "ssm.put_parameter(Name=arg_name, Value=arg_value, Description=arg_description, Type=arg_type)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_name = \"example-name-1\"\narg_value = \"example-1\"\narg_description = \"example description 1\"\narg_type = \"example-1\"\n\n# Use the existing ssm client to invoke `put_parameter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.put_parameter(Name=arg_name, Value=arg_value, Description=arg_description, Type=arg_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.put_parameter",
+          [
+            "Name",
+            "Value",
+            "Description",
+            "Type"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.916260957717896,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.put_parameter",
+        [
+          "Name",
+          "Value",
+          "Description",
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 10.917427062988281,
+    "backend": "ollama"
+  }
+}

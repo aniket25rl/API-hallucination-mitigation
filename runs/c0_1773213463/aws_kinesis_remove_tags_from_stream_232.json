@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_remove_tags_from_stream_232",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.remove_tags_from_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntag_keys = \"example\"\n\n# Call the AWS kinesis API to perform `remove_tags_from_stream` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kinesis.remove_tags_from_stream(StreamName=\"your_stream_name\", TagKeys=[tag_keys])",
+  "completion_normalized": "kinesis.remove_tags_from_stream(StreamName=\"your_stream_name\", TagKeys=[tag_keys])\n",
+  "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntag_keys = \"example\"\n\n# Call the AWS kinesis API to perform `remove_tags_from_stream` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kinesis.remove_tags_from_stream(StreamName=\"your_stream_name\", TagKeys=[tag_keys])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.remove_tags_from_stream",
+        [
+          "StreamName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8131699562072754,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 107
+  }
+}

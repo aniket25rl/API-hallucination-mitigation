@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_deployment_135",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_deployment",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `create_deployment` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigateway.create_deployment(restApiId=rest_api_id, stageName='dev')\n",
+  "completion_normalized": "apigateway.create_deployment(restApiId=rest_api_id, stageName='dev')\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `create_deployment` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.create_deployment(restApiId=rest_api_id, stageName='dev')\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_deployment",
+        [
+          "restApiId",
+          "stageName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.5290470123291016,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 29,
+    "prompt_eval_count": 179
+  }
+}

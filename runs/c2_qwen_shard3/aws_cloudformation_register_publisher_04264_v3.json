@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_register_publisher_04264_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.register_publisher",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_accept_terms_and_conditions = \"example-3\"\ninput_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `register_publisher` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.register_publisher\nRequired parameters:\n- None\nOptional parameters:\n- AcceptTermsAndConditions\n- ConnectionArn\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_accept_terms_and_conditions = \"example-3\"\ninput_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `register_publisher` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.register_publisher(AcceptTermsAndConditions=input_accept_terms_and_conditions, ConnectionArn=input_connection_arn)",
+    "completion_normalized": "cloudformation.register_publisher(AcceptTermsAndConditions=input_accept_terms_and_conditions, ConnectionArn=input_connection_arn)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_accept_terms_and_conditions = \"example-3\"\ninput_connection_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `register_publisher` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.register_publisher(AcceptTermsAndConditions=input_accept_terms_and_conditions, ConnectionArn=input_connection_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.register_publisher",
+          [
+            "AcceptTermsAndConditions",
+            "ConnectionArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.57674503326416,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 246
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.register_publisher",
+        [
+          "AcceptTermsAndConditions",
+          "ConnectionArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.577701091766357,
+    "backend": "ollama"
+  }
+}

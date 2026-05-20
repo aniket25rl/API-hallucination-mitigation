@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_vpc_link_156",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_vpc_link",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nvpc_link_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `get_vpc_link` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.get_vpc_link(VpcLinkId=vpc_link_id)",
+  "completion_normalized": "apigateway.get_vpc_link(VpcLinkId=vpc_link_id)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nvpc_link_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `get_vpc_link` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_vpc_link(VpcLinkId=vpc_link_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_vpc_link",
+        [
+          "VpcLinkId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.get_vpc_link: {'vpcLinkId'}",
+      "Invalid params for apigateway.get_vpc_link: {'VpcLinkId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.6676480770111084,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 113
+  }
+}

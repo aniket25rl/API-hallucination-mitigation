@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_list_tags_for_stream_00050_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.list_tags_for_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_stream_name = \"example-name-1\"\narg_exclusive_start_tag_key = \"example-1\"\n\n# Use the existing kinesis client to invoke `list_tags_for_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_stream_name = \"example-name-1\"\narg_exclusive_start_tag_key = \"example-1\"\n\n# Use the existing kinesis client to invoke `list_tags_for_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.list_tags_for_stream(StreamName=arg_stream_name, ExclusiveStartTagKey=arg_exclusive_start_tag_key)",
+    "completion_normalized": "kinesis.list_tags_for_stream(StreamName=arg_stream_name, ExclusiveStartTagKey=arg_exclusive_start_tag_key)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_stream_name = \"example-name-1\"\narg_exclusive_start_tag_key = \"example-1\"\n\n# Use the existing kinesis client to invoke `list_tags_for_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.list_tags_for_stream(StreamName=arg_stream_name, ExclusiveStartTagKey=arg_exclusive_start_tag_key)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.list_tags_for_stream",
+          [
+            "StreamName",
+            "ExclusiveStartTagKey"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.427901268005371,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.list_tags_for_stream",
+        [
+          "StreamName",
+          "ExclusiveStartTagKey"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.4288289546966553,
+    "backend": "ollama"
+  }
+}

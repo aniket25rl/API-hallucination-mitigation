@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_delete_stream_325",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.delete_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `delete_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "kinesis.delete_stream(StreamName='your_stream_name')\n",
+    "completion_normalized": "kinesis.delete_stream(StreamName='your_stream_name')\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\n\n# Call the AWS kinesis API to perform `delete_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.delete_stream(StreamName='your_stream_name')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.delete_stream",
+          [
+            "StreamName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.2869861125946045,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 226
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.delete_stream",
+        [
+          "StreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.287731885910034,
+    "backend": "ollama"
+  }
+}

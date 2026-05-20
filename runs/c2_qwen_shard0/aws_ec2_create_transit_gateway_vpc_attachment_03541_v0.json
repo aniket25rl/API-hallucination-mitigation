@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_vpc_attachment_03541_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_vpc_attachment",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_id = \"example-id-0\"\nvpc_id = \"example-id-0\"\nsubnet_ids = \"example-0\"\noptions = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ec2 API to perform `create_transit_gateway_vpc_attachment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_transit_gateway_vpc_attachment\nRequired parameters:\n- TransitGatewayId\n- VpcId\n- SubnetIds\nOptional parameters:\n- Options\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_id = \"example-id-0\"\nvpc_id = \"example-id-0\"\nsubnet_ids = \"example-0\"\noptions = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ec2 API to perform `create_transit_gateway_vpc_attachment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_vpc_attachment(TransitGatewayId=transit_gateway_id, VpcId=vpc_id, SubnetIds=subnet_ids, Options=options, TagSpecifications=tag_specifications)",
+    "completion_normalized": "ec2.create_transit_gateway_vpc_attachment(TransitGatewayId=transit_gateway_id, VpcId=vpc_id, SubnetIds=subnet_ids, Options=options, TagSpecifications=tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_id = \"example-id-0\"\nvpc_id = \"example-id-0\"\nsubnet_ids = \"example-0\"\noptions = \"example-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS ec2 API to perform `create_transit_gateway_vpc_attachment` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_vpc_attachment(TransitGatewayId=transit_gateway_id, VpcId=vpc_id, SubnetIds=subnet_ids, Options=options, TagSpecifications=tag_specifications)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_vpc_attachment",
+          [
+            "TransitGatewayId",
+            "VpcId",
+            "SubnetIds",
+            "Options",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.693915843963623,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 278
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_vpc_attachment",
+        [
+          "TransitGatewayId",
+          "VpcId",
+          "SubnetIds",
+          "Options",
+          "TagSpecifications"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.694863080978394,
+    "backend": "ollama"
+  }
+}

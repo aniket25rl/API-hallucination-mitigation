@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_cluster_098",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\nengine = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.create_db_cluster(DBClusterIdentifier=dbcluster_identifier, Engine=engine)",
+    "completion_normalized": "rds.create_db_cluster(DBClusterIdentifier=dbcluster_identifier, Engine=engine)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example\"\nengine = \"example\"\n\n# Call the AWS rds API to perform `create_db_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_cluster(DBClusterIdentifier=dbcluster_identifier, Engine=engine)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_cluster",
+          [
+            "DBClusterIdentifier",
+            "Engine"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.290147066116333,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_cluster",
+        [
+          "DBClusterIdentifier",
+          "Engine"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.292459726333618,
+    "backend": "ollama"
+  }
+}

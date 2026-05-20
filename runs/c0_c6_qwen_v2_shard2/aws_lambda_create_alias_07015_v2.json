@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_alias_07015_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_alias",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\nrouting_config_val = \"example-2\"\n\n# Write the boto3 client call for `create_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\nrouting_config_val = \"example-2\"\n\n# Write the boto3 client call for `create_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_alias(\n    FunctionName=function_name_val,\n    Name=name_val,\n    FunctionVersion=function_version_val,\n    Description=description_val,\n    RoutingConfig=routing_config_val\n)",
+    "completion_normalized": "lam.create_alias(\n    FunctionName=function_name_val,\n    Name=name_val,\n    FunctionVersion=function_version_val,\n    Description=description_val,\n    RoutingConfig=routing_config_val\n)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name_val = \"my-function-2\"\nname_val = \"example-name-2\"\nfunction_version_val = \"example-2\"\ndescription_val = \"example description 2\"\nrouting_config_val = \"example-2\"\n\n# Write the boto3 client call for `create_alias` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_alias(\n    FunctionName=function_name_val,\n    Name=name_val,\n    FunctionVersion=function_version_val,\n    Description=description_val,\n    RoutingConfig=routing_config_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_alias",
+          [
+            "FunctionName",
+            "Name",
+            "FunctionVersion",
+            "Description",
+            "RoutingConfig"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.750823974609375,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_alias",
+        [
+          "FunctionName",
+          "Name",
+          "FunctionVersion",
+          "Description",
+          "RoutingConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.752366781234741,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_delete_load_balancer_06288_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.delete_load_balancer",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_load_balancer` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_load_balancer` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.delete_load_balancer(LoadBalancerArn=input_load_balancer_arn)",
+    "completion_normalized": "elbv2.delete_load_balancer(LoadBalancerArn=input_load_balancer_arn)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_load_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `delete_load_balancer` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.delete_load_balancer(LoadBalancerArn=input_load_balancer_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.delete_load_balancer",
+          [
+            "LoadBalancerArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.59416913986206,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.delete_load_balancer",
+        [
+          "LoadBalancerArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.595231056213379,
+    "backend": "ollama"
+  }
+}

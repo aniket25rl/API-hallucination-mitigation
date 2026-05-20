@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_managed_insight_rules_07640_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_managed_insight_rules",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_managed_rules = \"example-3\"\n\n# Return the response from calling `put_managed_insight_rules` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_managed_rules = \"example-3\"\n\n# Return the response from calling `put_managed_insight_rules` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_managed_insight_rules(ManagedInsightRules=[{'Name': input_managed_rules}])",
+    "completion_normalized": "cloudwatch.put_managed_insight_rules(ManagedInsightRules=[{'Name': input_managed_rules}])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_managed_rules = \"example-3\"\n\n# Return the response from calling `put_managed_insight_rules` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_managed_insight_rules(ManagedInsightRules=[{'Name': input_managed_rules}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.put_managed_insight_rules",
+          [
+            "ManagedInsightRules"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for cloudwatch.put_managed_insight_rules: {'ManagedRules'}",
+        "Invalid params for cloudwatch.put_managed_insight_rules: {'ManagedInsightRules'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.340914964675903,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_managed_insight_rules",
+        [
+          "ManagedRules"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 27.38505792617798,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudwatch.put_managed_insight_rules(ManagedRules=[{'Name': input_managed_rules}])",
+    "completion_normalized": "cloudwatch.put_managed_insight_rules(ManagedRules=[{'Name': input_managed_rules}])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\ninput_managed_rules = \"example-3\"\n\n# Return the response from calling `put_managed_insight_rules` on the AWS cloudwatch client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_managed_insight_rules(ManagedRules=[{'Name': input_managed_rules}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_managed_insight_rules",
+          [
+            "ManagedRules"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.042541742324829,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 312
+    }
+  }
+}

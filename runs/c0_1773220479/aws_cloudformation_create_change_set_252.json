@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_change_set_252",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_change_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = cloudformation.create_change_set(\n    StackName=stack_name,\n    ChangeSetName=change_set_name,\n    TemplateBody=template_body,\n    Parameters=parameters,\n    Capabilities=['CAPABILITY_IAM'],\n    Change",
+    "completion_normalized": "cloudformation.create_change_set(\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_change_set(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.9933788776397705,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 251
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.399105072021484,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.create_change_set(\n    StackName=stack_name,\n    ChangeSetName=change_set_name,\n    TemplateBody=template_body,\n    Parameters=parameters,\n    Capabilities=capabilities,\n    ResourcesToImport=resources_",
+    "completion_normalized": "cloudformation.create_change_set(\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_change_set(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.404975891113281,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 320
+    }
+  }
+}

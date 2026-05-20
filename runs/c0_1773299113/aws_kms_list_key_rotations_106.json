@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_kms_list_key_rotations_106",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.list_key_rotations",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\n\n# Call the AWS kms API to perform `list_key_rotations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "kms.list_key_rotations(KeyId=key_id)",
+    "completion_normalized": "kms.list_key_rotations(KeyId=key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\n\n# Call the AWS kms API to perform `list_key_rotations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.list_key_rotations(KeyId=key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.list_key_rotations",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.1693227291107178,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.list_key_rotations",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.1700830459594727,
+    "backend": "ollama"
+  }
+}

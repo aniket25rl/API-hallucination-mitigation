@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_create_backup_03649_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.create_backup",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users0\"\nbackup_name = \"example-name-0\"\n\n# Call the AWS dynamodb API to perform `create_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users0\"\nbackup_name = \"example-name-0\"\n\n# Call the AWS dynamodb API to perform `create_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.create_backup(TableName=table_name, BackupName=backup_name)",
+    "completion_normalized": "dynamodb.create_backup(TableName=table_name, BackupName=backup_name)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users0\"\nbackup_name = \"example-name-0\"\n\n# Call the AWS dynamodb API to perform `create_backup` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.create_backup(TableName=table_name, BackupName=backup_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.create_backup",
+          [
+            "TableName",
+            "BackupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.427459239959717,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.create_backup",
+        [
+          "TableName",
+          "BackupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.428364992141724,
+    "backend": "ollama"
+  }
+}

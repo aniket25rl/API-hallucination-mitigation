@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_allocate_ipam_pool_cidr_06145_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.allocate_ipam_pool_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id-0\"\ndry_run = \"example-0\"\ncidr = \"example-0\"\n\n# Call the AWS ec2 API to perform `allocate_ipam_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id-0\"\ndry_run = \"example-0\"\ncidr = \"example-0\"\n\n# Call the AWS ec2 API to perform `allocate_ipam_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.allocate_ipam_pool_cidr(DryRun=dry_run, IpamPoolId=ipam_pool_id, Cidr=cidr)",
+    "completion_normalized": "ec2.allocate_ipam_pool_cidr(DryRun=dry_run, IpamPoolId=ipam_pool_id, Cidr=cidr)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nipam_pool_id = \"example-id-0\"\ndry_run = \"example-0\"\ncidr = \"example-0\"\n\n# Call the AWS ec2 API to perform `allocate_ipam_pool_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.allocate_ipam_pool_cidr(DryRun=dry_run, IpamPoolId=ipam_pool_id, Cidr=cidr)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.allocate_ipam_pool_cidr",
+          [
+            "DryRun",
+            "IpamPoolId",
+            "Cidr"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.694182872772217,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.allocate_ipam_pool_cidr",
+        [
+          "DryRun",
+          "IpamPoolId",
+          "Cidr"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.694901943206787,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_local_gateway_virtual_interface_groups_02373_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_local_gateway_virtual_interface_groups",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_virtual_interface_group_ids = \"example-0\"\nfilters = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_local_gateway_virtual_interface_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_virtual_interface_group_ids = \"example-0\"\nfilters = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_local_gateway_virtual_interface_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_local_gateway_virtual_interface_groups(VirtualInterfaceGroupIds=[local_gateway_virtual_interface_group_ids], Filters=[filters])",
+    "completion_normalized": "ec2.describe_local_gateway_virtual_interface_groups(VirtualInterfaceGroupIds=[local_gateway_virtual_interface_group_ids], Filters=[filters])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_virtual_interface_group_ids = \"example-0\"\nfilters = \"example-0\"\n\n# Call the AWS ec2 API to perform `describe_local_gateway_virtual_interface_groups` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_local_gateway_virtual_interface_groups(VirtualInterfaceGroupIds=[local_gateway_virtual_interface_group_ids], Filters=[filters])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_local_gateway_virtual_interface_groups",
+          [
+            "VirtualInterfaceGroupIds",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_local_gateway_virtual_interface_groups: {'VirtualInterfaceGroupIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.130615949630737,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.describe_local_gateway_virtual_interface_groups",
+        [
+          "VirtualInterfaceGroupIds",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.describe_local_gateway_virtual_interface_groups: {'VirtualInterfaceGroupIds'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.132029056549072,
+    "backend": "ollama"
+  }
+}

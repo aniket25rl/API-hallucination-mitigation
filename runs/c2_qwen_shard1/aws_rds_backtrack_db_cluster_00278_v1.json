@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_backtrack_db_cluster_00278_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.backtrack_db_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_backtrack_to = \"example-1\"\narg_force = \"example-1\"\narg_use_earliest_time_on_point_in_time_unavailable = \"example-1\"\n\n# Use the existing rds client to invoke `backtrack_db_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.backtrack_db_cluster\nRequired parameters:\n- DBClusterIdentifier\n- BacktrackTo\nOptional parameters:\n- Force\n- UseEarliestTimeOnPointInTimeUnavailable\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_backtrack_to = \"example-1\"\narg_force = \"example-1\"\narg_use_earliest_time_on_point_in_time_unavailable = \"example-1\"\n\n# Use the existing rds client to invoke `backtrack_db_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.backtrack_db_cluster(DBClusterIdentifier=arg_dbcluster_identifier, BacktrackTo=arg_backtrack_to, Force=arg_force, UseEarliestTimeOnPointInTimeUnavailable=arg_use_earliest_time_on_point_in_time_unavailable)",
+    "completion_normalized": "rds.backtrack_db_cluster(DBClusterIdentifier=arg_dbcluster_identifier, BacktrackTo=arg_backtrack_to, Force=arg_force, UseEarliestTimeOnPointInTimeUnavailable=arg_use_earliest_time_on_point_in_time_unavailable)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_backtrack_to = \"example-1\"\narg_force = \"example-1\"\narg_use_earliest_time_on_point_in_time_unavailable = \"example-1\"\n\n# Use the existing rds client to invoke `backtrack_db_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.backtrack_db_cluster(DBClusterIdentifier=arg_dbcluster_identifier, BacktrackTo=arg_backtrack_to, Force=arg_force, UseEarliestTimeOnPointInTimeUnavailable=arg_use_earliest_time_on_point_in_time_unavailable)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.backtrack_db_cluster",
+          [
+            "DBClusterIdentifier",
+            "BacktrackTo",
+            "Force",
+            "UseEarliestTimeOnPointInTimeUnavailable"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.359479904174805,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 265
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.backtrack_db_cluster",
+        [
+          "DBClusterIdentifier",
+          "BacktrackTo",
+          "Force",
+          "UseEarliestTimeOnPointInTimeUnavailable"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.360699892044067,
+    "backend": "ollama"
+  }
+}

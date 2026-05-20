@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_rest_apis_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_rest_apis",
+    "prompt": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_rest_apis\nRequired parameters:\n- None\nOptional parameters:\n- position\n- limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = apigw.get_rest_apis()\n",
+    "completion_normalized": "apigw.get_rest_apis()\n",
+    "full_code": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigw.get_rest_apis()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_rest_apis",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.530196189880371,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_rest_apis",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.5309851169586182,
+    "backend": "ollama"
+  }
+}

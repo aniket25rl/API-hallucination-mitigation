@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_create_table_00667_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.create_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nattribute_definitions_val = \"example-2\"\ntable_name_val = \"Users2\"\nkey_schema_val = \"example-2\"\nlocal_secondary_indexes_val = \"example-2\"\nglobal_secondary_indexes_val = \"example-2\"\n\n# Write the boto3 client call for `create_table` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.create_table\nRequired parameters:\n- AttributeDefinitions\n- TableName\n- KeySchema\nOptional parameters:\n- LocalSecondaryIndexes\n- GlobalSecondaryIndexes\n- BillingMode\n- ProvisionedThroughput\n- StreamSpecification\n- SSESpecification\n- Tags\n- TableClass\n- DeletionProtectionEnabled\n- WarmThroughput\n- ResourcePolicy\n- OnDemandThroughput\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nattribute_definitions_val = \"example-2\"\ntable_name_val = \"Users2\"\nkey_schema_val = \"example-2\"\nlocal_secondary_indexes_val = \"example-2\"\nglobal_secondary_indexes_val = \"example-2\"\n\n# Write the boto3 client call for `create_table` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.create_table(TableName=table_name_val, KeySchema=[{'AttributeName': key_schema_val, 'KeyType': 'HASH'}], AttributeDefinitions=[{'AttributeName': attribute_definitions_val, 'AttributeType': 'S'}], BillingMode='PAY_PER_REQUEST')",
+    "completion_normalized": "dynamodb.create_table(TableName=table_name_val, KeySchema=[{'AttributeName': key_schema_val, 'KeyType': 'HASH'}], AttributeDefinitions=[{'AttributeName': attribute_definitions_val, 'AttributeType': 'S'}], BillingMode='PAY_PER_REQUEST')\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nattribute_definitions_val = \"example-2\"\ntable_name_val = \"Users2\"\nkey_schema_val = \"example-2\"\nlocal_secondary_indexes_val = \"example-2\"\nglobal_secondary_indexes_val = \"example-2\"\n\n# Write the boto3 client call for `create_table` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.create_table(TableName=table_name_val, KeySchema=[{'AttributeName': key_schema_val, 'KeyType': 'HASH'}], AttributeDefinitions=[{'AttributeName': attribute_definitions_val, 'AttributeType': 'S'}], BillingMode='PAY_PER_REQUEST')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.create_table",
+          [
+            "TableName",
+            "KeySchema",
+            "AttributeDefinitions",
+            "BillingMode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.72476601600647,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 307
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.create_table",
+        [
+          "TableName",
+          "KeySchema",
+          "AttributeDefinitions",
+          "BillingMode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.725701093673706,
+    "backend": "ollama"
+  }
+}

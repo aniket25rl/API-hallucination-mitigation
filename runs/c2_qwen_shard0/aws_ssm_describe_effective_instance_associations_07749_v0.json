@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_effective_instance_associations_07749_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_effective_instance_associations",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_id = \"i-0123456789abc000\"\nmax_results = 10\nnext_token = \"example-0\"\n\n# Call the AWS ssm API to perform `describe_effective_instance_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.describe_effective_instance_associations\nRequired parameters:\n- InstanceId\nOptional parameters:\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_id = \"i-0123456789abc000\"\nmax_results = 10\nnext_token = \"example-0\"\n\n# Call the AWS ssm API to perform `describe_effective_instance_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_effective_instance_associations(InstanceId=instance_id, MaxResults=max_results, NextToken=next_token)",
+    "completion_normalized": "ssm.describe_effective_instance_associations(InstanceId=instance_id, MaxResults=max_results, NextToken=next_token)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_id = \"i-0123456789abc000\"\nmax_results = 10\nnext_token = \"example-0\"\n\n# Call the AWS ssm API to perform `describe_effective_instance_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_effective_instance_associations(InstanceId=instance_id, MaxResults=max_results, NextToken=next_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_effective_instance_associations",
+          [
+            "InstanceId",
+            "MaxResults",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.858984231948853,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 245
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_effective_instance_associations",
+        [
+          "InstanceId",
+          "MaxResults",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.85970902442932,
+    "backend": "ollama"
+  }
+}

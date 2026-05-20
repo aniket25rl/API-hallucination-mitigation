@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_logs_update_delivery_configuration_06302_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.update_delivery_configuration",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\narg_record_fields = \"example-1\"\narg_field_delimiter = \"example-1\"\n\n# Use the existing logs client to invoke `update_delivery_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\narg_record_fields = \"example-1\"\narg_field_delimiter = \"example-1\"\n\n# Use the existing logs client to invoke `update_delivery_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.update_delivery_configuration(DeliveryConfigurationId=arg_id, RecordFields=arg_record_fields, FieldDelimiter=arg_field_delimiter)",
+    "completion_normalized": "logs.update_delivery_configuration(DeliveryConfigurationId=arg_id, RecordFields=arg_record_fields, FieldDelimiter=arg_field_delimiter)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\narg_record_fields = \"example-1\"\narg_field_delimiter = \"example-1\"\n\n# Use the existing logs client to invoke `update_delivery_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.update_delivery_configuration(DeliveryConfigurationId=arg_id, RecordFields=arg_record_fields, FieldDelimiter=arg_field_delimiter)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.update_delivery_configuration",
+          [
+            "DeliveryConfigurationId",
+            "RecordFields",
+            "FieldDelimiter"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.update_delivery_configuration: {'id'}",
+        "Invalid params for logs.update_delivery_configuration: {'DeliveryConfigurationId', 'FieldDelimiter', 'RecordFields'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.319561958312988,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.update_delivery_configuration",
+        [
+          "DeliveryConfigurationId",
+          "RecordFields",
+          "FieldDelimiter"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.update_delivery_configuration: {'id'}",
+      "Invalid params for logs.update_delivery_configuration: {'DeliveryConfigurationId', 'FieldDelimiter', 'RecordFields'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 34.19654202461243,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.update_delivery_configuration(DeliveryConfigurationId=arg_id, RecordFields=[arg_record_fields], FieldDelimiter=arg_field_delimiter)",
+    "completion_normalized": "logs.update_delivery_configuration(DeliveryConfigurationId=arg_id, RecordFields=[arg_record_fields], FieldDelimiter=arg_field_delimiter)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_id = \"example-id-1\"\narg_record_fields = \"example-1\"\narg_field_delimiter = \"example-1\"\n\n# Use the existing logs client to invoke `update_delivery_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.update_delivery_configuration(DeliveryConfigurationId=arg_id, RecordFields=[arg_record_fields], FieldDelimiter=arg_field_delimiter)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.update_delivery_configuration",
+          [
+            "DeliveryConfigurationId",
+            "RecordFields",
+            "FieldDelimiter"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.update_delivery_configuration: {'id'}",
+        "Invalid params for logs.update_delivery_configuration: {'DeliveryConfigurationId', 'FieldDelimiter', 'RecordFields'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.874585151672363,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 305
+    }
+  }
+}

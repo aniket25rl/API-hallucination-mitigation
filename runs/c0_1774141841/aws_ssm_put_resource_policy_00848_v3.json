@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_put_resource_policy_00848_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.put_resource_policy",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_id = \"example-id-3\"\ninput_policy_hash = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `put_resource_policy` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_id = \"example-id-3\"\ninput_policy_hash = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `put_resource_policy` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.put_resource_policy(ResourceArn=input_resource_arn, Policy=input_policy, PolicyId=input_policy_id, PolicyHash=input_policy_hash)",
+    "completion_normalized": "ssm.put_resource_policy(ResourceArn=input_resource_arn, Policy=input_policy, PolicyId=input_policy_id, PolicyHash=input_policy_hash)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_id = \"example-id-3\"\ninput_policy_hash = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `put_resource_policy` on the AWS ssm client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.put_resource_policy(ResourceArn=input_resource_arn, Policy=input_policy, PolicyId=input_policy_id, PolicyHash=input_policy_hash)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.put_resource_policy",
+          [
+            "ResourceArn",
+            "Policy",
+            "PolicyId",
+            "PolicyHash"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.623706102371216,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.put_resource_policy",
+        [
+          "ResourceArn",
+          "Policy",
+          "PolicyId",
+          "PolicyHash"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.624847888946533,
+    "backend": "ollama"
+  }
+}

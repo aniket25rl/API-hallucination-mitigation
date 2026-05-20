@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_03744_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ninput_detector_name = \"example-name-3\"\ninput_evaluation_frequency = \"example-3\"\n\n# Return the response from calling `create_log_anomaly_detector` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.create_log_anomaly_detector\nRequired parameters:\n- logGroupArnList\nOptional parameters:\n- detectorName\n- evaluationFrequency\n- filterPattern\n- kmsKeyId\n- anomalyVisibilityTime\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ninput_detector_name = \"example-name-3\"\ninput_evaluation_frequency = \"example-3\"\n\n# Return the response from calling `create_log_anomaly_detector` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_log_anomaly_detector(logGroupArnList=[input_log_group_arn_list], detectorName=input_detector_name, evaluationFrequency=input_evaluation_frequency)",
+    "completion_normalized": "logs.create_log_anomaly_detector(logGroupArnList=[input_log_group_arn_list], detectorName=input_detector_name, evaluationFrequency=input_evaluation_frequency)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_log_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ninput_detector_name = \"example-name-3\"\ninput_evaluation_frequency = \"example-3\"\n\n# Return the response from calling `create_log_anomaly_detector` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(logGroupArnList=[input_log_group_arn_list], detectorName=input_detector_name, evaluationFrequency=input_evaluation_frequency)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.create_log_anomaly_detector",
+          [
+            "logGroupArnList",
+            "detectorName",
+            "evaluationFrequency"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.5902419090271,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.create_log_anomaly_detector",
+        [
+          "logGroupArnList",
+          "detectorName",
+          "evaluationFrequency"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.591441869735718,
+    "backend": "ollama"
+  }
+}

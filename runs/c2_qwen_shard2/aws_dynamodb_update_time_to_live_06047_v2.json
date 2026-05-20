@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_time_to_live_06047_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_time_to_live",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\ntime_to_live_specification_val = \"example-2\"\n\n# Write the boto3 client call for `update_time_to_live` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.update_time_to_live\nRequired parameters:\n- TableName\n- TimeToLiveSpecification\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\ntime_to_live_specification_val = \"example-2\"\n\n# Write the boto3 client call for `update_time_to_live` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.update_time_to_live(TableName=table_name_val, TimeToLiveSpecification={'Enabled': True, 'AttributeName': time_to_live_specification_val})",
+    "completion_normalized": "dynamodb.update_time_to_live(TableName=table_name_val, TimeToLiveSpecification={'Enabled': True, 'AttributeName': time_to_live_specification_val})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\ntime_to_live_specification_val = \"example-2\"\n\n# Write the boto3 client call for `update_time_to_live` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_time_to_live(TableName=table_name_val, TimeToLiveSpecification={'Enabled': True, 'AttributeName': time_to_live_specification_val})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.update_time_to_live",
+          [
+            "TableName",
+            "TimeToLiveSpecification"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.753203868865967,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_time_to_live",
+        [
+          "TableName",
+          "TimeToLiveSpecification"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.754372119903564,
+    "backend": "ollama"
+  }
+}

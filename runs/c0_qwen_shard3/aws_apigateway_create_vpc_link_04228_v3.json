@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_vpc_link_04228_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_vpc_link",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_name = \"example-name-3\"\ninput_target_arns = \"arn:aws:service:region:123456789012:resource/example\"\ninput_description = \"example description 3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_vpc_link` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_name = \"example-name-3\"\ninput_target_arns = \"arn:aws:service:region:123456789012:resource/example\"\ninput_description = \"example description 3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_vpc_link` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_vpc_link(\n    name=input_name,\n    targetArns=input_target_arns,\n    description=input_description,\n    tags=input_tags\n)",
+    "completion_normalized": "apigateway.create_vpc_link(\n    name=input_name,\n    targetArns=input_target_arns,\n    description=input_description,\n    tags=input_tags\n)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_name = \"example-name-3\"\ninput_target_arns = \"arn:aws:service:region:123456789012:resource/example\"\ninput_description = \"example description 3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `create_vpc_link` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_vpc_link(\n    name=input_name,\n    targetArns=input_target_arns,\n    description=input_description,\n    tags=input_tags\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_vpc_link",
+          [
+            "name",
+            "targetArns",
+            "description",
+            "tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.096558094024658,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 209
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_vpc_link",
+        [
+          "name",
+          "targetArns",
+          "description",
+          "tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.09760570526123,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_kms_replicate_key_04904_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.replicate_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_replica_region = \"example-3\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_bypass_policy_lockout_safety_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `replicate_key` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.replicate_key\nRequired parameters:\n- KeyId\n- ReplicaRegion\nOptional parameters:\n- Policy\n- BypassPolicyLockoutSafetyCheck\n- Description\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_replica_region = \"example-3\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_bypass_policy_lockout_safety_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `replicate_key` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.replicate_key(KeyId=input_key_id, ReplicaRegion=input_replica_region, Policy=input_policy, BypassPolicyLockoutSafetyCheck=input_bypass_policy_lockout_safety_check)",
+    "completion_normalized": "kms.replicate_key(KeyId=input_key_id, ReplicaRegion=input_replica_region, Policy=input_policy, BypassPolicyLockoutSafetyCheck=input_bypass_policy_lockout_safety_check)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\ninput_key_id = \"example-id-3\"\ninput_replica_region = \"example-3\"\ninput_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_bypass_policy_lockout_safety_check = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `replicate_key` on the AWS kms client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.replicate_key(KeyId=input_key_id, ReplicaRegion=input_replica_region, Policy=input_policy, BypassPolicyLockoutSafetyCheck=input_bypass_policy_lockout_safety_check)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.replicate_key",
+          [
+            "KeyId",
+            "ReplicaRegion",
+            "Policy",
+            "BypassPolicyLockoutSafetyCheck"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.1510488986969,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 291
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.replicate_key",
+        [
+          "KeyId",
+          "ReplicaRegion",
+          "Policy",
+          "BypassPolicyLockoutSafetyCheck"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.152551889419556,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_cluster_to_point_in_time_00821_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_cluster_to_point_in_time",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example-0\"\nrestore_type = \"example-0\"\nsource_dbcluster_identifier = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_cluster_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example-0\"\nrestore_type = \"example-0\"\nsource_dbcluster_identifier = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_cluster_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_cluster_to_point_in_time(DBClusterIdentifier=dbcluster_identifier, RestoreType=restore_type, SourceDBClusterIdentifier=source_dbcluster_identifier)",
+    "completion_normalized": "rds.restore_db_cluster_to_point_in_time(DBClusterIdentifier=dbcluster_identifier, RestoreType=restore_type, SourceDBClusterIdentifier=source_dbcluster_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier = \"example-0\"\nrestore_type = \"example-0\"\nsource_dbcluster_identifier = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_cluster_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_cluster_to_point_in_time(DBClusterIdentifier=dbcluster_identifier, RestoreType=restore_type, SourceDBClusterIdentifier=source_dbcluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_cluster_to_point_in_time",
+          [
+            "DBClusterIdentifier",
+            "RestoreType",
+            "SourceDBClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.87603211402893,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_cluster_to_point_in_time",
+        [
+          "DBClusterIdentifier",
+          "RestoreType",
+          "SourceDBClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.878244161605835,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_bucket_analytics_configurations_05889_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_bucket_analytics_configurations",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontinuation_token = \"example-0\"\nexpected_bucket_owner = \"my-bucket-0\"\n\n# Call the AWS s3 API to perform `list_bucket_analytics_configurations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontinuation_token = \"example-0\"\nexpected_bucket_owner = \"my-bucket-0\"\n\n# Call the AWS s3 API to perform `list_bucket_analytics_configurations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.list_bucket_analytics_configurations(Bucket=bucket, ContinuationToken=continuation_token, ExpectedBucketOwner=expected_bucket_owner)",
+    "completion_normalized": "s3.list_bucket_analytics_configurations(Bucket=bucket, ContinuationToken=continuation_token, ExpectedBucketOwner=expected_bucket_owner)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket-0\"\ncontinuation_token = \"example-0\"\nexpected_bucket_owner = \"my-bucket-0\"\n\n# Call the AWS s3 API to perform `list_bucket_analytics_configurations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.list_bucket_analytics_configurations(Bucket=bucket, ContinuationToken=continuation_token, ExpectedBucketOwner=expected_bucket_owner)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.list_bucket_analytics_configurations",
+          [
+            "Bucket",
+            "ContinuationToken",
+            "ExpectedBucketOwner"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.338598966598511,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 169
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_bucket_analytics_configurations",
+        [
+          "Bucket",
+          "ContinuationToken",
+          "ExpectedBucketOwner"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 4.339778661727905,
+    "backend": "ollama"
+  }
+}

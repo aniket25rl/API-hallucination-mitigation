@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_base_path_mapping_02031_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_base_path_mapping",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\nbase_path_val = \"example-2\"\ndomain_name_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_base_path_mapping` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_base_path_mapping\nRequired parameters:\n- domainName\n- basePath\nOptional parameters:\n- domainNameId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\nbase_path_val = \"example-2\"\ndomain_name_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_base_path_mapping` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_base_path_mapping(domainName=domain_name_val, basePath=base_path_val, domainNameId=domain_name_id_val)",
+    "completion_normalized": "apigateway.get_base_path_mapping(domainName=domain_name_val, basePath=base_path_val, domainNameId=domain_name_id_val)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ndomain_name_val = \"example-name-2\"\nbase_path_val = \"example-2\"\ndomain_name_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_base_path_mapping` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_base_path_mapping(domainName=domain_name_val, basePath=base_path_val, domainNameId=domain_name_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_base_path_mapping",
+          [
+            "domainName",
+            "basePath",
+            "domainNameId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.02524209022522,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_base_path_mapping",
+        [
+          "domainName",
+          "basePath",
+          "domainNameId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.026407957077026,
+    "backend": "ollama"
+  }
+}

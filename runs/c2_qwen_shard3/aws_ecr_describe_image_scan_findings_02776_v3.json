@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_image_scan_findings_02776_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_image_scan_findings",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_repository_name = \"example-name-3\"\ninput_image_id = \"example-id-3\"\ninput_registry_id = \"example-id-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_image_scan_findings` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.describe_image_scan_findings\nRequired parameters:\n- repositoryName\n- imageId\nOptional parameters:\n- registryId\n- nextToken\n- maxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\ninput_repository_name = \"example-name-3\"\ninput_image_id = \"example-id-3\"\ninput_registry_id = \"example-id-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_image_scan_findings` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.describe_image_scan_findings(repositoryName=input_repository_name, imageId=input_image_id, registryId=input_registry_id, nextToken=input_next_token, maxResults=10)",
+    "completion_normalized": "ecr.describe_image_scan_findings(repositoryName=input_repository_name, imageId=input_image_id, registryId=input_registry_id, nextToken=input_next_token, maxResults=10)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\ninput_repository_name = \"example-name-3\"\ninput_image_id = \"example-id-3\"\ninput_registry_id = \"example-id-3\"\ninput_next_token = \"example-3\"\n\n# Return the response from calling `describe_image_scan_findings` on the AWS ecr client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.describe_image_scan_findings(repositoryName=input_repository_name, imageId=input_image_id, registryId=input_registry_id, nextToken=input_next_token, maxResults=10)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.describe_image_scan_findings",
+          [
+            "repositoryName",
+            "imageId",
+            "registryId",
+            "nextToken",
+            "maxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.271921157836914,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 257
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_image_scan_findings",
+        [
+          "repositoryName",
+          "imageId",
+          "registryId",
+          "nextToken",
+          "maxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.273296117782593,
+    "backend": "ollama"
+  }
+}

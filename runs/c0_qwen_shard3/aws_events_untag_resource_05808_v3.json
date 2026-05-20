@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_events_untag_resource_05808_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.untag_resource",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_tag_keys = [\"env\", \"team\"]\n\n# Return the response from calling `untag_resource` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_tag_keys = [\"env\", \"team\"]\n\n# Return the response from calling `untag_resource` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.untag_resource(ResourceArn=input_resource_arn, TagKeys=input_tag_keys)",
+    "completion_normalized": "events.untag_resource(ResourceArn=input_resource_arn, TagKeys=input_tag_keys)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_tag_keys = [\"env\", \"team\"]\n\n# Return the response from calling `untag_resource` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.untag_resource(ResourceArn=input_resource_arn, TagKeys=input_tag_keys)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.untag_resource",
+          [
+            "ResourceArn",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.untag_resource: {'ResourceARN'}",
+        "Invalid params for events.untag_resource: {'ResourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.25042724609375,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "events.untag_resource",
+        [
+          "ResourceArn",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for events.untag_resource: {'ResourceARN'}",
+      "Invalid params for events.untag_resource: {'ResourceArn'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.251348972320557,
+    "backend": "ollama"
+  }
+}

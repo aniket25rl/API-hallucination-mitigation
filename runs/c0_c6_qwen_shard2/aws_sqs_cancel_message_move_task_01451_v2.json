@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_sqs_cancel_message_move_task_01451_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.cancel_message_move_task",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ntask_handle_val = \"example-2\"\n\n# Write the boto3 client call for `cancel_message_move_task` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ntask_handle_val = \"example-2\"\n\n# Write the boto3 client call for `cancel_message_move_task` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.cancel_message_move_task(QueueUrl='your_queue_url', TaskHandle=task_handle_val)",
+    "completion_normalized": "sqs.cancel_message_move_task(QueueUrl='your_queue_url', TaskHandle=task_handle_val)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ntask_handle_val = \"example-2\"\n\n# Write the boto3 client call for `cancel_message_move_task` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.cancel_message_move_task(QueueUrl='your_queue_url', TaskHandle=task_handle_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sqs.cancel_message_move_task",
+          [
+            "QueueUrl",
+            "TaskHandle"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for sqs.cancel_message_move_task: {'QueueUrl'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.690353155136108,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.cancel_message_move_task",
+        [
+          "TaskHandle"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 21.23238492012024,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "sqs.cancel_message_move_task(TaskHandle=task_handle_val)",
+    "completion_normalized": "sqs.cancel_message_move_task(TaskHandle=task_handle_val)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ntask_handle_val = \"example-2\"\n\n# Write the boto3 client call for `cancel_message_move_task` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.cancel_message_move_task(TaskHandle=task_handle_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.cancel_message_move_task",
+          [
+            "TaskHandle"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.540098905563354,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 278
+    }
+  }
+}

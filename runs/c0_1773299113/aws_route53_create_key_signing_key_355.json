@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_key_signing_key_355",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_key_signing_key",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhosted_zone_id = \"example-id\"\nkey_management_service_arn = \"arn:aws:service:region:123456789012:resource/example\"\nname = \"example-name\"\nstatus = \"example\"\n\n# Call the AWS route53 API to perform `create_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "route53.create_key_signing_key(\n    CallerReference=caller_reference,\n    HostedZoneId=hosted_zone_id,\n    KeyManagementServiceArn=key_management_service_arn,\n    Name=name,\n    Status=status\n)",
+    "completion_normalized": "route53.create_key_signing_key(\n    CallerReference=caller_reference,\n    HostedZoneId=hosted_zone_id,\n    KeyManagementServiceArn=key_management_service_arn,\n    Name=name,\n    Status=status\n)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhosted_zone_id = \"example-id\"\nkey_management_service_arn = \"arn:aws:service:region:123456789012:resource/example\"\nname = \"example-name\"\nstatus = \"example\"\n\n# Call the AWS route53 API to perform `create_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_key_signing_key(\n    CallerReference=caller_reference,\n    HostedZoneId=hosted_zone_id,\n    KeyManagementServiceArn=key_management_service_arn,\n    Name=name,\n    Status=status\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.create_key_signing_key",
+          [
+            "CallerReference",
+            "HostedZoneId",
+            "KeyManagementServiceArn",
+            "Name",
+            "Status"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.043808937072754,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.create_key_signing_key",
+        [
+          "CallerReference",
+          "HostedZoneId",
+          "KeyManagementServiceArn",
+          "Name",
+          "Status"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 7.044852256774902,
+    "backend": "ollama"
+  }
+}

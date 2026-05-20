@@ -1,0 +1,86 @@
+{
+  "task": {
+    "task_id": "aws_logs_list_log_anomaly_detectors_05242_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.list_log_anomaly_detectors",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_log_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_limit = \"example-1\"\n\n# Use the existing logs client to invoke `list_log_anomaly_detectors` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_log_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_limit = \"example-1\"\n\n# Use the existing logs client to invoke `list_log_anomaly_detectors` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.list_log_anomaly_detectors(logGroupArn=arg_filter_log_group_arn, limit=int(arg_limit))",
+    "completion_normalized": "logs.list_log_anomaly_detectors(logGroupArn=arg_filter_log_group_arn, limit=int(arg_limit))\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_log_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_limit = \"example-1\"\n\n# Use the existing logs client to invoke `list_log_anomaly_detectors` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_log_anomaly_detectors(logGroupArn=arg_filter_log_group_arn, limit=int(arg_limit))\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_log_anomaly_detectors",
+          [
+            "logGroupArn",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.list_log_anomaly_detectors: {'logGroupArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.698145151138306,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.list_log_anomaly_detectors",
+        [
+          "filterLogGroupArn",
+          "limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 33.27994704246521,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.list_log_anomaly_detectors(filterLogGroupArn=arg_filter_log_group_arn, limit=int(arg_limit))",
+    "completion_normalized": "logs.list_log_anomaly_detectors(filterLogGroupArn=arg_filter_log_group_arn, limit=int(arg_limit))\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_log_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_limit = \"example-1\"\n\n# Use the existing logs client to invoke `list_log_anomaly_detectors` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_log_anomaly_detectors(filterLogGroupArn=arg_filter_log_group_arn, limit=int(arg_limit))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.list_log_anomaly_detectors",
+          [
+            "filterLogGroupArn",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.5800199508667,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 315
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_inventory_configuration_417",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_inventory_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = s3.put_bucket_inventory_configuration(\n    Bucket=bucket,\n    Id=id,\n    InventoryConfiguration={\n        'Destination': {\n            'Bucket': bucket,\n            'Prefix': 'inventory/'",
+  "completion_normalized": "s3.put_bucket_inventory_configuration(\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_inventory_configuration(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 10.510654926300049,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 202
+  }
+}

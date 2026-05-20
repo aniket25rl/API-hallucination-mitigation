@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_key_signing_key_355",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_key_signing_key",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhosted_zone_id = \"example-id\"\nkey_management_service_arn = \"arn:aws:service:region:123456789012:resource/example\"\nname = \"example-name\"\nstatus = \"example\"\n\n# Call the AWS route53 API to perform `create_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.create_key_signing_key\nRequired parameters:\n- CallerReference\n- HostedZoneId\n- KeyManagementServiceArn\n- Name\n- Status\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhosted_zone_id = \"example-id\"\nkey_management_service_arn = \"arn:aws:service:region:123456789012:resource/example\"\nname = \"example-name\"\nstatus = \"example\"\n\n# Call the AWS route53 API to perform `create_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = route53.create_key_signing_key(\n    CallerReference=caller_reference,\n    HostedZoneId=hosted_zone_id,\n    KeyManagementServiceArn=key_management_service_arn,\n    Name=name,\n   ",
+    "completion_normalized": "route53.create_key_signing_key(\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhosted_zone_id = \"example-id\"\nkey_management_service_arn = \"arn:aws:service:region:123456789012:resource/example\"\nname = \"example-name\"\nstatus = \"example\"\n\n# Call the AWS route53 API to perform `create_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_key_signing_key(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.744501113891602,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 414
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 11.448966026306152,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = route53.create_key_signing_key(\n    CallerReference=caller_reference,\n    HostedZoneId=hosted_zone_id,\n    KeyManagementServiceArn=key_management_service_arn,\n    Name=name,\n   ",
+    "completion_normalized": "route53.create_key_signing_key(\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ncaller_reference = \"example\"\nhosted_zone_id = \"example-id\"\nkey_management_service_arn = \"arn:aws:service:region:123456789012:resource/example\"\nname = \"example-name\"\nstatus = \"example\"\n\n# Call the AWS route53 API to perform `create_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_key_signing_key(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.703572988510132,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 483
+    }
+  }
+}

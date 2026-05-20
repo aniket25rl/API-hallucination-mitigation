@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_describe_contributor_insights_223",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.describe_contributor_insights",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.describe_contributor_insights\nRequired parameters:\n- TableName\nOptional parameters:\n- IndexName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.describe_contributor_insights(TableName=table_name)\n",
+    "completion_normalized": "dynamodb.describe_contributor_insights(TableName=table_name)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_contributor_insights(TableName=table_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.describe_contributor_insights",
+          [
+            "TableName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.6001460552215576,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 324
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.describe_contributor_insights",
+        [
+          "TableName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.6010329723358154,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_usage_limit_03680_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_usage_limit",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_usage_limit_id = \"example-id-3\"\n\n# Return the response from calling `delete_usage_limit` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_usage_limit_id = \"example-id-3\"\n\n# Return the response from calling `delete_usage_limit` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.delete_usage_limit(UsageLimitId=input_usage_limit_id)",
+    "completion_normalized": "redshift.delete_usage_limit(UsageLimitId=input_usage_limit_id)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_usage_limit_id = \"example-id-3\"\n\n# Return the response from calling `delete_usage_limit` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.delete_usage_limit(UsageLimitId=input_usage_limit_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.delete_usage_limit",
+          [
+            "UsageLimitId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.740741968154907,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.delete_usage_limit",
+        [
+          "UsageLimitId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.741820812225342,
+    "backend": "ollama"
+  }
+}

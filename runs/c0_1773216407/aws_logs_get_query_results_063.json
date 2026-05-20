@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_query_results_063",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_query_results",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nquery_id = \"example-id\"\n\n# Call the AWS logs API to perform `get_query_results` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = logs.get_query_results(queryId=query_id)\n",
+  "completion_normalized": "logs.get_query_results(queryId=query_id)\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nquery_id = \"example-id\"\n\n# Call the AWS logs API to perform `get_query_results` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.get_query_results(queryId=query_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.get_query_results",
+        [
+          "queryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.836582899093628,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 174
+  }
+}

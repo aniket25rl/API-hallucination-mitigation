@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_list_compliance_items_06998_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.list_compliance_items",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_filters = \"example-1\"\narg_resource_ids = \"example-1\"\n\n# Use the existing ssm client to invoke `list_compliance_items` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.list_compliance_items\nRequired parameters:\n- None\nOptional parameters:\n- Filters\n- ResourceIds\n- ResourceTypes\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\narg_filters = \"example-1\"\narg_resource_ids = \"example-1\"\n\n# Use the existing ssm client to invoke `list_compliance_items` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.list_compliance_items(Filters=[arg_filters], ResourceIds=[arg_resource_ids])",
+    "completion_normalized": "ssm.list_compliance_items(Filters=[arg_filters], ResourceIds=[arg_resource_ids])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_filters = \"example-1\"\narg_resource_ids = \"example-1\"\n\n# Use the existing ssm client to invoke `list_compliance_items` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_compliance_items(Filters=[arg_filters], ResourceIds=[arg_resource_ids])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.list_compliance_items",
+          [
+            "Filters",
+            "ResourceIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.579784870147705,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 232
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.list_compliance_items",
+        [
+          "Filters",
+          "ResourceIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.580698013305664,
+    "backend": "ollama"
+  }
+}

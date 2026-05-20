@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_function_recursion_config_261",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_function_recursion_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = lam.put_function_concurrency_config(\n    FunctionName=function_name,\n    ReservedConcurrentExecutions=recursive_loop\n)\n",
+  "completion_normalized": "lam.put_function_concurrency_config(\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.put_function_concurrency_config(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.6185290813446045,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 41,
+    "prompt_eval_count": 189
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_event_subscription_052",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_event_subscription",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsubscription_name = \"example-name\"\nsns_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_event_subscription` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.create_event_subscription(\n    SubscriptionName=subscription_name,\n    SnsTopicArn=sns_topic_arn,\n    SourceType='cluster',\n    SourceIds=['example-cluster']\n)",
+  "completion_normalized": "redshift.create_event_subscription(\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nsubscription_name = \"example-name\"\nsns_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `create_event_subscription` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.create_event_subscription(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.821068048477173,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 39,
+    "prompt_eval_count": 137
+  }
+}

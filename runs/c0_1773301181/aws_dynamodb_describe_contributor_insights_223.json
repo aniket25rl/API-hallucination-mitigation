@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_describe_contributor_insights_223",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.describe_contributor_insights",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "dynamodb.describe_table(TableName=table_name)\n",
+    "completion_normalized": "dynamodb.describe_table(TableName=table_name)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_table(TableName=table_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.describe_table",
+          [
+            "TableName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API dynamodb.describe_contributor_insights not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.1801390647888184,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.describe_table",
+        [
+          "TableName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API dynamodb.describe_contributor_insights not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 3.732694149017334,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = dynamodb.describe_table(TableName=table_name)\n",
+    "completion_normalized": "dynamodb.describe_table(TableName=table_name)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `describe_contributor_insights` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.describe_table(TableName=table_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.describe_table",
+          [
+            "TableName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API dynamodb.describe_contributor_insights not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.5510551929473877,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 310
+    }
+  }
+}

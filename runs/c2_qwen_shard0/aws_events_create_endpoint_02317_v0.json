@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_events_create_endpoint_02317_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.create_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name-0\"\nrouting_config = \"example-0\"\nevent_buses = \"example-0\"\ndescription = \"example description 0\"\nreplication_config = \"example-0\"\n\n# Call the AWS events API to perform `create_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.create_endpoint\nRequired parameters:\n- Name\n- RoutingConfig\n- EventBuses\nOptional parameters:\n- Description\n- ReplicationConfig\n- RoleArn\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name-0\"\nrouting_config = \"example-0\"\nevent_buses = \"example-0\"\ndescription = \"example description 0\"\nreplication_config = \"example-0\"\n\n# Call the AWS events API to perform `create_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.create_endpoint(Name=name, RoutingConfig=routing_config, EventBuses=[event_buses], Description=description, ReplicationConfig=replication_config)",
+    "completion_normalized": "events.create_endpoint(Name=name, RoutingConfig=routing_config, EventBuses=[event_buses], Description=description, ReplicationConfig=replication_config)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name-0\"\nrouting_config = \"example-0\"\nevent_buses = \"example-0\"\ndescription = \"example description 0\"\nreplication_config = \"example-0\"\n\n# Call the AWS events API to perform `create_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.create_endpoint(Name=name, RoutingConfig=routing_config, EventBuses=[event_buses], Description=description, ReplicationConfig=replication_config)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.create_endpoint",
+          [
+            "Name",
+            "RoutingConfig",
+            "EventBuses",
+            "Description",
+            "ReplicationConfig"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.65482187271118,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 251
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.create_endpoint",
+        [
+          "Name",
+          "RoutingConfig",
+          "EventBuses",
+          "Description",
+          "ReplicationConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.655960083007812,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "task": {
+    "task_id": "aws_redshift_failover_primary_compute_02796_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.failover_primary_compute",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `failover_primary_compute` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `failover_primary_compute` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.failover_cluster(ClusterIdentifier=input_cluster_identifier)",
+    "completion_normalized": "redshift.failover_cluster(ClusterIdentifier=input_cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `failover_primary_compute` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.failover_cluster(ClusterIdentifier=input_cluster_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.failover_cluster",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: redshift.failover_cluster",
+        "Target API redshift.failover_primary_compute not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.730384826660156,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.failover_primary_compute",
+        [
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 32.26469135284424,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = redshift.failover_cluster(ClusterIdentifier=input_cluster_identifier)",
+    "completion_normalized": "redshift.failover_cluster(ClusterIdentifier=input_cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `failover_primary_compute` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.failover_cluster(ClusterIdentifier=input_cluster_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.failover_cluster",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: redshift.failover_cluster",
+        "Target API redshift.failover_primary_compute not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.23389196395874,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 199
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "redshift.failover_primary_compute(ClusterIdentifier=input_cluster_identifier)",
+    "completion_normalized": "redshift.failover_primary_compute(ClusterIdentifier=input_cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_identifier = \"example-3\"\n\n# Return the response from calling `failover_primary_compute` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.failover_primary_compute(ClusterIdentifier=input_cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.failover_primary_compute",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.29812502861023,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 267
+    }
+  }
+}

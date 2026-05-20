@@ -1,0 +1,97 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_ops_item_06294_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_ops_item",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_description = \"example description 1\"\narg_source = \"example-1\"\narg_title = \"example-1\"\narg_ops_item_type = \"example-1\"\narg_operational_data = \"example-1\"\n\n# Use the existing ssm client to invoke `create_ops_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_description = \"example description 1\"\narg_source = \"example-1\"\narg_title = \"example-1\"\narg_ops_item_type = \"example-1\"\narg_operational_data = \"example-1\"\n\n# Use the existing ssm client to invoke `create_ops_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.create_ops_item(description=arg_description, source=arg_source, title=arg_title, ops_item_type=arg_ops_item_type, operational_data=arg_operational_data)",
+    "completion_normalized": "ssm.create_ops_item(description=arg_description, source=arg_source, title=arg_title, ops_item_type=arg_ops_item_type, operational_data=arg_operational_data)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_description = \"example description 1\"\narg_source = \"example-1\"\narg_title = \"example-1\"\narg_ops_item_type = \"example-1\"\narg_operational_data = \"example-1\"\n\n# Use the existing ssm client to invoke `create_ops_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_ops_item(description=arg_description, source=arg_source, title=arg_title, ops_item_type=arg_ops_item_type, operational_data=arg_operational_data)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.create_ops_item",
+          [
+            "description",
+            "source",
+            "title",
+            "ops_item_type",
+            "operational_data"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.create_ops_item: {'Source', 'Description', 'Title'}",
+        "Invalid params for ssm.create_ops_item: {'source', 'title', 'operational_data', 'ops_item_type', 'description'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.38745903968811,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_ops_item",
+        [
+          "Description",
+          "Source",
+          "Title",
+          "OpsItemType",
+          "OperationalData"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 35.8054780960083,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ssm.create_ops_item(Description=arg_description, Source=arg_source, Title=arg_title, OpsItemType=arg_ops_item_type, OperationalData=arg_operational_data)",
+    "completion_normalized": "ssm.create_ops_item(Description=arg_description, Source=arg_source, Title=arg_title, OpsItemType=arg_ops_item_type, OperationalData=arg_operational_data)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\narg_description = \"example description 1\"\narg_source = \"example-1\"\narg_title = \"example-1\"\narg_ops_item_type = \"example-1\"\narg_operational_data = \"example-1\"\n\n# Use the existing ssm client to invoke `create_ops_item` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_ops_item(Description=arg_description, Source=arg_source, Title=arg_title, OpsItemType=arg_ops_item_type, OperationalData=arg_operational_data)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.create_ops_item",
+          [
+            "Description",
+            "Source",
+            "Title",
+            "OpsItemType",
+            "OperationalData"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.415584802627563,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 412
+    }
+  }
+}

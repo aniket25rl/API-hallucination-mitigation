@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_instance_from_db_snapshot_05717_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_instance_from_db_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbsnapshot_identifier = \"example-0\"\ndbinstance_class = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_db_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.restore_db_instance_from_db_snapshot\nRequired parameters:\n- DBInstanceIdentifier\nOptional parameters:\n- DBSnapshotIdentifier\n- DBInstanceClass\n- Port\n- AvailabilityZone\n- DBSubnetGroupName\n- MultiAZ\n- PubliclyAccessible\n- AutoMinorVersionUpgrade\n- LicenseModel\n- DBName\n- Engine\n- Iops\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbsnapshot_identifier = \"example-0\"\ndbinstance_class = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_db_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_instance_from_db_snapshot(DBInstanceIdentifier=dbinstance_identifier, DBSnapshotIdentifier=dbsnapshot_identifier, DBInstanceClass=dbinstance_class)",
+    "completion_normalized": "rds.restore_db_instance_from_db_snapshot(DBInstanceIdentifier=dbinstance_identifier, DBSnapshotIdentifier=dbsnapshot_identifier, DBInstanceClass=dbinstance_class)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ndbsnapshot_identifier = \"example-0\"\ndbinstance_class = \"example-0\"\n\n# Call the AWS rds API to perform `restore_db_instance_from_db_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_instance_from_db_snapshot(DBInstanceIdentifier=dbinstance_identifier, DBSnapshotIdentifier=dbsnapshot_identifier, DBInstanceClass=dbinstance_class)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_instance_from_db_snapshot",
+          [
+            "DBInstanceIdentifier",
+            "DBSnapshotIdentifier",
+            "DBInstanceClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.980509996414185,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 298
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_instance_from_db_snapshot",
+        [
+          "DBInstanceIdentifier",
+          "DBSnapshotIdentifier",
+          "DBInstanceClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.981276988983154,
+    "backend": "ollama"
+  }
+}

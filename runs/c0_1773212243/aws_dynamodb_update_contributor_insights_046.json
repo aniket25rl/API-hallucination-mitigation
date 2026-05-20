@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_contributor_insights_046",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_contributor_insights",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\ncontributor_insights_action = \"example\"\n\n# Call the AWS dynamodb API to perform `update_contributor_insights` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "dynamodb.update_contributor_insights(TableName=table_name, ContributorInsightsAction=contributor_insights_action)",
+  "completion_normalized": "dynamodb.update_contributor_insights(TableName=table_name, ContributorInsightsAction=contributor_insights_action)\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\ncontributor_insights_action = \"example\"\n\n# Call the AWS dynamodb API to perform `update_contributor_insights` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_contributor_insights(TableName=table_name, ContributorInsightsAction=contributor_insights_action)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_contributor_insights",
+        [
+          "TableName",
+          "ContributorInsightsAction"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9109539985656738,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 117
+  }
+}

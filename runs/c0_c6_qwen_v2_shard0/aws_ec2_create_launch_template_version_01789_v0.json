@@ -1,0 +1,94 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_launch_template_version_01789_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_launch_template_version",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_data = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_launch_template_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_data = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_launch_template_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_launch_template_version(LaunchTemplateName=launch_template_data, DryRun=dry_run, ClientToken=client_token)",
+    "completion_normalized": "ec2.create_launch_template_version(LaunchTemplateName=launch_template_data, DryRun=dry_run, ClientToken=client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_data = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_launch_template_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_launch_template_version(LaunchTemplateName=launch_template_data, DryRun=dry_run, ClientToken=client_token)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_launch_template_version",
+          [
+            "LaunchTemplateName",
+            "DryRun",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_launch_template_version: {'LaunchTemplateData'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.146329879760742,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_launch_template_version",
+        [
+          "LaunchTemplateName",
+          "DryRun",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.create_launch_template_version: {'LaunchTemplateData'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 39.03138494491577,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.create_launch_template_version(LaunchTemplateName=launch_template_data, DryRun=dry_run, ClientToken=client_token)",
+    "completion_normalized": "ec2.create_launch_template_version(LaunchTemplateName=launch_template_data, DryRun=dry_run, ClientToken=client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_data = \"example-0\"\ndry_run = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_launch_template_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_launch_template_version(LaunchTemplateName=launch_template_data, DryRun=dry_run, ClientToken=client_token)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_launch_template_version",
+          [
+            "LaunchTemplateName",
+            "DryRun",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_launch_template_version: {'LaunchTemplateData'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.883200883865356,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 358
+    }
+  }
+}

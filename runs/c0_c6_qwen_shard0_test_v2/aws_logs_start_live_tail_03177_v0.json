@@ -1,0 +1,122 @@
+{
+  "task": {
+    "task_id": "aws_logs_start_live_tail_03177_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.start_live_tail",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers = \"example-0\"\nlog_stream_names = \"example-0\"\nlog_stream_name_prefixes = \"logs/0/\"\n\n# Call the AWS logs API to perform `start_live_tail` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers = \"example-0\"\nlog_stream_names = \"example-0\"\nlog_stream_name_prefixes = \"logs/0/\"\n\n# Call the AWS logs API to perform `start_live_tail` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.start_query(logGroupName=log_group_identifiers, logStreamNames=[log_stream_names], logStreamNamePrefixes=[log_stream_name_prefixes])",
+    "completion_normalized": "logs.start_query(logGroupName=log_group_identifiers, logStreamNames=[log_stream_names], logStreamNamePrefixes=[log_stream_name_prefixes])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers = \"example-0\"\nlog_stream_names = \"example-0\"\nlog_stream_name_prefixes = \"logs/0/\"\n\n# Call the AWS logs API to perform `start_live_tail` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.start_query(logGroupName=log_group_identifiers, logStreamNames=[log_stream_names], logStreamNamePrefixes=[log_stream_name_prefixes])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.start_query",
+          [
+            "logGroupName",
+            "logStreamNames",
+            "logStreamNamePrefixes"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.start_query: {'startTime', 'queryString', 'endTime'}",
+        "Invalid params for logs.start_query: {'logStreamNames', 'logStreamNamePrefixes'}",
+        "Target API logs.start_live_tail not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.026200771331787,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.start_live_tail",
+        [
+          "logGroupIdentifiers",
+          "logStreamNames",
+          "logStreamNamePrefixes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.914555311203003,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = logs.start_query(logGroupName=log_group_identifiers, queryString=\"fields @timestamp, @message\", startTime=-3600)",
+    "completion_normalized": "logs.start_query(logGroupName=log_group_identifiers, queryString=\"fields @timestamp, @message\", startTime=-3600)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers = \"example-0\"\nlog_stream_names = \"example-0\"\nlog_stream_name_prefixes = \"logs/0/\"\n\n# Call the AWS logs API to perform `start_live_tail` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.start_query(logGroupName=log_group_identifiers, queryString=\"fields @timestamp, @message\", startTime=-3600)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.start_query",
+          [
+            "logGroupName",
+            "queryString",
+            "startTime"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.start_query: {'endTime'}",
+        "Target API logs.start_live_tail not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.3518760204315186,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 213
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.start_live_tail(logGroupIdentifiers=[log_group_identifiers], logStreamNames=[log_stream_names], logStreamNamePrefixes=[log_stream_name_prefixes])",
+    "completion_normalized": "logs.start_live_tail(logGroupIdentifiers=[log_group_identifiers], logStreamNames=[log_stream_names], logStreamNamePrefixes=[log_stream_name_prefixes])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifiers = \"example-0\"\nlog_stream_names = \"example-0\"\nlog_stream_name_prefixes = \"logs/0/\"\n\n# Call the AWS logs API to perform `start_live_tail` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.start_live_tail(logGroupIdentifiers=[log_group_identifiers], logStreamNames=[log_stream_names], logStreamNamePrefixes=[log_stream_name_prefixes])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.start_live_tail",
+          [
+            "logGroupIdentifiers",
+            "logStreamNames",
+            "logStreamNamePrefixes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.533191919326782,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 347
+    }
+  }
+}

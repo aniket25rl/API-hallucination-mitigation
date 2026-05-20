@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_update_log_anomaly_detector_02275_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.update_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nenabled_val = \"example-2\"\nevaluation_frequency_val = \"example-2\"\nfilter_pattern_val = \"example-2\"\n\n# Write the boto3 client call for `update_log_anomaly_detector` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.update_log_anomaly_detector\nRequired parameters:\n- anomalyDetectorArn\n- enabled\nOptional parameters:\n- evaluationFrequency\n- filterPattern\n- anomalyVisibilityTime\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nenabled_val = \"example-2\"\nevaluation_frequency_val = \"example-2\"\nfilter_pattern_val = \"example-2\"\n\n# Write the boto3 client call for `update_log_anomaly_detector` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.update_log_anomaly_detector(anomalyDetectorArn=anomaly_detector_arn_val, enabled=enabled_val, evaluationFrequency=evaluation_frequency_val, filterPattern=filter_pattern_val)",
+    "completion_normalized": "logs.update_log_anomaly_detector(anomalyDetectorArn=anomaly_detector_arn_val, enabled=enabled_val, evaluationFrequency=evaluation_frequency_val, filterPattern=filter_pattern_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nenabled_val = \"example-2\"\nevaluation_frequency_val = \"example-2\"\nfilter_pattern_val = \"example-2\"\n\n# Write the boto3 client call for `update_log_anomaly_detector` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.update_log_anomaly_detector(anomalyDetectorArn=anomaly_detector_arn_val, enabled=enabled_val, evaluationFrequency=evaluation_frequency_val, filterPattern=filter_pattern_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.update_log_anomaly_detector",
+          [
+            "anomalyDetectorArn",
+            "enabled",
+            "evaluationFrequency",
+            "filterPattern"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.474167108535767,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.update_log_anomaly_detector",
+        [
+          "anomalyDetectorArn",
+          "enabled",
+          "evaluationFrequency",
+          "filterPattern"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.474974155426025,
+    "backend": "ollama"
+  }
+}

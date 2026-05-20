@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_default_cluster_parameters_05008_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_default_cluster_parameters",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_parameter_group_family = \"example-3\"\ninput_max_records = \"example-3\"\ninput_marker = \"example-3\"\n\n# Return the response from calling `describe_default_cluster_parameters` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.describe_default_cluster_parameters\nRequired parameters:\n- ParameterGroupFamily\nOptional parameters:\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_parameter_group_family = \"example-3\"\ninput_max_records = \"example-3\"\ninput_marker = \"example-3\"\n\n# Return the response from calling `describe_default_cluster_parameters` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_default_cluster_parameters(ParameterGroupFamily=input_parameter_group_family, MaxRecords=input_max_records, Marker=input_marker)",
+    "completion_normalized": "redshift.describe_default_cluster_parameters(ParameterGroupFamily=input_parameter_group_family, MaxRecords=input_max_records, Marker=input_marker)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_parameter_group_family = \"example-3\"\ninput_max_records = \"example-3\"\ninput_marker = \"example-3\"\n\n# Return the response from calling `describe_default_cluster_parameters` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_default_cluster_parameters(ParameterGroupFamily=input_parameter_group_family, MaxRecords=input_max_records, Marker=input_marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_default_cluster_parameters",
+          [
+            "ParameterGroupFamily",
+            "MaxRecords",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.72384285926819,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_default_cluster_parameters",
+        [
+          "ParameterGroupFamily",
+          "MaxRecords",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.724517107009888,
+    "backend": "ollama"
+  }
+}

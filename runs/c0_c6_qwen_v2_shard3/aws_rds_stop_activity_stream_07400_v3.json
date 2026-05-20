@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_rds_stop_activity_stream_07400_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.stop_activity_stream",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_apply_immediately = \"example-3\"\n\n# Return the response from calling `stop_activity_stream` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_apply_immediately = \"example-3\"\n\n# Return the response from calling `stop_activity_stream` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.stop_activity_stream(ARN=input_resource_arn, ApplyImmediately=input_apply_immediately)",
+    "completion_normalized": "rds.stop_activity_stream(ARN=input_resource_arn, ApplyImmediately=input_apply_immediately)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_apply_immediately = \"example-3\"\n\n# Return the response from calling `stop_activity_stream` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.stop_activity_stream(ARN=input_resource_arn, ApplyImmediately=input_apply_immediately)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.stop_activity_stream",
+          [
+            "ARN",
+            "ApplyImmediately"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.stop_activity_stream: {'ResourceArn'}",
+        "Invalid params for rds.stop_activity_stream: {'ARN'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.590568780899048,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.stop_activity_stream",
+        [
+          "ResourceArn",
+          "ApplyImmediately"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 31.80892300605774,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.stop_activity_stream(ResourceArn=input_resource_arn, ApplyImmediately=input_apply_immediately)",
+    "completion_normalized": "rds.stop_activity_stream(ResourceArn=input_resource_arn, ApplyImmediately=input_apply_immediately)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_apply_immediately = \"example-3\"\n\n# Return the response from calling `stop_activity_stream` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.stop_activity_stream(ResourceArn=input_resource_arn, ApplyImmediately=input_apply_immediately)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.stop_activity_stream",
+          [
+            "ResourceArn",
+            "ApplyImmediately"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.214921951293945,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 341
+    }
+  }
+}

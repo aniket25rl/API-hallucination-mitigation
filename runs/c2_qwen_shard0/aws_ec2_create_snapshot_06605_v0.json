@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_snapshot_06605_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id-0\"\ndescription = \"example description 0\"\noutpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `create_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_snapshot\nRequired parameters:\n- VolumeId\nOptional parameters:\n- Description\n- OutpostArn\n- TagSpecifications\n- Location\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id-0\"\ndescription = \"example description 0\"\noutpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `create_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_snapshot(VolumeId=volume_id, Description=description, OutpostArn=outpost_arn)",
+    "completion_normalized": "ec2.create_snapshot(VolumeId=volume_id, Description=description, OutpostArn=outpost_arn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id-0\"\ndescription = \"example description 0\"\noutpost_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `create_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_snapshot(VolumeId=volume_id, Description=description, OutpostArn=outpost_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_snapshot",
+          [
+            "VolumeId",
+            "Description",
+            "OutpostArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.19508409500122,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_snapshot",
+        [
+          "VolumeId",
+          "Description",
+          "OutpostArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 26.196078062057495,
+    "backend": "ollama"
+  }
+}

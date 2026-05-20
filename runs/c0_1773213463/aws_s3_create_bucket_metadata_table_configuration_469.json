@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_s3_create_bucket_metadata_table_configuration_469",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.create_bucket_metadata_table_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nmetadata_table_configuration = \"example\"\n\n# Call the AWS s3 API to perform `create_bucket_metadata_table_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\ns3.put_bucket_metadata_table_configuration(Bucket=bucket, MetadataTableConfiguration=metadata_table_configuration)\n```",
+  "completion_normalized": "s3.put_bucket_metadata_table_configuration(Bucket=bucket, MetadataTableConfiguration=metadata_table_configuration)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nmetadata_table_configuration = \"example\"\n\n# Call the AWS s3 API to perform `create_bucket_metadata_table_configuration` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.put_bucket_metadata_table_configuration(Bucket=bucket, MetadataTableConfiguration=metadata_table_configuration)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.put_bucket_metadata_table_configuration",
+        [
+          "Bucket",
+          "MetadataTableConfiguration"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: s3.put_bucket_metadata_table_configuration",
+      "Target API s3.create_bucket_metadata_table_configuration not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.389145851135254,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 25,
+    "prompt_eval_count": 116
+  }
+}

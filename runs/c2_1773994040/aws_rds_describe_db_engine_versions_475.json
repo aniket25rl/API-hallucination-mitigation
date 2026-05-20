@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_engine_versions_475",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_engine_versions",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\n\n# Call the AWS rds API to perform `describe_db_engine_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_engine_versions\nRequired parameters:\n- None\nOptional parameters:\n- Engine\n- EngineVersion\n- DBParameterGroupFamily\n- Filters\n- MaxRecords\n- Marker\n- DefaultOnly\n- ListSupportedCharacterSets\n- ListSupportedTimezones\n- IncludeAll\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\n\n# Call the AWS rds API to perform `describe_db_engine_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_engine_versions(\n)\n",
+    "completion_normalized": "rds.describe_db_engine_versions(\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\n\n# Call the AWS rds API to perform `describe_db_engine_versions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_engine_versions(\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_engine_versions",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.4662420749664307,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 356
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_engine_versions",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.4670369625091553,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_data_404",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_data",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "cloudwatch.get_metric_data(MetricDataQueries=metric_data_queries, StartTime=start_time, EndTime=end_time)",
+  "completion_normalized": "cloudwatch.get_metric_data(MetricDataQueries=metric_data_queries, StartTime=start_time, EndTime=end_time)\n",
+  "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudwatch.get_metric_data(MetricDataQueries=metric_data_queries, StartTime=start_time, EndTime=end_time)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.get_metric_data",
+        [
+          "MetricDataQueries",
+          "StartTime",
+          "EndTime"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.3459038734436035,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 157
+  }
+}

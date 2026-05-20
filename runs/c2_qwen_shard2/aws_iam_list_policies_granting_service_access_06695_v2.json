@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_policies_granting_service_access_06695_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_policies_granting_service_access",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narn_val = \"arn:aws:service:region:123456789012:resource/example\"\nservice_namespaces_val = \"example-2\"\nmarker_val = \"example-2\"\n\n# Write the boto3 client call for `list_policies_granting_service_access` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_policies_granting_service_access\nRequired parameters:\n- Arn\n- ServiceNamespaces\nOptional parameters:\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\narn_val = \"arn:aws:service:region:123456789012:resource/example\"\nservice_namespaces_val = \"example-2\"\nmarker_val = \"example-2\"\n\n# Write the boto3 client call for `list_policies_granting_service_access` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_policies_granting_service_access(Arn=arn_val, ServiceNamespaces=service_namespaces_val, Marker=marker_val)",
+    "completion_normalized": "iam.list_policies_granting_service_access(Arn=arn_val, ServiceNamespaces=service_namespaces_val, Marker=marker_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narn_val = \"arn:aws:service:region:123456789012:resource/example\"\nservice_namespaces_val = \"example-2\"\nmarker_val = \"example-2\"\n\n# Write the boto3 client call for `list_policies_granting_service_access` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_policies_granting_service_access(Arn=arn_val, ServiceNamespaces=service_namespaces_val, Marker=marker_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_policies_granting_service_access",
+          [
+            "Arn",
+            "ServiceNamespaces",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.1174259185791,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 259
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_policies_granting_service_access",
+        [
+          "Arn",
+          "ServiceNamespaces",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.118546962738037,
+    "backend": "ollama"
+  }
+}

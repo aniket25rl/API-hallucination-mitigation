@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kms_decrypt_00151_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.decrypt",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nciphertext_blob_val = \"example-2\"\nencryption_context_val = \"example-2\"\ngrant_tokens_val = \"example-2\"\n\n# Write the boto3 client call for `decrypt` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nciphertext_blob_val = \"example-2\"\nencryption_context_val = \"example-2\"\ngrant_tokens_val = \"example-2\"\n\n# Write the boto3 client call for `decrypt` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.decrypt(CiphertextBlob=b64decode(ciphertext_blob_val), EncryptionContext=encryption_context_val, GrantTokens=grant_tokens_val)",
+    "completion_normalized": "kms.decrypt(CiphertextBlob=b64decode(ciphertext_blob_val), EncryptionContext=encryption_context_val, GrantTokens=grant_tokens_val)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nciphertext_blob_val = \"example-2\"\nencryption_context_val = \"example-2\"\ngrant_tokens_val = \"example-2\"\n\n# Write the boto3 client call for `decrypt` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.decrypt(CiphertextBlob=b64decode(ciphertext_blob_val), EncryptionContext=encryption_context_val, GrantTokens=grant_tokens_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.decrypt",
+          [
+            "CiphertextBlob",
+            "EncryptionContext",
+            "GrantTokens"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.177791118621826,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.decrypt",
+        [
+          "CiphertextBlob",
+          "EncryptionContext",
+          "GrantTokens"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.17880392074585,
+    "backend": "ollama"
+  }
+}

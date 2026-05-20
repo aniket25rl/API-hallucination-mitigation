@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_domain_name_access_associations_301",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_domain_name_access_associations",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\n\n# Call the AWS apigateway API to perform `get_domain_name_access_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_domain_name_access_associations\nRequired parameters:\n- None\nOptional parameters:\n- position\n- limit\n- resourceOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"apigateway.get_domain_name_access_associations\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\n\n# Call the AWS apigateway API to perform `get_domain_name_access_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\napigateway.get_domain_name_access_associations()\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\n\n# Call the AWS apigateway API to perform `get_domain_name_access_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.399590015411377,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 330
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_domain_name_access_associations",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.251605987548828,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"apigateway.get_domain_name_access_associations\",\n  \"kwargs\": {}\n}\n```",
+    "completion_normalized": "apigateway.get_domain_name_access_associations()\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\n\n# Call the AWS apigateway API to perform `get_domain_name_access_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_domain_name_access_associations()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_domain_name_access_associations",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.851029872894287,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 391
+    }
+  }
+}

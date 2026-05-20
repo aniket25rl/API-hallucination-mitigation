@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_update_maintenance_window_target_02659_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.update_maintenance_window_target",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id_val = \"example-id-2\"\nwindow_target_id_val = \"example-id-2\"\ntargets_val = \"example-2\"\nowner_information_val = \"example-2\"\n\n# Write the boto3 client call for `update_maintenance_window_target` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.update_maintenance_window_target\nRequired parameters:\n- WindowId\n- WindowTargetId\nOptional parameters:\n- Targets\n- OwnerInformation\n- Name\n- Description\n- Replace\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id_val = \"example-id-2\"\nwindow_target_id_val = \"example-id-2\"\ntargets_val = \"example-2\"\nowner_information_val = \"example-2\"\n\n# Write the boto3 client call for `update_maintenance_window_target` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.update_maintenance_window_target(WindowId=window_id_val, WindowTargetId=window_target_id_val, Targets=[targets_val], OwnerInformation=owner_information_val)",
+    "completion_normalized": "ssm.update_maintenance_window_target(WindowId=window_id_val, WindowTargetId=window_target_id_val, Targets=[targets_val], OwnerInformation=owner_information_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nwindow_id_val = \"example-id-2\"\nwindow_target_id_val = \"example-id-2\"\ntargets_val = \"example-2\"\nowner_information_val = \"example-2\"\n\n# Write the boto3 client call for `update_maintenance_window_target` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.update_maintenance_window_target(WindowId=window_id_val, WindowTargetId=window_target_id_val, Targets=[targets_val], OwnerInformation=owner_information_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.update_maintenance_window_target",
+          [
+            "WindowId",
+            "WindowTargetId",
+            "Targets",
+            "OwnerInformation"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.081480264663696,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.update_maintenance_window_target",
+        [
+          "WindowId",
+          "WindowTargetId",
+          "Targets",
+          "OwnerInformation"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.08229899406433,
+    "backend": "ollama"
+  }
+}

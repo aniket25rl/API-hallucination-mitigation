@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_reset_db_parameter_group_00840_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.reset_db_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbparameter_group_name = \"example-name-3\"\ninput_reset_all_parameters = \"example-3\"\ninput_parameters = \"example-3\"\n\n# Return the response from calling `reset_db_parameter_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbparameter_group_name = \"example-name-3\"\ninput_reset_all_parameters = \"example-3\"\ninput_parameters = \"example-3\"\n\n# Return the response from calling `reset_db_parameter_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.reset_db_parameter_group(\n    DBParameterGroupName=input_dbparameter_group_name,\n    ResetAllParameters=input_reset_all_parameters,\n    Parameters=input_parameters\n)",
+    "completion_normalized": "rds.reset_db_parameter_group(\n    DBParameterGroupName=input_dbparameter_group_name,\n    ResetAllParameters=input_reset_all_parameters,\n    Parameters=input_parameters\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbparameter_group_name = \"example-name-3\"\ninput_reset_all_parameters = \"example-3\"\ninput_parameters = \"example-3\"\n\n# Return the response from calling `reset_db_parameter_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.reset_db_parameter_group(\n    DBParameterGroupName=input_dbparameter_group_name,\n    ResetAllParameters=input_reset_all_parameters,\n    Parameters=input_parameters\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.reset_db_parameter_group",
+          [
+            "DBParameterGroupName",
+            "ResetAllParameters",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6289000511169434,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.reset_db_parameter_group",
+        [
+          "DBParameterGroupName",
+          "ResetAllParameters",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.629807710647583,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_attach_group_policy_492",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.attach_group_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `attach_group_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\niam.attach_group_policy(GroupName=group_name, PolicyArn=policy_arn)\n```",
+  "completion_normalized": "iam.attach_group_policy(GroupName=group_name, PolicyArn=policy_arn)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name\"\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `attach_group_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.attach_group_policy(GroupName=group_name, PolicyArn=policy_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.attach_group_policy",
+        [
+          "GroupName",
+          "PolicyArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.2434439659118652,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 133
+  }
+}

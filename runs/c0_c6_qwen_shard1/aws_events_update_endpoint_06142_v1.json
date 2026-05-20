@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_events_update_endpoint_06142_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.update_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_routing_config = \"example-1\"\n\n# Use the existing events client to invoke `update_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_routing_config = \"example-1\"\n\n# Use the existing events client to invoke `update_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.update_endpoint(Name=arg_name, Description=arg_description, RoutingConfig=arg_routing_config)",
+    "completion_normalized": "events.update_endpoint(Name=arg_name, Description=arg_description, RoutingConfig=arg_routing_config)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_routing_config = \"example-1\"\n\n# Use the existing events client to invoke `update_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.update_endpoint(Name=arg_name, Description=arg_description, RoutingConfig=arg_routing_config)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.update_endpoint",
+          [
+            "Name",
+            "Description",
+            "RoutingConfig"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.486186265945435,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.update_endpoint",
+        [
+          "Name",
+          "Description",
+          "RoutingConfig"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.487352132797241,
+    "backend": "ollama"
+  }
+}

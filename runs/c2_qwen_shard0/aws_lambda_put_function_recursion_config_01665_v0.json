@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_function_recursion_config_01665_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_function_recursion_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nrecursive_loop = \"example-0\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.put_function_recursion_config\nRequired parameters:\n- FunctionName\n- RecursiveLoop\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nrecursive_loop = \"example-0\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.put_function_recursion_config(FunctionName=function_name, RecursiveLoop=recursive_loop)",
+    "completion_normalized": "lam.put_function_recursion_config(FunctionName=function_name, RecursiveLoop=recursive_loop)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\nrecursive_loop = \"example-0\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.put_function_recursion_config(FunctionName=function_name, RecursiveLoop=recursive_loop)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.put_function_recursion_config",
+          [
+            "FunctionName",
+            "RecursiveLoop"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.499100923538208,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 219
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.put_function_recursion_config",
+        [
+          "FunctionName",
+          "RecursiveLoop"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.500080823898315,
+    "backend": "ollama"
+  }
+}

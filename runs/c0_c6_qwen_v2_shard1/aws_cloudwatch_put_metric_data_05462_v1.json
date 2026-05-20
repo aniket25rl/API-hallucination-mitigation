@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_data_05462_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_data",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_namespace = \"example-1\"\narg_metric_data = \"example-1\"\narg_entity_metric_data = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_data` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_namespace = \"example-1\"\narg_metric_data = \"example-1\"\narg_entity_metric_data = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_data` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_metric_data(Namespace=arg_namespace, MetricData=[{'MetricName': arg_metric_data, 'Dimensions': [{'Name': 'Entity', 'Value': arg_entity_metric_data}], 'Value': 1.0, 'Unit': 'None'}])",
+    "completion_normalized": "cloudwatch.put_metric_data(Namespace=arg_namespace, MetricData=[{'MetricName': arg_metric_data, 'Dimensions': [{'Name': 'Entity', 'Value': arg_entity_metric_data}], 'Value': 1.0, 'Unit': 'None'}])\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_namespace = \"example-1\"\narg_metric_data = \"example-1\"\narg_entity_metric_data = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_data` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_metric_data(Namespace=arg_namespace, MetricData=[{'MetricName': arg_metric_data, 'Dimensions': [{'Name': 'Entity', 'Value': arg_entity_metric_data}], 'Value': 1.0, 'Unit': 'None'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_metric_data",
+          [
+            "Namespace",
+            "MetricData"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.822302103042603,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_metric_data",
+        [
+          "Namespace",
+          "MetricData"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.82340097427368,
+    "backend": "ollama"
+  }
+}

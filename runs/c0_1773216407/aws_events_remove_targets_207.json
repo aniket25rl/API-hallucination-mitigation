@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_events_remove_targets_207",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.remove_targets",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nrule = \"example\"\nids = \"example\"\n\n# Call the AWS events API to perform `remove_targets` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = events.remove_targets(Rule=rule, Ids=ids)\n",
+  "completion_normalized": "events.remove_targets(Rule=rule, Ids=ids)\n",
+  "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nrule = \"example\"\nids = \"example\"\n\n# Call the AWS events API to perform `remove_targets` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = events.remove_targets(Rule=rule, Ids=ids)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "events.remove_targets",
+        [
+          "Rule",
+          "Ids"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.026409864425659,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 20,
+    "prompt_eval_count": 175
+  }
+}

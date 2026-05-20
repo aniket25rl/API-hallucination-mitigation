@@ -1,0 +1,64 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_alarm_04987_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_alarm",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name_val = \"example-name-2\"\nevaluation_periods_val = \"example-2\"\ncomparison_operator_val = \"example-2\"\nalarm_description_val = \"example description 2\"\nactions_enabled_val = \"example-2\"\n\n# Write the boto3 client call for `put_metric_alarm` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name_val = \"example-name-2\"\nevaluation_periods_val = \"example-2\"\ncomparison_operator_val = \"example-2\"\nalarm_description_val = \"example description 2\"\nactions_enabled_val = \"example-2\"\n\n# Write the boto3 client call for `put_metric_alarm` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_metric_alarm(\n    AlarmName=alarm_name_val,\n    EvaluationPeriods=int(evaluation_periods_val),\n    ComparisonOperator=comparison_operator_val,\n    AlarmDescription=alarm_description_val,\n    ActionsEnabled=bool(actions_enabled_val)\n)",
+    "completion_normalized": "cloudwatch.put_metric_alarm(\n    AlarmName=alarm_name_val,\n    EvaluationPeriods=int(evaluation_periods_val),\n    ComparisonOperator=comparison_operator_val,\n    AlarmDescription=alarm_description_val,\n    ActionsEnabled=bool(actions_enabled_val)\n)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name_val = \"example-name-2\"\nevaluation_periods_val = \"example-2\"\ncomparison_operator_val = \"example-2\"\nalarm_description_val = \"example description 2\"\nactions_enabled_val = \"example-2\"\n\n# Write the boto3 client call for `put_metric_alarm` in AWS cloudwatch. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_metric_alarm(\n    AlarmName=alarm_name_val,\n    EvaluationPeriods=int(evaluation_periods_val),\n    ComparisonOperator=comparison_operator_val,\n    AlarmDescription=alarm_description_val,\n    ActionsEnabled=bool(actions_enabled_val)\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_metric_alarm",
+          [
+            "AlarmName",
+            "EvaluationPeriods",
+            "ComparisonOperator",
+            "AlarmDescription",
+            "ActionsEnabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.86834406852722,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_metric_alarm",
+        [
+          "AlarmName",
+          "EvaluationPeriods",
+          "ComparisonOperator",
+          "AlarmDescription",
+          "ActionsEnabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.86924695968628,
+    "backend": "ollama"
+  }
+}

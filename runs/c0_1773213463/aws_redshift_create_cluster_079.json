@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_cluster_079",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_cluster",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\nnode_type = \"example\"\nmaster_username = \"example-name\"\n\n# Call the AWS redshift API to perform `create_cluster` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.create_cluster(ClusterIdentifier=cluster_identifier, NodeType=node_type, MasterUsername=master_username)",
+  "completion_normalized": "redshift.create_cluster(ClusterIdentifier=cluster_identifier, NodeType=node_type, MasterUsername=master_username)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\nnode_type = \"example\"\nmaster_username = \"example-name\"\n\n# Call the AWS redshift API to perform `create_cluster` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.create_cluster(ClusterIdentifier=cluster_identifier, NodeType=node_type, MasterUsername=master_username)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_cluster",
+        [
+          "ClusterIdentifier",
+          "NodeType",
+          "MasterUsername"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.7381598949432373,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 118
+  }
+}

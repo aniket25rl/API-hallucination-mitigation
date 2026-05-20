@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_get_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.get_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Get the DynamoDB item with id=123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = dynamodb.get_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123',\n        },\n    }\n)\n",
+    "completion_normalized": "dynamodb.get_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123',\n        },\n    }\n)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Get the DynamoDB item with id=123.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.get_item(\n    TableName=table,\n    Key={\n        'id': {\n            'N': '123',\n        },\n    }\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.get_item",
+          [
+            "TableName",
+            "Key"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.542130947113037,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.get_item",
+        [
+          "TableName",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.5429649353027344,
+    "backend": "ollama"
+  }
+}

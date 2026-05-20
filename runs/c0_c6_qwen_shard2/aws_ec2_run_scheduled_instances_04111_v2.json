@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_ec2_run_scheduled_instances_04111_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.run_scheduled_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_specification_val = \"example-2\"\nscheduled_instance_id_val = \"i-0123456789abc002\"\nclient_token_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `run_scheduled_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_specification_val = \"example-2\"\nscheduled_instance_id_val = \"i-0123456789abc002\"\nclient_token_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `run_scheduled_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.run_scheduled_instances(ScheduledInstanceIds=[scheduled_instance_id_val], LaunchSpecification=launch_specification_val, ClientToken=client_token_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.run_scheduled_instances(ScheduledInstanceIds=[scheduled_instance_id_val], LaunchSpecification=launch_specification_val, ClientToken=client_token_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_specification_val = \"example-2\"\nscheduled_instance_id_val = \"i-0123456789abc002\"\nclient_token_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `run_scheduled_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.run_scheduled_instances(ScheduledInstanceIds=[scheduled_instance_id_val], LaunchSpecification=launch_specification_val, ClientToken=client_token_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.run_scheduled_instances",
+          [
+            "ScheduledInstanceIds",
+            "LaunchSpecification",
+            "ClientToken",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.run_scheduled_instances: {'ScheduledInstanceId'}",
+        "Invalid params for ec2.run_scheduled_instances: {'ScheduledInstanceIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.317688941955566,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.run_scheduled_instances",
+        [
+          "LaunchSpecification",
+          "ScheduledInstanceId",
+          "ClientToken",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 35.39665508270264,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.run_scheduled_instances(LaunchSpecification=launch_specification_val, ScheduledInstanceId=scheduled_instance_id_val, ClientToken=client_token_val, DryRun=dry_run_val)",
+    "completion_normalized": "ec2.run_scheduled_instances(LaunchSpecification=launch_specification_val, ScheduledInstanceId=scheduled_instance_id_val, ClientToken=client_token_val, DryRun=dry_run_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_specification_val = \"example-2\"\nscheduled_instance_id_val = \"i-0123456789abc002\"\nclient_token_val = \"example-2\"\ndry_run_val = \"example-2\"\n\n# Write the boto3 client call for `run_scheduled_instances` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.run_scheduled_instances(LaunchSpecification=launch_specification_val, ScheduledInstanceId=scheduled_instance_id_val, ClientToken=client_token_val, DryRun=dry_run_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.run_scheduled_instances",
+          [
+            "LaunchSpecification",
+            "ScheduledInstanceId",
+            "ClientToken",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.07606315612793,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 353
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_put_records_376",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.put_records",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords = \"example\"\n\n# Call the AWS kinesis API to perform `put_records` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kinesis.put_records(StreamName=\"your_stream_name\", Records=[{\"Data\": records, \"PartitionKey\": \"partition_key\"}])",
+  "completion_normalized": "kinesis.put_records(StreamName=\"your_stream_name\", Records=[{\"Data\": records, \"PartitionKey\": \"partition_key\"}])\n",
+  "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords = \"example\"\n\n# Call the AWS kinesis API to perform `put_records` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kinesis.put_records(StreamName=\"your_stream_name\", Records=[{\"Data\": records, \"PartitionKey\": \"partition_key\"}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.put_records",
+        [
+          "StreamName",
+          "Records"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.5014309883117676,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 104
+  }
+}

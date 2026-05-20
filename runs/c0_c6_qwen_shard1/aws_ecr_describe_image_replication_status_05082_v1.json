@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_image_replication_status_05082_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_image_replication_status",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_id = \"example-id-1\"\narg_registry_id = \"example-id-1\"\n\n# Use the existing ecr client to invoke `describe_image_replication_status` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_id = \"example-id-1\"\narg_registry_id = \"example-id-1\"\n\n# Use the existing ecr client to invoke `describe_image_replication_status` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.describe_image_replication_status(registryId=arg_registry_id, repositoryName=arg_repository_name, imageId={\"imageTag\": arg_image_id})",
+    "completion_normalized": "ecr.describe_image_replication_status(registryId=arg_registry_id, repositoryName=arg_repository_name, imageId={\"imageTag\": arg_image_id})\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_id = \"example-id-1\"\narg_registry_id = \"example-id-1\"\n\n# Use the existing ecr client to invoke `describe_image_replication_status` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.describe_image_replication_status(registryId=arg_registry_id, repositoryName=arg_repository_name, imageId={\"imageTag\": arg_image_id})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.describe_image_replication_status",
+          [
+            "registryId",
+            "repositoryName",
+            "imageId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.414084911346436,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 169
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_image_replication_status",
+        [
+          "registryId",
+          "repositoryName",
+          "imageId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.4154691696167,
+    "backend": "ollama"
+  }
+}

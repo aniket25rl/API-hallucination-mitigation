@@ -1,0 +1,114 @@
+{
+  "task": {
+    "task_id": "aws_kms_update_primary_region_05382_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.update_primary_region",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_primary_region = \"example-1\"\n\n# Use the existing kms client to invoke `update_primary_region` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_primary_region = \"example-1\"\n\n# Use the existing kms client to invoke `update_primary_region` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.update_key_description(KeyId=arg_key_id, Description=f\"Primary region: {arg_primary_region}\")",
+    "completion_normalized": "kms.update_key_description(KeyId=arg_key_id, Description=f\"Primary region: {arg_primary_region}\")\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_primary_region = \"example-1\"\n\n# Use the existing kms client to invoke `update_primary_region` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_key_description(KeyId=arg_key_id, Description=f\"Primary region: {arg_primary_region}\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.update_key_description",
+          [
+            "KeyId",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kms.update_primary_region not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.269057035446167,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.update_primary_region",
+        [
+          "KeyId",
+          "PrimaryRegion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 37.6395788192749,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = kms.update_key_description(KeyId=arg_key_id, Description=f\"Primary region: {arg_primary_region}\")",
+    "completion_normalized": "kms.update_key_description(KeyId=arg_key_id, Description=f\"Primary region: {arg_primary_region}\")\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_primary_region = \"example-1\"\n\n# Use the existing kms client to invoke `update_primary_region` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_key_description(KeyId=arg_key_id, Description=f\"Primary region: {arg_primary_region}\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.update_key_description",
+          [
+            "KeyId",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kms.update_primary_region not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.759944915771484,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 204
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "kms.update_primary_region(KeyId=arg_key_id, PrimaryRegion=arg_primary_region)",
+    "completion_normalized": "kms.update_primary_region(KeyId=arg_key_id, PrimaryRegion=arg_primary_region)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_primary_region = \"example-1\"\n\n# Use the existing kms client to invoke `update_primary_region` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_primary_region(KeyId=arg_key_id, PrimaryRegion=arg_primary_region)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.update_primary_region",
+          [
+            "KeyId",
+            "PrimaryRegion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.607512950897217,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 283
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_sqs_remove_permission_072",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.remove_permission",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nlabel = \"example\"\n\n# Call the AWS sqs API to perform `remove_permission` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sqs.remove_permission(QueueUrl=queue_url, Label=label)",
+  "completion_normalized": "sqs.remove_permission(QueueUrl=queue_url, Label=label)\n",
+  "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\nlabel = \"example\"\n\n# Call the AWS sqs API to perform `remove_permission` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.remove_permission(QueueUrl=queue_url, Label=label)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.remove_permission",
+        [
+          "QueueUrl",
+          "Label"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.5701429843902588,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 15,
+    "prompt_eval_count": 135
+  }
+}

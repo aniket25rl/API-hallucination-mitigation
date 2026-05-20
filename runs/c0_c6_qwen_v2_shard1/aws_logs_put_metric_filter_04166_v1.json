@@ -1,0 +1,94 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_metric_filter_04166_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_metric_filter(\n    logGroupName=arg_log_group_name,\n    filterName=arg_filter_name,\n    filterPattern=arg_filter_pattern,\n    metricTransformations=arg_metric_transformations,\n    applyToMatchedLogEvents=arg_apply_on_transformed_logs\n)",
+    "completion_normalized": "logs.put_metric_filter(\n    logGroupName=arg_log_group_name,\n    filterName=arg_filter_name,\n    filterPattern=arg_filter_pattern,\n    metricTransformations=arg_metric_transformations,\n    applyToMatchedLogEvents=arg_apply_on_transformed_logs\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(\n    logGroupName=arg_log_group_name,\n    filterName=arg_filter_name,\n    filterPattern=arg_filter_pattern,\n    metricTransformations=arg_metric_transformations,\n    applyToMatchedLogEvents=arg_apply_on_transformed_logs\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_metric_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "metricTransformations",
+            "applyToMatchedLogEvents"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.put_metric_filter: {'applyToMatchedLogEvents'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.519562005996704,
+      "done_reason": "stop",
+      "eval_count": 57,
+      "prompt_eval_count": 189
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_metric_filter",
+        [
+          "logGroupName",
+          "filterName",
+          "filterPattern",
+          "metricTransformations"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 39.0885648727417,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.put_metric_filter(logGroupName=arg_log_group_name, filterName=arg_filter_name, filterPattern=arg_filter_pattern, metricTransformations=arg_metric_transformations)",
+    "completion_normalized": "logs.put_metric_filter(logGroupName=arg_log_group_name, filterName=arg_filter_name, filterPattern=arg_filter_pattern, metricTransformations=arg_metric_transformations)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_filter_name = \"example-name-1\"\narg_filter_pattern = \"example-1\"\narg_metric_transformations = \"example-1\"\narg_apply_on_transformed_logs = \"example-1\"\n\n# Use the existing logs client to invoke `put_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(logGroupName=arg_log_group_name, filterName=arg_filter_name, filterPattern=arg_filter_pattern, metricTransformations=arg_metric_transformations)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_metric_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "metricTransformations"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.56681489944458,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 401
+    }
+  }
+}

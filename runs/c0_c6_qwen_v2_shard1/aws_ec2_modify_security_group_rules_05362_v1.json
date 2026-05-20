@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_security_group_rules_05362_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_security_group_rules",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_group_id = \"example-id-1\"\narg_security_group_rules = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_security_group_rules` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_group_id = \"example-id-1\"\narg_security_group_rules = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_security_group_rules` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_security_group_rules(GroupId=arg_group_id, SecurityGroupRules=[arg_security_group_rules], DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.modify_security_group_rules(GroupId=arg_group_id, SecurityGroupRules=[arg_security_group_rules], DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_group_id = \"example-id-1\"\narg_security_group_rules = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_security_group_rules` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_security_group_rules(GroupId=arg_group_id, SecurityGroupRules=[arg_security_group_rules], DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_security_group_rules",
+          [
+            "GroupId",
+            "SecurityGroupRules",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.147690057754517,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_security_group_rules",
+        [
+          "GroupId",
+          "SecurityGroupRules",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 17.148895025253296,
+    "backend": "ollama"
+  }
+}

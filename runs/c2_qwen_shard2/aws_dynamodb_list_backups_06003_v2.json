@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_backups_06003_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_backups",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_backups` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.list_backups\nRequired parameters:\n- None\nOptional parameters:\n- TableName\n- Limit\n- TimeRangeLowerBound\n- TimeRangeUpperBound\n- ExclusiveStartBackupArn\n- BackupType\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_backups` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.list_backups(TableName=table_name_val, Limit=int(limit_val))",
+    "completion_normalized": "dynamodb.list_backups(TableName=table_name_val, Limit=int(limit_val))\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name_val = \"Users2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `list_backups` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_backups(TableName=table_name_val, Limit=int(limit_val))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.list_backups",
+          [
+            "TableName",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.449978113174438,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 243
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.list_backups",
+        [
+          "TableName",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.45064091682434,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_ecr_untag_resource_00491_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.untag_resource",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `untag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `untag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.untag_resource(ResourceArn=resource_arn_val, TagKeys=tag_keys_val)",
+    "completion_normalized": "ecr.untag_resource(ResourceArn=resource_arn_val, TagKeys=tag_keys_val)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `untag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.untag_resource(ResourceArn=resource_arn_val, TagKeys=tag_keys_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ecr.untag_resource",
+          [
+            "ResourceArn",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ecr.untag_resource: {'resourceArn', 'tagKeys'}",
+        "Invalid params for ecr.untag_resource: {'TagKeys', 'ResourceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.979281902313232,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.untag_resource",
+        [
+          "resourceArn",
+          "tagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 28.235851049423218,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ecr.untag_resource(resourceArn=resource_arn_val, tagKeys=tag_keys_val)",
+    "completion_normalized": "ecr.untag_resource(resourceArn=resource_arn_val, tagKeys=tag_keys_val)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nresource_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ntag_keys_val = [\"env\", \"team\"]\n\n# Write the boto3 client call for `untag_resource` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.untag_resource(resourceArn=resource_arn_val, tagKeys=tag_keys_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.untag_resource",
+          [
+            "resourceArn",
+            "tagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.253509998321533,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 346
+    }
+  }
+}

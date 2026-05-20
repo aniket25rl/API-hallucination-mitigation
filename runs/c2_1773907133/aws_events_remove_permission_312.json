@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_events_remove_permission_312",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.remove_permission",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `remove_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.remove_permission\nRequired parameters:\n- None\nOptional parameters:\n- StatementId\n- RemoveAllPermissions\n- EventBusName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `remove_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = events.remove_permission(StatementId='<StatementId>', RemoveAllPermissions=True, EventBusName='<EventBusName>')\n",
+    "completion_normalized": "events.remove_permission(StatementId='<StatementId>', RemoveAllPermissions=True, EventBusName='<EventBusName>')\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `remove_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.remove_permission(StatementId='<StatementId>', RemoveAllPermissions=True, EventBusName='<EventBusName>')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.remove_permission",
+          [
+            "StatementId",
+            "RemoveAllPermissions",
+            "EventBusName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.593149185180664,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 307
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.remove_permission",
+        [
+          "StatementId",
+          "RemoveAllPermissions",
+          "EventBusName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.5938949584960938,
+    "backend": "ollama"
+  }
+}

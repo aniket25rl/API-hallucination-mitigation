@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_delivery_source_04529_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_delivery_source",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_source` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_source` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_delivery_source(DeliverySourceName=name)",
+    "completion_normalized": "logs.get_delivery_source(DeliverySourceName=name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_source` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery_source(DeliverySourceName=name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_delivery_source",
+          [
+            "DeliverySourceName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_delivery_source: {'name'}",
+        "Invalid params for logs.get_delivery_source: {'DeliverySourceName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.756412029266357,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 142
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.get_delivery_source",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.get_delivery_source: {'name'}",
+      "Invalid params for logs.get_delivery_source: {'Name'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 29.75794792175293,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.get_delivery_source(Name=name)",
+    "completion_normalized": "logs.get_delivery_source(Name=name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name-0\"\n\n# Call the AWS logs API to perform `get_delivery_source` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery_source(Name=name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_delivery_source",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_delivery_source: {'name'}",
+        "Invalid params for logs.get_delivery_source: {'Name'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.999705791473389,
+      "done_reason": "stop",
+      "eval_count": 8,
+      "prompt_eval_count": 288
+    }
+  }
+}

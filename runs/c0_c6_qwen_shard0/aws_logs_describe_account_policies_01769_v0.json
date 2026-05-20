@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_account_policies_01769_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_account_policies",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_type = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_name = \"example-name-0\"\naccount_identifiers = 1\n\n# Call the AWS logs API to perform `describe_account_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_type = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_name = \"example-name-0\"\naccount_identifiers = 1\n\n# Call the AWS logs API to perform `describe_account_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_account_policies(PolicyType=policy_type, PolicyName=policy_name, AccountIdentifiers=[account_identifiers])",
+    "completion_normalized": "logs.describe_account_policies(PolicyType=policy_type, PolicyName=policy_name, AccountIdentifiers=[account_identifiers])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_type = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_name = \"example-name-0\"\naccount_identifiers = 1\n\n# Call the AWS logs API to perform `describe_account_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_account_policies(PolicyType=policy_type, PolicyName=policy_name, AccountIdentifiers=[account_identifiers])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.describe_account_policies",
+          [
+            "PolicyType",
+            "PolicyName",
+            "AccountIdentifiers"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.describe_account_policies: {'policyType'}",
+        "Invalid params for logs.describe_account_policies: {'PolicyType', 'PolicyName', 'AccountIdentifiers'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.22540807723999,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.describe_account_policies",
+        [
+          "PolicyType",
+          "PolicyName",
+          "AccountIdentifiers"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.describe_account_policies: {'policyType'}",
+      "Invalid params for logs.describe_account_policies: {'PolicyType', 'PolicyName', 'AccountIdentifiers'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 35.94791913032532,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.describe_account_policies(PolicyType=policy_type, PolicyName=policy_name, AccountIdentifiers=[account_identifiers])",
+    "completion_normalized": "logs.describe_account_policies(PolicyType=policy_type, PolicyName=policy_name, AccountIdentifiers=[account_identifiers])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_type = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_name = \"example-name-0\"\naccount_identifiers = 1\n\n# Call the AWS logs API to perform `describe_account_policies` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_account_policies(PolicyType=policy_type, PolicyName=policy_name, AccountIdentifiers=[account_identifiers])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.describe_account_policies",
+          [
+            "PolicyType",
+            "PolicyName",
+            "AccountIdentifiers"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.describe_account_policies: {'policyType'}",
+        "Invalid params for logs.describe_account_policies: {'PolicyType', 'PolicyName', 'AccountIdentifiers'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.719622135162354,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 317
+    }
+  }
+}

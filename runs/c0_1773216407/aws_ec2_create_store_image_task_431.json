@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_store_image_task_431",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_store_image_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ec2.create_image(\n    InstanceId=image_id,\n    Name='string',\n    Description='string',\n    NoReboot=True|False,\n    BlockDeviceMappings=[\n        {\n            'DeviceName': 'string',\n",
+  "completion_normalized": "ec2.create_image(\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_image(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 6.364475965499878,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 189
+  }
+}

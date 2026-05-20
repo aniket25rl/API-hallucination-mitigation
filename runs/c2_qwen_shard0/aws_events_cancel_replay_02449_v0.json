@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_cancel_replay_02449_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.cancel_replay",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name = \"example-name-0\"\n\n# Call the AWS events API to perform `cancel_replay` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.cancel_replay\nRequired parameters:\n- ReplayName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name = \"example-name-0\"\n\n# Call the AWS events API to perform `cancel_replay` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.cancel_replay(ReplayName=replay_name)",
+    "completion_normalized": "events.cancel_replay(ReplayName=replay_name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nreplay_name = \"example-name-0\"\n\n# Call the AWS events API to perform `cancel_replay` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.cancel_replay(ReplayName=replay_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.cancel_replay",
+          [
+            "ReplayName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.039360046386719,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 204
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.cancel_replay",
+        [
+          "ReplayName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.039988994598389,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_03741_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ndetector_name = \"example-name-0\"\nevaluation_frequency = \"example-0\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ndetector_name = \"example-name-0\"\nevaluation_frequency = \"example-0\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_log_anomaly_detector(\n    LogGroupArn=log_group_arn_list,\n    DetectorName=detector_name,\n    EvaluationFrequency=evaluation_frequency\n)",
+    "completion_normalized": "logs.create_log_anomaly_detector(\n    LogGroupArn=log_group_arn_list,\n    DetectorName=detector_name,\n    EvaluationFrequency=evaluation_frequency\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ndetector_name = \"example-name-0\"\nevaluation_frequency = \"example-0\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(\n    LogGroupArn=log_group_arn_list,\n    DetectorName=detector_name,\n    EvaluationFrequency=evaluation_frequency\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_log_anomaly_detector",
+          [
+            "LogGroupArn",
+            "DetectorName",
+            "EvaluationFrequency"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+        "Invalid params for logs.create_log_anomaly_detector: {'DetectorName', 'LogGroupArn', 'EvaluationFrequency'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.330639123916626,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.create_log_anomaly_detector",
+        [
+          "LogGroupArn",
+          "DetectorName",
+          "EvaluationFrequency"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+      "Invalid params for logs.create_log_anomaly_detector: {'DetectorName', 'LogGroupArn', 'EvaluationFrequency'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 26.54884099960327,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.create_log_anomaly_detector(LogGroupArn=log_group_arn_list, DetectorName=detector_name, EvaluationFrequency=evaluation_frequency)",
+    "completion_normalized": "logs.create_log_anomaly_detector(LogGroupArn=log_group_arn_list, DetectorName=detector_name, EvaluationFrequency=evaluation_frequency)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\ndetector_name = \"example-name-0\"\nevaluation_frequency = \"example-0\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(LogGroupArn=log_group_arn_list, DetectorName=detector_name, EvaluationFrequency=evaluation_frequency)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_log_anomaly_detector",
+          [
+            "LogGroupArn",
+            "DetectorName",
+            "EvaluationFrequency"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.create_log_anomaly_detector: {'logGroupArnList'}",
+        "Invalid params for logs.create_log_anomaly_detector: {'DetectorName', 'LogGroupArn', 'EvaluationFrequency'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.215506076812744,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 348
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "task": {
+    "task_id": "aws_iam_generate_service_last_accessed_details_04862_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.generate_service_last_accessed_details",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_granularity = \"example-1\"\n\n# Use the existing iam client to invoke `generate_service_last_accessed_details` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_granularity = \"example-1\"\n\n# Use the existing iam client to invoke `generate_service_last_accessed_details` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.generate_service_last_accessed_details(ServiceArn=arg_arn, Granularity=arg_granularity)",
+    "completion_normalized": "iam.generate_service_last_accessed_details(ServiceArn=arg_arn, Granularity=arg_granularity)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_granularity = \"example-1\"\n\n# Use the existing iam client to invoke `generate_service_last_accessed_details` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.generate_service_last_accessed_details(ServiceArn=arg_arn, Granularity=arg_granularity)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.generate_service_last_accessed_details",
+          [
+            "ServiceArn",
+            "Granularity"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for iam.generate_service_last_accessed_details: {'Arn'}",
+        "Invalid params for iam.generate_service_last_accessed_details: {'ServiceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.445070028305054,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.generate_service_last_accessed_details",
+        [
+          "ServiceArn",
+          "Granularity"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for iam.generate_service_last_accessed_details: {'Arn'}",
+      "Invalid params for iam.generate_service_last_accessed_details: {'ServiceArn'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 32.72200393676758,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "iam.generate_service_last_accessed_details(ServiceArn=arg_arn, Granularity=arg_granularity)",
+    "completion_normalized": "iam.generate_service_last_accessed_details(ServiceArn=arg_arn, Granularity=arg_granularity)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_granularity = \"example-1\"\n\n# Use the existing iam client to invoke `generate_service_last_accessed_details` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.generate_service_last_accessed_details(ServiceArn=arg_arn, Granularity=arg_granularity)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "iam.generate_service_last_accessed_details",
+          [
+            "ServiceArn",
+            "Granularity"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for iam.generate_service_last_accessed_details: {'Arn'}",
+        "Invalid params for iam.generate_service_last_accessed_details: {'ServiceArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.27476406097412,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 341
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_function_recursion_config_152",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_function_recursion_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nlam.put_function_recursion_config(FunctionName=function_name, RecursionConfig={'AllowFunction': recursive_loop})\n```",
+  "completion_normalized": "lam.put_function_recursion_config(FunctionName=function_name, RecursionConfig={'AllowFunction': recursive_loop})\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\nrecursive_loop = \"example\"\n\n# Call the AWS lambda API to perform `put_function_recursion_config` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.put_function_recursion_config(FunctionName=function_name, RecursionConfig={'AllowFunction': recursive_loop})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.put_function_recursion_config",
+        [
+          "FunctionName",
+          "RecursionConfig"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for lambda.put_function_recursion_config: {'RecursiveLoop'}",
+      "Invalid params for lambda.put_function_recursion_config: {'RecursionConfig'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.1633012294769287,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 112
+  }
+}

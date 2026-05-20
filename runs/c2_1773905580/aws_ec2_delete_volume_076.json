@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_volume_076",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_volume",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.delete_volume\nRequired parameters:\n- VolumeId\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_volume(VolumeId=volume_id)",
+    "completion_normalized": "ec2.delete_volume(VolumeId=volume_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_volume(VolumeId=volume_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_volume",
+          [
+            "VolumeId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.7504429817199707,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 211
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_volume",
+        [
+          "VolumeId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.7513999938964844,
+    "backend": "ollama"
+  }
+}

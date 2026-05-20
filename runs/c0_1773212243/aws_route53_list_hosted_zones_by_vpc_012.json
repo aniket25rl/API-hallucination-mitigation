@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_route53_list_hosted_zones_by_vpc_012",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.list_hosted_zones_by_vpc",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nvpcid = \"example-id\"\nvpcregion = \"example\"\n\n# Call the AWS route53 API to perform `list_hosted_zones_by_vpc` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "route53.list_hosted_zones_by_vpc(VPCId=vpcid, VPCRegion=vpcregion)",
+  "completion_normalized": "route53.list_hosted_zones_by_vpc(VPCId=vpcid, VPCRegion=vpcregion)\n",
+  "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nvpcid = \"example-id\"\nvpcregion = \"example\"\n\n# Call the AWS route53 API to perform `list_hosted_zones_by_vpc` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = route53.list_hosted_zones_by_vpc(VPCId=vpcid, VPCRegion=vpcregion)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.list_hosted_zones_by_vpc",
+        [
+          "VPCId",
+          "VPCRegion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.034635066986084,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 123
+  }
+}

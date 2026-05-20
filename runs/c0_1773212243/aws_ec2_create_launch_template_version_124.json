@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_launch_template_version_124",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_launch_template_version",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_data = \"example\"\n\n# Call the AWS ec2 API to perform `create_launch_template_version` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_launch_template_version(LaunchTemplateName=\"example\", LaunchTemplateData=launch_template_data)",
+  "completion_normalized": "ec2.create_launch_template_version(LaunchTemplateName=\"example\", LaunchTemplateData=launch_template_data)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_data = \"example\"\n\n# Call the AWS ec2 API to perform `create_launch_template_version` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_launch_template_version(LaunchTemplateName=\"example\", LaunchTemplateData=launch_template_data)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_launch_template_version",
+        [
+          "LaunchTemplateName",
+          "LaunchTemplateData"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8168001174926758,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 108
+  }
+}

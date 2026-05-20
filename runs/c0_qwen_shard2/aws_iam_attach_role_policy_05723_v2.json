@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_attach_role_policy_05723_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.attach_role_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\npolicy_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `attach_role_policy` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\npolicy_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `attach_role_policy` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.attach_role_policy(RoleName=role_name_val, PolicyArn=policy_arn_val)",
+    "completion_normalized": "iam.attach_role_policy(RoleName=role_name_val, PolicyArn=policy_arn_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name_val = \"example-name-2\"\npolicy_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Write the boto3 client call for `attach_role_policy` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.attach_role_policy(RoleName=role_name_val, PolicyArn=policy_arn_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.attach_role_policy",
+          [
+            "RoleName",
+            "PolicyArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.580753803253174,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.attach_role_policy",
+        [
+          "RoleName",
+          "PolicyArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.581496953964233,
+    "backend": "ollama"
+  }
+}

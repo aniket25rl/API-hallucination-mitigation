@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_create_stream_02594_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.create_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_stream_name = \"example-name-1\"\narg_shard_count = 1\narg_stream_mode_details = \"example-1\"\n\n# Use the existing kinesis client to invoke `create_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kinesis.create_stream\nRequired parameters:\n- StreamName\nOptional parameters:\n- ShardCount\n- StreamModeDetails\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_stream_name = \"example-name-1\"\narg_shard_count = 1\narg_stream_mode_details = \"example-1\"\n\n# Use the existing kinesis client to invoke `create_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.create_stream(StreamName=arg_stream_name, ShardCount=arg_shard_count, StreamModeDetails=arg_stream_mode_details)",
+    "completion_normalized": "kinesis.create_stream(StreamName=arg_stream_name, ShardCount=arg_shard_count, StreamModeDetails=arg_stream_mode_details)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\narg_stream_name = \"example-name-1\"\narg_shard_count = 1\narg_stream_mode_details = \"example-1\"\n\n# Use the existing kinesis client to invoke `create_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.create_stream(StreamName=arg_stream_name, ShardCount=arg_shard_count, StreamModeDetails=arg_stream_mode_details)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.create_stream",
+          [
+            "StreamName",
+            "ShardCount",
+            "StreamModeDetails"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.22667908668518,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.create_stream",
+        [
+          "StreamName",
+          "ShardCount",
+          "StreamModeDetails"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.22739315032959,
+    "backend": "ollama"
+  }
+}

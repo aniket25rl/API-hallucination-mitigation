@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_reset_db_cluster_parameter_group_01225_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.reset_db_cluster_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name-0\"\nreset_all_parameters = \"example-0\"\nparameters = \"example-0\"\n\n# Call the AWS rds API to perform `reset_db_cluster_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.reset_db_cluster_parameter_group\nRequired parameters:\n- DBClusterParameterGroupName\nOptional parameters:\n- ResetAllParameters\n- Parameters\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name-0\"\nreset_all_parameters = \"example-0\"\nparameters = \"example-0\"\n\n# Call the AWS rds API to perform `reset_db_cluster_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.reset_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name, ResetAllParameters=reset_all_parameters, Parameters=parameters)",
+    "completion_normalized": "rds.reset_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name, ResetAllParameters=reset_all_parameters, Parameters=parameters)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name = \"example-name-0\"\nreset_all_parameters = \"example-0\"\nparameters = \"example-0\"\n\n# Call the AWS rds API to perform `reset_db_cluster_parameter_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.reset_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name, ResetAllParameters=reset_all_parameters, Parameters=parameters)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.reset_db_cluster_parameter_group",
+          [
+            "DBClusterParameterGroupName",
+            "ResetAllParameters",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.55387783050537,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.reset_db_cluster_parameter_group",
+        [
+          "DBClusterParameterGroupName",
+          "ResetAllParameters",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.555058002471924,
+    "backend": "ollama"
+  }
+}

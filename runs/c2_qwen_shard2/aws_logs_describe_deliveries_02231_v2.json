@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_deliveries_02231_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_deliveries",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nnext_token_val = \"example-2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `describe_deliveries` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.describe_deliveries\nRequired parameters:\n- None\nOptional parameters:\n- nextToken\n- limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nnext_token_val = \"example-2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `describe_deliveries` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_deliveries(nextToken=next_token_val, limit=limit_val)",
+    "completion_normalized": "logs.describe_deliveries(nextToken=next_token_val, limit=limit_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nnext_token_val = \"example-2\"\nlimit_val = \"example-2\"\n\n# Write the boto3 client call for `describe_deliveries` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_deliveries(nextToken=next_token_val, limit=limit_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_deliveries",
+          [
+            "nextToken",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.885132789611816,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 221
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_deliveries",
+        [
+          "nextToken",
+          "limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.886237144470215,
+    "backend": "ollama"
+  }
+}

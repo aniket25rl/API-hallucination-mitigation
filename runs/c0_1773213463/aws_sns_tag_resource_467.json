@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_sns_tag_resource_467",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.tag_resource",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS sns API to perform `tag_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sns.tag_resource(ResourceArn=resource_arn, Tags=[{'Key': 'example', 'Value': 'example'}])",
+  "completion_normalized": "sns.tag_resource(ResourceArn=resource_arn, Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS sns API to perform `tag_resource` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.tag_resource(ResourceArn=resource_arn, Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.tag_resource",
+        [
+          "ResourceArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.44412899017334,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 130
+  }
+}

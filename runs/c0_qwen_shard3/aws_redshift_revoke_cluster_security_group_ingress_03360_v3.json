@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_revoke_cluster_security_group_ingress_03360_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.revoke_cluster_security_group_ingress",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_security_group_name = \"example-name-3\"\ninput_cidrip = \"example-3\"\ninput_ec2_security_group_name = \"example-name-3\"\n\n# Return the response from calling `revoke_cluster_security_group_ingress` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_security_group_name = \"example-name-3\"\ninput_cidrip = \"example-3\"\ninput_ec2_security_group_name = \"example-name-3\"\n\n# Return the response from calling `revoke_cluster_security_group_ingress` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.revoke_cluster_security_group_ingress(CIDRIP=input_cidrip, ClusterSecurityGroupName=input_cluster_security_group_name, EC2SecurityGroupName=input_ec2_security_group_name)",
+    "completion_normalized": "redshift.revoke_cluster_security_group_ingress(CIDRIP=input_cidrip, ClusterSecurityGroupName=input_cluster_security_group_name, EC2SecurityGroupName=input_ec2_security_group_name)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_cluster_security_group_name = \"example-name-3\"\ninput_cidrip = \"example-3\"\ninput_ec2_security_group_name = \"example-name-3\"\n\n# Return the response from calling `revoke_cluster_security_group_ingress` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.revoke_cluster_security_group_ingress(CIDRIP=input_cidrip, ClusterSecurityGroupName=input_cluster_security_group_name, EC2SecurityGroupName=input_ec2_security_group_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.revoke_cluster_security_group_ingress",
+          [
+            "CIDRIP",
+            "ClusterSecurityGroupName",
+            "EC2SecurityGroupName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.084882020950317,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.revoke_cluster_security_group_ingress",
+        [
+          "CIDRIP",
+          "ClusterSecurityGroupName",
+          "EC2SecurityGroupName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.086209058761597,
+    "backend": "ollama"
+  }
+}

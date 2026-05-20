@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_restore_db_cluster_from_snapshot_03015_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.restore_db_cluster_from_snapshot",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nsnapshot_identifier_val = \"example-2\"\nengine_val = \"example-2\"\navailability_zones_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_snapshot` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.restore_db_cluster_from_snapshot\nRequired parameters:\n- DBClusterIdentifier\n- SnapshotIdentifier\n- Engine\nOptional parameters:\n- AvailabilityZones\n- EngineVersion\n- Port\n- DBSubnetGroupName\n- DatabaseName\n- OptionGroupName\n- VpcSecurityGroupIds\n- Tags\n- KmsKeyId\n- EnableIAMDatabaseAuthentication\n- BacktrackWindow\n- EnableCloudwatchLogsExports\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nsnapshot_identifier_val = \"example-2\"\nengine_val = \"example-2\"\navailability_zones_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_snapshot` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.restore_db_cluster_from_snapshot(DBClusterIdentifier=dbcluster_identifier_val, SnapshotIdentifier=snapshot_identifier_val, Engine=engine_val, AvailabilityZones=[availability_zones_val], EngineVersion=engine_version_val)",
+    "completion_normalized": "rds.restore_db_cluster_from_snapshot(DBClusterIdentifier=dbcluster_identifier_val, SnapshotIdentifier=snapshot_identifier_val, Engine=engine_val, AvailabilityZones=[availability_zones_val], EngineVersion=engine_version_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_identifier_val = \"example-2\"\nsnapshot_identifier_val = \"example-2\"\nengine_val = \"example-2\"\navailability_zones_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `restore_db_cluster_from_snapshot` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.restore_db_cluster_from_snapshot(DBClusterIdentifier=dbcluster_identifier_val, SnapshotIdentifier=snapshot_identifier_val, Engine=engine_val, AvailabilityZones=[availability_zones_val], EngineVersion=engine_version_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.restore_db_cluster_from_snapshot",
+          [
+            "DBClusterIdentifier",
+            "SnapshotIdentifier",
+            "Engine",
+            "AvailabilityZones",
+            "EngineVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.856648921966553,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 320
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.restore_db_cluster_from_snapshot",
+        [
+          "DBClusterIdentifier",
+          "SnapshotIdentifier",
+          "Engine",
+          "AvailabilityZones",
+          "EngineVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.858019828796387,
+    "backend": "ollama"
+  }
+}

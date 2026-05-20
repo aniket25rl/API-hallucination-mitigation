@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_subnet_attribute_371",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_subnet_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_subnet_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_subnet_attribute\nRequired parameters:\n- SubnetId\nOptional parameters:\n- AssignIpv6AddressOnCreation\n- MapPublicIpOnLaunch\n- MapCustomerOwnedIpOnLaunch\n- CustomerOwnedIpv4Pool\n- EnableDns64\n- PrivateDnsHostnameTypeOnLaunch\n- EnableResourceNameDnsARecordOnLaunch\n- EnableResourceNameDnsAAAARecordOnLaunch\n- EnableLniAtDeviceIndex\n- DisableLniAtDeviceIndex\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_subnet_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.modify_subnet_attribute(SubnetId=subnet_id)\n",
+    "completion_normalized": "ec2.modify_subnet_attribute(SubnetId=subnet_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_subnet_attribute` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_subnet_attribute(SubnetId=subnet_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_subnet_attribute",
+          [
+            "SubnetId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.828821897506714,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 423
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_subnet_attribute",
+        [
+          "SubnetId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.8295743465423584,
+    "backend": "ollama"
+  }
+}

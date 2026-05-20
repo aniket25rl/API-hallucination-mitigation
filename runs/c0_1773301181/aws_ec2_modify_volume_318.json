@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_volume_318",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_volume",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.modify_volume(VolumeId=volume_id, Size=80)\n",
+    "completion_normalized": "ec2.modify_volume(VolumeId=volume_id, Size=80)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvolume_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_volume(VolumeId=volume_id, Size=80)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_volume",
+          [
+            "VolumeId",
+            "Size"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.8975048065185547,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_volume",
+        [
+          "VolumeId",
+          "Size"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.899367094039917,
+    "backend": "ollama"
+  }
+}

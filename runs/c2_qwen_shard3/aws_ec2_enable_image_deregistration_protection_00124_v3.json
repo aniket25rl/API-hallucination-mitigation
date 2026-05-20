@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_enable_image_deregistration_protection_00124_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.enable_image_deregistration_protection",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_image_id = \"example-id-3\"\ninput_with_cooldown = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `enable_image_deregistration_protection` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.enable_image_deregistration_protection\nRequired parameters:\n- ImageId\nOptional parameters:\n- WithCooldown\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_image_id = \"example-id-3\"\ninput_with_cooldown = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `enable_image_deregistration_protection` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.enable_image_deregistration_protection(ImageId=input_image_id, WithCooldown=input_with_cooldown, DryRun=input_dry_run)",
+    "completion_normalized": "ec2.enable_image_deregistration_protection(ImageId=input_image_id, WithCooldown=input_with_cooldown, DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_image_id = \"example-id-3\"\ninput_with_cooldown = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `enable_image_deregistration_protection` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.enable_image_deregistration_protection(ImageId=input_image_id, WithCooldown=input_with_cooldown, DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.enable_image_deregistration_protection",
+          [
+            "ImageId",
+            "WithCooldown",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.530011892318726,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.enable_image_deregistration_protection",
+        [
+          "ImageId",
+          "WithCooldown",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.53119683265686,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_parameters_00099_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_parameters",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_name_val = \"example-name-2\"\nsource_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_db_parameters` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_db_parameters\nRequired parameters:\n- DBParameterGroupName\nOptional parameters:\n- Source\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_name_val = \"example-name-2\"\nsource_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_db_parameters` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_parameters(DBParameterGroupName=dbparameter_group_name_val, Source=source_val, Filters=filters_val)",
+    "completion_normalized": "rds.describe_db_parameters(DBParameterGroupName=dbparameter_group_name_val, Source=source_val, Filters=filters_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbparameter_group_name_val = \"example-name-2\"\nsource_val = \"example-2\"\nfilters_val = \"example-2\"\n\n# Write the boto3 client call for `describe_db_parameters` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_parameters(DBParameterGroupName=dbparameter_group_name_val, Source=source_val, Filters=filters_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_parameters",
+          [
+            "DBParameterGroupName",
+            "Source",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.25455117225647,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 242
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_parameters",
+        [
+          "DBParameterGroupName",
+          "Source",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 10.255222082138062,
+    "backend": "ollama"
+  }
+}

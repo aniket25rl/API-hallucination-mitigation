@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_events_update_connection_02908_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.update_connection",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_authorization_type = \"example-3\"\n\n# Return the response from calling `update_connection` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_authorization_type = \"example-3\"\n\n# Return the response from calling `update_connection` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.update_connection(Name=input_name, Description=input_description, AuthorizationType=input_authorization_type)",
+    "completion_normalized": "events.update_connection(Name=input_name, Description=input_description, AuthorizationType=input_authorization_type)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_authorization_type = \"example-3\"\n\n# Return the response from calling `update_connection` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.update_connection(Name=input_name, Description=input_description, AuthorizationType=input_authorization_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.update_connection",
+          [
+            "Name",
+            "Description",
+            "AuthorizationType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.257597923278809,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.update_connection",
+        [
+          "Name",
+          "Description",
+          "AuthorizationType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.258777141571045,
+    "backend": "ollama"
+  }
+}

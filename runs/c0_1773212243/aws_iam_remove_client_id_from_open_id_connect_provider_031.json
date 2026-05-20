@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_remove_client_id_from_open_id_connect_provider_031",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.remove_client_id_from_open_id_connect_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nclient_id = \"example-id\"\n\n# Call the AWS iam API to perform `remove_client_id_from_open_id_connect_provider` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\niam.remove_client_id_from_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn, ClientID=client_id)\n```",
+  "completion_normalized": "iam.remove_client_id_from_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn, ClientID=client_id)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nopen_idconnect_provider_arn = \"arn:aws:service:region:123456789012:resource/example\"\nclient_id = \"example-id\"\n\n# Call the AWS iam API to perform `remove_client_id_from_open_id_connect_provider` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.remove_client_id_from_open_id_connect_provider(OpenIDConnectProviderArn=open_idconnect_provider_arn, ClientID=client_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.remove_client_id_from_open_id_connect_provider",
+        [
+          "OpenIDConnectProviderArn",
+          "ClientID"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.7009150981903076,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 33,
+    "prompt_eval_count": 141
+  }
+}

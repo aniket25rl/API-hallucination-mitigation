@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ecr_untag_resource_00490_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.untag_resource",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing ecr client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing ecr client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.untag_resource(resourceArn=arg_resource_arn, tagKeys=arg_tag_keys)",
+    "completion_normalized": "ecr.untag_resource(resourceArn=arg_resource_arn, tagKeys=arg_tag_keys)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing ecr client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.untag_resource(resourceArn=arg_resource_arn, tagKeys=arg_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.untag_resource",
+          [
+            "resourceArn",
+            "tagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.146996021270752,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 177
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.untag_resource",
+        [
+          "resourceArn",
+          "tagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.148092269897461,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_ssh_public_key_225",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_ssh_public_key",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nsshpublic_key_id = \"example-id\"\nstatus = \"example\"\n\n# Call the AWS iam API to perform `update_ssh_public_key` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = iam.update_ssh_public_key(UserName=user_name, SSHPublicKeyId=sshpublic_key_id, Status=status)\n",
+  "completion_normalized": "iam.update_ssh_public_key(UserName=user_name, SSHPublicKeyId=sshpublic_key_id, Status=status)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\nsshpublic_key_id = \"example-id\"\nstatus = \"example\"\n\n# Call the AWS iam API to perform `update_ssh_public_key` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.update_ssh_public_key(UserName=user_name, SSHPublicKeyId=sshpublic_key_id, Status=status)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_ssh_public_key",
+        [
+          "UserName",
+          "SSHPublicKeyId",
+          "Status"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.9288787841796875,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 38,
+    "prompt_eval_count": 198
+  }
+}

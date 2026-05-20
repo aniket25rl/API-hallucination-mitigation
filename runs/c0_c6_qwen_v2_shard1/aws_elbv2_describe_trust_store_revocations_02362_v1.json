@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_trust_store_revocations_02362_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_trust_store_revocations",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_trust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_revocation_ids = \"example-1\"\narg_marker = \"example-1\"\n\n# Use the existing elbv2 client to invoke `describe_trust_store_revocations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_trust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_revocation_ids = \"example-1\"\narg_marker = \"example-1\"\n\n# Use the existing elbv2 client to invoke `describe_trust_store_revocations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.describe_trust_store_revocations(TrustStoreArn=arg_trust_store_arn, RevocationIds=[arg_revocation_ids], Marker=arg_marker)",
+    "completion_normalized": "elbv2.describe_trust_store_revocations(TrustStoreArn=arg_trust_store_arn, RevocationIds=[arg_revocation_ids], Marker=arg_marker)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_trust_store_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_revocation_ids = \"example-1\"\narg_marker = \"example-1\"\n\n# Use the existing elbv2 client to invoke `describe_trust_store_revocations` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_trust_store_revocations(TrustStoreArn=arg_trust_store_arn, RevocationIds=[arg_revocation_ids], Marker=arg_marker)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.describe_trust_store_revocations",
+          [
+            "TrustStoreArn",
+            "RevocationIds",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.68355083465576,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 193
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.describe_trust_store_revocations",
+        [
+          "TrustStoreArn",
+          "RevocationIds",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 23.685251235961914,
+    "backend": "ollama"
+  }
+}

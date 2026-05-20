@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_get_shard_iterator_00844_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.get_shard_iterator",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_id = \"example-id-3\"\ninput_shard_iterator_type = \"example-3\"\ninput_stream_name = \"example-name-3\"\ninput_starting_sequence_number = \"example-3\"\n\n# Return the response from calling `get_shard_iterator` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_id = \"example-id-3\"\ninput_shard_iterator_type = \"example-3\"\ninput_stream_name = \"example-name-3\"\ninput_starting_sequence_number = \"example-3\"\n\n# Return the response from calling `get_shard_iterator` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.get_shard_iterator(StreamName=input_stream_name, ShardId=input_shard_id, ShardIteratorType=input_shard_iterator_type, StartingSequenceNumber=input_starting_sequence_number)",
+    "completion_normalized": "kinesis.get_shard_iterator(StreamName=input_stream_name, ShardId=input_shard_id, ShardIteratorType=input_shard_iterator_type, StartingSequenceNumber=input_starting_sequence_number)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_id = \"example-id-3\"\ninput_shard_iterator_type = \"example-3\"\ninput_stream_name = \"example-name-3\"\ninput_starting_sequence_number = \"example-3\"\n\n# Return the response from calling `get_shard_iterator` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.get_shard_iterator(StreamName=input_stream_name, ShardId=input_shard_id, ShardIteratorType=input_shard_iterator_type, StartingSequenceNumber=input_starting_sequence_number)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.get_shard_iterator",
+          [
+            "StreamName",
+            "ShardId",
+            "ShardIteratorType",
+            "StartingSequenceNumber"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.4467031955719,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.get_shard_iterator",
+        [
+          "StreamName",
+          "ShardId",
+          "ShardIteratorType",
+          "StartingSequenceNumber"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 16.44814968109131,
+    "backend": "ollama"
+  }
+}

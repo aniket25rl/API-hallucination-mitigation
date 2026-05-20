@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_launch_template_00900_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_launch_template",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_launch_template_name = \"example-name-3\"\ninput_launch_template_data = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_client_token = \"example-3\"\n\n# Return the response from calling `create_launch_template` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_launch_template_name = \"example-name-3\"\ninput_launch_template_data = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_client_token = \"example-3\"\n\n# Return the response from calling `create_launch_template` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_launch_template(LaunchTemplateName=input_launch_template_name, LaunchTemplateData=input_launch_template_data, DryRun=input_dry_run, ClientToken=input_client_token)",
+    "completion_normalized": "ec2.create_launch_template(LaunchTemplateName=input_launch_template_name, LaunchTemplateData=input_launch_template_data, DryRun=input_dry_run, ClientToken=input_client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_launch_template_name = \"example-name-3\"\ninput_launch_template_data = \"example-3\"\ninput_dry_run = \"example-3\"\ninput_client_token = \"example-3\"\n\n# Return the response from calling `create_launch_template` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_launch_template(LaunchTemplateName=input_launch_template_name, LaunchTemplateData=input_launch_template_data, DryRun=input_dry_run, ClientToken=input_client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_launch_template",
+          [
+            "LaunchTemplateName",
+            "LaunchTemplateData",
+            "DryRun",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.994626998901367,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_launch_template",
+        [
+          "LaunchTemplateName",
+          "LaunchTemplateData",
+          "DryRun",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.995918035507202,
+    "backend": "ollama"
+  }
+}

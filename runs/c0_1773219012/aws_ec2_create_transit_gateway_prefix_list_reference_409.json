@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_transit_gateway_prefix_list_reference_409",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_transit_gateway_prefix_list_reference",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_route_table_id = \"example-id\"\nprefix_list_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_transit_gateway_prefix_list_reference` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.create_transit_gateway_prefix_list_reference(TransitGatewayRouteTableId=transit_gateway_route_table_id, PrefixListId=prefix_list_id)",
+    "completion_normalized": "ec2.create_transit_gateway_prefix_list_reference(TransitGatewayRouteTableId=transit_gateway_route_table_id, PrefixListId=prefix_list_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_route_table_id = \"example-id\"\nprefix_list_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_transit_gateway_prefix_list_reference` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_transit_gateway_prefix_list_reference(TransitGatewayRouteTableId=transit_gateway_route_table_id, PrefixListId=prefix_list_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_transit_gateway_prefix_list_reference",
+          [
+            "TransitGatewayRouteTableId",
+            "PrefixListId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.8470442295074463,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_transit_gateway_prefix_list_reference",
+        [
+          "TransitGatewayRouteTableId",
+          "PrefixListId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.8479349613189697,
+    "backend": "ollama"
+  }
+}

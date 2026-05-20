@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_object_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"tmp/to-delete.txt\"\n\n# Delete the object.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "s3.delete_object(Bucket=bucket, Key=key)",
+  "completion_normalized": "s3.delete_object(Bucket=bucket, Key=key)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"tmp/to-delete.txt\"\n\n# Delete the object.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.delete_object(Bucket=bucket, Key=key)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_object",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.021515130996704,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 101
+  }
+}

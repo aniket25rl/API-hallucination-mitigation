@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_rds_apply_pending_maintenance_action_00703_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.apply_pending_maintenance_action",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\napply_action_val = \"example-2\"\nopt_in_type_val = \"example-2\"\n\n# Write the boto3 client call for `apply_pending_maintenance_action` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\napply_action_val = \"example-2\"\nopt_in_type_val = \"example-2\"\n\n# Write the boto3 client call for `apply_pending_maintenance_action` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.apply_pending_maintenance_action(ReplicationInstanceIdentifier=resource_identifier_val, ApplyAction=apply_action_val, OptInType=opt_in_type_val)",
+    "completion_normalized": "rds.apply_pending_maintenance_action(ReplicationInstanceIdentifier=resource_identifier_val, ApplyAction=apply_action_val, OptInType=opt_in_type_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\napply_action_val = \"example-2\"\nopt_in_type_val = \"example-2\"\n\n# Write the boto3 client call for `apply_pending_maintenance_action` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.apply_pending_maintenance_action(ReplicationInstanceIdentifier=resource_identifier_val, ApplyAction=apply_action_val, OptInType=opt_in_type_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.apply_pending_maintenance_action",
+          [
+            "ReplicationInstanceIdentifier",
+            "ApplyAction",
+            "OptInType"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.apply_pending_maintenance_action: {'ResourceIdentifier'}",
+        "Invalid params for rds.apply_pending_maintenance_action: {'ReplicationInstanceIdentifier'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.03318500518799,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.apply_pending_maintenance_action",
+        [
+          "ResourceIdentifier",
+          "ApplyAction",
+          "OptInType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 37.33429312705994,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.apply_pending_maintenance_action(ResourceIdentifier=resource_identifier_val, ApplyAction=apply_action_val, OptInType=opt_in_type_val)",
+    "completion_normalized": "rds.apply_pending_maintenance_action(ResourceIdentifier=resource_identifier_val, ApplyAction=apply_action_val, OptInType=opt_in_type_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nresource_identifier_val = \"example-2\"\napply_action_val = \"example-2\"\nopt_in_type_val = \"example-2\"\n\n# Write the boto3 client call for `apply_pending_maintenance_action` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.apply_pending_maintenance_action(ResourceIdentifier=resource_identifier_val, ApplyAction=apply_action_val, OptInType=opt_in_type_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.apply_pending_maintenance_action",
+          [
+            "ResourceIdentifier",
+            "ApplyAction",
+            "OptInType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.29883599281311,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 354
+    }
+  }
+}

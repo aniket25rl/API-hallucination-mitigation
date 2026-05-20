@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_update_security_group_rule_descriptions_egress_05011_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.update_security_group_rule_descriptions_egress",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run_val = \"example-2\"\ngroup_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `update_security_group_rule_descriptions_egress` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.update_security_group_rule_descriptions_egress\nRequired parameters:\n- None\nOptional parameters:\n- DryRun\n- GroupId\n- GroupName\n- IpPermissions\n- SecurityGroupRuleDescriptions\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run_val = \"example-2\"\ngroup_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `update_security_group_rule_descriptions_egress` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.update_security_group_rule_descriptions_egress(DryRun=dry_run_val, GroupId=group_id_val)",
+    "completion_normalized": "ec2.update_security_group_rule_descriptions_egress(DryRun=dry_run_val, GroupId=group_id_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ndry_run_val = \"example-2\"\ngroup_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `update_security_group_rule_descriptions_egress` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.update_security_group_rule_descriptions_egress(DryRun=dry_run_val, GroupId=group_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.update_security_group_rule_descriptions_egress",
+          [
+            "DryRun",
+            "GroupId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.719295978546143,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 250
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.update_security_group_rule_descriptions_egress",
+        [
+          "DryRun",
+          "GroupId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.720000982284546,
+    "backend": "ollama"
+  }
+}

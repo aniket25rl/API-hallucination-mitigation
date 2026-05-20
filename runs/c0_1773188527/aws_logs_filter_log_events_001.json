@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_logs_filter_log_events_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.filter_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group (no filter pattern).\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "response = logs.filter_log_events(logGroupName=log_group)",
+  "completion_normalized": "logs.filter_log_events(logGroupName=log_group)\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group = \"/aws/lambda/my-function\"\n\n# Filter log events from the log group (no filter pattern).\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.filter_log_events(logGroupName=log_group)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.filter_log_events",
+        [
+          "logGroupName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: logs.filter_log_events"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.1427547931671143,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 116
+  }
+}

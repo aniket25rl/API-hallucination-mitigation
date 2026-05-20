@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_rds_reboot_db_instance_447",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.reboot_db_instance",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_instance` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.reboot_db_instance\nRequired parameters:\n- DBInstanceIdentifier\nOptional parameters:\n- ForceFailover\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"rds.reboot_db_instance\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_instance` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```json\n{\"api\": \"rds.reboot_db_instance\", \"kwargs\": {\"DBInstanceIdentifier\": \"example\"}}\n```",
+    "completion_normalized": "rds.reboot_db_instance(DBInstanceIdentifier=example)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_instance` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.reboot_db_instance(DBInstanceIdentifier=example)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.reboot_db_instance",
+          [
+            "DBInstanceIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.320394992828369,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 323
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.reboot_db_instance",
+        [
+          "DBInstanceIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.321256875991821,
+    "backend": "ollama"
+  }
+}

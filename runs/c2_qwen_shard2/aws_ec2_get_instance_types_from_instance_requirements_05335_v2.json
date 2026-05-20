@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_instance_types_from_instance_requirements_05335_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_instance_types_from_instance_requirements",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narchitecture_types_val = \"example-2\"\nvirtualization_types_val = \"example-2\"\ninstance_requirements_val = \"example-2\"\ndry_run_val = \"example-2\"\nmax_results_val = 10\n\n# Write the boto3 client call for `get_instance_types_from_instance_requirements` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.get_instance_types_from_instance_requirements\nRequired parameters:\n- ArchitectureTypes\n- VirtualizationTypes\n- InstanceRequirements\nOptional parameters:\n- DryRun\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narchitecture_types_val = \"example-2\"\nvirtualization_types_val = \"example-2\"\ninstance_requirements_val = \"example-2\"\ndry_run_val = \"example-2\"\nmax_results_val = 10\n\n# Write the boto3 client call for `get_instance_types_from_instance_requirements` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_instance_types_from_instance_requirements(ArchitectureTypes=[architecture_types_val], VirtualizationTypes=[virtualization_types_val], InstanceRequirements=instance_requirements_val, DryRun=dry_run_val, MaxResults=max_results_val)",
+    "completion_normalized": "ec2.get_instance_types_from_instance_requirements(ArchitectureTypes=[architecture_types_val], VirtualizationTypes=[virtualization_types_val], InstanceRequirements=instance_requirements_val, DryRun=dry_run_val, MaxResults=max_results_val)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narchitecture_types_val = \"example-2\"\nvirtualization_types_val = \"example-2\"\ninstance_requirements_val = \"example-2\"\ndry_run_val = \"example-2\"\nmax_results_val = 10\n\n# Write the boto3 client call for `get_instance_types_from_instance_requirements` in AWS ec2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_instance_types_from_instance_requirements(ArchitectureTypes=[architecture_types_val], VirtualizationTypes=[virtualization_types_val], InstanceRequirements=instance_requirements_val, DryRun=dry_run_val, MaxResults=max_results_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_instance_types_from_instance_requirements",
+          [
+            "ArchitectureTypes",
+            "VirtualizationTypes",
+            "InstanceRequirements",
+            "DryRun",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.398218870162964,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 272
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_instance_types_from_instance_requirements",
+        [
+          "ArchitectureTypes",
+          "VirtualizationTypes",
+          "InstanceRequirements",
+          "DryRun",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.400216817855835,
+    "backend": "ollama"
+  }
+}

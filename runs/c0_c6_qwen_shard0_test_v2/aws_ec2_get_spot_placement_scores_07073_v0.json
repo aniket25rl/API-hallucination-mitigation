@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_spot_placement_scores_07073_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_spot_placement_scores",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity = \"example-0\"\ninstance_types = \"example-0\"\ntarget_capacity_unit_type = \"example-0\"\n\n# Call the AWS ec2 API to perform `get_spot_placement_scores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity = \"example-0\"\ninstance_types = \"example-0\"\ntarget_capacity_unit_type = \"example-0\"\n\n# Call the AWS ec2 API to perform `get_spot_placement_scores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_spot_placement_scores(TargetCapacity=target_capacity, InstanceTypes=instance_types, TargetCapacityUnitType=target_capacity_unit_type)",
+    "completion_normalized": "ec2.get_spot_placement_scores(TargetCapacity=target_capacity, InstanceTypes=instance_types, TargetCapacityUnitType=target_capacity_unit_type)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntarget_capacity = \"example-0\"\ninstance_types = \"example-0\"\ntarget_capacity_unit_type = \"example-0\"\n\n# Call the AWS ec2 API to perform `get_spot_placement_scores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_spot_placement_scores(TargetCapacity=target_capacity, InstanceTypes=instance_types, TargetCapacityUnitType=target_capacity_unit_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_spot_placement_scores",
+          [
+            "TargetCapacity",
+            "InstanceTypes",
+            "TargetCapacityUnitType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.523023843765259,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_spot_placement_scores",
+        [
+          "TargetCapacity",
+          "InstanceTypes",
+          "TargetCapacityUnitType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 5.5238282680511475,
+    "backend": "ollama"
+  }
+}

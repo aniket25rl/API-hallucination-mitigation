@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_attached_user_policies_00331_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_attached_user_policies",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name_val = \"example-name-2\"\npath_prefix_val = \"logs/2/\"\nmarker_val = \"example-2\"\n\n# Write the boto3 client call for `list_attached_user_policies` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name_val = \"example-name-2\"\npath_prefix_val = \"logs/2/\"\nmarker_val = \"example-2\"\n\n# Write the boto3 client call for `list_attached_user_policies` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_attached_user_policies(UserName=user_name_val, PathPrefix=path_prefix_val, Marker=marker_val)",
+    "completion_normalized": "iam.list_attached_user_policies(UserName=user_name_val, PathPrefix=path_prefix_val, Marker=marker_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name_val = \"example-name-2\"\npath_prefix_val = \"logs/2/\"\nmarker_val = \"example-2\"\n\n# Write the boto3 client call for `list_attached_user_policies` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_attached_user_policies(UserName=user_name_val, PathPrefix=path_prefix_val, Marker=marker_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_attached_user_policies",
+          [
+            "UserName",
+            "PathPrefix",
+            "Marker"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.920210838317871,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_attached_user_policies",
+        [
+          "UserName",
+          "PathPrefix",
+          "Marker"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9212660789489746,
+    "backend": "ollama"
+  }
+}

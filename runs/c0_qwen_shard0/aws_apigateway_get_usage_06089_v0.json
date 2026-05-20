@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_usage_06089_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_usage",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id-0\"\nstart_date = \"example-0\"\nend_date = \"example-0\"\nkey_id = \"example-id-0\"\nposition = \"example-0\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id-0\"\nstart_date = \"example-0\"\nend_date = \"example-0\"\nkey_id = \"example-id-0\"\nposition = \"example-0\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_usage(UsagePlanId=usage_plan_id, StartTime=start_date, EndTime=end_date, KeyId=key_id, Position=position)",
+    "completion_normalized": "apigateway.get_usage(UsagePlanId=usage_plan_id, StartTime=start_date, EndTime=end_date, KeyId=key_id, Position=position)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id-0\"\nstart_date = \"example-0\"\nend_date = \"example-0\"\nkey_id = \"example-id-0\"\nposition = \"example-0\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_usage(UsagePlanId=usage_plan_id, StartTime=start_date, EndTime=end_date, KeyId=key_id, Position=position)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.get_usage",
+          [
+            "UsagePlanId",
+            "StartTime",
+            "EndTime",
+            "KeyId",
+            "Position"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.get_usage: {'usagePlanId', 'startDate', 'endDate'}",
+        "Invalid params for apigateway.get_usage: {'EndTime', 'KeyId', 'StartTime', 'Position', 'UsagePlanId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.253613948822021,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 181
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.get_usage",
+        [
+          "UsagePlanId",
+          "StartTime",
+          "EndTime",
+          "KeyId",
+          "Position"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.get_usage: {'usagePlanId', 'startDate', 'endDate'}",
+      "Invalid params for apigateway.get_usage: {'EndTime', 'KeyId', 'StartTime', 'Position', 'UsagePlanId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.254462957382202,
+    "backend": "ollama"
+  }
+}

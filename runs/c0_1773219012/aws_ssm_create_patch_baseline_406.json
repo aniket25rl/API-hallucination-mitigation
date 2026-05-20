@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_patch_baseline_406",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_patch_baseline",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ssm.create_patch_baseline(BaselineName=name)",
+    "completion_normalized": "ssm.create_patch_baseline(BaselineName=name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_patch_baseline(BaselineName=name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.create_patch_baseline",
+          [
+            "BaselineName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.create_patch_baseline: {'Name'}",
+        "Invalid params for ssm.create_patch_baseline: {'BaselineName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.7070329189300537,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.create_patch_baseline",
+        [
+          "BaselineName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ssm.create_patch_baseline: {'Name'}",
+      "Invalid params for ssm.create_patch_baseline: {'BaselineName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.707819938659668,
+    "backend": "ollama"
+  }
+}

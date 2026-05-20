@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_local_gateway_route_365",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_local_gateway_route",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_local_gateway_route` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.modify_local_gateway_route(LocalGatewayRouteTableId=local_gateway_route_table_id, DestinationCidrBlock=\"0.0.0.0/0\", LocalGatewayVirtualInterfaceId=\"example-virtual-interface-id\")",
+  "completion_normalized": "ec2.modify_local_gateway_route(LocalGatewayRouteTableId=local_gateway_route_table_id, DestinationCidrBlock=\"0.0.0.0/0\", LocalGatewayVirtualInterfaceId=\"example-virtual-interface-id\")\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_local_gateway_route` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.modify_local_gateway_route(LocalGatewayRouteTableId=local_gateway_route_table_id, DestinationCidrBlock=\"0.0.0.0/0\", LocalGatewayVirtualInterfaceId=\"example-virtual-interface-id\")\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_local_gateway_route",
+        [
+          "LocalGatewayRouteTableId",
+          "DestinationCidrBlock",
+          "LocalGatewayVirtualInterfaceId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.modify_local_gateway_route: {'LocalGatewayVirtualInterfaceId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.955188035964966,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 47,
+    "prompt_eval_count": 111
+  }
+}

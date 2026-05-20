@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_tag_instance_profile_02913_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.tag_instance_profile",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `tag_instance_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `tag_instance_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.tag_instance_profile(InstanceProfileName=instance_profile_name, Tags=tags)",
+    "completion_normalized": "iam.tag_instance_profile(InstanceProfileName=instance_profile_name, Tags=tags)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `tag_instance_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.tag_instance_profile(InstanceProfileName=instance_profile_name, Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.tag_instance_profile",
+          [
+            "InstanceProfileName",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.711803913116455,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.tag_instance_profile",
+        [
+          "InstanceProfileName",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.71290898323059,
+    "backend": "ollama"
+  }
+}

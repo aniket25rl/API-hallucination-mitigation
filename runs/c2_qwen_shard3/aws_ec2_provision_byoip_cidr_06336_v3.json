@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_provision_byoip_cidr_06336_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.provision_byoip_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_cidr = \"example-3\"\ninput_cidr_authorization_context = \"example-3\"\ninput_publicly_advertisable = \"example-3\"\n\n# Return the response from calling `provision_byoip_cidr` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.provision_byoip_cidr\nRequired parameters:\n- Cidr\nOptional parameters:\n- CidrAuthorizationContext\n- PubliclyAdvertisable\n- Description\n- DryRun\n- PoolTagSpecifications\n- MultiRegion\n- NetworkBorderGroup\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_cidr = \"example-3\"\ninput_cidr_authorization_context = \"example-3\"\ninput_publicly_advertisable = \"example-3\"\n\n# Return the response from calling `provision_byoip_cidr` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.provision_byoip_cidr(Cidr=input_cidr, CidrAuthorizationContext={'Message': input_cidr_authorization_context, 'Signature': input_cidr_authorization_context}, PubliclyAdvertisable=input_publicly_advertisable)",
+    "completion_normalized": "ec2.provision_byoip_cidr(Cidr=input_cidr, CidrAuthorizationContext={'Message': input_cidr_authorization_context, 'Signature': input_cidr_authorization_context}, PubliclyAdvertisable=input_publicly_advertisable)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_cidr = \"example-3\"\ninput_cidr_authorization_context = \"example-3\"\ninput_publicly_advertisable = \"example-3\"\n\n# Return the response from calling `provision_byoip_cidr` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.provision_byoip_cidr(Cidr=input_cidr, CidrAuthorizationContext={'Message': input_cidr_authorization_context, 'Signature': input_cidr_authorization_context}, PubliclyAdvertisable=input_publicly_advertisable)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.provision_byoip_cidr",
+          [
+            "Cidr",
+            "CidrAuthorizationContext",
+            "PubliclyAdvertisable"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 30.264373064041138,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 274
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.provision_byoip_cidr",
+        [
+          "Cidr",
+          "CidrAuthorizationContext",
+          "PubliclyAdvertisable"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 30.265278339385986,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_partner_110",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_partner",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\naccount_id = \"example-id\"\ncluster_identifier = \"example\"\ndatabase_name = \"example-name\"\npartner_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_partner` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = redshift.delete_partner(\n    AccountId=account_id,\n    ClusterIdentifier=cluster_identifier,\n    DatabaseName=database_name,\n    PartnerName=partner_name\n)\n",
+  "completion_normalized": "redshift.delete_partner(\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\naccount_id = \"example-id\"\ncluster_identifier = \"example\"\ndatabase_name = \"example-name\"\npartner_name = \"example-name\"\n\n# Call the AWS redshift API to perform `delete_partner` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.delete_partner(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.687312126159668,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 51,
+    "prompt_eval_count": 208
+  }
+}

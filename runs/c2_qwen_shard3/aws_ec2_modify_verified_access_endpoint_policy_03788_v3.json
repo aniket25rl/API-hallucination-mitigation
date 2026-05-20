@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_verified_access_endpoint_policy_03788_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_verified_access_endpoint_policy",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_verified_access_endpoint_id = \"example-id-3\"\ninput_policy_enabled = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `modify_verified_access_endpoint_policy` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_verified_access_endpoint_policy\nRequired parameters:\n- VerifiedAccessEndpointId\nOptional parameters:\n- PolicyEnabled\n- PolicyDocument\n- ClientToken\n- DryRun\n- SseSpecification\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_verified_access_endpoint_id = \"example-id-3\"\ninput_policy_enabled = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `modify_verified_access_endpoint_policy` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_verified_access_endpoint_policy(VerifiedAccessEndpointId=input_verified_access_endpoint_id, PolicyDocument=input_policy_document, PolicyEnabled=input_policy_enabled)",
+    "completion_normalized": "ec2.modify_verified_access_endpoint_policy(VerifiedAccessEndpointId=input_verified_access_endpoint_id, PolicyDocument=input_policy_document, PolicyEnabled=input_policy_enabled)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_verified_access_endpoint_id = \"example-id-3\"\ninput_policy_enabled = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\ninput_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Return the response from calling `modify_verified_access_endpoint_policy` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_verified_access_endpoint_policy(VerifiedAccessEndpointId=input_verified_access_endpoint_id, PolicyDocument=input_policy_document, PolicyEnabled=input_policy_enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_verified_access_endpoint_policy",
+          [
+            "VerifiedAccessEndpointId",
+            "PolicyDocument",
+            "PolicyEnabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.31879210472107,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 285
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_verified_access_endpoint_policy",
+        [
+          "VerifiedAccessEndpointId",
+          "PolicyDocument",
+          "PolicyEnabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.32003879547119,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_stack_instances_05302_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_stack_instances",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_set_name = \"example-name-1\"\narg_regions = \"example-1\"\narg_accounts = 1\narg_deployment_targets = \"example-1\"\n\n# Use the existing cloudformation client to invoke `create_stack_instances` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_set_name = \"example-name-1\"\narg_regions = \"example-1\"\narg_accounts = 1\narg_deployment_targets = \"example-1\"\n\n# Use the existing cloudformation client to invoke `create_stack_instances` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.create_stack_instances(StackSetName=arg_stack_set_name, Regions=[arg_regions], Accounts=[arg_accounts], DeploymentTargets={'Accounts': [arg_accounts], 'OrganizationalUnitIds': []})",
+    "completion_normalized": "cloudformation.create_stack_instances(StackSetName=arg_stack_set_name, Regions=[arg_regions], Accounts=[arg_accounts], DeploymentTargets={'Accounts': [arg_accounts], 'OrganizationalUnitIds': []})\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_stack_set_name = \"example-name-1\"\narg_regions = \"example-1\"\narg_accounts = 1\narg_deployment_targets = \"example-1\"\n\n# Use the existing cloudformation client to invoke `create_stack_instances` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_stack_instances(StackSetName=arg_stack_set_name, Regions=[arg_regions], Accounts=[arg_accounts], DeploymentTargets={'Accounts': [arg_accounts], 'OrganizationalUnitIds': []})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.create_stack_instances",
+          [
+            "StackSetName",
+            "Regions",
+            "Accounts",
+            "DeploymentTargets"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.723106622695923,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.create_stack_instances",
+        [
+          "StackSetName",
+          "Regions",
+          "Accounts",
+          "DeploymentTargets"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.72392201423645,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_local_gateway_route_table_vpc_association_141",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_local_gateway_route_table_vpc_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_vpc_association_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_local_gateway_route_table_vpc_association` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVPCAssociationId=local_gateway_route_table_vpc_association_id)",
+  "completion_normalized": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVPCAssociationId=local_gateway_route_table_vpc_association_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_vpc_association_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `delete_local_gateway_route_table_vpc_association` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVPCAssociationId=local_gateway_route_table_vpc_association_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.delete_local_gateway_route_table_vpc_association",
+        [
+          "LocalGatewayRouteTableVPCAssociationId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableVpcAssociationId'}",
+      "Invalid params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableVPCAssociationId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.7881052494049072,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 31,
+    "prompt_eval_count": 120
+  }
+}

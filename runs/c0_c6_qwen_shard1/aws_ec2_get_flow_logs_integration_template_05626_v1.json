@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_ec2_get_flow_logs_integration_template_05626_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.get_flow_logs_integration_template",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_flow_log_id = \"example-id-1\"\narg_config_delivery_s3_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integrate_services = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `get_flow_logs_integration_template` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_flow_log_id = \"example-id-1\"\narg_config_delivery_s3_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integrate_services = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `get_flow_logs_integration_template` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.get_flow_logs_integration_template(IntegrationService=arg_integrate_services, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.get_flow_logs_integration_template(IntegrationService=arg_integrate_services, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_flow_log_id = \"example-id-1\"\narg_config_delivery_s3_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integrate_services = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `get_flow_logs_integration_template` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_flow_logs_integration_template(IntegrationService=arg_integrate_services, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.get_flow_logs_integration_template",
+          [
+            "IntegrationService",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.get_flow_logs_integration_template: {'ConfigDeliveryS3DestinationArn', 'FlowLogId', 'IntegrateServices'}",
+        "Invalid params for ec2.get_flow_logs_integration_template: {'IntegrationService'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.49216890335083,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 204
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.get_flow_logs_integration_template",
+        [
+          "FlowLogId",
+          "ConfigDeliveryS3DestinationArn",
+          "IntegrateServices",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 33.07361102104187,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.get_flow_logs_integration_template(FlowLogId=arg_flow_log_id, ConfigDeliveryS3DestinationArn=arg_config_delivery_s3_destination_arn, IntegrateServices=arg_integrate_services, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.get_flow_logs_integration_template(FlowLogId=arg_flow_log_id, ConfigDeliveryS3DestinationArn=arg_config_delivery_s3_destination_arn, IntegrateServices=arg_integrate_services, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_flow_log_id = \"example-id-1\"\narg_config_delivery_s3_destination_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_integrate_services = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `get_flow_logs_integration_template` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.get_flow_logs_integration_template(FlowLogId=arg_flow_log_id, ConfigDeliveryS3DestinationArn=arg_config_delivery_s3_destination_arn, IntegrateServices=arg_integrate_services, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.get_flow_logs_integration_template",
+          [
+            "FlowLogId",
+            "ConfigDeliveryS3DestinationArn",
+            "IntegrateServices",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.578242778778076,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 352
+    }
+  }
+}

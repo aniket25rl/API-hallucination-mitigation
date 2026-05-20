@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_set_rule_priorities_06708_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.set_rule_priorities",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_rule_priorities = \"example-3\"\n\n# Return the response from calling `set_rule_priorities` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.set_rule_priorities\nRequired parameters:\n- RulePriorities\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_rule_priorities = \"example-3\"\n\n# Return the response from calling `set_rule_priorities` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.set_rule_priorities(RulePriorities=[input_rule_priorities])",
+    "completion_normalized": "elbv2.set_rule_priorities(RulePriorities=[input_rule_priorities])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_rule_priorities = \"example-3\"\n\n# Return the response from calling `set_rule_priorities` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.set_rule_priorities(RulePriorities=[input_rule_priorities])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.set_rule_priorities",
+          [
+            "RulePriorities"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.17506504058838,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 218
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.set_rule_priorities",
+        [
+          "RulePriorities"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.176010131835938,
+    "backend": "ollama"
+  }
+}

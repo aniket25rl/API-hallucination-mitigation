@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_ipam_resource_cidr_00333_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_ipam_resource_cidr",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nresource_id = \"example-id-0\"\nresource_cidr = \"example-0\"\nresource_region = \"example-0\"\ncurrent_ipam_scope_id = \"example-id-0\"\nmonitored = \"example-0\"\ndry_run = \"example-0\"\ndestination_ipam_scope_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `modify_ipam_resource_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nresource_id = \"example-id-0\"\nresource_cidr = \"example-0\"\nresource_region = \"example-0\"\ncurrent_ipam_scope_id = \"example-id-0\"\nmonitored = \"example-0\"\ndry_run = \"example-0\"\ndestination_ipam_scope_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `modify_ipam_resource_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_ipam_resource_cidr(\n    IpamResourceId=resource_id,\n    IpamResourceCidr=resource_cidr,\n    IpamResourceRegion=resource_region,\n    CurrentIpamScopeId=current_ipam_scope_id,\n    Monitored=monitored,\n    DryRun=dry_run,\n",
+    "completion_normalized": "ec2.modify_ipam_resource_cidr(\n    IpamResourceId=resource_id,\n    IpamResourceCidr=resource_cidr,\n    IpamResourceRegion=resource_region,\n    CurrentIpamScopeId=current_ipam_scope_id,\n    Monitored=monitored,\n    DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nresource_id = \"example-id-0\"\nresource_cidr = \"example-0\"\nresource_region = \"example-0\"\ncurrent_ipam_scope_id = \"example-id-0\"\nmonitored = \"example-0\"\ndry_run = \"example-0\"\ndestination_ipam_scope_id = \"example-id-0\"\n\n# Call the AWS ec2 API to perform `modify_ipam_resource_cidr` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_ipam_resource_cidr(\n    IpamResourceId=resource_id,\n    IpamResourceCidr=resource_cidr,\n    IpamResourceRegion=resource_region,\n    CurrentIpamScopeId=current_ipam_scope_id,\n    Monitored=monitored,\n    DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_ipam_resource_cidr",
+          [
+            "IpamResourceId",
+            "IpamResourceCidr",
+            "IpamResourceRegion",
+            "CurrentIpamScopeId",
+            "Monitored",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.modify_ipam_resource_cidr: {'ResourceCidr', 'ResourceRegion', 'ResourceId'}",
+        "Invalid params for ec2.modify_ipam_resource_cidr: {'IpamResourceRegion', 'IpamResourceCidr', 'IpamResourceId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.090487957000732,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_ipam_resource_cidr",
+        [
+          "IpamResourceId",
+          "IpamResourceCidr",
+          "IpamResourceRegion",
+          "CurrentIpamScopeId",
+          "Monitored",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.modify_ipam_resource_cidr: {'ResourceCidr', 'ResourceRegion', 'ResourceId'}",
+      "Invalid params for ec2.modify_ipam_resource_cidr: {'IpamResourceRegion', 'IpamResourceCidr', 'IpamResourceId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 7.091694116592407,
+    "backend": "ollama"
+  }
+}

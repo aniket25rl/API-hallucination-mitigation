@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_instance_160",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_instance",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nplatform = \"example\"\n\n# Call the AWS ec2 API to perform `import_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.import_instance(InstanceType='t2.micro', Platform=platform)",
+  "completion_normalized": "ec2.import_instance(InstanceType='t2.micro', Platform=platform)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nplatform = \"example\"\n\n# Call the AWS ec2 API to perform `import_instance` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.import_instance(InstanceType='t2.micro', Platform=platform)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.import_instance",
+        [
+          "InstanceType",
+          "Platform"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.import_instance: {'InstanceType'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.5994899272918701,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 17,
+    "prompt_eval_count": 104
+  }
+}

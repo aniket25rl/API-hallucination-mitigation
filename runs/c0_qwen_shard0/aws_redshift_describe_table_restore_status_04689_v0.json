@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_table_restore_status_04689_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_table_restore_status",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\ntable_restore_request_id = \"example-id-0\"\n\n# Call the AWS redshift API to perform `describe_table_restore_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\ntable_restore_request_id = \"example-id-0\"\n\n# Call the AWS redshift API to perform `describe_table_restore_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_table_restore_status(ClusterIdentifier=cluster_identifier, TableRestoreRequestId=table_restore_request_id)",
+    "completion_normalized": "redshift.describe_table_restore_status(ClusterIdentifier=cluster_identifier, TableRestoreRequestId=table_restore_request_id)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\ntable_restore_request_id = \"example-id-0\"\n\n# Call the AWS redshift API to perform `describe_table_restore_status` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_table_restore_status(ClusterIdentifier=cluster_identifier, TableRestoreRequestId=table_restore_request_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_table_restore_status",
+          [
+            "ClusterIdentifier",
+            "TableRestoreRequestId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.500107049942017,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_table_restore_status",
+        [
+          "ClusterIdentifier",
+          "TableRestoreRequestId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.50072717666626,
+    "backend": "ollama"
+  }
+}

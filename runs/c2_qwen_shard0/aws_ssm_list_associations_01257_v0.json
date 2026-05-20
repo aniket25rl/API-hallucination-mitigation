@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_list_associations_01257_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.list_associations",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_filter_list = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `list_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.list_associations\nRequired parameters:\n- None\nOptional parameters:\n- AssociationFilterList\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_filter_list = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `list_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.list_associations(AssociationFilterList=[{'Key': 'example-0', 'Value': 'example-0', 'Type': 'Equal'}], MaxResults=10)",
+    "completion_normalized": "ssm.list_associations(AssociationFilterList=[{'Key': 'example-0', 'Value': 'example-0', 'Type': 'Equal'}], MaxResults=10)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nassociation_filter_list = \"example-0\"\nmax_results = 10\n\n# Call the AWS ssm API to perform `list_associations` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_associations(AssociationFilterList=[{'Key': 'example-0', 'Value': 'example-0', 'Type': 'Equal'}], MaxResults=10)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.list_associations",
+          [
+            "AssociationFilterList",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.288808345794678,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.list_associations",
+        [
+          "AssociationFilterList",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.289546012878418,
+    "backend": "ollama"
+  }
+}

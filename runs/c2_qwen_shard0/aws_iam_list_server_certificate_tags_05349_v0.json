@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_server_certificate_tags_05349_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_server_certificate_tags",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nserver_certificate_name = \"example-name-0\"\nmarker = \"example-0\"\nmax_items = \"example-0\"\n\n# Call the AWS iam API to perform `list_server_certificate_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_server_certificate_tags\nRequired parameters:\n- ServerCertificateName\nOptional parameters:\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\nserver_certificate_name = \"example-name-0\"\nmarker = \"example-0\"\nmax_items = \"example-0\"\n\n# Call the AWS iam API to perform `list_server_certificate_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_server_certificate_tags(ServerCertificateName=server_certificate_name, Marker=marker, MaxItems=max_items)",
+    "completion_normalized": "iam.list_server_certificate_tags(ServerCertificateName=server_certificate_name, Marker=marker, MaxItems=max_items)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nserver_certificate_name = \"example-name-0\"\nmarker = \"example-0\"\nmax_items = \"example-0\"\n\n# Call the AWS iam API to perform `list_server_certificate_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_server_certificate_tags(ServerCertificateName=server_certificate_name, Marker=marker, MaxItems=max_items)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_server_certificate_tags",
+          [
+            "ServerCertificateName",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.39050006866455,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 226
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_server_certificate_tags",
+        [
+          "ServerCertificateName",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.39175510406494,
+    "backend": "ollama"
+  }
+}

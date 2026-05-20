@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_to_point_in_time_383",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_to_point_in_time",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "dynamodb.restore_table_to_point_in_time(TableName=target_table_name, TargetTableName=target_table_name + \"_restored\", RestoreDateTime=datetime.datetime.now())",
+    "completion_normalized": "dynamodb.restore_table_to_point_in_time(TableName=target_table_name, TargetTableName=target_table_name + \"_restored\", RestoreDateTime=datetime.datetime.now())\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_to_point_in_time(TableName=target_table_name, TargetTableName=target_table_name + \"_restored\", RestoreDateTime=datetime.datetime.now())\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.restore_table_to_point_in_time",
+          [
+            "TableName",
+            "TargetTableName",
+            "RestoreDateTime"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for dynamodb.restore_table_to_point_in_time: {'TableName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.114922285079956,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.restore_table_to_point_in_time",
+        [
+          "TableName",
+          "TargetTableName",
+          "RestoreDateTime"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for dynamodb.restore_table_to_point_in_time: {'TableName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 4.11588978767395,
+    "backend": "ollama"
+  }
+}

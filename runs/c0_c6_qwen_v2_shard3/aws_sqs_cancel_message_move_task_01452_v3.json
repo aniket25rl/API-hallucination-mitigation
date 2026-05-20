@@ -1,0 +1,85 @@
+{
+  "task": {
+    "task_id": "aws_sqs_cancel_message_move_task_01452_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.cancel_message_move_task",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_task_handle = \"example-3\"\n\n# Return the response from calling `cancel_message_move_task` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_task_handle = \"example-3\"\n\n# Return the response from calling `cancel_message_move_task` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.cancel_message_move_task(QueueUrl=\"your_queue_url\", TaskHandle=input_task_handle)",
+    "completion_normalized": "sqs.cancel_message_move_task(QueueUrl=\"your_queue_url\", TaskHandle=input_task_handle)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_task_handle = \"example-3\"\n\n# Return the response from calling `cancel_message_move_task` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.cancel_message_move_task(QueueUrl=\"your_queue_url\", TaskHandle=input_task_handle)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sqs.cancel_message_move_task",
+          [
+            "QueueUrl",
+            "TaskHandle"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for sqs.cancel_message_move_task: {'QueueUrl'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.649826049804688,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.cancel_message_move_task",
+        [
+          "TaskHandle"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 27.58046293258667,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "sqs.cancel_message_move_task(TaskHandle=input_task_handle)",
+    "completion_normalized": "sqs.cancel_message_move_task(TaskHandle=input_task_handle)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_task_handle = \"example-3\"\n\n# Return the response from calling `cancel_message_move_task` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.cancel_message_move_task(TaskHandle=input_task_handle)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.cancel_message_move_task",
+          [
+            "TaskHandle"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.928766012191772,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 309
+    }
+  }
+}

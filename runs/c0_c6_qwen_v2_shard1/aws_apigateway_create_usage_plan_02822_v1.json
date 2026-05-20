@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_usage_plan_02822_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_usage_plan",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_api_stages = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_usage_plan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_api_stages = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_usage_plan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_usage_plan(\n    usagePlanName=arg_name,\n    description=arg_description,\n    apiStages=[{\"apiId\": arg_api_stages}]\n)",
+    "completion_normalized": "apigateway.create_usage_plan(\n    usagePlanName=arg_name,\n    description=arg_description,\n    apiStages=[{\"apiId\": arg_api_stages}]\n)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_api_stages = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_usage_plan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_usage_plan(\n    usagePlanName=arg_name,\n    description=arg_description,\n    apiStages=[{\"apiId\": arg_api_stages}]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.create_usage_plan",
+          [
+            "usagePlanName",
+            "description",
+            "apiStages"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.create_usage_plan: {'name'}",
+        "Invalid params for apigateway.create_usage_plan: {'usagePlanName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.688780069351196,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_usage_plan",
+        [
+          "name",
+          "description",
+          "apiStages"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 36.22175168991089,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "apigateway.create_usage_plan(name=arg_name, description=arg_description, apiStages=[{\"apiId\": arg_api_stages}])",
+    "completion_normalized": "apigateway.create_usage_plan(name=arg_name, description=arg_description, apiStages=[{\"apiId\": arg_api_stages}])\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_description = \"example description 1\"\narg_api_stages = \"example-1\"\n\n# Use the existing apigateway client to invoke `create_usage_plan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_usage_plan(name=arg_name, description=arg_description, apiStages=[{\"apiId\": arg_api_stages}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_usage_plan",
+          [
+            "name",
+            "description",
+            "apiStages"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.530999898910522,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 360
+    }
+  }
+}

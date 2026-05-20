@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_verified_access_group_00993_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_verified_access_group",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"i-0123456789abc000\"\ndescription = \"example description 0\"\npolicy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS ec2 API to perform `create_verified_access_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"i-0123456789abc000\"\ndescription = \"example description 0\"\npolicy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS ec2 API to perform `create_verified_access_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_verified_access_group(VerifiedAccessInstanceId=verified_access_instance_id, Description=description, PolicyDocument=policy_document)",
+    "completion_normalized": "ec2.create_verified_access_group(VerifiedAccessInstanceId=verified_access_instance_id, Description=description, PolicyDocument=policy_document)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nverified_access_instance_id = \"i-0123456789abc000\"\ndescription = \"example description 0\"\npolicy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS ec2 API to perform `create_verified_access_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_verified_access_group(VerifiedAccessInstanceId=verified_access_instance_id, Description=description, PolicyDocument=policy_document)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_verified_access_group",
+          [
+            "VerifiedAccessInstanceId",
+            "Description",
+            "PolicyDocument"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.389081001281738,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 192
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_verified_access_group",
+        [
+          "VerifiedAccessInstanceId",
+          "Description",
+          "PolicyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.389967203140259,
+    "backend": "ollama"
+  }
+}

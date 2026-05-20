@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_data_key_pair_without_plaintext_06277_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_data_key_pair_without_plaintext",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nkey_pair_spec = \"example-0\"\nencryption_context = \"example-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `generate_data_key_pair_without_plaintext` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.generate_data_key_pair_without_plaintext\nRequired parameters:\n- KeyId\n- KeyPairSpec\nOptional parameters:\n- EncryptionContext\n- GrantTokens\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nkey_pair_spec = \"example-0\"\nencryption_context = \"example-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `generate_data_key_pair_without_plaintext` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.generate_data_key_pair_without_plaintext(KeyId=key_id, KeyPairSpec=key_pair_spec, EncryptionContext=encryption_context, GrantTokens=grant_tokens)",
+    "completion_normalized": "kms.generate_data_key_pair_without_plaintext(KeyId=key_id, KeyPairSpec=key_pair_spec, EncryptionContext=encryption_context, GrantTokens=grant_tokens)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\nkey_pair_spec = \"example-0\"\nencryption_context = \"example-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `generate_data_key_pair_without_plaintext` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.generate_data_key_pair_without_plaintext(KeyId=key_id, KeyPairSpec=key_pair_spec, EncryptionContext=encryption_context, GrantTokens=grant_tokens)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.generate_data_key_pair_without_plaintext",
+          [
+            "KeyId",
+            "KeyPairSpec",
+            "EncryptionContext",
+            "GrantTokens"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.278090953826904,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 254
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.generate_data_key_pair_without_plaintext",
+        [
+          "KeyId",
+          "KeyPairSpec",
+          "EncryptionContext",
+          "GrantTokens"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.279508113861084,
+    "backend": "ollama"
+  }
+}

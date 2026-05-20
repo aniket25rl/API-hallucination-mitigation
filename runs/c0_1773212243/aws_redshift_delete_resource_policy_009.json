@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_redshift_delete_resource_policy_009",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.delete_resource_policy",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `delete_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.delete_resource_policy(ResourceName=resource_arn)",
+  "completion_normalized": "redshift.delete_resource_policy(ResourceName=resource_arn)\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `delete_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.delete_resource_policy(ResourceName=resource_arn)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.delete_resource_policy",
+        [
+          "ResourceName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.delete_resource_policy: {'ResourceArn'}",
+      "Invalid params for redshift.delete_resource_policy: {'ResourceName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.4425978660583496,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 129
+  }
+}

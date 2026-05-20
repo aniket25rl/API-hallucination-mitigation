@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_resource_scan_related_resources_05292_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_resource_scan_related_resources",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_resource_scan_id = \"example-id-3\"\ninput_resources = \"example-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_resource_scan_related_resources` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_resource_scan_id = \"example-id-3\"\ninput_resources = \"example-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_resource_scan_related_resources` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.list_resource_scan_related_resources(ScanId=input_resource_scan_id, Resources=input_resources, NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "cloudformation.list_resource_scan_related_resources(ScanId=input_resource_scan_id, Resources=input_resources, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_resource_scan_id = \"example-id-3\"\ninput_resources = \"example-3\"\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_resource_scan_related_resources` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_resource_scan_related_resources(ScanId=input_resource_scan_id, Resources=input_resources, NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.list_resource_scan_related_resources",
+          [
+            "ScanId",
+            "Resources",
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for cloudformation.list_resource_scan_related_resources: {'ResourceScanId'}",
+        "Invalid params for cloudformation.list_resource_scan_related_resources: {'ScanId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.131568908691406,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.list_resource_scan_related_resources",
+        [
+          "ScanId",
+          "Resources",
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for cloudformation.list_resource_scan_related_resources: {'ResourceScanId'}",
+      "Invalid params for cloudformation.list_resource_scan_related_resources: {'ScanId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.132464170455933,
+    "backend": "ollama"
+  }
+}

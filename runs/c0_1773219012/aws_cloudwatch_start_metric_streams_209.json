@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_start_metric_streams_209",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.start_metric_streams",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnames = \"example\"\n\n# Call the AWS cloudwatch API to perform `start_metric_streams` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudwatch.start_metric_streams(StreamName=names)",
+    "completion_normalized": "cloudwatch.start_metric_streams(StreamName=names)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nnames = \"example\"\n\n# Call the AWS cloudwatch API to perform `start_metric_streams` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.start_metric_streams(StreamName=names)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudwatch.start_metric_streams",
+          [
+            "StreamName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for cloudwatch.start_metric_streams: {'Names'}",
+        "Invalid params for cloudwatch.start_metric_streams: {'StreamName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.7473065853118896,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudwatch.start_metric_streams",
+        [
+          "StreamName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for cloudwatch.start_metric_streams: {'Names'}",
+      "Invalid params for cloudwatch.start_metric_streams: {'StreamName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.7480900287628174,
+    "backend": "ollama"
+  }
+}

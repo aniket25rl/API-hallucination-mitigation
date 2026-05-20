@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_put_rest_api_03952_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.put_rest_api",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_body = b\"hello-3\"\ninput_mode = \"example-3\"\ninput_fail_on_warnings = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `put_rest_api` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_body = b\"hello-3\"\ninput_mode = \"example-3\"\ninput_fail_on_warnings = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `put_rest_api` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.put_rest_api(restApiId=input_rest_api_id, body=input_body, mode=input_mode, failOnWarnings=input_fail_on_warnings)",
+    "completion_normalized": "apigateway.put_rest_api(restApiId=input_rest_api_id, body=input_body, mode=input_mode, failOnWarnings=input_fail_on_warnings)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\ninput_rest_api_id = \"example-id-3\"\ninput_body = b\"hello-3\"\ninput_mode = \"example-3\"\ninput_fail_on_warnings = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `put_rest_api` on the AWS apigateway client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.put_rest_api(restApiId=input_rest_api_id, body=input_body, mode=input_mode, failOnWarnings=input_fail_on_warnings)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.put_rest_api",
+          [
+            "restApiId",
+            "body",
+            "mode",
+            "failOnWarnings"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.904648303985596,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 201
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.put_rest_api",
+        [
+          "restApiId",
+          "body",
+          "mode",
+          "failOnWarnings"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.905956029891968,
+    "backend": "ollama"
+  }
+}

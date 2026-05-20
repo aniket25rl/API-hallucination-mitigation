@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_deployment_04374_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_deployment",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_deployment_id = \"example-id-1\"\narg_embed = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_deployment` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_deployment_id = \"example-id-1\"\narg_embed = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_deployment` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.get_deployment(restApiId=arg_rest_api_id, deploymentId=arg_deployment_id, embed=arg_embed)",
+    "completion_normalized": "apigateway.get_deployment(restApiId=arg_rest_api_id, deploymentId=arg_deployment_id, embed=arg_embed)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_deployment_id = \"example-id-1\"\narg_embed = \"example-1\"\n\n# Use the existing apigateway client to invoke `get_deployment` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.get_deployment(restApiId=arg_rest_api_id, deploymentId=arg_deployment_id, embed=arg_embed)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.get_deployment",
+          [
+            "restApiId",
+            "deploymentId",
+            "embed"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.586220026016235,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_deployment",
+        [
+          "restApiId",
+          "deploymentId",
+          "embed"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.587013959884644,
+    "backend": "ollama"
+  }
+}

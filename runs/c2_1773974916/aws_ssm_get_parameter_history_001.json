@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_parameter_history_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_parameter_history",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/app/config\"\n\n# Get the history for the parameter.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.get_parameter_history\nRequired parameters:\n- Name\nOptional parameters:\n- WithDecryption\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/app/config\"\n\n# Get the history for the parameter.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nssm.get_parameter_history(Name=name)\n```",
+    "completion_normalized": "ssm.get_parameter_history(Name=name)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"/demo/app/config\"\n\n# Get the history for the parameter.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.get_parameter_history(Name=name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_parameter_history",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.682136058807373,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 166
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_parameter_history",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.6829261779785156,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_logs_test_metric_filter_06902_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.test_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_pattern = \"example-1\"\narg_log_event_messages = \"hello-1\"\n\n# Use the existing logs client to invoke `test_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_pattern = \"example-1\"\narg_log_event_messages = \"hello-1\"\n\n# Use the existing logs client to invoke `test_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.test_metric_filter(filterName=\"example-1\", filterPattern=arg_filter_pattern, logEventMessages=[arg_log_event_messages])",
+    "completion_normalized": "logs.test_metric_filter(filterName=\"example-1\", filterPattern=arg_filter_pattern, logEventMessages=[arg_log_event_messages])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_filter_pattern = \"example-1\"\narg_log_event_messages = \"hello-1\"\n\n# Use the existing logs client to invoke `test_metric_filter` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.test_metric_filter(filterName=\"example-1\", filterPattern=arg_filter_pattern, logEventMessages=[arg_log_event_messages])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.test_metric_filter",
+          [
+            "filterName",
+            "filterPattern",
+            "logEventMessages"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.test_metric_filter: {'filterName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.32119107246399,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.test_metric_filter",
+        [
+          "filterName",
+          "filterPattern",
+          "logEventMessages"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for logs.test_metric_filter: {'filterName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.322197914123535,
+    "backend": "ollama"
+  }
+}

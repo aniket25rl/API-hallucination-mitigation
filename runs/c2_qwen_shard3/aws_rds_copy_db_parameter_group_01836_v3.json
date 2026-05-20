@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_parameter_group_01836_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_dbparameter_group_identifier = \"example-3\"\ninput_target_dbparameter_group_identifier = \"example-3\"\ninput_target_dbparameter_group_description = \"example description 3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `copy_db_parameter_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.copy_db_parameter_group\nRequired parameters:\n- SourceDBParameterGroupIdentifier\n- TargetDBParameterGroupIdentifier\n- TargetDBParameterGroupDescription\nOptional parameters:\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_dbparameter_group_identifier = \"example-3\"\ninput_target_dbparameter_group_identifier = \"example-3\"\ninput_target_dbparameter_group_description = \"example description 3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `copy_db_parameter_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=input_source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=input_target_dbparameter_group_identifier, TargetDBParameterGroupDescription=input_target_dbparameter_group_description, Tags=input_tags)",
+    "completion_normalized": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=input_source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=input_target_dbparameter_group_identifier, TargetDBParameterGroupDescription=input_target_dbparameter_group_description, Tags=input_tags)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_source_dbparameter_group_identifier = \"example-3\"\ninput_target_dbparameter_group_identifier = \"example-3\"\ninput_target_dbparameter_group_description = \"example description 3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `copy_db_parameter_group` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=input_source_dbparameter_group_identifier, TargetDBParameterGroupIdentifier=input_target_dbparameter_group_identifier, TargetDBParameterGroupDescription=input_target_dbparameter_group_description, Tags=input_tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.copy_db_parameter_group",
+          [
+            "SourceDBParameterGroupIdentifier",
+            "TargetDBParameterGroupIdentifier",
+            "TargetDBParameterGroupDescription",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.86372208595276,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 273
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.copy_db_parameter_group",
+        [
+          "SourceDBParameterGroupIdentifier",
+          "TargetDBParameterGroupIdentifier",
+          "TargetDBParameterGroupDescription",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.86545705795288,
+    "backend": "ollama"
+  }
+}

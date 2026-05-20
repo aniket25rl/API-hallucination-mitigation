@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_classic_link_instances_05320_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_classic_link_instances",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_instance_ids = [\"i-0123456789abc003\"]\n\n# Return the response from calling `describe_classic_link_instances` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_instance_ids = [\"i-0123456789abc003\"]\n\n# Return the response from calling `describe_classic_link_instances` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_classic_link_instances(DryRun=input_dry_run, InstanceIds=input_instance_ids)",
+    "completion_normalized": "ec2.describe_classic_link_instances(DryRun=input_dry_run, InstanceIds=input_instance_ids)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_instance_ids = [\"i-0123456789abc003\"]\n\n# Return the response from calling `describe_classic_link_instances` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_classic_link_instances(DryRun=input_dry_run, InstanceIds=input_instance_ids)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_classic_link_instances",
+          [
+            "DryRun",
+            "InstanceIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.925455093383789,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_classic_link_instances",
+        [
+          "DryRun",
+          "InstanceIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.92625904083252,
+    "backend": "ollama"
+  }
+}

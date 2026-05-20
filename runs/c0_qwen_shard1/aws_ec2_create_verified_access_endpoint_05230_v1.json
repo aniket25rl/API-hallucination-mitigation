@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_verified_access_endpoint_05230_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_verified_access_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_verified_access_group_id = \"example-id-1\"\narg_endpoint_type = \"example-1\"\narg_attachment_type = \"example-1\"\narg_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_application_domain = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_verified_access_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_verified_access_group_id = \"example-id-1\"\narg_endpoint_type = \"example-1\"\narg_attachment_type = \"example-1\"\narg_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_application_domain = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_verified_access_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_verified_access_endpoint(VerifiedAccessGroupId=arg_verified_access_group_id, EndpointType=arg_endpoint_type, AttachmentType=arg_attachment_type, DomainCertificateArn=arg_domain_certificate_arn, ApplicationDomain=arg_application_domain)",
+    "completion_normalized": "ec2.create_verified_access_endpoint(VerifiedAccessGroupId=arg_verified_access_group_id, EndpointType=arg_endpoint_type, AttachmentType=arg_attachment_type, DomainCertificateArn=arg_domain_certificate_arn, ApplicationDomain=arg_application_domain)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_verified_access_group_id = \"example-id-1\"\narg_endpoint_type = \"example-1\"\narg_attachment_type = \"example-1\"\narg_domain_certificate_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_application_domain = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_verified_access_endpoint` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_verified_access_endpoint(VerifiedAccessGroupId=arg_verified_access_group_id, EndpointType=arg_endpoint_type, AttachmentType=arg_attachment_type, DomainCertificateArn=arg_domain_certificate_arn, ApplicationDomain=arg_application_domain)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_verified_access_endpoint",
+          [
+            "VerifiedAccessGroupId",
+            "EndpointType",
+            "AttachmentType",
+            "DomainCertificateArn",
+            "ApplicationDomain"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.902551889419556,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 208
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_verified_access_endpoint",
+        [
+          "VerifiedAccessGroupId",
+          "EndpointType",
+          "AttachmentType",
+          "DomainCertificateArn",
+          "ApplicationDomain"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.903318166732788,
+    "backend": "ollama"
+  }
+}

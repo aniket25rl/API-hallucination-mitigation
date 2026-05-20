@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_tag_saml_provider_140",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.tag_saml_provider",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlprovider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS iam API to perform `tag_saml_provider` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\niam.tag_saml_provider(SAMLProviderArn=samlprovider_arn, Tags=[{'Key': 'example', 'Value': 'example'}])\n```",
+  "completion_normalized": "iam.tag_saml_provider(SAMLProviderArn=samlprovider_arn, Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nsamlprovider_arn = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS iam API to perform `tag_saml_provider` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.tag_saml_provider(SAMLProviderArn=samlprovider_arn, Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.tag_saml_provider",
+        [
+          "SAMLProviderArn",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.054831027984619,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 35,
+    "prompt_eval_count": 134
+  }
+}

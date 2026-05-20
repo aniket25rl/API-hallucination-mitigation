@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ec2_reject_transit_gateway_peering_attachment_400",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.reject_transit_gateway_peering_attachment",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `reject_transit_gateway_peering_attachment` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.reject_transit_gateway_peering_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+  "completion_normalized": "ec2.reject_transit_gateway_peering_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ntransit_gateway_attachment_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `reject_transit_gateway_peering_attachment` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.reject_transit_gateway_peering_attachment(TransitGatewayAttachmentId=transit_gateway_attachment_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.reject_transit_gateway_peering_attachment",
+        [
+          "TransitGatewayAttachmentId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.9541711807250977,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 42,
+    "prompt_eval_count": 191
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_grant_00338_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_grant",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_grantee_principal = \"example-1\"\narg_operations = \"example-1\"\narg_retiring_principal = \"example-1\"\narg_constraints = \"example-1\"\n\n# Use the existing kms client to invoke `create_grant` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_grantee_principal = \"example-1\"\narg_operations = \"example-1\"\narg_retiring_principal = \"example-1\"\narg_constraints = \"example-1\"\n\n# Use the existing kms client to invoke `create_grant` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.create_grant(KeyId=arg_key_id, GranteePrincipal=arg_grantee_principal, Operations=[arg_operations], RetiringPrincipal=arg_retiring_principal, Constraints={\"EncryptionContext\": arg_constraints})",
+    "completion_normalized": "kms.create_grant(KeyId=arg_key_id, GranteePrincipal=arg_grantee_principal, Operations=[arg_operations], RetiringPrincipal=arg_retiring_principal, Constraints={\"EncryptionContext\": arg_constraints})\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_grantee_principal = \"example-1\"\narg_operations = \"example-1\"\narg_retiring_principal = \"example-1\"\narg_constraints = \"example-1\"\n\n# Use the existing kms client to invoke `create_grant` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.create_grant(KeyId=arg_key_id, GranteePrincipal=arg_grantee_principal, Operations=[arg_operations], RetiringPrincipal=arg_retiring_principal, Constraints={\"EncryptionContext\": arg_constraints})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.create_grant",
+          [
+            "KeyId",
+            "GranteePrincipal",
+            "Operations",
+            "RetiringPrincipal",
+            "Constraints"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.04752492904663,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 182
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.create_grant",
+        [
+          "KeyId",
+          "GranteePrincipal",
+          "Operations",
+          "RetiringPrincipal",
+          "Constraints"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 26.048810958862305,
+    "backend": "ollama"
+  }
+}

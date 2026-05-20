@@ -1,0 +1,49 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_clusters_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_clusters",
+    "prompt": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = rs.describe_clusters()\n",
+    "completion_normalized": "rs.describe_clusters()\n",
+    "full_code": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rs.describe_clusters()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_clusters",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.156708002090454,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 147
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_clusters",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.1568882465362549,
+    "backend": "ollama"
+  }
+}

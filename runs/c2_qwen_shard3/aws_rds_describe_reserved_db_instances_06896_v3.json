@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_reserved_db_instances_06896_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_reserved_db_instances",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_reserved_dbinstance_id = \"i-0123456789abc003\"\ninput_reserved_dbinstances_offering_id = \"example-id-3\"\n\n# Return the response from calling `describe_reserved_db_instances` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_reserved_db_instances\nRequired parameters:\n- None\nOptional parameters:\n- ReservedDBInstanceId\n- ReservedDBInstancesOfferingId\n- DBInstanceClass\n- Duration\n- ProductDescription\n- OfferingType\n- MultiAZ\n- LeaseId\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ninput_reserved_dbinstance_id = \"i-0123456789abc003\"\ninput_reserved_dbinstances_offering_id = \"example-id-3\"\n\n# Return the response from calling `describe_reserved_db_instances` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_reserved_db_instances(ReservedDBInstanceId=input_reserved_dbinstance_id, ReservedDBInstancesOfferingId=input_reserved_dbinstances_offering_id)",
+    "completion_normalized": "rds.describe_reserved_db_instances(ReservedDBInstanceId=input_reserved_dbinstance_id, ReservedDBInstancesOfferingId=input_reserved_dbinstances_offering_id)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_reserved_dbinstance_id = \"i-0123456789abc003\"\ninput_reserved_dbinstances_offering_id = \"example-id-3\"\n\n# Return the response from calling `describe_reserved_db_instances` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_reserved_db_instances(ReservedDBInstanceId=input_reserved_dbinstance_id, ReservedDBInstancesOfferingId=input_reserved_dbinstances_offering_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_reserved_db_instances",
+          [
+            "ReservedDBInstanceId",
+            "ReservedDBInstancesOfferingId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.216277837753296,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 284
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_reserved_db_instances",
+        [
+          "ReservedDBInstanceId",
+          "ReservedDBInstancesOfferingId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.216962099075317,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "task": {
+    "task_id": "aws_s3_abort_multipart_upload_00139_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.abort_multipart_upload",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nkey_val = \"data_2.csv\"\nupload_id_val = \"example-id-2\"\nrequest_payer_val = \"example-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `abort_multipart_upload` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nkey_val = \"data_2.csv\"\nupload_id_val = \"example-id-2\"\nrequest_payer_val = \"example-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `abort_multipart_upload` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.abort_multipart_upload(Bucket=bucket_val, Key=key_val, UploadId=upload_id_val, RequestPayer=request_payer_val, ExpectedBucketOwner=expected_bucket_owner_val)",
+    "completion_normalized": "s3.abort_multipart_upload(Bucket=bucket_val, Key=key_val, UploadId=upload_id_val, RequestPayer=request_payer_val, ExpectedBucketOwner=expected_bucket_owner_val)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket_val = \"my-bucket-2\"\nkey_val = \"data_2.csv\"\nupload_id_val = \"example-id-2\"\nrequest_payer_val = \"example-2\"\nexpected_bucket_owner_val = \"my-bucket-2\"\n\n# Write the boto3 client call for `abort_multipart_upload` in AWS s3. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.abort_multipart_upload(Bucket=bucket_val, Key=key_val, UploadId=upload_id_val, RequestPayer=request_payer_val, ExpectedBucketOwner=expected_bucket_owner_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.abort_multipart_upload",
+          [
+            "Bucket",
+            "Key",
+            "UploadId",
+            "RequestPayer",
+            "ExpectedBucketOwner"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.759700059890747,
+      "done_reason": "stop",
+      "eval_count": 41,
+      "prompt_eval_count": 194
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.abort_multipart_upload",
+        [
+          "Bucket",
+          "Key",
+          "UploadId",
+          "RequestPayer",
+          "ExpectedBucketOwner"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 9.760993957519531,
+    "backend": "ollama"
+  }
+}

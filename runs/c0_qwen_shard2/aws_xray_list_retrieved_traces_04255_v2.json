@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_xray_list_retrieved_traces_04255_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.list_retrieved_traces",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\nretrieval_token_val = \"example-2\"\ntrace_format_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_retrieved_traces` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\nretrieval_token_val = \"example-2\"\ntrace_format_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_retrieved_traces` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.list_retrieved_traces(AfterTime=1633072800, MaxResults=10, NextToken=next_token_val, TraceFormat=trace_format_val, RetrievalId=retrieval_token_val)",
+    "completion_normalized": "xray.list_retrieved_traces(AfterTime=1633072800, MaxResults=10, NextToken=next_token_val, TraceFormat=trace_format_val, RetrievalId=retrieval_token_val)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\nretrieval_token_val = \"example-2\"\ntrace_format_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_retrieved_traces` in AWS xray. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.list_retrieved_traces(AfterTime=1633072800, MaxResults=10, NextToken=next_token_val, TraceFormat=trace_format_val, RetrievalId=retrieval_token_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "xray.list_retrieved_traces",
+          [
+            "AfterTime",
+            "MaxResults",
+            "NextToken",
+            "TraceFormat",
+            "RetrievalId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for xray.list_retrieved_traces: {'RetrievalToken'}",
+        "Invalid params for xray.list_retrieved_traces: {'RetrievalId', 'AfterTime', 'MaxResults'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.151043176651,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "xray.list_retrieved_traces",
+        [
+          "AfterTime",
+          "MaxResults",
+          "NextToken",
+          "TraceFormat",
+          "RetrievalId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for xray.list_retrieved_traces: {'RetrievalToken'}",
+      "Invalid params for xray.list_retrieved_traces: {'RetrievalId', 'AfterTime', 'MaxResults'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.15242600440979,
+    "backend": "ollama"
+  }
+}

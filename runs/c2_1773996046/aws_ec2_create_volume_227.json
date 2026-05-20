@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_volume_227",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_volume",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\navailability_zone = \"example\"\n\n# Call the AWS ec2 API to perform `create_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_volume\nRequired parameters:\n- AvailabilityZone\nOptional parameters:\n- Encrypted\n- Iops\n- KmsKeyId\n- OutpostArn\n- Size\n- SnapshotId\n- VolumeType\n- TagSpecifications\n- MultiAttachEnabled\n- Throughput\n- ClientToken\n- Operator\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\navailability_zone = \"example\"\n\n# Call the AWS ec2 API to perform `create_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_volume(AvailabilityZone=availability_zone)",
+    "completion_normalized": "ec2.create_volume(AvailabilityZone=availability_zone)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\navailability_zone = \"example\"\n\n# Call the AWS ec2 API to perform `create_volume` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_volume(AvailabilityZone=availability_zone)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_volume",
+          [
+            "AvailabilityZone"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9043900966644287,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 257
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_volume",
+        [
+          "AvailabilityZone"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.90533709526062,
+    "backend": "ollama"
+  }
+}

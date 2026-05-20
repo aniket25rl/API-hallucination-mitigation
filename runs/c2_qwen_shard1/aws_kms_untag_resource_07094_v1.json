@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kms_untag_resource_07094_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.untag_resource",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing kms client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.untag_resource\nRequired parameters:\n- KeyId\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing kms client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.untag_resource(KeyId=arg_key_id, TagKeys=arg_tag_keys)",
+    "completion_normalized": "kms.untag_resource(KeyId=arg_key_id, TagKeys=arg_tag_keys)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing kms client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.untag_resource(KeyId=arg_key_id, TagKeys=arg_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.untag_resource",
+          [
+            "KeyId",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.65661382675171,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 221
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.untag_resource",
+        [
+          "KeyId",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.657258987426758,
+    "backend": "ollama"
+  }
+}

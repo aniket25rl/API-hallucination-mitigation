@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_add_tags_147",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.add_tags",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nresource_arns = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS elbv2 API to perform `add_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "elbv2.add_tags(ResourceArns=[resource_arns], Tags=[{'Key': 'example', 'Value': 'example'}])",
+  "completion_normalized": "elbv2.add_tags(ResourceArns=[resource_arns], Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nresource_arns = \"arn:aws:service:region:123456789012:resource/example\"\ntags = \"example\"\n\n# Call the AWS elbv2 API to perform `add_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.add_tags(ResourceArns=[resource_arns], Tags=[{'Key': 'example', 'Value': 'example'}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.add_tags",
+        [
+          "ResourceArns",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.5142641067504883,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 137
+  }
+}

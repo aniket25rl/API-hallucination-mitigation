@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_termination_protection_05037_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_termination_protection",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example-0\"\nstack_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.update_termination_protection\nRequired parameters:\n- EnableTerminationProtection\n- StackName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example-0\"\nstack_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=enable_termination_protection)",
+    "completion_normalized": "cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=enable_termination_protection)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nenable_termination_protection = \"example-0\"\nstack_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `update_termination_protection` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_termination_protection(StackName=stack_name, EnableTerminationProtection=enable_termination_protection)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_termination_protection",
+          [
+            "StackName",
+            "EnableTerminationProtection"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.30231499671936,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 228
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_termination_protection",
+        [
+          "StackName",
+          "EnableTerminationProtection"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.303750991821289,
+    "backend": "ollama"
+  }
+}

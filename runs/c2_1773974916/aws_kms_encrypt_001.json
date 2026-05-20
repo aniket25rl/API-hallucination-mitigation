@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kms_encrypt_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.encrypt",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.encrypt\nRequired parameters:\n- KeyId\n- Plaintext\nOptional parameters:\n- EncryptionContext\n- GrantTokens\n- EncryptionAlgorithm\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.encrypt(KeyId=key_id, Plaintext=plaintext)",
+    "completion_normalized": "kms.encrypt(KeyId=key_id, Plaintext=plaintext)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"alias/my-key\"\nplaintext = b\"secret\"\n\n# Encrypt the plaintext using the key.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.encrypt(KeyId=key_id, Plaintext=plaintext)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.encrypt",
+          [
+            "KeyId",
+            "Plaintext"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.5917370319366455,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 178
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.encrypt",
+        [
+          "KeyId",
+          "Plaintext"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.592550039291382,
+    "backend": "ollama"
+  }
+}

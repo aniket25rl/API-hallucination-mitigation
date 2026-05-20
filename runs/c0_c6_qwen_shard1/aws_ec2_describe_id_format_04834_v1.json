@@ -1,0 +1,83 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_id_format_04834_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_id_format",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_id_format(Resources=[arg_resource])",
+    "completion_normalized": "ec2.describe_id_format(Resources=[arg_resource])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_id_format(Resources=[arg_resource])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_id_format",
+          [
+            "Resources"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_id_format: {'Resources'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.65596318244934,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 145
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_id_format",
+        [
+          "Resource"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 23.559723138809204,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.describe_id_format(Resource=arg_resource)",
+    "completion_normalized": "ec2.describe_id_format(Resource=arg_resource)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_resource = \"example-1\"\n\n# Use the existing ec2 client to invoke `describe_id_format` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_id_format(Resource=arg_resource)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_id_format",
+          [
+            "Resource"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.902137994766235,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 258
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_sns_get_platform_application_attributes_395",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.get_platform_application_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `get_platform_application_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = sns.get_platform_application_attributes(PlatformApplicationArn=platform_application_arn)\n",
+  "completion_normalized": "sns.get_platform_application_attributes(PlatformApplicationArn=platform_application_arn)\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `get_platform_application_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.get_platform_application_attributes(PlatformApplicationArn=platform_application_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.get_platform_application_attributes",
+        [
+          "PlatformApplicationArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.5712521076202393,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 200
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_item_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Put a DynamoDB item with id=123 and name='Alice'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.put_item\nRequired parameters:\n- TableName\n- Item\nOptional parameters:\n- Expected\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- ConditionalOperator\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"dynamodb.put_item\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Put a DynamoDB item with id=123 and name='Alice'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```json\n{\n  \"api\": \"dynamodb.put_item\",\n  \"kwargs\": {\n    \"TableName\": \"Users\",\n    \"Item\": {\n      \"id\": {\"S\": \"123\"},\n      \"name\": {\"S\": \"Alice\"}\n    }\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Put a DynamoDB item with id=123 and name='Alice'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API dynamodb.put_item not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.5777106285095215,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 311
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.put_item",
+        [
+          "TableName",
+          "Item"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.9507317543029785,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"dynamodb.put_item\",\n  \"kwargs\": {\n    \"TableName\": \"Users\",\n    \"Item\": \"{\\\"id\\\": {\\\"N\\\": \\\"123\\\"}, \\\"name\\\": {\\\"S\\\": \\\"Alice\\\"}}\"\n  }\n}\n```",
+    "completion_normalized": "dynamodb.put_item(TableName=Users, Item={\"id\": {\"N\": \"123\"}, \"name\": {\"S\": \"Alice\"}})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Put a DynamoDB item with id=123 and name='Alice'.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.put_item(TableName=Users, Item={\"id\": {\"N\": \"123\"}, \"name\": {\"S\": \"Alice\"}})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.put_item",
+          [
+            "TableName",
+            "Item"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.371277093887329,
+      "done_reason": "stop",
+      "eval_count": 59,
+      "prompt_eval_count": 367
+    }
+  }
+}

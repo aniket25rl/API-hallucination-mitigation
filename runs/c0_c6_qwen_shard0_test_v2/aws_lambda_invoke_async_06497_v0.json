@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "aws_lambda_invoke_async_06497_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.invoke_async",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvoke_args = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_async` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvoke_args = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_async` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.invoke_async(FunctionName=function_name, InvocationType='Event', Payload=invoke_args)",
+    "completion_normalized": "lam.invoke_async(FunctionName=function_name, InvocationType='Event', Payload=invoke_args)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvoke_args = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_async` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.invoke_async(FunctionName=function_name, InvocationType='Event', Payload=invoke_args)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.invoke_async",
+          [
+            "FunctionName",
+            "InvocationType",
+            "Payload"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for lambda.invoke_async: {'InvokeArgs'}",
+        "Invalid params for lambda.invoke_async: {'Payload', 'InvocationType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.8372039794921875,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.invoke_async",
+        [
+          "FunctionName",
+          "Payload"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for lambda.invoke_async: {'InvokeArgs'}",
+      "Invalid params for lambda.invoke_async: {'Payload'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 6.995677947998047,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "lam.invoke_async(FunctionName=function_name, Payload=invoke_args)",
+    "completion_normalized": "lam.invoke_async(FunctionName=function_name, Payload=invoke_args)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function-0\"\ninvoke_args = \"example-0\"\n\n# Call the AWS lambda API to perform `invoke_async` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.invoke_async(FunctionName=function_name, Payload=invoke_args)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.invoke_async",
+          [
+            "FunctionName",
+            "Payload"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for lambda.invoke_async: {'InvokeArgs'}",
+        "Invalid params for lambda.invoke_async: {'Payload'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.156314134597778,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 308
+    }
+  }
+}

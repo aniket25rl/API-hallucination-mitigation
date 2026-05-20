@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_model_156",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_model",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nname = \"example-name\"\ncontent_type = \"example\"\n\n# Call the AWS apigateway API to perform `create_model` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "apigateway.create_model(restApiId=rest_api_id, name=name, schema={\"type\": \"object\", \"properties\": {}})",
+  "completion_normalized": "apigateway.create_model(restApiId=rest_api_id, name=name, schema={\"type\": \"object\", \"properties\": {}})\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id\"\nname = \"example-name\"\ncontent_type = \"example\"\n\n# Call the AWS apigateway API to perform `create_model` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.create_model(restApiId=rest_api_id, name=name, schema={\"type\": \"object\", \"properties\": {}})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.create_model",
+        [
+          "restApiId",
+          "name",
+          "schema"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.create_model: {'contentType'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.5660243034362793,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 30,
+    "prompt_eval_count": 122
+  }
+}

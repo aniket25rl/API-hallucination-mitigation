@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_rds_copy_db_parameter_group_01835_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.copy_db_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier_val = \"example-2\"\ntarget_dbparameter_group_identifier_val = \"example-2\"\ntarget_dbparameter_group_description_val = \"example description 2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `copy_db_parameter_group` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier_val = \"example-2\"\ntarget_dbparameter_group_identifier_val = \"example-2\"\ntarget_dbparameter_group_description_val = \"example description 2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `copy_db_parameter_group` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier_val, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier_val, TargetDBParameterGroupDescription=target_dbparameter_group_description_val, Tags=tags_val)",
+    "completion_normalized": "rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier_val, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier_val, TargetDBParameterGroupDescription=target_dbparameter_group_description_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nsource_dbparameter_group_identifier_val = \"example-2\"\ntarget_dbparameter_group_identifier_val = \"example-2\"\ntarget_dbparameter_group_description_val = \"example description 2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `copy_db_parameter_group` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.copy_db_parameter_group(SourceDBParameterGroupIdentifier=source_dbparameter_group_identifier_val, TargetDBParameterGroupIdentifier=target_dbparameter_group_identifier_val, TargetDBParameterGroupDescription=target_dbparameter_group_description_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.copy_db_parameter_group",
+          [
+            "SourceDBParameterGroupIdentifier",
+            "TargetDBParameterGroupIdentifier",
+            "TargetDBParameterGroupDescription",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.307615041732788,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 196
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.copy_db_parameter_group",
+        [
+          "SourceDBParameterGroupIdentifier",
+          "TargetDBParameterGroupIdentifier",
+          "TargetDBParameterGroupDescription",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 22.30988311767578,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_delete_vpc_link_307",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.delete_vpc_link",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nvpc_link_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `delete_vpc_link` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigateway.delete_vpc_link(vpcLinkId=vpc_link_id)\n",
+  "completion_normalized": "apigateway.delete_vpc_link(vpcLinkId=vpc_link_id)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nvpc_link_id = \"example-id\"\n\n# Call the AWS apigateway API to perform `delete_vpc_link` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.delete_vpc_link(vpcLinkId=vpc_link_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.delete_vpc_link",
+        [
+          "vpcLinkId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.698168992996216,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 182
+  }
+}

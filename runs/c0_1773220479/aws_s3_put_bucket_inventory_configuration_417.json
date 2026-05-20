@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_inventory_configuration_417",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_inventory_configuration",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "s3.put_bucket_inventory_configuration(\n    Bucket=bucket,\n    Id=id,\n    InventoryConfiguration={\n        'Id': id,\n        'Destination': {\n            'Bucket': bucket,\n            'Prefix': '",
+    "completion_normalized": "s3.put_bucket_inventory_configuration(\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_inventory_configuration(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.582820177078247,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 264
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.136582851409912,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = s3.put_bucket_inventory_configuration(\n    Bucket=bucket,\n    Id=id,\n    InventoryConfiguration={\n        'Id': inventory_configuration,\n        'Destination': {\n            'Bucket': bucket,\n           ",
+    "completion_normalized": "s3.put_bucket_inventory_configuration(\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nid = \"example-id\"\ninventory_configuration = \"example\"\n\n# Call the AWS s3 API to perform `put_bucket_inventory_configuration` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.put_bucket_inventory_configuration(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.552830934524536,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 333
+    }
+  }
+}

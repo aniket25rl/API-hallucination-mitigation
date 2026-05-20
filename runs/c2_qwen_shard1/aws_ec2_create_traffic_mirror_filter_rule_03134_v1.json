@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_traffic_mirror_filter_rule_03134_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_traffic_mirror_filter_rule",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_traffic_mirror_filter_id = \"example-id-1\"\narg_traffic_direction = \"example-1\"\narg_rule_number = \"example-1\"\narg_rule_action = \"example-1\"\narg_destination_cidr_block = \"example-1\"\narg_source_cidr_block = \"example-1\"\narg_destination_port_range = \"example-1\"\narg_source_port_range = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_filter_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_traffic_mirror_filter_rule\nRequired parameters:\n- TrafficMirrorFilterId\n- TrafficDirection\n- RuleNumber\n- RuleAction\n- DestinationCidrBlock\n- SourceCidrBlock\nOptional parameters:\n- DestinationPortRange\n- SourcePortRange\n- Protocol\n- Description\n- DryRun\n- ClientToken\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_traffic_mirror_filter_id = \"example-id-1\"\narg_traffic_direction = \"example-1\"\narg_rule_number = \"example-1\"\narg_rule_action = \"example-1\"\narg_destination_cidr_block = \"example-1\"\narg_source_cidr_block = \"example-1\"\narg_destination_port_range = \"example-1\"\narg_source_port_range = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_filter_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_traffic_mirror_filter_rule(TrafficMirrorFilterId=arg_traffic_mirror_filter_id, TrafficDirection=arg_traffic_direction, RuleNumber=arg_rule_number, RuleAction=arg_rule_action, DestinationCidrBlock=arg_destination_cidr_block, SourceCidrBlock=arg_source_cidr_block",
+    "completion_normalized": "ec2.create_traffic_mirror_filter_rule(TrafficMirrorFilterId=arg_traffic_mirror_filter_id, TrafficDirection=arg_traffic_direction, RuleNumber=arg_rule_number, RuleAction=arg_rule_action, DestinationCidrBlock=arg_destination_cidr_block, SourceCidrBlock=arg_source_cidr_block)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_traffic_mirror_filter_id = \"example-id-1\"\narg_traffic_direction = \"example-1\"\narg_rule_number = \"example-1\"\narg_rule_action = \"example-1\"\narg_destination_cidr_block = \"example-1\"\narg_source_cidr_block = \"example-1\"\narg_destination_port_range = \"example-1\"\narg_source_port_range = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_traffic_mirror_filter_rule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_traffic_mirror_filter_rule(TrafficMirrorFilterId=arg_traffic_mirror_filter_id, TrafficDirection=arg_traffic_direction, RuleNumber=arg_rule_number, RuleAction=arg_rule_action, DestinationCidrBlock=arg_destination_cidr_block, SourceCidrBlock=arg_source_cidr_block)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_traffic_mirror_filter_rule",
+          [
+            "TrafficMirrorFilterId",
+            "TrafficDirection",
+            "RuleNumber",
+            "RuleAction",
+            "DestinationCidrBlock",
+            "SourceCidrBlock"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.208592891693115,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 336
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_traffic_mirror_filter_rule",
+        [
+          "TrafficMirrorFilterId",
+          "TrafficDirection",
+          "RuleNumber",
+          "RuleAction",
+          "DestinationCidrBlock",
+          "SourceCidrBlock"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 28.210405111312866,
+    "backend": "ollama"
+  }
+}

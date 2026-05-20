@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_authorize_security_group_egress_02517_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.authorize_security_group_egress",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ngroup_id = \"example-id-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `authorize_security_group_egress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ngroup_id = \"example-id-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `authorize_security_group_egress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.authorize_security_group_egress(GroupId=group_id, TagSpecifications=[{\"ResourceType\": \"security-group-rule\", \"Tags\": [{\"Key\": \"env\", \"Value\": \"dev\"}]}], DryRun=dry_run)",
+    "completion_normalized": "ec2.authorize_security_group_egress(GroupId=group_id, TagSpecifications=[{\"ResourceType\": \"security-group-rule\", \"Tags\": [{\"Key\": \"env\", \"Value\": \"dev\"}]}], DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ngroup_id = \"example-id-0\"\ntag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `authorize_security_group_egress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.authorize_security_group_egress(GroupId=group_id, TagSpecifications=[{\"ResourceType\": \"security-group-rule\", \"Tags\": [{\"Key\": \"env\", \"Value\": \"dev\"}]}], DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.authorize_security_group_egress",
+          [
+            "GroupId",
+            "TagSpecifications",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.064099073410034,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.authorize_security_group_egress",
+        [
+          "GroupId",
+          "TagSpecifications",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.065598011016846,
+    "backend": "ollama"
+  }
+}

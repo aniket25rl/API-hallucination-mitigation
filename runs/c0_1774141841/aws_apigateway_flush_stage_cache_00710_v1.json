@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_flush_stage_cache_00710_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.flush_stage_cache",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_stage_name = \"example-name-1\"\n\n# Use the existing apigateway client to invoke `flush_stage_cache` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_stage_name = \"example-name-1\"\n\n# Use the existing apigateway client to invoke `flush_stage_cache` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.flush_stage_cache(RestApiId=arg_rest_api_id, StageName=arg_stage_name)",
+    "completion_normalized": "apigateway.flush_stage_cache(RestApiId=arg_rest_api_id, StageName=arg_stage_name)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_stage_name = \"example-name-1\"\n\n# Use the existing apigateway client to invoke `flush_stage_cache` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.flush_stage_cache(RestApiId=arg_rest_api_id, StageName=arg_stage_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.flush_stage_cache",
+          [
+            "RestApiId",
+            "StageName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.flush_stage_cache: {'restApiId', 'stageName'}",
+        "Invalid params for apigateway.flush_stage_cache: {'RestApiId', 'StageName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.9855637550354004,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.flush_stage_cache",
+        [
+          "RestApiId",
+          "StageName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.flush_stage_cache: {'restApiId', 'stageName'}",
+      "Invalid params for apigateway.flush_stage_cache: {'RestApiId', 'StageName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.9865307807922363,
+    "backend": "ollama"
+  }
+}

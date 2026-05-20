@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_policy_tags_215",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_policy_tags",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `list_policy_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_policy_tags\nRequired parameters:\n- PolicyArn\nOptional parameters:\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"iam.list_policy_tags\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `list_policy_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.list_policy_tags(PolicyArn=policy_arn)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `list_policy_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.2609808444976807,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 338
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.978703737258911,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"iam.list_policy_tags\",\n  \"kwargs\": {\n    \"PolicyArn\": \"arn:aws:service:region:123456789012:resource/example\"\n  }\n}\n```",
+    "completion_normalized": "iam.list_policy_tags(PolicyArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS iam API to perform `list_policy_tags` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_policy_tags(PolicyArn=arn:aws:service:region:123456789012:resource/example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.716940879821777,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 394
+    }
+  }
+}

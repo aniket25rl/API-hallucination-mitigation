@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_remove_listener_certificates_06591_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.remove_listener_certificates",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ncertificates_val = \"example-2\"\n\n# Write the boto3 client call for `remove_listener_certificates` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ncertificates_val = \"example-2\"\n\n# Write the boto3 client call for `remove_listener_certificates` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.remove_listener_certificates(ListenerArn=listener_arn_val, Certificates=[{'CertificateArn': certificates_val}])",
+    "completion_normalized": "elbv2.remove_listener_certificates(ListenerArn=listener_arn_val, Certificates=[{'CertificateArn': certificates_val}])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\ncertificates_val = \"example-2\"\n\n# Write the boto3 client call for `remove_listener_certificates` in AWS elbv2. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.remove_listener_certificates(ListenerArn=listener_arn_val, Certificates=[{'CertificateArn': certificates_val}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.remove_listener_certificates",
+          [
+            "ListenerArn",
+            "Certificates"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.177889108657837,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.remove_listener_certificates",
+        [
+          "ListenerArn",
+          "Certificates"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 18.17900800704956,
+    "backend": "ollama"
+  }
+}

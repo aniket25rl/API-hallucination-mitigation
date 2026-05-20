@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_events_describe_event_source_090",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.describe_event_source",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `describe_event_source` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "events.describe_event_source(Name=name)",
+  "completion_normalized": "events.describe_event_source(Name=name)\n",
+  "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `describe_event_source` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = events.describe_event_source(Name=name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "events.describe_event_source",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 0.9985918998718262,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 8,
+    "prompt_eval_count": 103
+  }
+}

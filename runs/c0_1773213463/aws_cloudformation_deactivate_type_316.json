@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_deactivate_type_316",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.deactivate_type",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `deactivate_type` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "cloudformation.deactivate_type(TypeArn=\"arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyResourceType\")",
+  "completion_normalized": "cloudformation.deactivate_type(TypeArn=\"arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyResourceType\")\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `deactivate_type` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.deactivate_type(TypeArn=\"arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyResourceType\")\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.deactivate_type",
+        [
+          "TypeArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for cloudformation.deactivate_type: {'TypeArn'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.4083170890808105,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 40,
+    "prompt_eval_count": 100
+  }
+}

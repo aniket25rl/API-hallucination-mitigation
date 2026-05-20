@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_fpga_image_attribute_05862_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_fpga_image_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_fpga_image_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_attribute = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_fpga_image_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_fpga_image_attribute\nRequired parameters:\n- FpgaImageId\nOptional parameters:\n- DryRun\n- Attribute\n- OperationType\n- UserIds\n- UserGroups\n- ProductCodes\n- LoadPermission\n- Description\n- Name\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_fpga_image_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_attribute = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_fpga_image_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_fpga_image_attribute(FpgaImageId=arg_fpga_image_id, DryRun=arg_dry_run, Attribute=arg_attribute)",
+    "completion_normalized": "ec2.modify_fpga_image_attribute(FpgaImageId=arg_fpga_image_id, DryRun=arg_dry_run, Attribute=arg_attribute)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_fpga_image_id = \"example-id-1\"\narg_dry_run = \"example-1\"\narg_attribute = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_fpga_image_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_fpga_image_attribute(FpgaImageId=arg_fpga_image_id, DryRun=arg_dry_run, Attribute=arg_attribute)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_fpga_image_attribute",
+          [
+            "FpgaImageId",
+            "DryRun",
+            "Attribute"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.56839394569397,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 264
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_fpga_image_attribute",
+        [
+          "FpgaImageId",
+          "DryRun",
+          "Attribute"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.569483041763306,
+    "backend": "ollama"
+  }
+}

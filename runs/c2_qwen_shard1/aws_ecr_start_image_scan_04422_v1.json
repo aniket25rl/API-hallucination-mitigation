@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_start_image_scan_04422_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.start_image_scan",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_id = \"example-id-1\"\narg_registry_id = \"example-id-1\"\n\n# Use the existing ecr client to invoke `start_image_scan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.start_image_scan\nRequired parameters:\n- repositoryName\n- imageId\nOptional parameters:\n- registryId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_id = \"example-id-1\"\narg_registry_id = \"example-id-1\"\n\n# Use the existing ecr client to invoke `start_image_scan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.start_image_scan(repositoryName=arg_repository_name, imageId={'imageTag': arg_image_id}, registryId=arg_registry_id)",
+    "completion_normalized": "ecr.start_image_scan(repositoryName=arg_repository_name, imageId={'imageTag': arg_image_id}, registryId=arg_registry_id)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_image_id = \"example-id-1\"\narg_registry_id = \"example-id-1\"\n\n# Use the existing ecr client to invoke `start_image_scan` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.start_image_scan(repositoryName=arg_repository_name, imageId={'imageTag': arg_image_id}, registryId=arg_registry_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.start_image_scan",
+          [
+            "repositoryName",
+            "imageId",
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.592773914337158,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.start_image_scan",
+        [
+          "repositoryName",
+          "imageId",
+          "registryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.59457278251648,
+    "backend": "ollama"
+  }
+}

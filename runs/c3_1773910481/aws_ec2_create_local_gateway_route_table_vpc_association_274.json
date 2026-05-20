@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_local_gateway_route_table_vpc_association_274",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_local_gateway_route_table_vpc_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_id = \"example-id\"\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_local_gateway_route_table_vpc_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_local_gateway_route_table_vpc_association\nRequired parameters:\n- LocalGatewayRouteTableId\n- VpcId\nOptional parameters:\n- TagSpecifications\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"ec2.create_local_gateway_route_table_vpc_association\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_id = \"example-id\"\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_local_gateway_route_table_vpc_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nec2.create_local_gateway_route_table_vpc_association(LocalGatewayRouteTableId=local_gateway_route_table_id, VpcId=vpc_id)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_id = \"example-id\"\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_local_gateway_route_table_vpc_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.167804956436157,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 359
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_local_gateway_route_table_vpc_association",
+        [
+          "LocalGatewayRouteTableId",
+          "VpcId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.536162853240967,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"ec2.create_local_gateway_route_table_vpc_association\",\n  \"kwargs\": {\n    \"LocalGatewayRouteTableId\": \"example-id\",\n    \"VpcId\": \"example-id\"\n  }\n}\n```",
+    "completion_normalized": "ec2.create_local_gateway_route_table_vpc_association(LocalGatewayRouteTableId=example-id, VpcId=example-id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlocal_gateway_route_table_id = \"example-id\"\nvpc_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_local_gateway_route_table_vpc_association` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_local_gateway_route_table_vpc_association(LocalGatewayRouteTableId=example-id, VpcId=example-id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_local_gateway_route_table_vpc_association",
+          [
+            "LocalGatewayRouteTableId",
+            "VpcId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.366910934448242,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 422
+    }
+  }
+}

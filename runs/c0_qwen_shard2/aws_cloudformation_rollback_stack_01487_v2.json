@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_rollback_stack_01487_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.rollback_stack",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nclient_request_token_val = \"example-2\"\n\n# Write the boto3 client call for `rollback_stack` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nclient_request_token_val = \"example-2\"\n\n# Write the boto3 client call for `rollback_stack` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.rollback_stack(StackName=stack_name_val, RoleARN=role_arn_val, ClientRequestToken=client_request_token_val)",
+    "completion_normalized": "cloudformation.rollback_stack(StackName=stack_name_val, RoleARN=role_arn_val, ClientRequestToken=client_request_token_val)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name_val = \"example-name-2\"\nrole_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nclient_request_token_val = \"example-2\"\n\n# Write the boto3 client call for `rollback_stack` in AWS cloudformation. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.rollback_stack(StackName=stack_name_val, RoleARN=role_arn_val, ClientRequestToken=client_request_token_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.rollback_stack",
+          [
+            "StackName",
+            "RoleARN",
+            "ClientRequestToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 33.065414905548096,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 191
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.rollback_stack",
+        [
+          "StackName",
+          "RoleARN",
+          "ClientRequestToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 33.06660008430481,
+    "backend": "ollama"
+  }
+}

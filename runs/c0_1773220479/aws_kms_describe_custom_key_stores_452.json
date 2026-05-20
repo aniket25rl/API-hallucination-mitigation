@@ -1,0 +1,83 @@
+{
+  "task": {
+    "task_id": "aws_kms_describe_custom_key_stores_452",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.describe_custom_key_stores",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "kms.describe_key_stores()\n",
+    "completion_normalized": "kms.describe_key_stores()\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.describe_key_stores()\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.describe_key_stores",
+          []
+        ]
+      ],
+      "issues": [
+        "Non-existent API: kms.describe_key_stores",
+        "Target API kms.describe_custom_key_stores not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.7279150485992432,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 229
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "kms.describe_key",
+        [
+          "KeyId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API kms.describe_custom_key_stores not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 3.428438663482666,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = kms.describe_key(KeyId='KeyIdGoesHere')\n",
+    "completion_normalized": "kms.describe_key(KeyId='KeyIdGoesHere')\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\n\n# Call the AWS kms API to perform `describe_custom_key_stores` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.describe_key(KeyId='KeyIdGoesHere')\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.describe_key",
+          [
+            "KeyId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kms.describe_custom_key_stores not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.699110746383667,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 298
+    }
+  }
+}

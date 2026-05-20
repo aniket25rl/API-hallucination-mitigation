@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_delete_event_bus_06568_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.delete_event_bus",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\n\n# Return the response from calling `delete_event_bus` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\n\n# Return the response from calling `delete_event_bus` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.delete_event_bus(Name=input_name)",
+    "completion_normalized": "events.delete_event_bus(Name=input_name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\n\n# Return the response from calling `delete_event_bus` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.delete_event_bus(Name=input_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.delete_event_bus",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.120126247406006,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 146
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.delete_event_bus",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.121098041534424,
+    "backend": "ollama"
+  }
+}

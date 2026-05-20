@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_deliveries_02229_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_deliveries",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nnext_token = \"example-0\"\nlimit = \"example-0\"\n\n# Call the AWS logs API to perform `describe_deliveries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nnext_token = \"example-0\"\nlimit = \"example-0\"\n\n# Call the AWS logs API to perform `describe_deliveries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_deliveries(nextToken=next_token, limit=int(limit))",
+    "completion_normalized": "logs.describe_deliveries(nextToken=next_token, limit=int(limit))\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nnext_token = \"example-0\"\nlimit = \"example-0\"\n\n# Call the AWS logs API to perform `describe_deliveries` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_deliveries(nextToken=next_token, limit=int(limit))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.describe_deliveries",
+          [
+            "nextToken",
+            "limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.937056064605713,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.describe_deliveries",
+        [
+          "nextToken",
+          "limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.937798261642456,
+    "backend": "ollama"
+  }
+}

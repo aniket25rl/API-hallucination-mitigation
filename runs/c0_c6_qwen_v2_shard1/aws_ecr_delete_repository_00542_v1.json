@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ecr_delete_repository_00542_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.delete_repository",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_registry_id = \"example-id-1\"\narg_force = \"example-1\"\n\n# Use the existing ecr client to invoke `delete_repository` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_registry_id = \"example-id-1\"\narg_force = \"example-1\"\n\n# Use the existing ecr client to invoke `delete_repository` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.delete_repository(repositoryName=arg_repository_name, registryId=arg_registry_id, force=arg_force)",
+    "completion_normalized": "ecr.delete_repository(repositoryName=arg_repository_name, registryId=arg_registry_id, force=arg_force)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\narg_repository_name = \"example-name-1\"\narg_registry_id = \"example-id-1\"\narg_force = \"example-1\"\n\n# Use the existing ecr client to invoke `delete_repository` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.delete_repository(repositoryName=arg_repository_name, registryId=arg_registry_id, force=arg_force)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.delete_repository",
+          [
+            "repositoryName",
+            "registryId",
+            "force"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.454223155975342,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.delete_repository",
+        [
+          "repositoryName",
+          "registryId",
+          "force"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.456374645233154,
+    "backend": "ollama"
+  }
+}

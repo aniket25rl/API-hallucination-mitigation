@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stack_instance_resource_drifts_070",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stack_instance_resource_drifts",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\nstack_instance_account = \"example\"\nstack_instance_region = \"example\"\noperation_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_instance_resource_drifts` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = cloudformation.list_stack_instance_resource_drifts(\n    StackSetName=stack_set_name,\n    StackInstanceAccount=stack_instance_account,\n    StackInstanceRegion=stack_instance_region,\n    OperationId=operation_id\n)\n",
+  "completion_normalized": "cloudformation.list_stack_instance_resource_drifts(\n",
+  "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_set_name = \"example-name\"\nstack_instance_account = \"example\"\nstack_instance_region = \"example\"\noperation_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_instance_resource_drifts` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cloudformation.list_stack_instance_resource_drifts(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.768221855163574,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 64,
+    "prompt_eval_count": 218
+  }
+}

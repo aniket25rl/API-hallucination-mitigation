@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_kms_sign_185",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.sign",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nmessage = \"example\"\nsigning_algorithm = \"example\"\n\n# Call the AWS kms API to perform `sign` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "kms.sign(KeyId=key_id, Message=message.encode('utf-8'), MessageType='RAW', SigningAlgorithm=signing_algorithm)",
+  "completion_normalized": "kms.sign(KeyId=key_id, Message=message.encode('utf-8'), MessageType='RAW', SigningAlgorithm=signing_algorithm)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nmessage = \"example\"\nsigning_algorithm = \"example\"\n\n# Call the AWS kms API to perform `sign` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.sign(KeyId=key_id, Message=message.encode('utf-8'), MessageType='RAW', SigningAlgorithm=signing_algorithm)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.sign",
+        [
+          "KeyId",
+          "Message",
+          "MessageType",
+          "SigningAlgorithm"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.486258029937744,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 116
+  }
+}

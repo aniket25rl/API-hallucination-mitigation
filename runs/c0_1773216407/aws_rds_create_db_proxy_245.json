@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_proxy_245",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_proxy",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name\"\nengine_family = \"example\"\nauth = \"example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\nvpc_subnet_ids = \"example\"\n\n# Call the AWS rds API to perform `create_db_proxy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = rds.create_db_proxy(\n    DBProxyName=dbproxy_name,\n    EngineFamily=engine_family,\n    Auth=[\n        {\n            'IAMAuth': {\n                'Description': auth,\n                'IAMAuthEnabled': True,",
+  "completion_normalized": "rds.create_db_proxy(\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name = \"example-name\"\nengine_family = \"example\"\nauth = \"example\"\nrole_arn = \"arn:aws:service:region:123456789012:resource/example\"\nvpc_subnet_ids = \"example\"\n\n# Call the AWS rds API to perform `create_db_proxy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.create_db_proxy(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.519977807998657,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 241
+  }
+}

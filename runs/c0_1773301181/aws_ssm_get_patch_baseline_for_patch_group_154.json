@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_patch_baseline_for_patch_group_154",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_patch_baseline_for_patch_group",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\npatch_group = \"example\"\n\n# Call the AWS ssm API to perform `get_patch_baseline_for_patch_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.get_patch_baseline_for_patch_group(PatchGroup=patch_group)\n",
+    "completion_normalized": "ssm.get_patch_baseline_for_patch_group(PatchGroup=patch_group)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\npatch_group = \"example\"\n\n# Call the AWS ssm API to perform `get_patch_baseline_for_patch_group` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_patch_baseline_for_patch_group(PatchGroup=patch_group)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_patch_baseline_for_patch_group",
+          [
+            "PatchGroup"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.9949951171875,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 242
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_patch_baseline_for_patch_group",
+        [
+          "PatchGroup"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.995760679244995,
+    "backend": "ollama"
+  }
+}

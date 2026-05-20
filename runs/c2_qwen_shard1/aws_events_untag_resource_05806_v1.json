@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_events_untag_resource_05806_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.untag_resource",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing events client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.untag_resource\nRequired parameters:\n- ResourceARN\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing events client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.untag_resource(ResourceARN=arg_resource_arn, TagKeys=arg_tag_keys)",
+    "completion_normalized": "events.untag_resource(ResourceARN=arg_resource_arn, TagKeys=arg_tag_keys)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_tag_keys = [\"env\", \"team\"]\n\n# Use the existing events client to invoke `untag_resource` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.untag_resource(ResourceARN=arg_resource_arn, TagKeys=arg_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.untag_resource",
+          [
+            "ResourceARN",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.32861065864563,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.untag_resource",
+        [
+          "ResourceARN",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.331230878829956,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_invoke_06952_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.invoke",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_invocation_type = \"example-3\"\ninput_log_type = \"example-3\"\n\n# Return the response from calling `invoke` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_invocation_type = \"example-3\"\ninput_log_type = \"example-3\"\n\n# Return the response from calling `invoke` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.invoke(FunctionName=input_function_name, InvocationType=input_invocation_type, LogType=input_log_type)",
+    "completion_normalized": "lam.invoke(FunctionName=input_function_name, InvocationType=input_invocation_type, LogType=input_log_type)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_invocation_type = \"example-3\"\ninput_log_type = \"example-3\"\n\n# Return the response from calling `invoke` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.invoke(FunctionName=input_function_name, InvocationType=input_invocation_type, LogType=input_log_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.invoke",
+          [
+            "FunctionName",
+            "InvocationType",
+            "LogType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.111508846282959,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.invoke",
+        [
+          "FunctionName",
+          "InvocationType",
+          "LogType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.11213493347168,
+    "backend": "ollama"
+  }
+}

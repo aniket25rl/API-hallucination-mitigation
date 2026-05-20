@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_lambda_remove_layer_version_permission_02681_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.remove_layer_version_permission",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name-0\"\nversion_number = \"example-0\"\nstatement_id = \"example-id-0\"\nrevision_id = \"example-id-0\"\n\n# Call the AWS lambda API to perform `remove_layer_version_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name-0\"\nversion_number = \"example-0\"\nstatement_id = \"example-id-0\"\nrevision_id = \"example-id-0\"\n\n# Call the AWS lambda API to perform `remove_layer_version_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.remove_layer_version_permission(\n    LayerName=layer_name,\n    VersionNumber=int(version_number),\n    StatementId=statement_id,\n    RevisionId=revision_id\n)",
+    "completion_normalized": "lam.remove_layer_version_permission(\n    LayerName=layer_name,\n    VersionNumber=int(version_number),\n    StatementId=statement_id,\n    RevisionId=revision_id\n)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nlayer_name = \"example-name-0\"\nversion_number = \"example-0\"\nstatement_id = \"example-id-0\"\nrevision_id = \"example-id-0\"\n\n# Call the AWS lambda API to perform `remove_layer_version_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.remove_layer_version_permission(\n    LayerName=layer_name,\n    VersionNumber=int(version_number),\n    StatementId=statement_id,\n    RevisionId=revision_id\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.remove_layer_version_permission",
+          [
+            "LayerName",
+            "VersionNumber",
+            "StatementId",
+            "RevisionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.571689128875732,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.remove_layer_version_permission",
+        [
+          "LayerName",
+          "VersionNumber",
+          "StatementId",
+          "RevisionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.57308316230774,
+    "backend": "ollama"
+  }
+}

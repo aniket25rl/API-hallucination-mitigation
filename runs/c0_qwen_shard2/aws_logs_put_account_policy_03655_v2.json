@@ -1,0 +1,69 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_account_policy_03655_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_account_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_name_val = \"example-name-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_type_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nscope_val = \"example-2\"\nselection_criteria_val = \"example-2\"\n\n# Write the boto3 client call for `put_account_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_name_val = \"example-name-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_type_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nscope_val = \"example-2\"\nselection_criteria_val = \"example-2\"\n\n# Write the boto3 client call for `put_account_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_account_policy(\n    PolicyName=policy_name_val,\n    PolicyDocument=policy_document_val,\n    PolicyType=policy_type_val,\n    Scope=scope_val,\n    SelectionCriteria=selection_criteria_val\n)",
+    "completion_normalized": "logs.put_account_policy(\n    PolicyName=policy_name_val,\n    PolicyDocument=policy_document_val,\n    PolicyType=policy_type_val,\n    Scope=scope_val,\n    SelectionCriteria=selection_criteria_val\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\npolicy_name_val = \"example-name-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\npolicy_type_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\nscope_val = \"example-2\"\nselection_criteria_val = \"example-2\"\n\n# Write the boto3 client call for `put_account_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_account_policy(\n    PolicyName=policy_name_val,\n    PolicyDocument=policy_document_val,\n    PolicyType=policy_type_val,\n    Scope=scope_val,\n    SelectionCriteria=selection_criteria_val\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_account_policy",
+          [
+            "PolicyName",
+            "PolicyDocument",
+            "PolicyType",
+            "Scope",
+            "SelectionCriteria"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_account_policy: {'policyName', 'policyDocument', 'policyType'}",
+        "Invalid params for logs.put_account_policy: {'PolicyDocument', 'Scope', 'SelectionCriteria', 'PolicyName', 'PolicyType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.832874059677124,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 214
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.put_account_policy",
+        [
+          "PolicyName",
+          "PolicyDocument",
+          "PolicyType",
+          "Scope",
+          "SelectionCriteria"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.put_account_policy: {'policyName', 'policyDocument', 'policyType'}",
+      "Invalid params for logs.put_account_policy: {'PolicyDocument', 'Scope', 'SelectionCriteria', 'PolicyName', 'PolicyType'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.834251880645752,
+    "backend": "ollama"
+  }
+}

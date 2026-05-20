@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_delete_resource_policy_05313_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.delete_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nexpected_revision_id = \"example-id-0\"\n\n# Call the AWS dynamodb API to perform `delete_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nexpected_revision_id = \"example-id-0\"\n\n# Call the AWS dynamodb API to perform `delete_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.delete_resource_policy(ResourceArn=resource_arn, ExpectedRevisionId=expected_revision_id)",
+    "completion_normalized": "dynamodb.delete_resource_policy(ResourceArn=resource_arn, ExpectedRevisionId=expected_revision_id)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\nexpected_revision_id = \"example-id-0\"\n\n# Call the AWS dynamodb API to perform `delete_resource_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.delete_resource_policy(ResourceArn=resource_arn, ExpectedRevisionId=expected_revision_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.delete_resource_policy",
+          [
+            "ResourceArn",
+            "ExpectedRevisionId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.841822147369385,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.delete_resource_policy",
+        [
+          "ResourceArn",
+          "ExpectedRevisionId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.843015909194946,
+    "backend": "ollama"
+  }
+}

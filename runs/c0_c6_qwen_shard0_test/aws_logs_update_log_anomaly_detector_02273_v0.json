@@ -1,0 +1,99 @@
+{
+  "task": {
+    "task_id": "aws_logs_update_log_anomaly_detector_02273_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.update_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\nevaluation_frequency = \"example-0\"\nfilter_pattern = \"example-0\"\n\n# Call the AWS logs API to perform `update_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\nevaluation_frequency = \"example-0\"\nfilter_pattern = \"example-0\"\n\n# Call the AWS logs API to perform `update_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.update_log_anomaly_detector(\n    AnomalyDetectorArn=anomaly_detector_arn,\n    Enabled=enabled,\n    EvaluationFrequency=evaluation_frequency,\n    FilterPattern=filter_pattern\n)",
+    "completion_normalized": "logs.update_log_anomaly_detector(\n    AnomalyDetectorArn=anomaly_detector_arn,\n    Enabled=enabled,\n    EvaluationFrequency=evaluation_frequency,\n    FilterPattern=filter_pattern\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\nevaluation_frequency = \"example-0\"\nfilter_pattern = \"example-0\"\n\n# Call the AWS logs API to perform `update_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.update_log_anomaly_detector(\n    AnomalyDetectorArn=anomaly_detector_arn,\n    Enabled=enabled,\n    EvaluationFrequency=evaluation_frequency,\n    FilterPattern=filter_pattern\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.update_log_anomaly_detector",
+          [
+            "AnomalyDetectorArn",
+            "Enabled",
+            "EvaluationFrequency",
+            "FilterPattern"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.update_log_anomaly_detector: {'anomalyDetectorArn', 'enabled'}",
+        "Invalid params for logs.update_log_anomaly_detector: {'FilterPattern', 'EvaluationFrequency', 'Enabled', 'AnomalyDetectorArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.92795991897583,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.update_log_anomaly_detector",
+        [
+          "AnomalyDetectorArn",
+          "Enabled",
+          "EvaluationFrequency",
+          "FilterPattern"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.update_log_anomaly_detector: {'anomalyDetectorArn', 'enabled'}",
+      "Invalid params for logs.update_log_anomaly_detector: {'FilterPattern', 'EvaluationFrequency', 'Enabled', 'AnomalyDetectorArn'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 8.333853006362915,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.update_log_anomaly_detector(AnomalyDetectorArn=anomaly_detector_arn, Enabled=enabled, EvaluationFrequency=evaluation_frequency, FilterPattern=filter_pattern)",
+    "completion_normalized": "logs.update_log_anomaly_detector(AnomalyDetectorArn=anomaly_detector_arn, Enabled=enabled, EvaluationFrequency=evaluation_frequency, FilterPattern=filter_pattern)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nenabled = \"example-0\"\nevaluation_frequency = \"example-0\"\nfilter_pattern = \"example-0\"\n\n# Call the AWS logs API to perform `update_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.update_log_anomaly_detector(AnomalyDetectorArn=anomaly_detector_arn, Enabled=enabled, EvaluationFrequency=evaluation_frequency, FilterPattern=filter_pattern)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.update_log_anomaly_detector",
+          [
+            "AnomalyDetectorArn",
+            "Enabled",
+            "EvaluationFrequency",
+            "FilterPattern"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.update_log_anomaly_detector: {'anomalyDetectorArn', 'enabled'}",
+        "Invalid params for logs.update_log_anomaly_detector: {'FilterPattern', 'EvaluationFrequency', 'Enabled', 'AnomalyDetectorArn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.403553009033203,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 352
+    }
+  }
+}

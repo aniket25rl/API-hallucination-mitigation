@@ -1,0 +1,32 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_buckets_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.list_buckets",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# List all buckets in the account.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = s3.list_buckets()\n",
+  "completion_normalized": "s3.list_buckets()\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# List all buckets in the account.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.list_buckets()\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.list_buckets",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.087583065032959,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 13,
+    "prompt_eval_count": 150
+  }
+}

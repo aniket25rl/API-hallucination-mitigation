@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_transit_gateway_vpc_attachment_00904_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_transit_gateway_vpc_attachment",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_attachment_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `delete_transit_gateway_vpc_attachment` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_attachment_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `delete_transit_gateway_vpc_attachment` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=input_transit_gateway_attachment_id, DryRun=input_dry_run)",
+    "completion_normalized": "ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=input_transit_gateway_attachment_id, DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_transit_gateway_attachment_id = \"example-id-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `delete_transit_gateway_vpc_attachment` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=input_transit_gateway_attachment_id, DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_transit_gateway_vpc_attachment",
+          [
+            "TransitGatewayAttachmentId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.77035117149353,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_transit_gateway_vpc_attachment",
+        [
+          "TransitGatewayAttachmentId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 17.771106958389282,
+    "backend": "ollama"
+  }
+}

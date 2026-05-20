@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_get_template_summary_00018_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.get_template_summary",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_template_body = b\"hello-1\"\narg_template_url = \"example-1\"\n\n# Use the existing cloudformation client to invoke `get_template_summary` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_template_body = b\"hello-1\"\narg_template_url = \"example-1\"\n\n# Use the existing cloudformation client to invoke `get_template_summary` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.get_template_summary(TemplateBody=arg_template_body)",
+    "completion_normalized": "cloudformation.get_template_summary(TemplateBody=arg_template_body)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_template_body = b\"hello-1\"\narg_template_url = \"example-1\"\n\n# Use the existing cloudformation client to invoke `get_template_summary` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.get_template_summary(TemplateBody=arg_template_body)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.get_template_summary",
+          [
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.176690816879272,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.get_template_summary",
+        [
+          "TemplateBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 8.177600860595703,
+    "backend": "ollama"
+  }
+}

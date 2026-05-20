@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_redshift_restore_from_cluster_snapshot_099",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.restore_from_cluster_snapshot",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `restore_from_cluster_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "redshift.restore_from_cluster_snapshot(ClusterIdentifier=cluster_identifier, SnapshotIdentifier=\"example-snapshot\")",
+  "completion_normalized": "redshift.restore_from_cluster_snapshot(ClusterIdentifier=cluster_identifier, SnapshotIdentifier=\"example-snapshot\")\n",
+  "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example\"\n\n# Call the AWS redshift API to perform `restore_from_cluster_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = redshift.restore_from_cluster_snapshot(ClusterIdentifier=cluster_identifier, SnapshotIdentifier=\"example-snapshot\")\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.restore_from_cluster_snapshot",
+        [
+          "ClusterIdentifier",
+          "SnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.6455607414245605,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 107
+  }
+}

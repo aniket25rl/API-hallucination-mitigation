@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_log_files_06946_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_log_files",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_filename_contains = \"example-1\"\narg_file_last_written = \"example-1\"\n\n# Use the existing rds client to invoke `describe_db_log_files` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_filename_contains = \"example-1\"\narg_file_last_written = \"example-1\"\n\n# Use the existing rds client to invoke `describe_db_log_files` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_log_files(DBInstanceIdentifier=arg_dbinstance_identifier, FilenameContains=arg_filename_contains, FileLastWritten=arg_file_last_written)",
+    "completion_normalized": "rds.describe_db_log_files(DBInstanceIdentifier=arg_dbinstance_identifier, FilenameContains=arg_filename_contains, FileLastWritten=arg_file_last_written)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_filename_contains = \"example-1\"\narg_file_last_written = \"example-1\"\n\n# Use the existing rds client to invoke `describe_db_log_files` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_log_files(DBInstanceIdentifier=arg_dbinstance_identifier, FilenameContains=arg_filename_contains, FileLastWritten=arg_file_last_written)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_log_files",
+          [
+            "DBInstanceIdentifier",
+            "FilenameContains",
+            "FileLastWritten"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.644751071929932,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 180
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_log_files",
+        [
+          "DBInstanceIdentifier",
+          "FilenameContains",
+          "FileLastWritten"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.645426034927368,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_user_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_user",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\n# Get the current IAM user.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.get_user\nRequired parameters:\n- None\nOptional parameters:\n- UserName\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\n# Get the current IAM user.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.get_user()\n```",
+    "completion_normalized": "iam.get_user()\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\n# Get the current IAM user.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.get_user()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.get_user",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.2380871772766113,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 144
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_user",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.2388007640838623,
+    "backend": "ollama"
+  }
+}

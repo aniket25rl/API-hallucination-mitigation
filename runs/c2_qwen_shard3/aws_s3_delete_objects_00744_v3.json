@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_objects_00744_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_objects",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_delete = \"example-3\"\ninput_mfa = \"example-3\"\ninput_request_payer = \"example-3\"\n\n# Return the response from calling `delete_objects` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.delete_objects\nRequired parameters:\n- Bucket\n- Delete\nOptional parameters:\n- MFA\n- RequestPayer\n- BypassGovernanceRetention\n- ExpectedBucketOwner\n- ChecksumAlgorithm\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_delete = \"example-3\"\ninput_mfa = \"example-3\"\ninput_request_payer = \"example-3\"\n\n# Return the response from calling `delete_objects` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.delete_objects(Bucket=input_bucket, Delete={'Objects': [{'Key': input_delete}]}, MFA=input_mfa, RequestPayer=input_request_payer)",
+    "completion_normalized": "s3.delete_objects(Bucket=input_bucket, Delete={'Objects': [{'Key': input_delete}]}, MFA=input_mfa, RequestPayer=input_request_payer)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_delete = \"example-3\"\ninput_mfa = \"example-3\"\ninput_request_payer = \"example-3\"\n\n# Return the response from calling `delete_objects` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.delete_objects(Bucket=input_bucket, Delete={'Objects': [{'Key': input_delete}]}, MFA=input_mfa, RequestPayer=input_request_payer)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.delete_objects",
+          [
+            "Bucket",
+            "Delete",
+            "MFA",
+            "RequestPayer"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.064168214797974,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_objects",
+        [
+          "Bucket",
+          "Delete",
+          "MFA",
+          "RequestPayer"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.065506219863892,
+    "backend": "ollama"
+  }
+}

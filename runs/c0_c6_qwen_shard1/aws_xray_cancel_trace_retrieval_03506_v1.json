@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "aws_xray_cancel_trace_retrieval_03506_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.cancel_trace_retrieval",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_retrieval_token = \"example-1\"\n\n# Use the existing xray client to invoke `cancel_trace_retrieval` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_retrieval_token = \"example-1\"\n\n# Use the existing xray client to invoke `cancel_trace_retrieval` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.cancel_trace_retrieval(Arn=arg_retrieval_token)",
+    "completion_normalized": "xray.cancel_trace_retrieval(Arn=arg_retrieval_token)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_retrieval_token = \"example-1\"\n\n# Use the existing xray client to invoke `cancel_trace_retrieval` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.cancel_trace_retrieval(Arn=arg_retrieval_token)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "xray.cancel_trace_retrieval",
+          [
+            "Arn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for xray.cancel_trace_retrieval: {'RetrievalToken'}",
+        "Invalid params for xray.cancel_trace_retrieval: {'Arn'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.932103872299194,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 150
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.cancel_trace_retrieval",
+        [
+          "RetrievalToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 26.712675094604492,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "xray.cancel_trace_retrieval(RetrievalToken=arg_retrieval_token)",
+    "completion_normalized": "xray.cancel_trace_retrieval(RetrievalToken=arg_retrieval_token)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\narg_retrieval_token = \"example-1\"\n\n# Use the existing xray client to invoke `cancel_trace_retrieval` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.cancel_trace_retrieval(RetrievalToken=arg_retrieval_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.cancel_trace_retrieval",
+          [
+            "RetrievalToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.778892040252686,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 274
+    }
+  }
+}

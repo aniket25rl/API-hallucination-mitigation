@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_ec2_copy_snapshot_460",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.copy_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_region = \"example\"\nsource_snapshot_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `copy_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.copy_snapshot(\n    Description='string',\n    DestinationRegion='string',\n    SourceRegion=source_region,\n    SourceSnapshotId=source_snapshot_id\n)\n",
+  "completion_normalized": "ec2.copy_snapshot(\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsource_region = \"example\"\nsource_snapshot_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `copy_snapshot` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.copy_snapshot(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 5.6762449741363525,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 51,
+    "prompt_eval_count": 187
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_put_parameter_047",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.put_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nvalue = \"example\"\n\n# Call the AWS ssm API to perform `put_parameter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+    "completion_normalized": "ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nvalue = \"example\"\n\n# Call the AWS ssm API to perform `put_parameter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.put_parameter",
+          [
+            "Name",
+            "Value",
+            "Type"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.0665738582611084,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.put_parameter",
+        [
+          "Name",
+          "Value",
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.067345142364502,
+    "backend": "ollama"
+  }
+}

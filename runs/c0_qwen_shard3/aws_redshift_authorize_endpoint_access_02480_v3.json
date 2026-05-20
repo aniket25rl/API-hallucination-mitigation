@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_redshift_authorize_endpoint_access_02480_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.authorize_endpoint_access",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_account = 1\ninput_cluster_identifier = \"example-3\"\ninput_vpc_ids = \"example-3\"\n\n# Return the response from calling `authorize_endpoint_access` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_account = 1\ninput_cluster_identifier = \"example-3\"\ninput_vpc_ids = \"example-3\"\n\n# Return the response from calling `authorize_endpoint_access` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.authorize_endpoint_access(ClusterIdentifier=input_cluster_identifier, AccountWithAccess=input_account, VpcIds=[input_vpc_ids])",
+    "completion_normalized": "redshift.authorize_endpoint_access(ClusterIdentifier=input_cluster_identifier, AccountWithAccess=input_account, VpcIds=[input_vpc_ids])\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_account = 1\ninput_cluster_identifier = \"example-3\"\ninput_vpc_ids = \"example-3\"\n\n# Return the response from calling `authorize_endpoint_access` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.authorize_endpoint_access(ClusterIdentifier=input_cluster_identifier, AccountWithAccess=input_account, VpcIds=[input_vpc_ids])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.authorize_endpoint_access",
+          [
+            "ClusterIdentifier",
+            "AccountWithAccess",
+            "VpcIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for redshift.authorize_endpoint_access: {'Account'}",
+        "Invalid params for redshift.authorize_endpoint_access: {'AccountWithAccess'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.195904016494751,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "redshift.authorize_endpoint_access",
+        [
+          "ClusterIdentifier",
+          "AccountWithAccess",
+          "VpcIds"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for redshift.authorize_endpoint_access: {'Account'}",
+      "Invalid params for redshift.authorize_endpoint_access: {'AccountWithAccess'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 14.197105884552002,
+    "backend": "ollama"
+  }
+}

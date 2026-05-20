@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_index_policy_00363_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_index_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifier_val = \"example-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Write the boto3 client call for `put_index_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifier_val = \"example-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Write the boto3 client call for `put_index_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_index_policy(logGroupName=log_group_identifier_val, indexName=log_group_identifier_val, policyDocument=policy_document_val)",
+    "completion_normalized": "logs.put_index_policy(logGroupName=log_group_identifier_val, indexName=log_group_identifier_val, policyDocument=policy_document_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifier_val = \"example-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Write the boto3 client call for `put_index_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_index_policy(logGroupName=log_group_identifier_val, indexName=log_group_identifier_val, policyDocument=policy_document_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_index_policy",
+          [
+            "logGroupName",
+            "indexName",
+            "policyDocument"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_index_policy: {'logGroupIdentifier'}",
+        "Invalid params for logs.put_index_policy: {'indexName', 'logGroupName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.924523830413818,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_index_policy",
+        [
+          "logGroupIdentifier",
+          "policyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 30.131110191345215,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.put_index_policy(logGroupIdentifier=log_group_identifier_val, policyDocument=policy_document_val)",
+    "completion_normalized": "logs.put_index_policy(logGroupIdentifier=log_group_identifier_val, policyDocument=policy_document_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_identifier_val = \"example-2\"\npolicy_document_val = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Write the boto3 client call for `put_index_policy` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_index_policy(logGroupIdentifier=log_group_identifier_val, policyDocument=policy_document_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_index_policy",
+          [
+            "logGroupIdentifier",
+            "policyDocument"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.20516562461853,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 306
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sqs_receive_message_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.receive_message",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Receive up to 1 message from the queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.receive_message\nRequired parameters:\n- QueueUrl\nOptional parameters:\n- AttributeNames\n- MessageSystemAttributeNames\n- MessageAttributeNames\n- MaxNumberOfMessages\n- VisibilityTimeout\n- WaitTimeSeconds\n- ReceiveRequestAttemptId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Receive up to 1 message from the queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = sqs.receive_message(QueueUrl=queue_url, MaxNumberOfMessages=1)\n",
+    "completion_normalized": "sqs.receive_message(QueueUrl=queue_url, MaxNumberOfMessages=1)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue\"\n\n# Receive up to 1 message from the queue.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sqs.receive_message(QueueUrl=queue_url, MaxNumberOfMessages=1)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.receive_message",
+          [
+            "QueueUrl",
+            "MaxNumberOfMessages"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.3313279151916504,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 311
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.receive_message",
+        [
+          "QueueUrl",
+          "MaxNumberOfMessages"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.3323938846588135,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_authorizer_01283_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_authorizer",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nauthorizer_id_val = \"example-id-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_authorizer` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nauthorizer_id_val = \"example-id-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_authorizer` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.update_authorizer(\n    RestApiId=rest_api_id_val,\n    AuthorizerId=authorizer_id_val,\n    PatchOperations=[{\"op\": \"replace\", \"path\": \"/name\", \"value\": patch_operations_val}]\n)",
+    "completion_normalized": "apigateway.update_authorizer(\n    RestApiId=rest_api_id_val,\n    AuthorizerId=authorizer_id_val,\n    PatchOperations=[{\"op\": \"replace\", \"path\": \"/name\", \"value\": patch_operations_val}]\n)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nauthorizer_id_val = \"example-id-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_authorizer` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_authorizer(\n    RestApiId=rest_api_id_val,\n    AuthorizerId=authorizer_id_val,\n    PatchOperations=[{\"op\": \"replace\", \"path\": \"/name\", \"value\": patch_operations_val}]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.update_authorizer",
+          [
+            "RestApiId",
+            "AuthorizerId",
+            "PatchOperations"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.update_authorizer: {'restApiId', 'authorizerId'}",
+        "Invalid params for apigateway.update_authorizer: {'RestApiId', 'PatchOperations', 'AuthorizerId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.739691972732544,
+      "done_reason": "stop",
+      "eval_count": 52,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.update_authorizer",
+        [
+          "RestApiId",
+          "AuthorizerId",
+          "PatchOperations"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.update_authorizer: {'restApiId', 'authorizerId'}",
+      "Invalid params for apigateway.update_authorizer: {'RestApiId', 'PatchOperations', 'AuthorizerId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.740726232528687,
+    "backend": "ollama"
+  }
+}

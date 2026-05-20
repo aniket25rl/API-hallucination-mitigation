@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_cluster_snapshot_attribute_07642_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_cluster_snapshot_attribute",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_snapshot_identifier = \"example-1\"\narg_attribute_name = \"example-name-1\"\narg_values_to_add = \"example-1\"\narg_values_to_remove = \"example-1\"\n\n# Use the existing rds client to invoke `modify_db_cluster_snapshot_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.modify_db_cluster_snapshot_attribute\nRequired parameters:\n- DBClusterSnapshotIdentifier\n- AttributeName\nOptional parameters:\n- ValuesToAdd\n- ValuesToRemove\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_snapshot_identifier = \"example-1\"\narg_attribute_name = \"example-name-1\"\narg_values_to_add = \"example-1\"\narg_values_to_remove = \"example-1\"\n\n# Use the existing rds client to invoke `modify_db_cluster_snapshot_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_cluster_snapshot_attribute(DBClusterSnapshotIdentifier=arg_dbcluster_snapshot_identifier, AttributeName=arg_attribute_name, ValuesToAdd=arg_values_to_add, ValuesToRemove=arg_values_to_remove)",
+    "completion_normalized": "rds.modify_db_cluster_snapshot_attribute(DBClusterSnapshotIdentifier=arg_dbcluster_snapshot_identifier, AttributeName=arg_attribute_name, ValuesToAdd=arg_values_to_add, ValuesToRemove=arg_values_to_remove)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_snapshot_identifier = \"example-1\"\narg_attribute_name = \"example-name-1\"\narg_values_to_add = \"example-1\"\narg_values_to_remove = \"example-1\"\n\n# Use the existing rds client to invoke `modify_db_cluster_snapshot_attribute` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_cluster_snapshot_attribute(DBClusterSnapshotIdentifier=arg_dbcluster_snapshot_identifier, AttributeName=arg_attribute_name, ValuesToAdd=arg_values_to_add, ValuesToRemove=arg_values_to_remove)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_cluster_snapshot_attribute",
+          [
+            "DBClusterSnapshotIdentifier",
+            "AttributeName",
+            "ValuesToAdd",
+            "ValuesToRemove"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.62821912765503,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 256
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_cluster_snapshot_attribute",
+        [
+          "DBClusterSnapshotIdentifier",
+          "AttributeName",
+          "ValuesToAdd",
+          "ValuesToRemove"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.62899112701416,
+    "backend": "ollama"
+  }
+}

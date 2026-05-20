@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kms_describe_key_02341_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.describe_key",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `describe_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `describe_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.describe_key(KeyId=key_id, GrantTokens=grant_tokens)",
+    "completion_normalized": "kms.describe_key(KeyId=key_id, GrantTokens=grant_tokens)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id-0\"\ngrant_tokens = \"example-0\"\n\n# Call the AWS kms API to perform `describe_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.describe_key(KeyId=key_id, GrantTokens=grant_tokens)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.describe_key",
+          [
+            "KeyId",
+            "GrantTokens"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.07989501953125,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 152
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.describe_key",
+        [
+          "KeyId",
+          "GrantTokens"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.080916166305542,
+    "backend": "ollama"
+  }
+}

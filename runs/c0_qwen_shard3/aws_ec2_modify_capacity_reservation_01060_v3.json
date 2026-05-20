@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_capacity_reservation_01060_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_capacity_reservation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_capacity_reservation_id = \"example-id-3\"\ninput_instance_count = 1\ninput_end_date = \"example-3\"\n\n# Return the response from calling `modify_capacity_reservation` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_capacity_reservation_id = \"example-id-3\"\ninput_instance_count = 1\ninput_end_date = \"example-3\"\n\n# Return the response from calling `modify_capacity_reservation` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_capacity_reservation(CapacityReservationId=input_capacity_reservation_id, InstanceCount=input_instance_count, EndDate=input_end_date)",
+    "completion_normalized": "ec2.modify_capacity_reservation(CapacityReservationId=input_capacity_reservation_id, InstanceCount=input_instance_count, EndDate=input_end_date)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_capacity_reservation_id = \"example-id-3\"\ninput_instance_count = 1\ninput_end_date = \"example-3\"\n\n# Return the response from calling `modify_capacity_reservation` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_capacity_reservation(CapacityReservationId=input_capacity_reservation_id, InstanceCount=input_instance_count, EndDate=input_end_date)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_capacity_reservation",
+          [
+            "CapacityReservationId",
+            "InstanceCount",
+            "EndDate"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.41580605506897,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_capacity_reservation",
+        [
+          "CapacityReservationId",
+          "InstanceCount",
+          "EndDate"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.416944026947021,
+    "backend": "ollama"
+  }
+}

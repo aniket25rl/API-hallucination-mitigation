@@ -1,0 +1,99 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_delivery_source_03836_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_delivery_source",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_delivery_source(DeliverySourceName=input_name, DeliverySourceResourceArn=input_resource_arn, DeliverySourceType=input_log_type, Tags=input_tags)",
+    "completion_normalized": "logs.put_delivery_source(DeliverySourceName=input_name, DeliverySourceResourceArn=input_resource_arn, DeliverySourceType=input_log_type, Tags=input_tags)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_source(DeliverySourceName=input_name, DeliverySourceResourceArn=input_resource_arn, DeliverySourceType=input_log_type, Tags=input_tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_delivery_source",
+          [
+            "DeliverySourceName",
+            "DeliverySourceResourceArn",
+            "DeliverySourceType",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_delivery_source: {'name', 'resourceArn', 'logType'}",
+        "Invalid params for logs.put_delivery_source: {'DeliverySourceResourceArn', 'DeliverySourceType', 'DeliverySourceName', 'Tags'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.79342794418335,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 201
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.put_delivery_source",
+        [
+          "DeliverySourceName",
+          "DeliverySourceResourceArn",
+          "DeliverySourceType",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.put_delivery_source: {'name', 'resourceArn', 'logType'}",
+      "Invalid params for logs.put_delivery_source: {'DeliverySourceResourceArn', 'DeliverySourceType', 'DeliverySourceName', 'Tags'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 36.78853797912598,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.put_delivery_source(DeliverySourceName=input_name, DeliverySourceResourceArn=input_resource_arn, DeliverySourceType=input_log_type, Tags=input_tags)",
+    "completion_normalized": "logs.put_delivery_source(DeliverySourceName=input_name, DeliverySourceResourceArn=input_resource_arn, DeliverySourceType=input_log_type, Tags=input_tags)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_name = \"example-name-3\"\ninput_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_log_type = \"example-3\"\ninput_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Return the response from calling `put_delivery_source` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_source(DeliverySourceName=input_name, DeliverySourceResourceArn=input_resource_arn, DeliverySourceType=input_log_type, Tags=input_tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.put_delivery_source",
+          [
+            "DeliverySourceName",
+            "DeliverySourceResourceArn",
+            "DeliverySourceType",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.put_delivery_source: {'name', 'resourceArn', 'logType'}",
+        "Invalid params for logs.put_delivery_source: {'DeliverySourceResourceArn', 'DeliverySourceType', 'DeliverySourceName', 'Tags'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.992147207260132,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 344
+    }
+  }
+}

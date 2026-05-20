@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_xray_put_trace_segments_356",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.put_trace_segments",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ntrace_segment_documents = \"example\"\n\n# Call the AWS xray API to perform `put_trace_segments` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = xray.put_trace_segments(TraceSegmentDocuments=trace_segment_documents)\n",
+  "completion_normalized": "xray.put_trace_segments(TraceSegmentDocuments=trace_segment_documents)\n",
+  "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ntrace_segment_documents = \"example\"\n\n# Call the AWS xray API to perform `put_trace_segments` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = xray.put_trace_segments(TraceSegmentDocuments=trace_segment_documents)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.put_trace_segments",
+        [
+          "TraceSegmentDocuments"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.525902032852173,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 26,
+    "prompt_eval_count": 178
+  }
+}

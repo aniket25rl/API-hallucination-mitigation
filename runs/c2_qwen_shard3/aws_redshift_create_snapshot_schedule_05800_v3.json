@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_snapshot_schedule_05800_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_snapshot_schedule",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_schedule_definitions = \"example-3\"\ninput_schedule_identifier = \"example-3\"\n\n# Return the response from calling `create_snapshot_schedule` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_snapshot_schedule\nRequired parameters:\n- None\nOptional parameters:\n- ScheduleDefinitions\n- ScheduleIdentifier\n- ScheduleDescription\n- Tags\n- DryRun\n- NextInvocations\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_schedule_definitions = \"example-3\"\ninput_schedule_identifier = \"example-3\"\n\n# Return the response from calling `create_snapshot_schedule` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_snapshot_schedule(ScheduleDefinitions=input_schedule_definitions, ScheduleIdentifier=input_schedule_identifier)",
+    "completion_normalized": "redshift.create_snapshot_schedule(ScheduleDefinitions=input_schedule_definitions, ScheduleIdentifier=input_schedule_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_schedule_definitions = \"example-3\"\ninput_schedule_identifier = \"example-3\"\n\n# Return the response from calling `create_snapshot_schedule` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_snapshot_schedule(ScheduleDefinitions=input_schedule_definitions, ScheduleIdentifier=input_schedule_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_snapshot_schedule",
+          [
+            "ScheduleDefinitions",
+            "ScheduleIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.146229028701782,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_snapshot_schedule",
+        [
+          "ScheduleDefinitions",
+          "ScheduleIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.147500038146973,
+    "backend": "ollama"
+  }
+}

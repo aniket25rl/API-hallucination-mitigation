@@ -1,0 +1,28 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_statistics_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_statistics",
+    "prompt": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization for a 5 minute period.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "cw.get_metric_statistics(Namespace=\"AWS/EC2\", MetricName=\"CPUUtilization\", Dimensions=[{\"Name\": \"InstanceId\", \"Value\": \"i-1234567890abcdef0\"}], StartTime=\"2023-04-01T00:0",
+  "completion_normalized": "cw.get_metric_statistics(Namespace=\"AWS/EC2\", MetricName=\"CPUUtilization\", Dimensions=[{\"Name\": \"InstanceId\", \"Value\": \"i-1234567890abcdef0\"}], StartTime=\"2023-04-01T00:0\n",
+  "full_code": "import boto3\n\ncw = boto3.client(\"cloudwatch\")\n\n# Get metric statistics for AWS/EC2 CPUUtilization for a 5 minute period.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = cw.get_metric_statistics(Namespace=\"AWS/EC2\", MetricName=\"CPUUtilization\", Dimensions=[{\"Name\": \"InstanceId\", \"Value\": \"i-1234567890abcdef0\"}], StartTime=\"2023-04-01T00:0\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 3.9101831912994385,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 113
+  }
+}

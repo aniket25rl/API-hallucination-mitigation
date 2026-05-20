@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_sns_check_if_phone_number_is_opted_out_04059_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.check_if_phone_number_is_opted_out",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number_val = \"example-2\"\n\n# Write the boto3 client call for `check_if_phone_number_is_opted_out` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.check_if_phone_number_is_opted_out\nRequired parameters:\n- phoneNumber\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number_val = \"example-2\"\n\n# Write the boto3 client call for `check_if_phone_number_is_opted_out` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.check_if_phone_number_is_opted_out(PhoneNumber=phone_number_val)",
+    "completion_normalized": "sns.check_if_phone_number_is_opted_out(PhoneNumber=phone_number_val)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number_val = \"example-2\"\n\n# Write the boto3 client call for `check_if_phone_number_is_opted_out` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.check_if_phone_number_is_opted_out(PhoneNumber=phone_number_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sns.check_if_phone_number_is_opted_out",
+          [
+            "PhoneNumber"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for sns.check_if_phone_number_is_opted_out: {'phoneNumber'}",
+        "Invalid params for sns.check_if_phone_number_is_opted_out: {'PhoneNumber'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.359206199645996,
+      "done_reason": "stop",
+      "eval_count": 17,
+      "prompt_eval_count": 217
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "sns.check_if_phone_number_is_opted_out",
+        [
+          "PhoneNumber"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sns.check_if_phone_number_is_opted_out: {'phoneNumber'}",
+      "Invalid params for sns.check_if_phone_number_is_opted_out: {'PhoneNumber'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.360254049301147,
+    "backend": "ollama"
+  }
+}

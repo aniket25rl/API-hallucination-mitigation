@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_put_metric_stream_07034_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.put_metric_stream",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_name = \"example-name-1\"\narg_firehose_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_output_format = \"example-1\"\narg_include_filters = \"example-1\"\narg_exclude_filters = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_name = \"example-name-1\"\narg_firehose_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_output_format = \"example-1\"\narg_include_filters = \"example-1\"\narg_exclude_filters = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.put_metric_stream(\n    Name=arg_name,\n    FirehoseArn=arg_firehose_arn,\n    RoleArn=arg_role_arn,\n    OutputFormat=arg_output_format,\n    IncludeFilters=[arg_include_filters],\n    ExcludeFilters=[arg_exclude_filters]\n)",
+    "completion_normalized": "cloudwatch.put_metric_stream(\n    Name=arg_name,\n    FirehoseArn=arg_firehose_arn,\n    RoleArn=arg_role_arn,\n    OutputFormat=arg_output_format,\n    IncludeFilters=[arg_include_filters],\n    ExcludeFilters=[arg_exclude_filters]\n)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\narg_name = \"example-name-1\"\narg_firehose_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_output_format = \"example-1\"\narg_include_filters = \"example-1\"\narg_exclude_filters = \"example-1\"\n\n# Use the existing cloudwatch client to invoke `put_metric_stream` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.put_metric_stream(\n    Name=arg_name,\n    FirehoseArn=arg_firehose_arn,\n    RoleArn=arg_role_arn,\n    OutputFormat=arg_output_format,\n    IncludeFilters=[arg_include_filters],\n    ExcludeFilters=[arg_exclude_filters]\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.put_metric_stream",
+          [
+            "Name",
+            "FirehoseArn",
+            "RoleArn",
+            "OutputFormat",
+            "IncludeFilters",
+            "ExcludeFilters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.690646648406982,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.put_metric_stream",
+        [
+          "Name",
+          "FirehoseArn",
+          "RoleArn",
+          "OutputFormat",
+          "IncludeFilters",
+          "ExcludeFilters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.695388078689575,
+    "backend": "ollama"
+  }
+}

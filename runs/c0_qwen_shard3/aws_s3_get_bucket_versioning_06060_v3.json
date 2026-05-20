@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_bucket_versioning_06060_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_bucket_versioning",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_expected_bucket_owner = \"my-bucket-3\"\n\n# Return the response from calling `get_bucket_versioning` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_expected_bucket_owner = \"my-bucket-3\"\n\n# Return the response from calling `get_bucket_versioning` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.get_bucket_versioning(Bucket=input_bucket, ExpectedBucketOwner=input_expected_bucket_owner)",
+    "completion_normalized": "s3.get_bucket_versioning(Bucket=input_bucket, ExpectedBucketOwner=input_expected_bucket_owner)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_expected_bucket_owner = \"my-bucket-3\"\n\n# Return the response from calling `get_bucket_versioning` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.get_bucket_versioning(Bucket=input_bucket, ExpectedBucketOwner=input_expected_bucket_owner)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.get_bucket_versioning",
+          [
+            "Bucket",
+            "ExpectedBucketOwner"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.743908882141113,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_bucket_versioning",
+        [
+          "Bucket",
+          "ExpectedBucketOwner"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.744984149932861,
+    "backend": "ollama"
+  }
+}

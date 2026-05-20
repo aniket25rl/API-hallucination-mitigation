@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_get_download_url_for_layer_06209_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.get_download_url_for_layer",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nlayer_digest = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `get_download_url_for_layer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nlayer_digest = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `get_download_url_for_layer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.get_download_url_for_layer(repositoryName=repository_name, layerDigest=layer_digest, registryId=registry_id)",
+    "completion_normalized": "ecr.get_download_url_for_layer(repositoryName=repository_name, layerDigest=layer_digest, registryId=registry_id)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name = \"example-name-0\"\nlayer_digest = \"example-0\"\nregistry_id = \"example-id-0\"\n\n# Call the AWS ecr API to perform `get_download_url_for_layer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_download_url_for_layer(repositoryName=repository_name, layerDigest=layer_digest, registryId=registry_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.get_download_url_for_layer",
+          [
+            "repositoryName",
+            "layerDigest",
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.255940914154053,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.get_download_url_for_layer",
+        [
+          "repositoryName",
+          "layerDigest",
+          "registryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.256882190704346,
+    "backend": "ollama"
+  }
+}

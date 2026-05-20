@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_item_478",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "dynamodb.update_item(TableName=table_name, Key={\"id\": {\"S\": key}}, UpdateExpression=\"SET #attr = :val\", ExpressionAttributeNames={\"#attr\": \"data\"}, ExpressionAttributeValues={\":val\": {\"S\": \"new_data\"}})",
+    "completion_normalized": "dynamodb.update_item(TableName=table_name, Key={\"id\": {\"S\": key}}, UpdateExpression=\"SET #attr = :val\", ExpressionAttributeNames={\"#attr\": \"data\"}, ExpressionAttributeValues={\":val\": {\"S\": \"new_data\"}})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable_name = \"Users\"\nkey = \"data.csv\"\n\n# Call the AWS dynamodb API to perform `update_item` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.update_item(TableName=table_name, Key={\"id\": {\"S\": key}}, UpdateExpression=\"SET #attr = :val\", ExpressionAttributeNames={\"#attr\": \"data\"}, ExpressionAttributeValues={\":val\": {\"S\": \"new_data\"}})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.update_item",
+          [
+            "TableName",
+            "Key",
+            "UpdateExpression",
+            "ExpressionAttributeNames",
+            "ExpressionAttributeValues"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 7.2097578048706055,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_item",
+        [
+          "TableName",
+          "Key",
+          "UpdateExpression",
+          "ExpressionAttributeNames",
+          "ExpressionAttributeValues"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 7.210777044296265,
+    "backend": "ollama"
+  }
+}

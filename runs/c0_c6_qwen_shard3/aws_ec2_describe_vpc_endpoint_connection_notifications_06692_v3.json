@@ -1,0 +1,86 @@
+{
+  "task": {
+    "task_id": "aws_ec2_describe_vpc_endpoint_connection_notifications_06692_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.describe_vpc_endpoint_connection_notifications",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_connection_notification_id = \"example-id-3\"\n\n# Return the response from calling `describe_vpc_endpoint_connection_notifications` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_connection_notification_id = \"example-id-3\"\n\n# Return the response from calling `describe_vpc_endpoint_connection_notifications` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.describe_vpc_endpoint_connection_notifications(DryRun=input_dry_run, VpcEndpointConnectionNotificationIds=[input_connection_notification_id])",
+    "completion_normalized": "ec2.describe_vpc_endpoint_connection_notifications(DryRun=input_dry_run, VpcEndpointConnectionNotificationIds=[input_connection_notification_id])\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_connection_notification_id = \"example-id-3\"\n\n# Return the response from calling `describe_vpc_endpoint_connection_notifications` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_vpc_endpoint_connection_notifications(DryRun=input_dry_run, VpcEndpointConnectionNotificationIds=[input_connection_notification_id])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.describe_vpc_endpoint_connection_notifications",
+          [
+            "DryRun",
+            "VpcEndpointConnectionNotificationIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.describe_vpc_endpoint_connection_notifications: {'VpcEndpointConnectionNotificationIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.502413034439087,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 164
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.describe_vpc_endpoint_connection_notifications",
+        [
+          "DryRun",
+          "ConnectionNotificationId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 32.627744913101196,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.describe_vpc_endpoint_connection_notifications(DryRun=input_dry_run, ConnectionNotificationId=input_connection_notification_id)",
+    "completion_normalized": "ec2.describe_vpc_endpoint_connection_notifications(DryRun=input_dry_run, ConnectionNotificationId=input_connection_notification_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_dry_run = \"example-3\"\ninput_connection_notification_id = \"example-id-3\"\n\n# Return the response from calling `describe_vpc_endpoint_connection_notifications` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.describe_vpc_endpoint_connection_notifications(DryRun=input_dry_run, ConnectionNotificationId=input_connection_notification_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.describe_vpc_endpoint_connection_notifications",
+          [
+            "DryRun",
+            "ConnectionNotificationId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.122822761535645,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 315
+    }
+  }
+}

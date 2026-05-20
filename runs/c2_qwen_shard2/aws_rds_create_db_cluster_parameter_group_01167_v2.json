@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_cluster_parameter_group_01167_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_cluster_parameter_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name_val = \"example-name-2\"\ndbparameter_group_family_val = \"example-2\"\ndescription_val = \"example description 2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_db_cluster_parameter_group` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_cluster_parameter_group\nRequired parameters:\n- DBClusterParameterGroupName\n- DBParameterGroupFamily\n- Description\nOptional parameters:\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name_val = \"example-name-2\"\ndbparameter_group_family_val = \"example-2\"\ndescription_val = \"example description 2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_db_cluster_parameter_group` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name_val, DBParameterGroupFamily=dbparameter_group_family_val, Description=description_val, Tags=tags_val)",
+    "completion_normalized": "rds.create_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name_val, DBParameterGroupFamily=dbparameter_group_family_val, Description=description_val, Tags=tags_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbcluster_parameter_group_name_val = \"example-name-2\"\ndbparameter_group_family_val = \"example-2\"\ndescription_val = \"example description 2\"\ntags_val = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Write the boto3 client call for `create_db_cluster_parameter_group` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_cluster_parameter_group(DBClusterParameterGroupName=dbcluster_parameter_group_name_val, DBParameterGroupFamily=dbparameter_group_family_val, Description=description_val, Tags=tags_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_cluster_parameter_group",
+          [
+            "DBClusterParameterGroupName",
+            "DBParameterGroupFamily",
+            "Description",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.331154108047485,
+      "done_reason": "stop",
+      "eval_count": 39,
+      "prompt_eval_count": 269
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_cluster_parameter_group",
+        [
+          "DBClusterParameterGroupName",
+          "DBParameterGroupFamily",
+          "Description",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.332592964172363,
+    "backend": "ollama"
+  }
+}

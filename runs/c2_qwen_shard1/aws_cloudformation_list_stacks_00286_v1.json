@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stacks_00286_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stacks",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_next_token = \"example-1\"\narg_stack_status_filter = \"example-1\"\n\n# Use the existing cloudformation client to invoke `list_stacks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.list_stacks\nRequired parameters:\n- None\nOptional parameters:\n- NextToken\n- StackStatusFilter\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_next_token = \"example-1\"\narg_stack_status_filter = \"example-1\"\n\n# Use the existing cloudformation client to invoke `list_stacks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.list_stacks(NextToken=arg_next_token, StackStatusFilter=arg_stack_status_filter)",
+    "completion_normalized": "cloudformation.list_stacks(NextToken=arg_next_token, StackStatusFilter=arg_stack_status_filter)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\narg_next_token = \"example-1\"\narg_stack_status_filter = \"example-1\"\n\n# Use the existing cloudformation client to invoke `list_stacks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_stacks(NextToken=arg_next_token, StackStatusFilter=arg_stack_status_filter)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_stacks",
+          [
+            "NextToken",
+            "StackStatusFilter"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.19989514350891,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 222
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_stacks",
+        [
+          "NextToken",
+          "StackStatusFilter"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.200926065444946,
+    "backend": "ollama"
+  }
+}

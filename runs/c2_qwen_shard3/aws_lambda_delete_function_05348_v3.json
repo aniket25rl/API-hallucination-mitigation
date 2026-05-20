@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_lambda_delete_function_05348_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.delete_function",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_qualifier = \"example-3\"\n\n# Return the response from calling `delete_function` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.delete_function\nRequired parameters:\n- FunctionName\nOptional parameters:\n- Qualifier\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_qualifier = \"example-3\"\n\n# Return the response from calling `delete_function` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.delete_function(FunctionName=input_function_name, Qualifier=input_qualifier)",
+    "completion_normalized": "lam.delete_function(FunctionName=input_function_name, Qualifier=input_qualifier)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_qualifier = \"example-3\"\n\n# Return the response from calling `delete_function` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.delete_function(FunctionName=input_function_name, Qualifier=input_qualifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.delete_function",
+          [
+            "FunctionName",
+            "Qualifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.344833850860596,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 215
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.delete_function",
+        [
+          "FunctionName",
+          "Qualifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.345906972885132,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_to_point_in_time_01529_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_to_point_in_time",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nsource_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\nsource_table_name = \"Users0\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nsource_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\nsource_table_name = \"Users0\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.restore_table_to_point_in_time(TableName=target_table_name, SourceTableName=source_table_name, SourceTableArn=source_table_arn)",
+    "completion_normalized": "dynamodb.restore_table_to_point_in_time(TableName=target_table_name, SourceTableName=source_table_name, SourceTableArn=source_table_arn)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nsource_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\nsource_table_name = \"Users0\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_to_point_in_time(TableName=target_table_name, SourceTableName=source_table_name, SourceTableArn=source_table_arn)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.restore_table_to_point_in_time",
+          [
+            "TableName",
+            "SourceTableName",
+            "SourceTableArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for dynamodb.restore_table_to_point_in_time: {'TargetTableName'}",
+        "Invalid params for dynamodb.restore_table_to_point_in_time: {'TableName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.0635159015655518,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.restore_table_to_point_in_time",
+        [
+          "TargetTableName",
+          "SourceTableArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 6.963960886001587,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.restore_table_to_point_in_time(TargetTableName=target_table_name, SourceTableArn=source_table_arn)",
+    "completion_normalized": "dynamodb.restore_table_to_point_in_time(TargetTableName=target_table_name, SourceTableArn=source_table_arn)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users0\"\nsource_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\nsource_table_name = \"Users0\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_to_point_in_time(TargetTableName=target_table_name, SourceTableArn=source_table_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.restore_table_to_point_in_time",
+          [
+            "TargetTableName",
+            "SourceTableArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.8984591960906982,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 381
+    }
+  }
+}

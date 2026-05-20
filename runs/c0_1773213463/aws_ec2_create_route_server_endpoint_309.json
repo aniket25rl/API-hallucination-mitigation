@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_endpoint_309",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id = \"example-id\"\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_route_server_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "ec2.create_route_server_endpoint(RouteServerId=route_server_id, SubnetId=subnet_id)",
+  "completion_normalized": "ec2.create_route_server_endpoint(RouteServerId=route_server_id, SubnetId=subnet_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id = \"example-id\"\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_route_server_endpoint` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_route_server_endpoint(RouteServerId=route_server_id, SubnetId=subnet_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_route_server_endpoint",
+        [
+          "RouteServerId",
+          "SubnetId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.2033348083496094,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 22,
+    "prompt_eval_count": 116
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_route53_activate_key_signing_key_07188_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.activate_key_signing_key",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ninput_hosted_zone_id = \"example-id-3\"\ninput_name = \"example-name-3\"\n\n# Return the response from calling `activate_key_signing_key` on the AWS route53 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.activate_key_signing_key\nRequired parameters:\n- HostedZoneId\n- Name\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\ninput_hosted_zone_id = \"example-id-3\"\ninput_name = \"example-name-3\"\n\n# Return the response from calling `activate_key_signing_key` on the AWS route53 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.activate_key_signing_key(HostedZoneId=input_hosted_zone_id, Name=input_name)",
+    "completion_normalized": "route53.activate_key_signing_key(HostedZoneId=input_hosted_zone_id, Name=input_name)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\ninput_hosted_zone_id = \"example-id-3\"\ninput_name = \"example-name-3\"\n\n# Return the response from calling `activate_key_signing_key` on the AWS route53 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.activate_key_signing_key(HostedZoneId=input_hosted_zone_id, Name=input_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.activate_key_signing_key",
+          [
+            "HostedZoneId",
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.18287491798401,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 235
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.activate_key_signing_key",
+        [
+          "HostedZoneId",
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.18396496772766,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_query_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.query",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Query the table for items where partition key id equals 123.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "response = dynamodb.query(TableName=table, Key={'id': {'N': '123'}})",
+  "completion_normalized": "dynamodb.query(TableName=table, Key={'id': {'N': '123'}})\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntable = \"Users\"\n\n# Query the table for items where partition key id equals 123.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.query(TableName=table, Key={'id': {'N': '123'}})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.query",
+        [
+          "TableName",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: dynamodb.query"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.7169439792633057,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 116
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_redshift_disassociate_data_share_consumer_490",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.disassociate_data_share_consumer",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `disassociate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.disassociate_data_share_consumer\nRequired parameters:\n- DataShareArn\nOptional parameters:\n- DisassociateEntireAccount\n- ConsumerArn\n- ConsumerRegion\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `disassociate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.disassociate_data_share_consumer(DataShareArn=data_share_arn)",
+    "completion_normalized": "redshift.disassociate_data_share_consumer(DataShareArn=data_share_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ndata_share_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS redshift API to perform `disassociate_data_share_consumer` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.disassociate_data_share_consumer(DataShareArn=data_share_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.disassociate_data_share_consumer",
+          [
+            "DataShareArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6483237743377686,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 252
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.disassociate_data_share_consumer",
+        [
+          "DataShareArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.6491780281066895,
+    "backend": "ollama"
+  }
+}

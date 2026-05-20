@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_sns_get_data_protection_policy_00257_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.get_data_protection_policy",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `get_data_protection_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.get_data_protection_policy\nRequired parameters:\n- ResourceArn\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `get_data_protection_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.get_data_protection_policy(ResourceArn=resource_arn)",
+    "completion_normalized": "sns.get_data_protection_policy(ResourceArn=resource_arn)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS sns API to perform `get_data_protection_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.get_data_protection_policy(ResourceArn=resource_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.get_data_protection_policy",
+          [
+            "ResourceArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.400532960891724,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 227
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.get_data_protection_policy",
+        [
+          "ResourceArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 9.401448965072632,
+    "backend": "ollama"
+  }
+}

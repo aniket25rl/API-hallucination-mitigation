@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_db_proxy_target_groups_03344_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_db_proxy_target_groups",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_proxy_target_groups` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_proxy_target_groups` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_db_proxy_target_groups(DBProxyTargetGroupName=input_dbproxy_name, Filters=[{'Name': 'target-group-name', 'Values': [input_target_group_name]}])",
+    "completion_normalized": "rds.describe_db_proxy_target_groups(DBProxyTargetGroupName=input_dbproxy_name, Filters=[{'Name': 'target-group-name', 'Values': [input_target_group_name]}])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_proxy_target_groups` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_proxy_target_groups(DBProxyTargetGroupName=input_dbproxy_name, Filters=[{'Name': 'target-group-name', 'Values': [input_target_group_name]}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.describe_db_proxy_target_groups",
+          [
+            "DBProxyTargetGroupName",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.describe_db_proxy_target_groups: {'DBProxyName'}",
+        "Invalid params for rds.describe_db_proxy_target_groups: {'DBProxyTargetGroupName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.744002103805542,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_db_proxy_target_groups",
+        [
+          "DBProxyName",
+          "Filters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 39.90996718406677,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.describe_db_proxy_target_groups(DBProxyName=input_dbproxy_name, Filters=[{'Name': 'target-group-name', 'Values': [input_target_group_name]}])",
+    "completion_normalized": "rds.describe_db_proxy_target_groups(DBProxyName=input_dbproxy_name, Filters=[{'Name': 'target-group-name', 'Values': [input_target_group_name]}])\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ninput_dbproxy_name = \"example-name-3\"\ninput_target_group_name = \"example-name-3\"\ninput_filters = \"example-3\"\n\n# Return the response from calling `describe_db_proxy_target_groups` on the AWS rds client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_db_proxy_target_groups(DBProxyName=input_dbproxy_name, Filters=[{'Name': 'target-group-name', 'Values': [input_target_group_name]}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_db_proxy_target_groups",
+          [
+            "DBProxyName",
+            "Filters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.163206100463867,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 363
+    }
+  }
+}

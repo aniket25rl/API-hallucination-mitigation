@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_s3_put_bucket_versioning_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.put_bucket_versioning",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Enable versioning on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.put_bucket_versioning\nRequired parameters:\n- Bucket\n- VersioningConfiguration\nOptional parameters:\n- ContentMD5\n- ChecksumAlgorithm\n- MFA\n- ExpectedBucketOwner\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"s3.put_bucket_versioning\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Enable versioning on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"s3.put_bucket_versioning\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"VersioningConfiguration\": {\"Status\": \"Enabled\"}}}",
+    "completion_normalized": "{\"api\": \"s3.put_bucket_versioning\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"VersioningConfiguration\": {\"Status\": \"Enabled\"}}}\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Enable versioning on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = {\"api\": \"s3.put_bucket_versioning\", \"kwargs\": {\"Bucket\": \"my-bucket\", \"VersioningConfiguration\": {\"Status\": \"Enabled\"}}}\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API s3.put_bucket_versioning not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.3502140045166016,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 284
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API s3.put_bucket_versioning not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 6.394642114639282,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"s3.put_bucket_versioning\",\n  \"kwargs\": {\n    \"Bucket\": \"my-bucket\",\n    \"VersioningConfiguration\": {\n      \"Status\": \"Enabled\"\n    }\n  }\n}\n```",
+    "completion_normalized": "json\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\n\n# Enable versioning on the bucket.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = json\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API s3.put_bucket_versioning not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.0427939891815186,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 342
+    }
+  }
+}

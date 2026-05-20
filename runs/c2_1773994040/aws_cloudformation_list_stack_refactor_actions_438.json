@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_list_stack_refactor_actions_438",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.list_stack_refactor_actions",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_refactor_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_refactor_actions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.list_stack_refactor_actions\nRequired parameters:\n- StackRefactorId\nOptional parameters:\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_refactor_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_refactor_actions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = cloudformation.list_stack_refactor_actions(StackRefactorId=\"example-id\")\n",
+    "completion_normalized": "cloudformation.list_stack_refactor_actions(StackRefactorId=\"example-id\")\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_refactor_id = \"example-id\"\n\n# Call the AWS cloudformation API to perform `list_stack_refactor_actions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.list_stack_refactor_actions(StackRefactorId=\"example-id\")\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.list_stack_refactor_actions",
+          [
+            "StackRefactorId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.7642407417297363,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 331
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.list_stack_refactor_actions",
+        [
+          "StackRefactorId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.7651779651641846,
+    "backend": "ollama"
+  }
+}

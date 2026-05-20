@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_delete_item_01720_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.delete_item",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_expected = \"example-3\"\ninput_conditional_operator = \"example-3\"\n\n# Return the response from calling `delete_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.delete_item\nRequired parameters:\n- TableName\n- Key\nOptional parameters:\n- Expected\n- ConditionalOperator\n- ReturnValues\n- ReturnConsumedCapacity\n- ReturnItemCollectionMetrics\n- ConditionExpression\n- ExpressionAttributeNames\n- ExpressionAttributeValues\n- ReturnValuesOnConditionCheckFailure\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_expected = \"example-3\"\ninput_conditional_operator = \"example-3\"\n\n# Return the response from calling `delete_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.delete_item(TableName=input_table_name, Key={'data_3.csv': {'S': input_key}}, Expected={'example-3': {'Value': {'S': input_expected}, 'ComparisonOperator': input_conditional_operator}})",
+    "completion_normalized": "dynamodb.delete_item(TableName=input_table_name, Key={'data_3.csv': {'S': input_key}}, Expected={'example-3': {'Value': {'S': input_expected}, 'ComparisonOperator': input_conditional_operator}})\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_name = \"Users3\"\ninput_key = \"data_3.csv\"\ninput_expected = \"example-3\"\ninput_conditional_operator = \"example-3\"\n\n# Return the response from calling `delete_item` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.delete_item(TableName=input_table_name, Key={'data_3.csv': {'S': input_key}}, Expected={'example-3': {'Value': {'S': input_expected}, 'ComparisonOperator': input_conditional_operator}})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.delete_item",
+          [
+            "TableName",
+            "Key",
+            "Expected"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.026495933532715,
+      "done_reason": "stop",
+      "eval_count": 49,
+      "prompt_eval_count": 278
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.delete_item",
+        [
+          "TableName",
+          "Key",
+          "Expected"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.027332067489624,
+    "backend": "ollama"
+  }
+}

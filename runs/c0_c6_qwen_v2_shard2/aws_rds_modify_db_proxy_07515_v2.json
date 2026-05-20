@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_db_proxy_07515_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_db_proxy",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\nnew_dbproxy_name_val = \"example-name-2\"\nauth_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_proxy` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\nnew_dbproxy_name_val = \"example-name-2\"\nauth_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_proxy` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.modify_db_proxy(\n    DBProxyName=dbproxy_name_val,\n    NewDBProxyName=new_dbproxy_name_val,\n    Auth=[{'AuthScheme': 'SECRETS_MANAGER', 'SecretArn': auth_val}]\n)",
+    "completion_normalized": "rds.modify_db_proxy(\n    DBProxyName=dbproxy_name_val,\n    NewDBProxyName=new_dbproxy_name_val,\n    Auth=[{'AuthScheme': 'SECRETS_MANAGER', 'SecretArn': auth_val}]\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbproxy_name_val = \"example-name-2\"\nnew_dbproxy_name_val = \"example-name-2\"\nauth_val = \"example-2\"\n\n# Write the boto3 client call for `modify_db_proxy` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.modify_db_proxy(\n    DBProxyName=dbproxy_name_val,\n    NewDBProxyName=new_dbproxy_name_val,\n    Auth=[{'AuthScheme': 'SECRETS_MANAGER', 'SecretArn': auth_val}]\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.modify_db_proxy",
+          [
+            "DBProxyName",
+            "NewDBProxyName",
+            "Auth"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.663511037826538,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.modify_db_proxy",
+        [
+          "DBProxyName",
+          "NewDBProxyName",
+          "Auth"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 19.664358854293823,
+    "backend": "ollama"
+  }
+}

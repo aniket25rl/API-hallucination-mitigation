@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_describe_rules_02560_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.describe_rules",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_listener_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_rule_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_rules` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.describe_rules\nRequired parameters:\n- None\nOptional parameters:\n- ListenerArn\n- RuleArns\n- Marker\n- PageSize\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_listener_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_rule_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_rules` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.describe_rules(ListenerArn=input_listener_arn, RuleArns=input_rule_arns)",
+    "completion_normalized": "elbv2.describe_rules(ListenerArn=input_listener_arn, RuleArns=input_rule_arns)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ninput_listener_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_rule_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `describe_rules` on the AWS elbv2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.describe_rules(ListenerArn=input_listener_arn, RuleArns=input_rule_arns)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.describe_rules",
+          [
+            "ListenerArn",
+            "RuleArns"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.834181785583496,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 275
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.describe_rules",
+        [
+          "ListenerArn",
+          "RuleArns"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.834853887557983,
+    "backend": "ollama"
+  }
+}

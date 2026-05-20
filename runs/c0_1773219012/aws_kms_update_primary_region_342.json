@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_kms_update_primary_region_342",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.update_primary_region",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "kms.update_key_description(KeyId=key_id, Description=f\"Primary region: {primary_region}\")",
+    "completion_normalized": "kms.update_key_description(KeyId=key_id, Description=f\"Primary region: {primary_region}\")\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_key_description(KeyId=key_id, Description=f\"Primary region: {primary_region}\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.update_key_description",
+          [
+            "KeyId",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kms.update_primary_region not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.6031718254089355,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "kms.update_key_description",
+        [
+          "KeyId",
+          "Description"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API kms.update_primary_region not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 4.540502071380615,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = kms.update_key_description(KeyId=key_id, Description=\"Updated primary region\")",
+    "completion_normalized": "kms.update_key_description(KeyId=key_id, Description=\"Updated primary region\")\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.update_key_description(KeyId=key_id, Description=\"Updated primary region\")\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "kms.update_key_description",
+          [
+            "KeyId",
+            "Description"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API kms.update_primary_region not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9356980323791504,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 208
+    }
+  }
+}

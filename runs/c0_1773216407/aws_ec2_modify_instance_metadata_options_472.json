@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_metadata_options_472",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_metadata_options",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_options` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.modify_instance_metadata_options(InstanceId=instance_id, MetadataOptions={'HttpTokens': 'required'})\n",
+  "completion_normalized": "ec2.modify_instance_metadata_options(InstanceId=instance_id, MetadataOptions={'HttpTokens': 'required'})\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninstance_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_options` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.modify_instance_metadata_options(InstanceId=instance_id, MetadataOptions={'HttpTokens': 'required'})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_instance_metadata_options",
+        [
+          "InstanceId",
+          "MetadataOptions"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.modify_instance_metadata_options: {'MetadataOptions'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.115240812301636,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 36,
+    "prompt_eval_count": 178
+  }
+}

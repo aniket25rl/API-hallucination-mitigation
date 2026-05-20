@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_imports_03020_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_imports",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_page_size = \"example-3\"\n\n# Return the response from calling `list_imports` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.list_imports\nRequired parameters:\n- None\nOptional parameters:\n- TableArn\n- PageSize\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_page_size = \"example-3\"\n\n# Return the response from calling `list_imports` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.list_imports(TableName=input_table_arn, PageSize=input_page_size)",
+    "completion_normalized": "dynamodb.list_imports(TableName=input_table_arn, PageSize=input_page_size)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_table_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_page_size = \"example-3\"\n\n# Return the response from calling `list_imports` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.list_imports(TableName=input_table_arn, PageSize=input_page_size)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.list_imports",
+          [
+            "TableName",
+            "PageSize"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for dynamodb.list_imports: {'TableName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.454625129699707,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.list_imports",
+        [
+          "TableName",
+          "PageSize"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for dynamodb.list_imports: {'TableName'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.45556092262268,
+    "backend": "ollama"
+  }
+}

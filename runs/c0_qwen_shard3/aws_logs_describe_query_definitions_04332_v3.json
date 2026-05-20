@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_query_definitions_04332_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_query_definitions",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_language = \"example-3\"\ninput_query_definition_name_prefix = \"logs/3/\"\n\n# Return the response from calling `describe_query_definitions` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_language = \"example-3\"\ninput_query_definition_name_prefix = \"logs/3/\"\n\n# Return the response from calling `describe_query_definitions` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_query_definitions(NamePrefix=input_query_definition_name_prefix)",
+    "completion_normalized": "logs.describe_query_definitions(NamePrefix=input_query_definition_name_prefix)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\ninput_query_language = \"example-3\"\ninput_query_definition_name_prefix = \"logs/3/\"\n\n# Return the response from calling `describe_query_definitions` on the AWS logs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_query_definitions(NamePrefix=input_query_definition_name_prefix)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.describe_query_definitions",
+          [
+            "NamePrefix"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.describe_query_definitions: {'NamePrefix'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.87266206741333,
+      "done_reason": "stop",
+      "eval_count": 13,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.describe_query_definitions",
+        [
+          "NamePrefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for logs.describe_query_definitions: {'NamePrefix'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.8735671043396,
+    "backend": "ollama"
+  }
+}

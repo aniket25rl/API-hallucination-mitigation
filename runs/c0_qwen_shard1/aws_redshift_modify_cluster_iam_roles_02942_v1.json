@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_redshift_modify_cluster_iam_roles_02942_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.modify_cluster_iam_roles",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_add_iam_roles = \"example-1\"\narg_remove_iam_roles = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_cluster_iam_roles` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_add_iam_roles = \"example-1\"\narg_remove_iam_roles = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_cluster_iam_roles` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.modify_cluster_iam_roles(ClusterIdentifier=arg_cluster_identifier, AddIamRoles=[arg_add_iam_roles], RemoveIamRoles=[arg_remove_iam_roles])",
+    "completion_normalized": "redshift.modify_cluster_iam_roles(ClusterIdentifier=arg_cluster_identifier, AddIamRoles=[arg_add_iam_roles], RemoveIamRoles=[arg_remove_iam_roles])\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_cluster_identifier = \"example-1\"\narg_add_iam_roles = \"example-1\"\narg_remove_iam_roles = \"example-1\"\n\n# Use the existing redshift client to invoke `modify_cluster_iam_roles` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.modify_cluster_iam_roles(ClusterIdentifier=arg_cluster_identifier, AddIamRoles=[arg_add_iam_roles], RemoveIamRoles=[arg_remove_iam_roles])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.modify_cluster_iam_roles",
+          [
+            "ClusterIdentifier",
+            "AddIamRoles",
+            "RemoveIamRoles"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.815250873565674,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.modify_cluster_iam_roles",
+        [
+          "ClusterIdentifier",
+          "AddIamRoles",
+          "RemoveIamRoles"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.8163583278656,
+    "backend": "ollama"
+  }
+}

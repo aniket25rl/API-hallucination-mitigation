@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_tenant_database_01869_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ntenant_dbname = \"example-name-0\"\nmaster_username = \"example-name-0\"\nmaster_user_password = \"example-0\"\ncharacter_set_name = \"example-name-0\"\nnchar_character_set_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `create_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ntenant_dbname = \"example-name-0\"\nmaster_username = \"example-name-0\"\nmaster_user_password = \"example-0\"\ncharacter_set_name = \"example-name-0\"\nnchar_character_set_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `create_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_instance(\n    DBInstanceIdentifier=dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=master_username,\n    MasterUserPassword=master_user_password,\n    DBName",
+    "completion_normalized": "rds.create_db_instance(\n    DBInstanceIdentifier=dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=master_username,\n    MasterUserPassword=master_user_password,\n    DBName)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ntenant_dbname = \"example-name-0\"\nmaster_username = \"example-name-0\"\nmaster_user_password = \"example-0\"\ncharacter_set_name = \"example-name-0\"\nnchar_character_set_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `create_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance(\n    DBInstanceIdentifier=dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=master_username,\n    MasterUserPassword=master_user_password,\n    DBName)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 27.611244916915894,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 210
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.create_db_instance",
+        [
+          "DBInstanceIdentifier",
+          "AllocatedStorage",
+          "DBInstanceClass",
+          "Engine",
+          "EngineVersion",
+          "MasterUsername",
+          "MasterUserPassword"
+        ]
+      ]
+    ],
+    "issues": [
+      "Target API rds.create_tenant_database not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 56.54572010040283,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.create_db_instance(\n    DBInstanceIdentifier=dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=master_username,\n    MasterUserPassword=master_user_password,\n   ",
+    "completion_normalized": "rds.create_db_instance(\n    DBInstanceIdentifier=dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=master_username,\n    MasterUserPassword=master_user_password)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier = \"i-0123456789abc000\"\ntenant_dbname = \"example-name-0\"\nmaster_username = \"example-name-0\"\nmaster_user_password = \"example-0\"\ncharacter_set_name = \"example-name-0\"\nnchar_character_set_name = \"example-name-0\"\n\n# Call the AWS rds API to perform `create_tenant_database` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance(\n    DBInstanceIdentifier=dbinstance_identifier,\n    AllocatedStorage=20,\n    DBInstanceClass=\"db.t2.micro\",\n    Engine=\"mysql\",\n    EngineVersion=\"8.0\",\n    MasterUsername=master_username,\n    MasterUserPassword=master_user_password)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.create_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "AllocatedStorage",
+            "DBInstanceClass",
+            "Engine",
+            "EngineVersion",
+            "MasterUsername",
+            "MasterUserPassword"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.create_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.932029008865356,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 259
+    }
+  }
+}

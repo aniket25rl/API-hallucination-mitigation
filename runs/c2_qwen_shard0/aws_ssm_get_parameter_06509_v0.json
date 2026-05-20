@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_parameter_06509_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name-0\"\nwith_decryption = \"example-0\"\n\n# Call the AWS ssm API to perform `get_parameter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.get_parameter\nRequired parameters:\n- Name\nOptional parameters:\n- WithDecryption\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name-0\"\nwith_decryption = \"example-0\"\n\n# Call the AWS ssm API to perform `get_parameter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.get_parameter(Name=name, WithDecryption=with_decryption)",
+    "completion_normalized": "ssm.get_parameter(Name=name, WithDecryption=with_decryption)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name-0\"\nwith_decryption = \"example-0\"\n\n# Call the AWS ssm API to perform `get_parameter` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.get_parameter(Name=name, WithDecryption=with_decryption)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.get_parameter",
+          [
+            "Name",
+            "WithDecryption"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.189745903015137,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 214
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_parameter",
+        [
+          "Name",
+          "WithDecryption"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.190760850906372,
+    "backend": "ollama"
+  }
+}

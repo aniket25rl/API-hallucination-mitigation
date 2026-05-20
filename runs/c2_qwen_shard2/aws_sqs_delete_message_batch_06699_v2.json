@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sqs_delete_message_batch_06699_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.delete_message_batch",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `delete_message_batch` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.delete_message_batch\nRequired parameters:\n- QueueUrl\n- Entries\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `delete_message_batch` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.delete_message_batch(QueueUrl=queue_url_val, Entries=[{'Id': entries_val, 'ReceiptHandle': 'your-receipt-handle'}])",
+    "completion_normalized": "sqs.delete_message_batch(QueueUrl=queue_url_val, Entries=[{'Id': entries_val, 'ReceiptHandle': 'your-receipt-handle'}])\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\nqueue_url_val = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-2\"\nentries_val = \"example-2\"\n\n# Write the boto3 client call for `delete_message_batch` in AWS sqs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.delete_message_batch(QueueUrl=queue_url_val, Entries=[{'Id': entries_val, 'ReceiptHandle': 'your-receipt-handle'}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.delete_message_batch",
+          [
+            "QueueUrl",
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.92139220237732,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 248
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.delete_message_batch",
+        [
+          "QueueUrl",
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.922274112701416,
+    "backend": "ollama"
+  }
+}

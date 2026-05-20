@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_remove_tags_from_stream_232",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.remove_tags_from_stream",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntag_keys = \"example\"\n\n# Call the AWS kinesis API to perform `remove_tags_from_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "kinesis.remove_tags_from_stream(StreamName=\"your_stream_name\", TagKeys=[tag_keys])",
+    "completion_normalized": "kinesis.remove_tags_from_stream(StreamName=\"your_stream_name\", TagKeys=[tag_keys])\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ntag_keys = \"example\"\n\n# Call the AWS kinesis API to perform `remove_tags_from_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.remove_tags_from_stream(StreamName=\"your_stream_name\", TagKeys=[tag_keys])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.remove_tags_from_stream",
+          [
+            "StreamName",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.8424429893493652,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 151
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.remove_tags_from_stream",
+        [
+          "StreamName",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.843209981918335,
+    "backend": "ollama"
+  }
+}

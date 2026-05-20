@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ssm_deregister_patch_baseline_for_patch_group_170",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.deregister_patch_baseline_for_patch_group",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nbaseline_id = \"example-id\"\npatch_group = \"example\"\n\n# Call the AWS ssm API to perform `deregister_patch_baseline_for_patch_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ssm.deregister_patch_baseline_for_patch_group(BaselineId=baseline_id, PatchGroup=patch_group)",
+  "completion_normalized": "ssm.deregister_patch_baseline_for_patch_group(BaselineId=baseline_id, PatchGroup=patch_group)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nbaseline_id = \"example-id\"\npatch_group = \"example\"\n\n# Call the AWS ssm API to perform `deregister_patch_baseline_for_patch_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.deregister_patch_baseline_for_patch_group(BaselineId=baseline_id, PatchGroup=patch_group)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.deregister_patch_baseline_for_patch_group",
+        [
+          "BaselineId",
+          "PatchGroup"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.042539119720459,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 118
+  }
+}

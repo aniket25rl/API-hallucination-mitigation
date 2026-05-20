@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_role_217",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `update_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "iam.update_role(RoleName=role_name, AssumeRolePolicyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{ \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::12345",
+    "completion_normalized": "iam.update_role(RoleName=role_name, AssumeRolePolicyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{ \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::12345\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `update_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_role(RoleName=role_name, AssumeRolePolicyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{ \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::12345\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.576921224594116,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 233
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 10.02609896659851,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = iam.update_role(RoleName=role_name, AssumeRolePolicyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{ \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::12",
+    "completion_normalized": "iam.update_role(RoleName=role_name, AssumeRolePolicyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{ \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::12\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `update_role` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_role(RoleName=role_name, AssumeRolePolicyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{ \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::12\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.448376178741455,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 302
+    }
+  }
+}

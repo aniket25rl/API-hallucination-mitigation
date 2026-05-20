@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_ssm_get_resource_policies_242",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.get_resource_policies",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `get_resource_policies` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nssm.get_resource_policies(ResourceArn=resource_arn)\n```",
+  "completion_normalized": "ssm.get_resource_policies(ResourceArn=resource_arn)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ssm API to perform `get_resource_policies` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.get_resource_policies(ResourceArn=resource_arn)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.get_resource_policies",
+        [
+          "ResourceArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8761417865753174,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 130
+  }
+}

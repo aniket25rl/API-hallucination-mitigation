@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_events_remove_permission_312",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.remove_permission",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `remove_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "events.remove_permission(StatementId='MyPermission')",
+    "completion_normalized": "events.remove_permission(StatementId='MyPermission')\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\n\n# Call the AWS events API to perform `remove_permission` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.remove_permission(StatementId='MyPermission')\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.remove_permission",
+          [
+            "StatementId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9439947605133057,
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 140
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.remove_permission",
+        [
+          "StatementId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9447290897369385,
+    "backend": "ollama"
+  }
+}

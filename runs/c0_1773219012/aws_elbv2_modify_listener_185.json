@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_listener_185",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "elbv2.modify_listener(\n    ListenerArn=listener_arn,\n    Port=80,\n    Protocol=\"HTTP\",\n    DefaultActions=[\n        {\n            \"Type\": \"forward\",\n            \"TargetGroupArn\": \"arn:aws:elasticloadbalancing:region:12345678",
+    "completion_normalized": "elbv2.modify_listener(\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_listener(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.797450065612793,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 12.707067966461182,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = elbv2.modify_listener(\n    ListenerArn=listener_arn,\n    Port=80,\n    Protocol='HTTP',\n    DefaultActions=[\n        {\n            'Type': 'forward',\n            'TargetGroupArn': 'arn:aws:elasticloadbalancing:region:123456",
+    "completion_normalized": "elbv2.modify_listener(\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.modify_listener(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.90879487991333,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 227
+    }
+  }
+}

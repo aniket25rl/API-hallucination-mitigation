@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_batch_execute_statement_02483_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.batch_execute_statement",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nstatements_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `batch_execute_statement` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.batch_execute_statement\nRequired parameters:\n- Statements\nOptional parameters:\n- ReturnConsumedCapacity\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nstatements_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `batch_execute_statement` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.batch_execute_statement(Statements=statements_val, ReturnConsumedCapacity=return_consumed_capacity_val)",
+    "completion_normalized": "dynamodb.batch_execute_statement(Statements=statements_val, ReturnConsumedCapacity=return_consumed_capacity_val)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nstatements_val = \"example-2\"\nreturn_consumed_capacity_val = \"example-2\"\n\n# Write the boto3 client call for `batch_execute_statement` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.batch_execute_statement(Statements=statements_val, ReturnConsumedCapacity=return_consumed_capacity_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.batch_execute_statement",
+          [
+            "Statements",
+            "ReturnConsumedCapacity"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.807496786117554,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 224
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.batch_execute_statement",
+        [
+          "Statements",
+          "ReturnConsumedCapacity"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.808613061904907,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_publisher_139",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_publisher",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `describe_publisher` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.describe_publishers(PublisherId='pub-12345678901234567')\n",
+    "completion_normalized": "cloudformation.describe_publishers(PublisherId='pub-12345678901234567')\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `describe_publisher` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.describe_publishers(PublisherId='pub-12345678901234567')\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.describe_publishers",
+          [
+            "PublisherId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: cloudformation.describe_publishers",
+        "Target API cloudformation.describe_publisher not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.3580281734466553,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 225
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "cloudformation.describe_publishers",
+        [
+          "PublisherIds"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: cloudformation.describe_publishers",
+      "Target API cloudformation.describe_publisher not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.118298292160034,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.describe_publishers(\n    PublisherIds=[\n        'publisher-id-1',\n        'publisher-id-2',\n    ]\n)\n",
+    "completion_normalized": "cloudformation.describe_publishers(\n    PublisherIds=[\n        'publisher-id-1',\n        'publisher-id-2',\n    ]\n)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\n\n# Call the AWS cloudformation API to perform `describe_publisher` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.describe_publishers(\n    PublisherIds=[\n        'publisher-id-1',\n        'publisher-id-2',\n    ]\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.describe_publishers",
+          [
+            "PublisherIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Non-existent API: cloudformation.describe_publishers",
+        "Target API cloudformation.describe_publisher not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.758727788925171,
+      "done_reason": "stop",
+      "eval_count": 45,
+      "prompt_eval_count": 294
+    }
+  }
+}

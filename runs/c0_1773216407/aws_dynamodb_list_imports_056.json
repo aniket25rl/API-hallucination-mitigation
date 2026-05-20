@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_list_imports_056",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.list_imports",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\n\n# Call the AWS dynamodb API to perform `list_imports` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = dynamodb.list_tables()\n",
+  "completion_normalized": "dynamodb.list_tables()\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\n\n# Call the AWS dynamodb API to perform `list_imports` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.list_tables()\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.list_tables",
+        []
+      ]
+    ],
+    "issues": [
+      "Target API dynamodb.list_imports not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 0.9919860363006592,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 164
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_set_alarm_state_02349_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.set_alarm_state",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name-0\"\nstate_value = \"example-0\"\nstate_reason = \"example-0\"\nstate_reason_data = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `set_alarm_state` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name-0\"\nstate_value = \"example-0\"\nstate_reason = \"example-0\"\nstate_reason_data = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `set_alarm_state` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudwatch.set_alarm_state(AlarmName=alarm_name, StateValue=state_value, StateReason=state_reason, StateReasonData=state_reason_data)",
+    "completion_normalized": "cloudwatch.set_alarm_state(AlarmName=alarm_name, StateValue=state_value, StateReason=state_reason, StateReasonData=state_reason_data)\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nalarm_name = \"example-name-0\"\nstate_value = \"example-0\"\nstate_reason = \"example-0\"\nstate_reason_data = \"example-0\"\n\n# Call the AWS cloudwatch API to perform `set_alarm_state` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.set_alarm_state(AlarmName=alarm_name, StateValue=state_value, StateReason=state_reason, StateReasonData=state_reason_data)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudwatch.set_alarm_state",
+          [
+            "AlarmName",
+            "StateValue",
+            "StateReason",
+            "StateReasonData"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.771180152893066,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudwatch.set_alarm_state",
+        [
+          "AlarmName",
+          "StateValue",
+          "StateReason",
+          "StateReasonData"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.77211022377014,
+    "backend": "ollama"
+  }
+}

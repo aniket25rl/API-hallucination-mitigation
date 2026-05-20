@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_clusters_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_clusters",
+    "prompt": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.describe_clusters\nRequired parameters:\n- None\nOptional parameters:\n- ClusterIdentifier\n- MaxRecords\n- Marker\n- TagKeys\n- TagValues\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nrs.describe_clusters()\n```",
+    "completion_normalized": "rs.describe_clusters()\n",
+    "full_code": "import boto3\n\nrs = boto3.client(\"redshift\")\n\n# Describe Redshift clusters.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rs.describe_clusters()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_clusters",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.9201130867004395,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_clusters",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9208030700683594,
+    "backend": "ollama"
+  }
+}

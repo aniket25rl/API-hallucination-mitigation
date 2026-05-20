@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_group_policies_07344_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_group_policies",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_group_name = \"example-name-3\"\ninput_marker = \"example-3\"\ninput_max_items = \"example-3\"\n\n# Return the response from calling `list_group_policies` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.list_group_policies\nRequired parameters:\n- GroupName\nOptional parameters:\n- Marker\n- MaxItems\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\ninput_group_name = \"example-name-3\"\ninput_marker = \"example-3\"\ninput_max_items = \"example-3\"\n\n# Return the response from calling `list_group_policies` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\niam.list_group_policies(GroupName=input_group_name, Marker=input_marker, MaxItems=input_max_items)\n```",
+    "completion_normalized": "iam.list_group_policies(GroupName=input_group_name, Marker=input_marker, MaxItems=input_max_items)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_group_name = \"example-name-3\"\ninput_marker = \"example-3\"\ninput_max_items = \"example-3\"\n\n# Return the response from calling `list_group_policies` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_group_policies(GroupName=input_group_name, Marker=input_marker, MaxItems=input_max_items)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_group_policies",
+          [
+            "GroupName",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.043471097946167,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 230
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_group_policies",
+        [
+          "GroupName",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.044685125350952,
+    "backend": "ollama"
+  }
+}

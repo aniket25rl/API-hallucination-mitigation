@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_event_subscription_06800_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_event_subscription",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_subscription_name = \"example-name-3\"\ninput_sns_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_source_type = \"example-3\"\ninput_source_ids = \"example-3\"\n\n# Return the response from calling `create_event_subscription` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: redshift.create_event_subscription\nRequired parameters:\n- SubscriptionName\n- SnsTopicArn\nOptional parameters:\n- SourceType\n- SourceIds\n- EventCategories\n- Severity\n- Enabled\n- Tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_subscription_name = \"example-name-3\"\ninput_sns_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_source_type = \"example-3\"\ninput_source_ids = \"example-3\"\n\n# Return the response from calling `create_event_subscription` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_event_subscription(SubscriptionName=input_subscription_name, SnsTopicArn=input_sns_topic_arn, SourceType=input_source_type, SourceIds=input_source_ids)",
+    "completion_normalized": "redshift.create_event_subscription(SubscriptionName=input_subscription_name, SnsTopicArn=input_sns_topic_arn, SourceType=input_source_type, SourceIds=input_source_ids)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ninput_subscription_name = \"example-name-3\"\ninput_sns_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_source_type = \"example-3\"\ninput_source_ids = \"example-3\"\n\n# Return the response from calling `create_event_subscription` on the AWS redshift client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_event_subscription(SubscriptionName=input_subscription_name, SnsTopicArn=input_sns_topic_arn, SourceType=input_source_type, SourceIds=input_source_ids)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_event_subscription",
+          [
+            "SubscriptionName",
+            "SnsTopicArn",
+            "SourceType",
+            "SourceIds"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.910706043243408,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 285
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_event_subscription",
+        [
+          "SubscriptionName",
+          "SnsTopicArn",
+          "SourceType",
+          "SourceIds"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.91226887702942,
+    "backend": "ollama"
+  }
+}

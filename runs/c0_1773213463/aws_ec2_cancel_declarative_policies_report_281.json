@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_cancel_declarative_policies_report_281",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.cancel_declarative_policies_report",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nreport_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `cancel_declarative_policies_report` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.cancel_declarative_policies_report(PolicyReportId=report_id)",
+  "completion_normalized": "ec2.cancel_declarative_policies_report(PolicyReportId=report_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nreport_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `cancel_declarative_policies_report` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.cancel_declarative_policies_report(PolicyReportId=report_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.cancel_declarative_policies_report",
+        [
+          "PolicyReportId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.cancel_declarative_policies_report: {'ReportId'}",
+      "Invalid params for ec2.cancel_declarative_policies_report: {'PolicyReportId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.9807038307189941,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 111
+  }
+}

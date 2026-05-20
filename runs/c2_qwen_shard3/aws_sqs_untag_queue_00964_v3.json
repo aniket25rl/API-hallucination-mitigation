@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sqs_untag_queue_00964_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sqs",
+    "target_api": "sqs.untag_queue",
+    "prompt": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_queue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-3\"\ninput_tag_keys = [\"env\", \"team\"]\n\n# Return the response from calling `untag_queue` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sqs.untag_queue\nRequired parameters:\n- QueueUrl\n- TagKeys\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_queue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-3\"\ninput_tag_keys = [\"env\", \"team\"]\n\n# Return the response from calling `untag_queue` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sqs.untag_queue(QueueUrl=input_queue_url, TagKeys=input_tag_keys)",
+    "completion_normalized": "sqs.untag_queue(QueueUrl=input_queue_url, TagKeys=input_tag_keys)\n",
+    "full_code": "import boto3\n\nsqs = boto3.client(\"sqs\")\n\ninput_queue_url = \"https://sqs.us-east-1.amazonaws.com/123456789012/my-queue-3\"\ninput_tag_keys = [\"env\", \"team\"]\n\n# Return the response from calling `untag_queue` on the AWS sqs client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sqs.untag_queue(QueueUrl=input_queue_url, TagKeys=input_tag_keys)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sqs.untag_queue",
+          [
+            "QueueUrl",
+            "TagKeys"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.58398199081421,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 250
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sqs.untag_queue",
+        [
+          "QueueUrl",
+          "TagKeys"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.585247039794922,
+    "backend": "ollama"
+  }
+}

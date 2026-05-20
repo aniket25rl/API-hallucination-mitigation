@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_send_automation_signal_07501_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.send_automation_signal",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nautomation_execution_id = \"example-id-0\"\nsignal_type = \"example-0\"\npayload = \"example-0\"\n\n# Call the AWS ssm API to perform `send_automation_signal` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nautomation_execution_id = \"example-id-0\"\nsignal_type = \"example-0\"\npayload = \"example-0\"\n\n# Call the AWS ssm API to perform `send_automation_signal` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.send_automation_signal(AutomationExecutionId=automation_execution_id, SignalType=signal_type, Payload=payload)",
+    "completion_normalized": "ssm.send_automation_signal(AutomationExecutionId=automation_execution_id, SignalType=signal_type, Payload=payload)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nautomation_execution_id = \"example-id-0\"\nsignal_type = \"example-0\"\npayload = \"example-0\"\n\n# Call the AWS ssm API to perform `send_automation_signal` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.send_automation_signal(AutomationExecutionId=automation_execution_id, SignalType=signal_type, Payload=payload)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.send_automation_signal",
+          [
+            "AutomationExecutionId",
+            "SignalType",
+            "Payload"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.09801721572876,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.send_automation_signal",
+        [
+          "AutomationExecutionId",
+          "SignalType",
+          "Payload"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.099828004837036,
+    "backend": "ollama"
+  }
+}

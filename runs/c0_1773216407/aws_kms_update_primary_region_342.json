@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kms_update_primary_region_342",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.update_primary_region",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = kms.update_primary_region(KeyId=key_id, PrimaryRegion=primary_region)\n",
+  "completion_normalized": "kms.update_primary_region(KeyId=key_id, PrimaryRegion=primary_region)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nkey_id = \"example-id\"\nprimary_region = \"example\"\n\n# Call the AWS kms API to perform `update_primary_region` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.update_primary_region(KeyId=key_id, PrimaryRegion=primary_region)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.update_primary_region",
+        [
+          "KeyId",
+          "PrimaryRegion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.1877121925354004,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 185
+  }
+}

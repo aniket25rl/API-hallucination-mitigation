@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_log_events_01502_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_log_events",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_stream_name = \"example-name-1\"\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_log_group_identifier = \"example-1\"\n\n# Use the existing logs client to invoke `get_log_events` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.get_log_events\nRequired parameters:\n- logStreamName\nOptional parameters:\n- logGroupName\n- logGroupIdentifier\n- startTime\n- endTime\n- nextToken\n- limit\n- startFromHead\n- unmask\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_stream_name = \"example-name-1\"\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_log_group_identifier = \"example-1\"\n\n# Use the existing logs client to invoke `get_log_events` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_log_events(logGroupName=arg_log_group_name, logStreamName=arg_log_stream_name)",
+    "completion_normalized": "logs.get_log_events(logGroupName=arg_log_group_name, logStreamName=arg_log_stream_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_stream_name = \"example-name-1\"\narg_log_group_name = \"/aws/lambda/my-function-1\"\narg_log_group_identifier = \"example-1\"\n\n# Use the existing logs client to invoke `get_log_events` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_log_events(logGroupName=arg_log_group_name, logStreamName=arg_log_stream_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.get_log_events",
+          [
+            "logGroupName",
+            "logStreamName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.683746099472046,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 258
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.get_log_events",
+        [
+          "logGroupName",
+          "logStreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.684489250183105,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_tags_188",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_tags",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource = \"example\"\n\n# Call the AWS lambda API to perform `list_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = lam.list_tags(Resource=resource)\n",
+  "completion_normalized": "lam.list_tags(Resource=resource)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nresource = \"example\"\n\n# Call the AWS lambda API to perform `list_tags` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.list_tags(Resource=resource)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_tags",
+        [
+          "Resource"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8357691764831543,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 15,
+    "prompt_eval_count": 167
+  }
+}

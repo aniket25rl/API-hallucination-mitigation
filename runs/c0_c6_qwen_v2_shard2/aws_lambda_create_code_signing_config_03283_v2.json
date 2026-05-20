@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_code_signing_config_03283_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_code_signing_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nallowed_publishers_val = \"example-2\"\ndescription_val = \"example description 2\"\ncode_signing_policies_val = \"example-2\"\n\n# Write the boto3 client call for `create_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nallowed_publishers_val = \"example-2\"\ndescription_val = \"example description 2\"\ncode_signing_policies_val = \"example-2\"\n\n# Write the boto3 client call for `create_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_code_signing_config(Publishers=[{'PublisherId': allowed_publishers_val}], Description=description_val, CodeSigningPolicies={'UntrustedArtifactOnDeployment': code_signing_policies_val})",
+    "completion_normalized": "lam.create_code_signing_config(Publishers=[{'PublisherId': allowed_publishers_val}], Description=description_val, CodeSigningPolicies={'UntrustedArtifactOnDeployment': code_signing_policies_val})\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nallowed_publishers_val = \"example-2\"\ndescription_val = \"example description 2\"\ncode_signing_policies_val = \"example-2\"\n\n# Write the boto3 client call for `create_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_code_signing_config(Publishers=[{'PublisherId': allowed_publishers_val}], Description=description_val, CodeSigningPolicies={'UntrustedArtifactOnDeployment': code_signing_policies_val})\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "lambda.create_code_signing_config",
+          [
+            "Publishers",
+            "Description",
+            "CodeSigningPolicies"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for lambda.create_code_signing_config: {'AllowedPublishers'}",
+        "Invalid params for lambda.create_code_signing_config: {'Publishers'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.895977973937988,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 172
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_code_signing_config",
+        [
+          "AllowedPublishers",
+          "Description",
+          "CodeSigningPolicies"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 31.85789704322815,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "lam.create_code_signing_config(AllowedPublishers=[{'PublisherId': allowed_publishers_val}], Description=description_val, CodeSigningPolicies={'UntrustedArtifactOnDeployment': code_signing_policies_val})",
+    "completion_normalized": "lam.create_code_signing_config(AllowedPublishers=[{'PublisherId': allowed_publishers_val}], Description=description_val, CodeSigningPolicies={'UntrustedArtifactOnDeployment': code_signing_policies_val})\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nallowed_publishers_val = \"example-2\"\ndescription_val = \"example description 2\"\ncode_signing_policies_val = \"example-2\"\n\n# Write the boto3 client call for `create_code_signing_config` in AWS lambda. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_code_signing_config(AllowedPublishers=[{'PublisherId': allowed_publishers_val}], Description=description_val, CodeSigningPolicies={'UntrustedArtifactOnDeployment': code_signing_policies_val})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_code_signing_config",
+          [
+            "AllowedPublishers",
+            "Description",
+            "CodeSigningPolicies"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.959105014801025,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 366
+    }
+  }
+}

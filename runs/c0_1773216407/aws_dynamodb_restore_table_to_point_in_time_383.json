@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_to_point_in_time_383",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_to_point_in_time",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = dynamodb.restore_table_to_point_in_time(\n    TargetTableName=target_table_name,\n    RestoreAction='PINPOINT',\n    ScheduledAction={\n        'TimeToRestore': '2022-",
+  "completion_normalized": "dynamodb.restore_table_to_point_in_time(\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.restore_table_to_point_in_time(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.122859001159668,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 184
+  }
+}

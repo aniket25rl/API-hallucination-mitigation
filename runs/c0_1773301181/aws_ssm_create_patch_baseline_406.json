@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_patch_baseline_406",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_patch_baseline",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.create_patch_baseline(\n    Name=name,\n    OperatingSystem='WINDOWS',\n    PatchSources='AWS_Windows_Patch_Base',\n    Description='Example description',\n    GlobalFilters={\n",
+    "completion_normalized": "ssm.create_patch_baseline(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_patch_baseline(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.443426132202148,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.974143981933594,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.create_patch_baseline(\n    Name=name,\n    OperatingSystem='WINDOWS',\n    PatchSources=[\n        {\n            'Products': ['WindowsServer2016'],\n            'Configuration': 'ProductionReady",
+    "completion_normalized": "ssm.create_patch_baseline(\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\n\n# Call the AWS ssm API to perform `create_patch_baseline` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.create_patch_baseline(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.529800891876221,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 305
+    }
+  }
+}

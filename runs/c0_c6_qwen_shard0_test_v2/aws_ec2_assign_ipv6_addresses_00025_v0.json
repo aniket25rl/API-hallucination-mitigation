@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_assign_ipv6_addresses_00025_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.assign_ipv6_addresses",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id-0\"\nipv6_prefix_count = \"logs/0/\"\nipv6_prefixes = \"logs/0/\"\n\n# Call the AWS ec2 API to perform `assign_ipv6_addresses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id-0\"\nipv6_prefix_count = \"logs/0/\"\nipv6_prefixes = \"logs/0/\"\n\n# Call the AWS ec2 API to perform `assign_ipv6_addresses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.assign_ipv6_addresses(NetworkInterfaceId=network_interface_id, Ipv6PrefixCount=ipv6_prefix_count, Ipv6Prefixes=ipv6_prefixes)",
+    "completion_normalized": "ec2.assign_ipv6_addresses(NetworkInterfaceId=network_interface_id, Ipv6PrefixCount=ipv6_prefix_count, Ipv6Prefixes=ipv6_prefixes)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nnetwork_interface_id = \"example-id-0\"\nipv6_prefix_count = \"logs/0/\"\nipv6_prefixes = \"logs/0/\"\n\n# Call the AWS ec2 API to perform `assign_ipv6_addresses` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.assign_ipv6_addresses(NetworkInterfaceId=network_interface_id, Ipv6PrefixCount=ipv6_prefix_count, Ipv6Prefixes=ipv6_prefixes)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.assign_ipv6_addresses",
+          [
+            "NetworkInterfaceId",
+            "Ipv6PrefixCount",
+            "Ipv6Prefixes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.8534581661224365,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.assign_ipv6_addresses",
+        [
+          "NetworkInterfaceId",
+          "Ipv6PrefixCount",
+          "Ipv6Prefixes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 2.8537192344665527,
+    "backend": "ollama"
+  }
+}

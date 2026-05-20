@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_list_inventory_entries_02415_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.list_inventory_entries",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_id_val = \"i-0123456789abc002\"\ntype_name_val = \"example-name-2\"\nfilters_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_inventory_entries` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_id_val = \"i-0123456789abc002\"\ntype_name_val = \"example-name-2\"\nfilters_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_inventory_entries` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.list_inventory_entries(InstanceId=instance_id_val, TypeName=type_name_val, Filters=filters_val, NextToken=next_token_val)",
+    "completion_normalized": "ssm.list_inventory_entries(InstanceId=instance_id_val, TypeName=type_name_val, Filters=filters_val, NextToken=next_token_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_id_val = \"i-0123456789abc002\"\ntype_name_val = \"example-name-2\"\nfilters_val = \"example-2\"\nnext_token_val = \"example-2\"\n\n# Write the boto3 client call for `list_inventory_entries` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.list_inventory_entries(InstanceId=instance_id_val, TypeName=type_name_val, Filters=filters_val, NextToken=next_token_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.list_inventory_entries",
+          [
+            "InstanceId",
+            "TypeName",
+            "Filters",
+            "NextToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.85579490661621,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 191
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.list_inventory_entries",
+        [
+          "InstanceId",
+          "TypeName",
+          "Filters",
+          "NextToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.857064247131348,
+    "backend": "ollama"
+  }
+}

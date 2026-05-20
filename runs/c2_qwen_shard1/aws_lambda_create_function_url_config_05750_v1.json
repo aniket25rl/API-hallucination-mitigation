@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_lambda_create_function_url_config_05750_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.create_function_url_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_auth_type = \"example-1\"\narg_qualifier = \"example-1\"\narg_cors = \"example-1\"\n\n# Use the existing lambda client to invoke `create_function_url_config` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.create_function_url_config\nRequired parameters:\n- FunctionName\n- AuthType\nOptional parameters:\n- Qualifier\n- Cors\n- InvokeMode\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_auth_type = \"example-1\"\narg_qualifier = \"example-1\"\narg_cors = \"example-1\"\n\n# Use the existing lambda client to invoke `create_function_url_config` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.create_function_url_config(FunctionName=arg_function_name, AuthType=arg_auth_type, Qualifier=arg_qualifier, Cors=arg_cors)",
+    "completion_normalized": "lam.create_function_url_config(FunctionName=arg_function_name, AuthType=arg_auth_type, Qualifier=arg_qualifier, Cors=arg_cors)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_auth_type = \"example-1\"\narg_qualifier = \"example-1\"\narg_cors = \"example-1\"\n\n# Use the existing lambda client to invoke `create_function_url_config` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.create_function_url_config(FunctionName=arg_function_name, AuthType=arg_auth_type, Qualifier=arg_qualifier, Cors=arg_cors)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.create_function_url_config",
+          [
+            "FunctionName",
+            "AuthType",
+            "Qualifier",
+            "Cors"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.12604808807373,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 245
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.create_function_url_config",
+        [
+          "FunctionName",
+          "AuthType",
+          "Qualifier",
+          "Cors"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.127247095108032,
+    "backend": "ollama"
+  }
+}

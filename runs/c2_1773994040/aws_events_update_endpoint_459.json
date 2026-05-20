@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_events_update_endpoint_459",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.update_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: events.update_endpoint\nRequired parameters:\n- Name\nOptional parameters:\n- Description\n- RoutingConfig\n- ReplicationConfig\n- EventBuses\n- RoleArn\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = events.update_endpoint(Name=name)\n",
+    "completion_normalized": "events.update_endpoint(Name=name)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\nname = \"example-name\"\n\n# Call the AWS events API to perform `update_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.update_endpoint(Name=name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "events.update_endpoint",
+          [
+            "Name"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.63691782951355,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 327
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "events.update_endpoint",
+        [
+          "Name"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.637826681137085,
+    "backend": "ollama"
+  }
+}

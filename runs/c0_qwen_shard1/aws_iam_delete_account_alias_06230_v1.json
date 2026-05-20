@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_iam_delete_account_alias_06230_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.delete_account_alias",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_account_alias = 1\n\n# Use the existing iam client to invoke `delete_account_alias` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_account_alias = 1\n\n# Use the existing iam client to invoke `delete_account_alias` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.delete_account_alias(AccountAlias=str(arg_account_alias))",
+    "completion_normalized": "iam.delete_account_alias(AccountAlias=str(arg_account_alias))\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_account_alias = 1\n\n# Use the existing iam client to invoke `delete_account_alias` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.delete_account_alias(AccountAlias=str(arg_account_alias))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.delete_account_alias",
+          [
+            "AccountAlias"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.904647827148438,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 141
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.delete_account_alias",
+        [
+          "AccountAlias"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.905652284622192,
+    "backend": "ollama"
+  }
+}

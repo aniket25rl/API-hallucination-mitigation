@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_kms_sign_04446_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.sign",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_message = \"hello-1\"\narg_signing_algorithm = \"example-1\"\narg_message_type = \"hello-1\"\narg_grant_tokens = \"example-1\"\n\n# Use the existing kms client to invoke `sign` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_message = \"hello-1\"\narg_signing_algorithm = \"example-1\"\narg_message_type = \"hello-1\"\narg_grant_tokens = \"example-1\"\n\n# Use the existing kms client to invoke `sign` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.sign(KeyId=arg_key_id, Message=arg_message, SigningAlgorithm=arg_signing_algorithm, MessageType=arg_message_type, GrantTokens=arg_grant_tokens)",
+    "completion_normalized": "kms.sign(KeyId=arg_key_id, Message=arg_message, SigningAlgorithm=arg_signing_algorithm, MessageType=arg_message_type, GrantTokens=arg_grant_tokens)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_message = \"hello-1\"\narg_signing_algorithm = \"example-1\"\narg_message_type = \"hello-1\"\narg_grant_tokens = \"example-1\"\n\n# Use the existing kms client to invoke `sign` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.sign(KeyId=arg_key_id, Message=arg_message, SigningAlgorithm=arg_signing_algorithm, MessageType=arg_message_type, GrantTokens=arg_grant_tokens)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.sign",
+          [
+            "KeyId",
+            "Message",
+            "SigningAlgorithm",
+            "MessageType",
+            "GrantTokens"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.726061820983887,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 181
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.sign",
+        [
+          "KeyId",
+          "Message",
+          "SigningAlgorithm",
+          "MessageType",
+          "GrantTokens"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 13.727489948272705,
+    "backend": "ollama"
+  }
+}

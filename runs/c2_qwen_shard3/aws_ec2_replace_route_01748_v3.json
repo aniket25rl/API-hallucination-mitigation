@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_replace_route_01748_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.replace_route",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_route_table_id = \"example-id-3\"\ninput_destination_prefix_list_id = \"example-id-3\"\ninput_vpc_endpoint_id = \"example-id-3\"\n\n# Return the response from calling `replace_route` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.replace_route\nRequired parameters:\n- RouteTableId\nOptional parameters:\n- DestinationPrefixListId\n- VpcEndpointId\n- LocalTarget\n- TransitGatewayId\n- LocalGatewayId\n- CarrierGatewayId\n- CoreNetworkArn\n- DryRun\n- DestinationCidrBlock\n- GatewayId\n- DestinationIpv6CidrBlock\n- EgressOnlyInternetGatewayId\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_route_table_id = \"example-id-3\"\ninput_destination_prefix_list_id = \"example-id-3\"\ninput_vpc_endpoint_id = \"example-id-3\"\n\n# Return the response from calling `replace_route` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.replace_route(RouteTableId=input_route_table_id, DestinationPrefixListId=input_destination_prefix_list_id, VpcEndpointId=input_vpc_endpoint_id)",
+    "completion_normalized": "ec2.replace_route(RouteTableId=input_route_table_id, DestinationPrefixListId=input_destination_prefix_list_id, VpcEndpointId=input_vpc_endpoint_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_route_table_id = \"example-id-3\"\ninput_destination_prefix_list_id = \"example-id-3\"\ninput_vpc_endpoint_id = \"example-id-3\"\n\n# Return the response from calling `replace_route` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.replace_route(RouteTableId=input_route_table_id, DestinationPrefixListId=input_destination_prefix_list_id, VpcEndpointId=input_vpc_endpoint_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.replace_route",
+          [
+            "RouteTableId",
+            "DestinationPrefixListId",
+            "VpcEndpointId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.01871609687805,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 302
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.replace_route",
+        [
+          "RouteTableId",
+          "DestinationPrefixListId",
+          "VpcEndpointId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.01991081237793,
+    "backend": "ollama"
+  }
+}

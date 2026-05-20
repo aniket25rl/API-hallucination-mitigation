@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sns_create_sms_sandbox_phone_number_01731_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.create_sms_sandbox_phone_number",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number_val = \"example-2\"\nlanguage_code_val = \"example-2\"\n\n# Write the boto3 client call for `create_sms_sandbox_phone_number` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.create_sms_sandbox_phone_number\nRequired parameters:\n- PhoneNumber\nOptional parameters:\n- LanguageCode\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number_val = \"example-2\"\nlanguage_code_val = \"example-2\"\n\n# Write the boto3 client call for `create_sms_sandbox_phone_number` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.create_sms_sandbox_phone_number(PhoneNumber=phone_number_val, LanguageCode=language_code_val)",
+    "completion_normalized": "sns.create_sms_sandbox_phone_number(PhoneNumber=phone_number_val, LanguageCode=language_code_val)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number_val = \"example-2\"\nlanguage_code_val = \"example-2\"\n\n# Write the boto3 client call for `create_sms_sandbox_phone_number` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.create_sms_sandbox_phone_number(PhoneNumber=phone_number_val, LanguageCode=language_code_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.create_sms_sandbox_phone_number",
+          [
+            "PhoneNumber",
+            "LanguageCode"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.43491792678833,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 223
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.create_sms_sandbox_phone_number",
+        [
+          "PhoneNumber",
+          "LanguageCode"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.435699939727783,
+    "backend": "ollama"
+  }
+}

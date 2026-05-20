@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_delivery_destination_304",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_delivery_destination",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\ndelivery_destination_configuration = \"example\"\n\n# Call the AWS logs API to perform `put_delivery_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = logs.put_delivery_destination(\n    deliveryDestinationName=name,\n    deliveryDestinationArn=delivery_destination_configuration,\n    roleArn='arn:aws:iam::123456789012:role",
+    "completion_normalized": "logs.put_delivery_destination(\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\ndelivery_destination_configuration = \"example\"\n\n# Call the AWS logs API to perform `put_delivery_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_destination(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 7.150379180908203,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 250
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 13.560086727142334,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = logs.put_delivery_destination(\n    deliveryDestinationName=name,\n    deliveryDestinationArn=delivery_destination_configuration,\n    roleArn='arn:aws:iam::123456789012:role",
+    "completion_normalized": "logs.put_delivery_destination(\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\ndelivery_destination_configuration = \"example\"\n\n# Call the AWS logs API to perform `put_delivery_destination` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_delivery_destination(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.405616283416748,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 319
+    }
+  }
+}

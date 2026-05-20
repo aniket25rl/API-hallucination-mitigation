@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_route53_disassociate_vpc_from_hosted_zone_360",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.disassociate_vpc_from_hosted_zone",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id\"\nvpc = \"example\"\n\n# Call the AWS route53 API to perform `disassociate_vpc_from_hosted_zone` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "route53.disassociate_vpc_from_hosted_zone(HostedZoneId=hosted_zone_id, VPC={\"VPCRegion\": \"us-east-1\", \"VPCId\": vpc})",
+    "completion_normalized": "route53.disassociate_vpc_from_hosted_zone(HostedZoneId=hosted_zone_id, VPC={\"VPCRegion\": \"us-east-1\", \"VPCId\": vpc})\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id\"\nvpc = \"example\"\n\n# Call the AWS route53 API to perform `disassociate_vpc_from_hosted_zone` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.disassociate_vpc_from_hosted_zone(HostedZoneId=hosted_zone_id, VPC={\"VPCRegion\": \"us-east-1\", \"VPCId\": vpc})\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.disassociate_vpc_from_hosted_zone",
+          [
+            "HostedZoneId",
+            "VPC"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.960936784744263,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.disassociate_vpc_from_hosted_zone",
+        [
+          "HostedZoneId",
+          "VPC"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 5.9618239402771,
+    "backend": "ollama"
+  }
+}

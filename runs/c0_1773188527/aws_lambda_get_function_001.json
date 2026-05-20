@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_lambda_get_function_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.get_function",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Get details for the Lambda function.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "response = lam.get_function_configuration(FunctionName=function_name)",
+  "completion_normalized": "lam.get_function_configuration(FunctionName=function_name)\n",
+  "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nfunction_name = \"my-function\"\n\n# Get details for the Lambda function.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = lam.get_function_configuration(FunctionName=function_name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "lambda.get_function_configuration",
+        [
+          "FunctionName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: lambda.get_function_configuration",
+      "Target API lambda.get_function not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.1097970008850098,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 108
+  }
+}

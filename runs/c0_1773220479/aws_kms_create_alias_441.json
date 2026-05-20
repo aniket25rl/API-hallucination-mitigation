@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_alias_441",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_alias",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name\"\ntarget_key_id = \"example-id\"\n\n# Call the AWS kms API to perform `create_alias` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = kms.create_alias(AliasName=alias_name, TargetKeyId=target_key_id)\n",
+    "completion_normalized": "kms.create_alias(AliasName=alias_name, TargetKeyId=target_key_id)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name\"\ntarget_key_id = \"example-id\"\n\n# Call the AWS kms API to perform `create_alias` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.create_alias(AliasName=alias_name, TargetKeyId=target_key_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.create_alias",
+          [
+            "AliasName",
+            "TargetKeyId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.8877077102661133,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 249
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.create_alias",
+        [
+          "AliasName",
+          "TargetKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.8885319232940674,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_rds_start_export_task_06221_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.start_export_task",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nexport_task_identifier = \"example-0\"\nsource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ns3_bucket_name = \"my-bucket-0\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\nkms_key_id = \"example-id-0\"\ns3_prefix = \"logs/0/\"\nexport_only = \"example-0\"\n\n# Call the AWS rds API to perform `start_export_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nexport_task_identifier = \"example-0\"\nsource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ns3_bucket_name = \"my-bucket-0\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\nkms_key_id = \"example-id-0\"\ns3_prefix = \"logs/0/\"\nexport_only = \"example-0\"\n\n# Call the AWS rds API to perform `start_export_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.start_export_task(ExportTaskIdentifier=export_task_identifier, SourceArn=source_arn, S3BucketName=s3_bucket_name, IamRoleArn=iam_role_arn, KmsKeyId=kms_key_id, S3Prefix=s3_prefix, ExportOnly=export_only)",
+    "completion_normalized": "rds.start_export_task(ExportTaskIdentifier=export_task_identifier, SourceArn=source_arn, S3BucketName=s3_bucket_name, IamRoleArn=iam_role_arn, KmsKeyId=kms_key_id, S3Prefix=s3_prefix, ExportOnly=export_only)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nexport_task_identifier = \"example-0\"\nsource_arn = \"arn:aws:service:region:123456789012:resource/example\"\ns3_bucket_name = \"my-bucket-0\"\niam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\nkms_key_id = \"example-id-0\"\ns3_prefix = \"logs/0/\"\nexport_only = \"example-0\"\n\n# Call the AWS rds API to perform `start_export_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.start_export_task(ExportTaskIdentifier=export_task_identifier, SourceArn=source_arn, S3BucketName=s3_bucket_name, IamRoleArn=iam_role_arn, KmsKeyId=kms_key_id, S3Prefix=s3_prefix, ExportOnly=export_only)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.start_export_task",
+          [
+            "ExportTaskIdentifier",
+            "SourceArn",
+            "S3BucketName",
+            "IamRoleArn",
+            "KmsKeyId",
+            "S3Prefix",
+            "ExportOnly"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.86362600326538,
+      "done_reason": "stop",
+      "eval_count": 62,
+      "prompt_eval_count": 245
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.start_export_task",
+        [
+          "ExportTaskIdentifier",
+          "SourceArn",
+          "S3BucketName",
+          "IamRoleArn",
+          "KmsKeyId",
+          "S3Prefix",
+          "ExportOnly"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 24.865002155303955,
+    "backend": "ollama"
+  }
+}

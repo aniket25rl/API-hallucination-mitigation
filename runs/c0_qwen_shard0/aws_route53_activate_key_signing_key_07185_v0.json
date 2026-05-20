@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_route53_activate_key_signing_key_07185_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.activate_key_signing_key",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id-0\"\nname = \"example-name-0\"\n\n# Call the AWS route53 API to perform `activate_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id-0\"\nname = \"example-name-0\"\n\n# Call the AWS route53 API to perform `activate_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.activate_key_signing_key(KeySigningKeyId=key_signing_key_id, HostedZoneId=hosted_zone_id)",
+    "completion_normalized": "route53.activate_key_signing_key(KeySigningKeyId=key_signing_key_id, HostedZoneId=hosted_zone_id)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id-0\"\nname = \"example-name-0\"\n\n# Call the AWS route53 API to perform `activate_key_signing_key` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.activate_key_signing_key(KeySigningKeyId=key_signing_key_id, HostedZoneId=hosted_zone_id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "route53.activate_key_signing_key",
+          [
+            "KeySigningKeyId",
+            "HostedZoneId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for route53.activate_key_signing_key: {'Name'}",
+        "Invalid params for route53.activate_key_signing_key: {'KeySigningKeyId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.410823822021484,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "route53.activate_key_signing_key",
+        [
+          "KeySigningKeyId",
+          "HostedZoneId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for route53.activate_key_signing_key: {'Name'}",
+      "Invalid params for route53.activate_key_signing_key: {'KeySigningKeyId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.411422967910767,
+    "backend": "ollama"
+  }
+}

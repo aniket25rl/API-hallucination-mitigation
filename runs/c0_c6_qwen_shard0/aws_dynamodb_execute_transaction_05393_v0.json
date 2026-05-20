@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_execute_transaction_05393_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.execute_transaction",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_statements = \"example-0\"\nclient_request_token = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\n\n# Call the AWS dynamodb API to perform `execute_transaction` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_statements = \"example-0\"\nclient_request_token = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\n\n# Call the AWS dynamodb API to perform `execute_transaction` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.execute_transaction(\n    TransactStatements=transact_statements,\n    ClientRequestToken=client_request_token,\n    ReturnConsumedCapacity=return_consumed_capacity\n)",
+    "completion_normalized": "dynamodb.execute_transaction(\n    TransactStatements=transact_statements,\n    ClientRequestToken=client_request_token,\n    ReturnConsumedCapacity=return_consumed_capacity\n)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntransact_statements = \"example-0\"\nclient_request_token = \"example-0\"\nreturn_consumed_capacity = \"example-0\"\n\n# Call the AWS dynamodb API to perform `execute_transaction` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.execute_transaction(\n    TransactStatements=transact_statements,\n    ClientRequestToken=client_request_token,\n    ReturnConsumedCapacity=return_consumed_capacity\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.execute_transaction",
+          [
+            "TransactStatements",
+            "ClientRequestToken",
+            "ReturnConsumedCapacity"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.61768913269043,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.execute_transaction",
+        [
+          "TransactStatements",
+          "ClientRequestToken",
+          "ReturnConsumedCapacity"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.61887502670288,
+    "backend": "ollama"
+  }
+}

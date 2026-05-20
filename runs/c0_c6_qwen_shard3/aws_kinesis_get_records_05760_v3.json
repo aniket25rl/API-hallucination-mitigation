@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_get_records_05760_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.get_records",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_iterator = \"example-3\"\ninput_limit = \"example-3\"\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `get_records` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_iterator = \"example-3\"\ninput_limit = \"example-3\"\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `get_records` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.get_records(ShardIterator=input_shard_iterator, Limit=int(input_limit))",
+    "completion_normalized": "kinesis.get_records(ShardIterator=input_shard_iterator, Limit=int(input_limit))\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\ninput_shard_iterator = \"example-3\"\ninput_limit = \"example-3\"\ninput_stream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Return the response from calling `get_records` on the AWS kinesis client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.get_records(ShardIterator=input_shard_iterator, Limit=int(input_limit))\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.get_records",
+          [
+            "ShardIterator",
+            "Limit"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.130364894866943,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.get_records",
+        [
+          "ShardIterator",
+          "Limit"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.131760835647583,
+    "backend": "ollama"
+  }
+}

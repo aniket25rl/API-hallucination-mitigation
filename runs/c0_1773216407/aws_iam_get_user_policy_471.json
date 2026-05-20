@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_user_policy_471",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_user_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npolicy_name = \"example-name\"\n\n# Call the AWS iam API to perform `get_user_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = iam.get_user_policy(UserName=user_name, PolicyName=policy_name)\n",
+  "completion_normalized": "iam.get_user_policy(UserName=user_name, PolicyName=policy_name)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nuser_name = \"example-name\"\npolicy_name = \"example-name\"\n\n# Call the AWS iam API to perform `get_user_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.get_user_policy(UserName=user_name, PolicyName=policy_name)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.get_user_policy",
+        [
+          "UserName",
+          "PolicyName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.037391185760498,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 185
+  }
+}

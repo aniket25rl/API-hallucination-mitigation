@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sns_list_origination_numbers_03944_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.list_origination_numbers",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_origination_numbers` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.list_origination_numbers\nRequired parameters:\n- None\nOptional parameters:\n- NextToken\n- MaxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_origination_numbers` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.list_origination_numbers(NextToken=input_next_token, MaxResults=input_max_results)",
+    "completion_normalized": "sns.list_origination_numbers(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\ninput_next_token = \"example-3\"\ninput_max_results = 10\n\n# Return the response from calling `list_origination_numbers` on the AWS sns client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.list_origination_numbers(NextToken=input_next_token, MaxResults=input_max_results)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.list_origination_numbers",
+          [
+            "NextToken",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.358497142791748,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 220
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.list_origination_numbers",
+        [
+          "NextToken",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.359471082687378,
+    "backend": "ollama"
+  }
+}

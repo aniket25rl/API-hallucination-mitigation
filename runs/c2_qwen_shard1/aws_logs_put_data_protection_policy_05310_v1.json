@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_data_protection_policy_05310_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_data_protection_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_identifier = \"example-1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing logs client to invoke `put_data_protection_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_data_protection_policy\nRequired parameters:\n- logGroupIdentifier\n- policyDocument\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_identifier = \"example-1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing logs client to invoke `put_data_protection_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_data_protection_policy(logGroupIdentifier=arg_log_group_identifier, policyDocument=arg_policy_document)",
+    "completion_normalized": "logs.put_data_protection_policy(logGroupIdentifier=arg_log_group_identifier, policyDocument=arg_policy_document)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_log_group_identifier = \"example-1\"\narg_policy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Use the existing logs client to invoke `put_data_protection_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_data_protection_policy(logGroupIdentifier=arg_log_group_identifier, policyDocument=arg_policy_document)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_data_protection_policy",
+          [
+            "logGroupIdentifier",
+            "policyDocument"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.97149896621704,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 237
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_data_protection_policy",
+        [
+          "logGroupIdentifier",
+          "policyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.972134828567505,
+    "backend": "ollama"
+  }
+}

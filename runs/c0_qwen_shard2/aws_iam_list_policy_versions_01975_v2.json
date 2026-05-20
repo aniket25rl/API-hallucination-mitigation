@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_policy_versions_01975_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_policy_versions",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_policy_versions` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_policy_versions` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_policy_versions(PolicyArn=policy_arn_val, Marker=marker_val, MaxItems=max_items_val)",
+    "completion_normalized": "iam.list_policy_versions(PolicyArn=policy_arn_val, Marker=marker_val, MaxItems=max_items_val)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\npolicy_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nmarker_val = \"example-2\"\nmax_items_val = \"example-2\"\n\n# Write the boto3 client call for `list_policy_versions` in AWS iam. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_policy_versions(PolicyArn=policy_arn_val, Marker=marker_val, MaxItems=max_items_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_policy_versions",
+          [
+            "PolicyArn",
+            "Marker",
+            "MaxItems"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.548516035079956,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_policy_versions",
+        [
+          "PolicyArn",
+          "Marker",
+          "MaxItems"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.54977798461914,
+    "backend": "ollama"
+  }
+}

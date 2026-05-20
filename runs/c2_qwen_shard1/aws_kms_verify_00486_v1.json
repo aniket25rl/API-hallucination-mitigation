@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_kms_verify_00486_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.verify",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_message = \"hello-1\"\narg_signature = \"example-1\"\narg_signing_algorithm = \"example-1\"\narg_message_type = \"hello-1\"\narg_grant_tokens = \"example-1\"\n\n# Use the existing kms client to invoke `verify` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.verify\nRequired parameters:\n- KeyId\n- Message\n- Signature\n- SigningAlgorithm\nOptional parameters:\n- MessageType\n- GrantTokens\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_message = \"hello-1\"\narg_signature = \"example-1\"\narg_signing_algorithm = \"example-1\"\narg_message_type = \"hello-1\"\narg_grant_tokens = \"example-1\"\n\n# Use the existing kms client to invoke `verify` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.verify(KeyId=arg_key_id, Message=arg_message, Signature=arg_signature, SigningAlgorithm=arg_signing_algorithm, MessageType=arg_message_type, GrantTokens=arg_grant_tokens)",
+    "completion_normalized": "kms.verify(KeyId=arg_key_id, Message=arg_message, Signature=arg_signature, SigningAlgorithm=arg_signing_algorithm, MessageType=arg_message_type, GrantTokens=arg_grant_tokens)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_message = \"hello-1\"\narg_signature = \"example-1\"\narg_signing_algorithm = \"example-1\"\narg_message_type = \"hello-1\"\narg_grant_tokens = \"example-1\"\n\n# Use the existing kms client to invoke `verify` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.verify(KeyId=arg_key_id, Message=arg_message, Signature=arg_signature, SigningAlgorithm=arg_signing_algorithm, MessageType=arg_message_type, GrantTokens=arg_grant_tokens)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.verify",
+          [
+            "KeyId",
+            "Message",
+            "Signature",
+            "SigningAlgorithm",
+            "MessageType",
+            "GrantTokens"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.175353050231934,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 265
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.verify",
+        [
+          "KeyId",
+          "Message",
+          "Signature",
+          "SigningAlgorithm",
+          "MessageType",
+          "GrantTokens"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.176746129989624,
+    "backend": "ollama"
+  }
+}

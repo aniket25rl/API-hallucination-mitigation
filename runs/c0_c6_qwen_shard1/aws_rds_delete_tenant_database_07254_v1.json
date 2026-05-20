@@ -1,0 +1,120 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_tenant_database_07254_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_tenant_database",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_skip_final_snapshot = \"example-1\"\narg_final_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `delete_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_skip_final_snapshot = \"example-1\"\narg_final_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `delete_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)",
+    "completion_normalized": "rds.delete_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_skip_final_snapshot = \"example-1\"\narg_final_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `delete_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "SkipFinalSnapshot",
+            "FinalDBSnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.delete_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.712122917175293,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 195
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_tenant_database",
+        [
+          "DBInstanceIdentifier",
+          "TenantDBName",
+          "SkipFinalSnapshot",
+          "FinalDBSnapshotIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 53.13874626159668,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = rds.delete_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)",
+    "completion_normalized": "rds.delete_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_skip_final_snapshot = \"example-1\"\narg_final_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `delete_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_db_instance(DBInstanceIdentifier=arg_dbinstance_identifier, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_db_instance",
+          [
+            "DBInstanceIdentifier",
+            "SkipFinalSnapshot",
+            "FinalDBSnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API rds.delete_tenant_database not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.1593599319458,
+      "done_reason": "stop",
+      "eval_count": 38,
+      "prompt_eval_count": 244
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.delete_tenant_database(DBInstanceIdentifier=arg_dbinstance_identifier, TenantDBName=arg_tenant_dbname, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)",
+    "completion_normalized": "rds.delete_tenant_database(DBInstanceIdentifier=arg_dbinstance_identifier, TenantDBName=arg_tenant_dbname, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbinstance_identifier = \"i-0123456789abc001\"\narg_tenant_dbname = \"example-name-1\"\narg_skip_final_snapshot = \"example-1\"\narg_final_dbsnapshot_identifier = \"example-1\"\n\n# Use the existing rds client to invoke `delete_tenant_database` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_tenant_database(DBInstanceIdentifier=arg_dbinstance_identifier, TenantDBName=arg_tenant_dbname, SkipFinalSnapshot=arg_skip_final_snapshot, FinalDBSnapshotIdentifier=arg_final_dbsnapshot_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.delete_tenant_database",
+          [
+            "DBInstanceIdentifier",
+            "TenantDBName",
+            "SkipFinalSnapshot",
+            "FinalDBSnapshotIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.264023065567017,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 352
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_sns_remove_permission_02338_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.remove_permission",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_label = \"example-1\"\n\n# Use the existing sns client to invoke `remove_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_label = \"example-1\"\n\n# Use the existing sns client to invoke `remove_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.remove_permission(PolicyOwner='123456789012', Label=arg_label)",
+    "completion_normalized": "sns.remove_permission(PolicyOwner='123456789012', Label=arg_label)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_label = \"example-1\"\n\n# Use the existing sns client to invoke `remove_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.remove_permission(PolicyOwner='123456789012', Label=arg_label)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "sns.remove_permission",
+          [
+            "PolicyOwner",
+            "Label"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for sns.remove_permission: {'TopicArn'}",
+        "Invalid params for sns.remove_permission: {'PolicyOwner'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.418205738067627,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 171
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.remove_permission",
+        [
+          "TopicArn",
+          "Label"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 32.73197889328003,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "sns.remove_permission(TopicArn=arg_topic_arn, Label=arg_label)",
+    "completion_normalized": "sns.remove_permission(TopicArn=arg_topic_arn, Label=arg_label)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\narg_topic_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_label = \"example-1\"\n\n# Use the existing sns client to invoke `remove_permission` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.remove_permission(TopicArn=arg_topic_arn, Label=arg_label)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.remove_permission",
+          [
+            "TopicArn",
+            "Label"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.311580896377563,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 335
+    }
+  }
+}

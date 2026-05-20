@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_instance_metadata_defaults_025",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_instance_metadata_defaults",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.modify_instance_metadata_defaults(InstanceId='your_instance_id', HttpTokens='required')",
+  "completion_normalized": "ec2.modify_instance_metadata_defaults(InstanceId='your_instance_id', HttpTokens='required')\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `modify_instance_metadata_defaults` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.modify_instance_metadata_defaults(InstanceId='your_instance_id', HttpTokens='required')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_instance_metadata_defaults",
+        [
+          "InstanceId",
+          "HttpTokens"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.modify_instance_metadata_defaults: {'InstanceId'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.5093889236450195,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 101
+  }
+}

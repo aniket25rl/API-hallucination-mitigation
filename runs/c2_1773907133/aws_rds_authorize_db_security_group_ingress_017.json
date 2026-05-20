@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_rds_authorize_db_security_group_ingress_017",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.authorize_db_security_group_ingress",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `authorize_db_security_group_ingress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.authorize_db_security_group_ingress\nRequired parameters:\n- DBSecurityGroupName\nOptional parameters:\n- CIDRIP\n- EC2SecurityGroupName\n- EC2SecurityGroupId\n- EC2SecurityGroupOwnerId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `authorize_db_security_group_ingress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.authorize_db_security_group_ingress(\n    DBSecurityGroupName=dbsecurity_group_name,\n    CIDRIP='0.0.0.0/0'\n)\n",
+    "completion_normalized": "rds.authorize_db_security_group_ingress(\n    DBSecurityGroupName=dbsecurity_group_name,\n    CIDRIP='0.0.0.0/0'\n)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbsecurity_group_name = \"example-name\"\n\n# Call the AWS rds API to perform `authorize_db_security_group_ingress` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.authorize_db_security_group_ingress(\n    DBSecurityGroupName=dbsecurity_group_name,\n    CIDRIP='0.0.0.0/0'\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.authorize_db_security_group_ingress",
+          [
+            "DBSecurityGroupName",
+            "CIDRIP"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.6655380725860596,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 355
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.authorize_db_security_group_ingress",
+        [
+          "DBSecurityGroupName",
+          "CIDRIP"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.666853189468384,
+    "backend": "ollama"
+  }
+}

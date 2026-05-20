@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_ecr_describe_repositories_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.describe_repositories",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\n# Describe ECR repositories.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.describe_repositories\nRequired parameters:\n- None\nOptional parameters:\n- registryId\n- repositoryNames\n- nextToken\n- maxResults\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\n# Describe ECR repositories.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ecr.describe_repositories()\n",
+    "completion_normalized": "ecr.describe_repositories()\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\n# Describe ECR repositories.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ecr.describe_repositories()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.describe_repositories",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 1.5191717147827148,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 240
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.describe_repositories",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.5199508666992188,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_merge_shards_05897_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.merge_shards",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_to_merge = \"example-0\"\nadjacent_shard_to_merge = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `merge_shards` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_to_merge = \"example-0\"\nadjacent_shard_to_merge = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `merge_shards` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kinesis.merge_shards(StreamName=stream_name, ShardToMerge=shard_to_merge, AdjacentShardToMerge=adjacent_shard_to_merge)",
+    "completion_normalized": "kinesis.merge_shards(StreamName=stream_name, ShardToMerge=shard_to_merge, AdjacentShardToMerge=adjacent_shard_to_merge)\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nshard_to_merge = \"example-0\"\nadjacent_shard_to_merge = \"example-0\"\nstream_name = \"example-name-0\"\nstream_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS kinesis API to perform `merge_shards` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.merge_shards(StreamName=stream_name, ShardToMerge=shard_to_merge, AdjacentShardToMerge=adjacent_shard_to_merge)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kinesis.merge_shards",
+          [
+            "StreamName",
+            "ShardToMerge",
+            "AdjacentShardToMerge"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.486055135726929,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 197
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kinesis.merge_shards",
+        [
+          "StreamName",
+          "ShardToMerge",
+          "AdjacentShardToMerge"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.49297285079956,
+    "backend": "ollama"
+  }
+}

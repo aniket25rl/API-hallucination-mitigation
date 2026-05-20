@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_platform_application_attributes_05999_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_platform_application_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `set_platform_application_attributes` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sns.set_platform_application_attributes\nRequired parameters:\n- PlatformApplicationArn\n- Attributes\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `set_platform_application_attributes` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sns.set_platform_application_attributes(PlatformApplicationArn=platform_application_arn_val, Attributes=attributes_val)",
+    "completion_normalized": "sns.set_platform_application_attributes(PlatformApplicationArn=platform_application_arn_val, Attributes=attributes_val)\n",
+    "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nplatform_application_arn_val = \"arn:aws:service:region:123456789012:resource/example\"\nattributes_val = \"example-2\"\n\n# Write the boto3 client call for `set_platform_application_attributes` in AWS sns. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sns.set_platform_application_attributes(PlatformApplicationArn=platform_application_arn_val, Attributes=attributes_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sns.set_platform_application_attributes",
+          [
+            "PlatformApplicationArn",
+            "Attributes"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.171690225601196,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 244
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sns.set_platform_application_attributes",
+        [
+          "PlatformApplicationArn",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.17281484603882,
+    "backend": "ollama"
+  }
+}

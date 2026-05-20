@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ssm_start_automation_execution_02675_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.start_automation_execution",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name_val = \"example-name-2\"\ndocument_version_val = \"example-document-content\"\nparameters_val = \"example-2\"\n\n# Write the boto3 client call for `start_automation_execution` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.start_automation_execution\nRequired parameters:\n- DocumentName\nOptional parameters:\n- DocumentVersion\n- Parameters\n- ClientToken\n- Mode\n- TargetParameterName\n- Targets\n- TargetMaps\n- MaxConcurrency\n- MaxErrors\n- TargetLocations\n- Tags\n- AlarmConfiguration\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name_val = \"example-name-2\"\ndocument_version_val = \"example-document-content\"\nparameters_val = \"example-2\"\n\n# Write the boto3 client call for `start_automation_execution` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.start_automation_execution(DocumentName=document_name_val, DocumentVersion=document_version_val, Parameters=parameters_val)",
+    "completion_normalized": "ssm.start_automation_execution(DocumentName=document_name_val, DocumentVersion=document_version_val, Parameters=parameters_val)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ndocument_name_val = \"example-name-2\"\ndocument_version_val = \"example-document-content\"\nparameters_val = \"example-2\"\n\n# Write the boto3 client call for `start_automation_execution` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.start_automation_execution(DocumentName=document_name_val, DocumentVersion=document_version_val, Parameters=parameters_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.start_automation_execution",
+          [
+            "DocumentName",
+            "DocumentVersion",
+            "Parameters"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.825183868408203,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 276
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.start_automation_execution",
+        [
+          "DocumentName",
+          "DocumentVersion",
+          "Parameters"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 11.82590913772583,
+    "backend": "ollama"
+  }
+}

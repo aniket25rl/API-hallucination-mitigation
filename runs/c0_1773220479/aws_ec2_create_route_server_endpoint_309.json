@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_route_server_endpoint_309",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_route_server_endpoint",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id = \"example-id\"\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_route_server_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.create_route_server_endpoint(\n    ClientToken='string',\n    RouteServerId=route_server_id,\n    SubnetId=subnet_id,\n    SecurityGroupIds=[\n        'string',\n    ],\n    Tags=[",
+    "completion_normalized": "ec2.create_route_server_endpoint(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id = \"example-id\"\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_route_server_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_server_endpoint(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.207753896713257,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 255
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 8.189636707305908,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.create_route_server_endpoint(\n    RouteServerId=route_server_id,\n    SubnetId=subnet_id\n)\n",
+    "completion_normalized": "ec2.create_route_server_endpoint(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nroute_server_id = \"example-id\"\nsubnet_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `create_route_server_endpoint` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_route_server_endpoint(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.981295108795166,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 324
+    }
+  }
+}

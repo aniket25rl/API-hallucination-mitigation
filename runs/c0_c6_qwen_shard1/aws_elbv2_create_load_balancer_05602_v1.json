@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_load_balancer_05602_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_load_balancer",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_name = \"example-name-1\"\narg_subnets = \"example-1\"\narg_subnet_mappings = \"example-1\"\n\n# Use the existing elbv2 client to invoke `create_load_balancer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_name = \"example-name-1\"\narg_subnets = \"example-1\"\narg_subnet_mappings = \"example-1\"\n\n# Use the existing elbv2 client to invoke `create_load_balancer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "elbv2.create_load_balancer(Name=arg_name, Subnets=[arg_subnets], SubnetMappings=[{\"SubnetId\": arg_subnet_mappings}])",
+    "completion_normalized": "elbv2.create_load_balancer(Name=arg_name, Subnets=[arg_subnets], SubnetMappings=[{\"SubnetId\": arg_subnet_mappings}])\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\narg_name = \"example-name-1\"\narg_subnets = \"example-1\"\narg_subnet_mappings = \"example-1\"\n\n# Use the existing elbv2 client to invoke `create_load_balancer` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_load_balancer(Name=arg_name, Subnets=[arg_subnets], SubnetMappings=[{\"SubnetId\": arg_subnet_mappings}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "elbv2.create_load_balancer",
+          [
+            "Name",
+            "Subnets",
+            "SubnetMappings"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.761750936508179,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 168
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.create_load_balancer",
+        [
+          "Name",
+          "Subnets",
+          "SubnetMappings"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 13.763000011444092,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_snapshot_schedule_05798_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_snapshot_schedule",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_schedule_definitions = \"example-1\"\narg_schedule_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `create_snapshot_schedule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_schedule_definitions = \"example-1\"\narg_schedule_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `create_snapshot_schedule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_snapshot_schedule(ScheduleDefinitions=[arg_schedule_definitions], ScheduleIdentifier=arg_schedule_identifier)",
+    "completion_normalized": "redshift.create_snapshot_schedule(ScheduleDefinitions=[arg_schedule_definitions], ScheduleIdentifier=arg_schedule_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_schedule_definitions = \"example-1\"\narg_schedule_identifier = \"example-1\"\n\n# Use the existing redshift client to invoke `create_snapshot_schedule` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_snapshot_schedule(ScheduleDefinitions=[arg_schedule_definitions], ScheduleIdentifier=arg_schedule_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_snapshot_schedule",
+          [
+            "ScheduleDefinitions",
+            "ScheduleIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.163270950317383,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 155
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_snapshot_schedule",
+        [
+          "ScheduleDefinitions",
+          "ScheduleIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.164402961730957,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_describe_orderable_db_instance_options_03627_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.describe_orderable_db_instance_options",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `describe_orderable_db_instance_options` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.describe_orderable_db_instance_options\nRequired parameters:\n- Engine\nOptional parameters:\n- EngineVersion\n- DBInstanceClass\n- LicenseModel\n- AvailabilityZoneGroup\n- Vpc\n- Filters\n- MaxRecords\n- Marker\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `describe_orderable_db_instance_options` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.describe_orderable_db_instance_options(Engine=engine_val, EngineVersion=engine_version_val, DBInstanceClass=dbinstance_class_val)",
+    "completion_normalized": "rds.describe_orderable_db_instance_options(Engine=engine_val, EngineVersion=engine_version_val, DBInstanceClass=dbinstance_class_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `describe_orderable_db_instance_options` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.describe_orderable_db_instance_options(Engine=engine_val, EngineVersion=engine_version_val, DBInstanceClass=dbinstance_class_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.describe_orderable_db_instance_options",
+          [
+            "Engine",
+            "EngineVersion",
+            "DBInstanceClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.36201024055481,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 264
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.describe_orderable_db_instance_options",
+        [
+          "Engine",
+          "EngineVersion",
+          "DBInstanceClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.36275005340576,
+    "backend": "ollama"
+  }
+}

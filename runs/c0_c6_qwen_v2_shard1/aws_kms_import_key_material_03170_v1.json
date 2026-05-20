@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_kms_import_key_material_03170_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.import_key_material",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_import_token = \"example-1\"\narg_encrypted_key_material = \"example-1\"\narg_valid_to = \"example-1\"\narg_expiration_model = \"example-1\"\n\n# Use the existing kms client to invoke `import_key_material` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_import_token = \"example-1\"\narg_encrypted_key_material = \"example-1\"\narg_valid_to = \"example-1\"\narg_expiration_model = \"example-1\"\n\n# Use the existing kms client to invoke `import_key_material` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.import_key_material(KeyId=arg_key_id, ImportToken=arg_import_token, EncryptedKeyMaterial=arg_encrypted_key_material, ValidTo=int(arg_valid_to), ExpirationModel=arg_expiration_model)",
+    "completion_normalized": "kms.import_key_material(KeyId=arg_key_id, ImportToken=arg_import_token, EncryptedKeyMaterial=arg_encrypted_key_material, ValidTo=int(arg_valid_to), ExpirationModel=arg_expiration_model)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\narg_key_id = \"example-id-1\"\narg_import_token = \"example-1\"\narg_encrypted_key_material = \"example-1\"\narg_valid_to = \"example-1\"\narg_expiration_model = \"example-1\"\n\n# Use the existing kms client to invoke `import_key_material` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.import_key_material(KeyId=arg_key_id, ImportToken=arg_import_token, EncryptedKeyMaterial=arg_encrypted_key_material, ValidTo=int(arg_valid_to), ExpirationModel=arg_expiration_model)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.import_key_material",
+          [
+            "KeyId",
+            "ImportToken",
+            "EncryptedKeyMaterial",
+            "ValidTo",
+            "ExpirationModel"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.086024045944214,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 185
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.import_key_material",
+        [
+          "KeyId",
+          "ImportToken",
+          "EncryptedKeyMaterial",
+          "ValidTo",
+          "ExpirationModel"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 20.087347984313965,
+    "backend": "ollama"
+  }
+}

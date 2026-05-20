@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_test_type_04200_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.test_type",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_type = \"example-3\"\n\n# Return the response from calling `test_type` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_type = \"example-3\"\n\n# Return the response from calling `test_type` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.test_type(Arn=input_arn, Type=input_type)",
+    "completion_normalized": "cloudformation.test_type(Arn=input_arn, Type=input_type)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_arn = \"arn:aws:service:region:123456789012:resource/example\"\ninput_type = \"example-3\"\n\n# Return the response from calling `test_type` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.test_type(Arn=input_arn, Type=input_type)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.test_type",
+          [
+            "Arn",
+            "Type"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.087918758392334,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.test_type",
+        [
+          "Arn",
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.088727712631226,
+    "backend": "ollama"
+  }
+}

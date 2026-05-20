@@ -1,0 +1,51 @@
+{
+  "task": {
+    "task_id": "aws_lambda_list_functions_05341_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.list_functions",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nmaster_region = \"example-0\"\nfunction_version = \"example-0\"\n\n# Call the AWS lambda API to perform `list_functions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nmaster_region = \"example-0\"\nfunction_version = \"example-0\"\n\n# Call the AWS lambda API to perform `list_functions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.list_functions()",
+    "completion_normalized": "lam.list_functions()\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nmaster_region = \"example-0\"\nfunction_version = \"example-0\"\n\n# Call the AWS lambda API to perform `list_functions` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.list_functions()\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.list_functions",
+          []
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 9.665015935897827,
+      "done_reason": "stop",
+      "eval_count": 5,
+      "prompt_eval_count": 149
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.list_functions",
+        []
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 9.66559886932373,
+    "backend": "ollama"
+  }
+}

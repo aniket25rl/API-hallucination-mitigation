@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_ssm_create_maintenance_window_386",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.create_maintenance_window",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nssm.create_maintenance_window(Name=name, Schedule=schedule, Duration=int(duration), Cutoff=int(cutoff), AllowUnassociatedTargets=allow_unassociated_targets)\n```",
+  "completion_normalized": "ssm.create_maintenance_window(Name=name, Schedule=schedule, Duration=int(duration), Cutoff=int(cutoff), AllowUnassociatedTargets=allow_unassociated_targets)\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nschedule = \"example\"\nduration = \"example\"\ncutoff = \"example\"\nallow_unassociated_targets = \"example\"\n\n# Call the AWS ssm API to perform `create_maintenance_window` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.create_maintenance_window(Name=name, Schedule=schedule, Duration=int(duration), Cutoff=int(cutoff), AllowUnassociatedTargets=allow_unassociated_targets)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.create_maintenance_window",
+        [
+          "Name",
+          "Schedule",
+          "Duration",
+          "Cutoff",
+          "AllowUnassociatedTargets"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 3.3215460777282715,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 38,
+    "prompt_eval_count": 131
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_revoke_client_vpn_ingress_01838_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.revoke_client_vpn_ingress",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_client_vpn_endpoint_id = \"example-id-1\"\narg_target_network_cidr = \"example-1\"\narg_access_group_id = \"example-id-1\"\narg_revoke_all_groups = \"example-1\"\n\n# Use the existing ec2 client to invoke `revoke_client_vpn_ingress` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_client_vpn_endpoint_id = \"example-id-1\"\narg_target_network_cidr = \"example-1\"\narg_access_group_id = \"example-id-1\"\narg_revoke_all_groups = \"example-1\"\n\n# Use the existing ec2 client to invoke `revoke_client_vpn_ingress` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.revoke_client_vpn_ingress(ClientVpnEndpointId=arg_client_vpn_endpoint_id, TargetNetworkCidr=arg_target_network_cidr, AccessGroupId=arg_access_group_id, RevokeAllGroups=arg_revoke_all_groups)",
+    "completion_normalized": "ec2.revoke_client_vpn_ingress(ClientVpnEndpointId=arg_client_vpn_endpoint_id, TargetNetworkCidr=arg_target_network_cidr, AccessGroupId=arg_access_group_id, RevokeAllGroups=arg_revoke_all_groups)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_client_vpn_endpoint_id = \"example-id-1\"\narg_target_network_cidr = \"example-1\"\narg_access_group_id = \"example-id-1\"\narg_revoke_all_groups = \"example-1\"\n\n# Use the existing ec2 client to invoke `revoke_client_vpn_ingress` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.revoke_client_vpn_ingress(ClientVpnEndpointId=arg_client_vpn_endpoint_id, TargetNetworkCidr=arg_target_network_cidr, AccessGroupId=arg_access_group_id, RevokeAllGroups=arg_revoke_all_groups)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.revoke_client_vpn_ingress",
+          [
+            "ClientVpnEndpointId",
+            "TargetNetworkCidr",
+            "AccessGroupId",
+            "RevokeAllGroups"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.626796007156372,
+      "done_reason": "stop",
+      "eval_count": 54,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.revoke_client_vpn_ingress",
+        [
+          "ClientVpnEndpointId",
+          "TargetNetworkCidr",
+          "AccessGroupId",
+          "RevokeAllGroups"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 22.627985954284668,
+    "backend": "ollama"
+  }
+}

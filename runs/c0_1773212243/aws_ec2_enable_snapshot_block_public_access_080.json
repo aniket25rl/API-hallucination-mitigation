@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_enable_snapshot_block_public_access_080",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.enable_snapshot_block_public_access",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nstate = \"example\"\n\n# Call the AWS ec2 API to perform `enable_snapshot_block_public_access` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.enable_snapshot_block_public_access(Enable=True)",
+  "completion_normalized": "ec2.enable_snapshot_block_public_access(Enable=True)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nstate = \"example\"\n\n# Call the AWS ec2 API to perform `enable_snapshot_block_public_access` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.enable_snapshot_block_public_access(Enable=True)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.enable_snapshot_block_public_access",
+        [
+          "Enable"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.enable_snapshot_block_public_access: {'State'}",
+      "Invalid params for ec2.enable_snapshot_block_public_access: {'Enable'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.1985669136047363,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 107
+  }
+}

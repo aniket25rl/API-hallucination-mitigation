@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_get_resource_policy_163",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.get_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `get_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "dynamodb.get_resource_policy(RegionName=\"region\", ResourceArn=resource_arn)",
+  "completion_normalized": "dynamodb.get_resource_policy(RegionName=\"region\", ResourceArn=resource_arn)\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nresource_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS dynamodb API to perform `get_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.get_resource_policy(RegionName=\"region\", ResourceArn=resource_arn)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "dynamodb.get_resource_policy",
+        [
+          "RegionName",
+          "ResourceArn"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for dynamodb.get_resource_policy: {'RegionName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.137558937072754,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 19,
+    "prompt_eval_count": 129
+  }
+}

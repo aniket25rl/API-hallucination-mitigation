@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_xray_put_telemetry_records_03124_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "xray",
+    "target_api": "xray.put_telemetry_records",
+    "prompt": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_telemetry_records = \"example-3\"\ninput_ec2_instance_id = \"i-0123456789abc003\"\ninput_hostname = \"example-name-3\"\n\n# Return the response from calling `put_telemetry_records` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_telemetry_records = \"example-3\"\ninput_ec2_instance_id = \"i-0123456789abc003\"\ninput_hostname = \"example-name-3\"\n\n# Return the response from calling `put_telemetry_records` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "xray.put_telemetry_records(TelemetryRecords=input_telemetry_records, EC2InstanceID=input_ec2_instance_id, Hostname=input_hostname)",
+    "completion_normalized": "xray.put_telemetry_records(TelemetryRecords=input_telemetry_records, EC2InstanceID=input_ec2_instance_id, Hostname=input_hostname)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_telemetry_records = \"example-3\"\ninput_ec2_instance_id = \"i-0123456789abc003\"\ninput_hostname = \"example-name-3\"\n\n# Return the response from calling `put_telemetry_records` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.put_telemetry_records(TelemetryRecords=input_telemetry_records, EC2InstanceID=input_ec2_instance_id, Hostname=input_hostname)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "xray.put_telemetry_records",
+          [
+            "TelemetryRecords",
+            "EC2InstanceID",
+            "Hostname"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for xray.put_telemetry_records: {'EC2InstanceID'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.132962703704834,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 186
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "xray.put_telemetry_records",
+        [
+          "TelemetryRecords",
+          "EC2InstanceId",
+          "Hostname"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 35.787537813186646,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "xray.put_telemetry_records(TelemetryRecords=[input_telemetry_records], EC2InstanceId=input_ec2_instance_id, Hostname=input_hostname)",
+    "completion_normalized": "xray.put_telemetry_records(TelemetryRecords=[input_telemetry_records], EC2InstanceId=input_ec2_instance_id, Hostname=input_hostname)\n",
+    "full_code": "import boto3\n\nxray = boto3.client(\"xray\")\n\ninput_telemetry_records = \"example-3\"\ninput_ec2_instance_id = \"i-0123456789abc003\"\ninput_hostname = \"example-name-3\"\n\n# Return the response from calling `put_telemetry_records` on the AWS xray client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = xray.put_telemetry_records(TelemetryRecords=[input_telemetry_records], EC2InstanceId=input_ec2_instance_id, Hostname=input_hostname)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "xray.put_telemetry_records",
+          [
+            "TelemetryRecords",
+            "EC2InstanceId",
+            "Hostname"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.65164089202881,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 371
+    }
+  }
+}

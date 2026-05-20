@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ecr_get_download_url_for_layer_06211_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ecr",
+    "target_api": "ecr.get_download_url_for_layer",
+    "prompt": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name_val = \"example-name-2\"\nlayer_digest_val = \"example-2\"\nregistry_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_download_url_for_layer` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ecr.get_download_url_for_layer\nRequired parameters:\n- repositoryName\n- layerDigest\nOptional parameters:\n- registryId\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name_val = \"example-name-2\"\nlayer_digest_val = \"example-2\"\nregistry_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_download_url_for_layer` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ecr.get_download_url_for_layer(repositoryName=repository_name_val, layerDigest=layer_digest_val, registryId=registry_id_val)",
+    "completion_normalized": "ecr.get_download_url_for_layer(repositoryName=repository_name_val, layerDigest=layer_digest_val, registryId=registry_id_val)\n",
+    "full_code": "import boto3\n\necr = boto3.client(\"ecr\")\n\nrepository_name_val = \"example-name-2\"\nlayer_digest_val = \"example-2\"\nregistry_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `get_download_url_for_layer` in AWS ecr. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ecr.get_download_url_for_layer(repositoryName=repository_name_val, layerDigest=layer_digest_val, registryId=registry_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ecr.get_download_url_for_layer",
+          [
+            "repositoryName",
+            "layerDigest",
+            "registryId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.22596001625061,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 241
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ecr.get_download_url_for_layer",
+        [
+          "repositoryName",
+          "layerDigest",
+          "registryId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.227304220199585,
+    "backend": "ollama"
+  }
+}

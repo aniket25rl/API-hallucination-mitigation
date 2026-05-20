@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_stream_03545_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_stream",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nlog_stream_name = \"example-name-0\"\n\n# Call the AWS logs API to perform `create_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nlog_stream_name = \"example-name-0\"\n\n# Call the AWS logs API to perform `create_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)",
+    "completion_normalized": "logs.create_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name = \"/aws/lambda/my-function-0\"\nlog_stream_name = \"example-name-0\"\n\n# Call the AWS logs API to perform `create_log_stream` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_stream(logGroupName=log_group_name, logStreamName=log_stream_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.create_log_stream",
+          [
+            "logGroupName",
+            "logStreamName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.590631246566772,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 157
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.create_log_stream",
+        [
+          "logGroupName",
+          "logStreamName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 11.591744184494019,
+    "backend": "ollama"
+  }
+}

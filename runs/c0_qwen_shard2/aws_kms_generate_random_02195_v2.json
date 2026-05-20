@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_kms_generate_random_02195_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.generate_random",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nnumber_of_bytes_val = \"example-2\"\ncustom_key_store_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `generate_random` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nkms = boto3.client(\"kms\")\n\nnumber_of_bytes_val = \"example-2\"\ncustom_key_store_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `generate_random` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.generate_random(NumberOfBytes=int(number_of_bytes_val), CustomKeyStoreId=custom_key_store_id_val)",
+    "completion_normalized": "kms.generate_random(NumberOfBytes=int(number_of_bytes_val), CustomKeyStoreId=custom_key_store_id_val)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nnumber_of_bytes_val = \"example-2\"\ncustom_key_store_id_val = \"example-id-2\"\n\n# Write the boto3 client call for `generate_random` in AWS kms. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.generate_random(NumberOfBytes=int(number_of_bytes_val), CustomKeyStoreId=custom_key_store_id_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.generate_random",
+          [
+            "NumberOfBytes",
+            "CustomKeyStoreId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.125865936279297,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.generate_random",
+        [
+          "NumberOfBytes",
+          "CustomKeyStoreId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.127039909362793,
+    "backend": "ollama"
+  }
+}

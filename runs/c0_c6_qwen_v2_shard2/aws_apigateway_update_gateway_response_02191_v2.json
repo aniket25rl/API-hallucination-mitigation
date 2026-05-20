@@ -1,0 +1,91 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_update_gateway_response_02191_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.update_gateway_response",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nresponse_type_val = \"example-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_gateway_response` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nresponse_type_val = \"example-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_gateway_response` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.update_gateway_response(RestApiId=rest_api_id_val, ResponseType=response_type_val, PatchOperations=[{\"op\": \"replace\", \"path\": \"/responseParameters/method.response.header.Content-Type\", \"value\": \"application/json\"}])",
+    "completion_normalized": "apigateway.update_gateway_response(RestApiId=rest_api_id_val, ResponseType=response_type_val, PatchOperations=[{\"op\": \"replace\", \"path\": \"/responseParameters/method.response.header.Content-Type\", \"value\": \"application/json\"}])\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nresponse_type_val = \"example-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_gateway_response` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_gateway_response(RestApiId=rest_api_id_val, ResponseType=response_type_val, PatchOperations=[{\"op\": \"replace\", \"path\": \"/responseParameters/method.response.header.Content-Type\", \"value\": \"application/json\"}])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.update_gateway_response",
+          [
+            "RestApiId",
+            "ResponseType",
+            "PatchOperations"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.update_gateway_response: {'restApiId', 'responseType'}",
+        "Invalid params for apigateway.update_gateway_response: {'RestApiId', 'PatchOperations', 'ResponseType'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.579824209213257,
+      "done_reason": "stop",
+      "eval_count": 52,
+      "prompt_eval_count": 174
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.update_gateway_response",
+        [
+          "restApiId",
+          "responseType",
+          "patchOperations"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 40.906798124313354,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "apigateway.update_gateway_response(restApiId=rest_api_id_val, responseType=response_type_val, patchOperations=[{\"op\": \"replace\", \"path\": \"/responseParameters/method.response.header.Content-Type\", \"value\": \"application/json\"}])",
+    "completion_normalized": "apigateway.update_gateway_response(restApiId=rest_api_id_val, responseType=response_type_val, patchOperations=[{\"op\": \"replace\", \"path\": \"/responseParameters/method.response.header.Content-Type\", \"value\": \"application/json\"}])\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id_val = \"example-id-2\"\nresponse_type_val = \"example-2\"\npatch_operations_val = \"example-2\"\n\n# Write the boto3 client call for `update_gateway_response` in AWS apigateway. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.update_gateway_response(restApiId=rest_api_id_val, responseType=response_type_val, patchOperations=[{\"op\": \"replace\", \"path\": \"/responseParameters/method.response.header.Content-Type\", \"value\": \"application/json\"}])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.update_gateway_response",
+          [
+            "restApiId",
+            "responseType",
+            "patchOperations"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.324476957321167,
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 373
+    }
+  }
+}

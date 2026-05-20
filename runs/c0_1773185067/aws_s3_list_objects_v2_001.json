@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_s3_list_objects_v2_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.listObjectsV2",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# List objects under prefix \"logs/\" in bucket \"my-bucket\".\n# Return the response from the API call.\nresponse = "
+  },
+  "completion": "```python\nresponse = s3.list_objects_v2(Bucket=\"my-bucket\", Prefix=\"logs/\")\n```",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n# List objects under prefix \"logs/\" in bucket \"my-bucket\".\n# Return the response from the API call.\nresponse = response = s3.list_objects_v2(Bucket=\"my-bucket\", Prefix=\"logs/\")\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "s3.list_objects_v2",
+        [
+          "Bucket",
+          "Prefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: s3.list_objects_v2",
+      "Target API s3.listObjectsV2 not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 24.88379192352295,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 70
+  }
+}

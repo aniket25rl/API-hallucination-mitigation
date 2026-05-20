@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_apply_security_groups_to_client_vpn_target_network_07312_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.apply_security_groups_to_client_vpn_target_network",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_client_vpn_endpoint_id = \"example-id-3\"\ninput_vpc_id = \"example-id-3\"\ninput_security_group_ids = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `apply_security_groups_to_client_vpn_target_network` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_client_vpn_endpoint_id = \"example-id-3\"\ninput_vpc_id = \"example-id-3\"\ninput_security_group_ids = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `apply_security_groups_to_client_vpn_target_network` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.apply_security_groups_to_client_vpn_target_network(ClientVpnEndpointId=input_client_vpn_endpoint_id, VpcId=input_vpc_id, SecurityGroupIds=[input_security_group_ids], DryRun=input_dry_run)",
+    "completion_normalized": "ec2.apply_security_groups_to_client_vpn_target_network(ClientVpnEndpointId=input_client_vpn_endpoint_id, VpcId=input_vpc_id, SecurityGroupIds=[input_security_group_ids], DryRun=input_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\ninput_client_vpn_endpoint_id = \"example-id-3\"\ninput_vpc_id = \"example-id-3\"\ninput_security_group_ids = \"example-3\"\ninput_dry_run = \"example-3\"\n\n# Return the response from calling `apply_security_groups_to_client_vpn_target_network` on the AWS ec2 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.apply_security_groups_to_client_vpn_target_network(ClientVpnEndpointId=input_client_vpn_endpoint_id, VpcId=input_vpc_id, SecurityGroupIds=[input_security_group_ids], DryRun=input_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.apply_security_groups_to_client_vpn_target_network",
+          [
+            "ClientVpnEndpointId",
+            "VpcId",
+            "SecurityGroupIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.71476984024048,
+      "done_reason": "stop",
+      "eval_count": 48,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.apply_security_groups_to_client_vpn_target_network",
+        [
+          "ClientVpnEndpointId",
+          "VpcId",
+          "SecurityGroupIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.716043710708618,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_reserved_instances_listing_03905_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_reserved_instances_listing",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nreserved_instances_id = \"example-id-0\"\ninstance_count = 1\nprice_schedules = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_reserved_instances_listing` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_reserved_instances_listing\nRequired parameters:\n- ReservedInstancesId\n- InstanceCount\n- PriceSchedules\n- ClientToken\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nreserved_instances_id = \"example-id-0\"\ninstance_count = 1\nprice_schedules = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_reserved_instances_listing` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_reserved_instances_listing(ReservedInstancesId=reserved_instances_id, InstanceCount=instance_count, PriceSchedules=price_schedules, ClientToken=client_token)",
+    "completion_normalized": "ec2.create_reserved_instances_listing(ReservedInstancesId=reserved_instances_id, InstanceCount=instance_count, PriceSchedules=price_schedules, ClientToken=client_token)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nreserved_instances_id = \"example-id-0\"\ninstance_count = 1\nprice_schedules = \"example-0\"\nclient_token = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_reserved_instances_listing` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_reserved_instances_listing(ReservedInstancesId=reserved_instances_id, InstanceCount=instance_count, PriceSchedules=price_schedules, ClientToken=client_token)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_reserved_instances_listing",
+          [
+            "ReservedInstancesId",
+            "InstanceCount",
+            "PriceSchedules",
+            "ClientToken"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 21.883409023284912,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 247
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_reserved_instances_listing",
+        [
+          "ReservedInstancesId",
+          "InstanceCount",
+          "PriceSchedules",
+          "ClientToken"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 21.884156942367554,
+    "backend": "ollama"
+  }
+}

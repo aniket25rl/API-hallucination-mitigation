@@ -1,0 +1,53 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_global_cluster_282",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_global_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nglobal_cluster_identifier = \"example\"\n\n# Call the AWS rds API to perform `delete_global_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "rds.delete_global_cluster(GlobalClusterIdentifier=global_cluster_identifier)\n",
+    "completion_normalized": "rds.delete_global_cluster(GlobalClusterIdentifier=global_cluster_identifier)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nglobal_cluster_identifier = \"example\"\n\n# Call the AWS rds API to perform `delete_global_cluster` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_global_cluster(GlobalClusterIdentifier=global_cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.delete_global_cluster",
+          [
+            "GlobalClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 2.8083369731903076,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 237
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_global_cluster",
+        [
+          "GlobalClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.8089661598205566,
+    "backend": "ollama"
+  }
+}

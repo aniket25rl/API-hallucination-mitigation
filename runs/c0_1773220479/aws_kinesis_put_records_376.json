@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_kinesis_put_records_376",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kinesis",
+    "target_api": "kinesis.put_records",
+    "prompt": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords = \"example\"\n\n# Call the AWS kinesis API to perform `put_records` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "response = kinesis.put_records(\n    Records=[\n        {\n            'Data': records,\n            'PartitionKey': 'string'\n        },\n    ],\n    StreamName='string'\n)\n",
+    "completion_normalized": "kinesis.put_records(\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords = \"example\"\n\n# Call the AWS kinesis API to perform `put_records` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.put_records(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.189641952514648,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 236
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.989979028701782,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = kinesis.put_records(\n    Records=[\n        {\n            'Data': records,\n            'PartitionKey': 'string'\n        },\n    ],\n    StreamName='string'\n)\n",
+    "completion_normalized": "kinesis.put_records(\n",
+    "full_code": "import boto3\n\nkinesis = boto3.client(\"kinesis\")\n\nrecords = \"example\"\n\n# Call the AWS kinesis API to perform `put_records` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kinesis.put_records(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.799576759338379,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 305
+    }
+  }
+}

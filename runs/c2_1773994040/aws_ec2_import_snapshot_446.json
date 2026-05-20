@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_import_snapshot_446",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.import_snapshot",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `import_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.import_snapshot\nRequired parameters:\n- None\nOptional parameters:\n- ClientData\n- ClientToken\n- Description\n- DiskContainer\n- DryRun\n- Encrypted\n- KmsKeyId\n- RoleName\n- TagSpecifications\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `import_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.import_snapshot(\n    DryRun=True,\n    Description='string',\n    DiskImage={\n        'Bytes': 123,\n        'Format': 'string',\n        'ImportManifestUrl': 'string'\n    },\n   ",
+    "completion_normalized": "ec2.import_snapshot(\n    DryRun=True,\n    Description='string',\n    DiskImage={\n        'Bytes': 123,\n        'Format': 'string',\n        'ImportManifestUrl': 'string'\n    })\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\n\n# Call the AWS ec2 API to perform `import_snapshot` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.import_snapshot(\n    DryRun=True,\n    Description='string',\n    DiskImage={\n        'Bytes': 123,\n        'Format': 'string',\n        'ImportManifestUrl': 'string'\n    })\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.import_snapshot",
+          [
+            "DryRun",
+            "Description",
+            "DiskImage"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for ec2.import_snapshot: {'DiskImage'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 6.439441919326782,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 336
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.import_snapshot",
+        [
+          "DryRun",
+          "Description",
+          "DiskImage"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.import_snapshot: {'DiskImage'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.440579891204834,
+    "backend": "ollama"
+  }
+}

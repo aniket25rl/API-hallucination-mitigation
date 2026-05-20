@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_coip_pool_04886_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_coip_pool",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_coip_pool` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_coip_pool` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_coip_pool(DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)",
+    "completion_normalized": "ec2.create_coip_pool(DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_coip_pool` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_coip_pool(DryRun=arg_dry_run, TagSpecifications=arg_tag_specifications)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_coip_pool",
+          [
+            "DryRun",
+            "TagSpecifications"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_coip_pool: {'LocalGatewayRouteTableId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.38354778289795,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 179
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_coip_pool",
+        [
+          "LocalGatewayRouteTableId",
+          "TagSpecifications",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 29.190593957901,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.create_coip_pool(LocalGatewayRouteTableId=arg_local_gateway_route_table_id, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.create_coip_pool(LocalGatewayRouteTableId=arg_local_gateway_route_table_id, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_id = \"example-id-1\"\narg_tag_specifications = [{\"Key\": \"env\", \"Value\": \"dev\"}]\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `create_coip_pool` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_coip_pool(LocalGatewayRouteTableId=arg_local_gateway_route_table_id, TagSpecifications=arg_tag_specifications, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_coip_pool",
+          [
+            "LocalGatewayRouteTableId",
+            "TagSpecifications",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.805020809173584,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 318
+    }
+  }
+}

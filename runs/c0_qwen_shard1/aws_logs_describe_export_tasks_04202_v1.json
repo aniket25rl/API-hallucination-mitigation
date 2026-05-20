@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_describe_export_tasks_04202_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.describe_export_tasks",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_task_id = \"example-id-1\"\narg_status_code = \"example-1\"\n\n# Use the existing logs client to invoke `describe_export_tasks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_task_id = \"example-id-1\"\narg_status_code = \"example-1\"\n\n# Use the existing logs client to invoke `describe_export_tasks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.describe_export_tasks(exportTaskIds=[arg_task_id])",
+    "completion_normalized": "logs.describe_export_tasks(exportTaskIds=[arg_task_id])\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\narg_task_id = \"example-id-1\"\narg_status_code = \"example-1\"\n\n# Use the existing logs client to invoke `describe_export_tasks` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.describe_export_tasks(exportTaskIds=[arg_task_id])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.describe_export_tasks",
+          [
+            "exportTaskIds"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.describe_export_tasks: {'exportTaskIds'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.357117891311646,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.describe_export_tasks",
+        [
+          "exportTaskIds"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for logs.describe_export_tasks: {'exportTaskIds'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 12.357707023620605,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_sns_verify_sms_sandbox_phone_number_121",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.verify_sms_sandbox_phone_number",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number = \"example\"\none_time_password = \"example\"\n\n# Call the AWS sns API to perform `verify_sms_sandbox_phone_number` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sns.verify_sms_sandbox_phone_number(PhoneNumber=phone_number)",
+  "completion_normalized": "sns.verify_sms_sandbox_phone_number(PhoneNumber=phone_number)\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nphone_number = \"example\"\none_time_password = \"example\"\n\n# Call the AWS sns API to perform `verify_sms_sandbox_phone_number` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.verify_sms_sandbox_phone_number(PhoneNumber=phone_number)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "sns.verify_sms_sandbox_phone_number",
+        [
+          "PhoneNumber"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sns.verify_sms_sandbox_phone_number: {'OneTimePassword'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.6799659729003906,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 14,
+    "prompt_eval_count": 113
+  }
+}

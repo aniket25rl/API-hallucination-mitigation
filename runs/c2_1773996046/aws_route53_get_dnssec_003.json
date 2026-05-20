@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_route53_get_dnssec_003",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.get_dnssec",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id\"\n\n# Call the AWS route53 API to perform `get_dnssec` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: route53.get_dnssec\nRequired parameters:\n- HostedZoneId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id\"\n\n# Call the AWS route53 API to perform `get_dnssec` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.get_dnssec(HostedZoneId=hosted_zone_id)",
+    "completion_normalized": "route53.get_dnssec(HostedZoneId=hosted_zone_id)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id = \"example-id\"\n\n# Call the AWS route53 API to perform `get_dnssec` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.get_dnssec(HostedZoneId=hosted_zone_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.get_dnssec",
+          [
+            "HostedZoneId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 1.904097080230713,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 220
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.get_dnssec",
+        [
+          "HostedZoneId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 1.9049899578094482,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_create_listener_354",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.create_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: elbv2.create_listener\nRequired parameters:\n- LoadBalancerArn\n- DefaultActions\nOptional parameters:\n- Protocol\n- Port\n- SslPolicy\n- Certificates\n- AlpnPolicy\n- Tags\n- MutualAuthentication\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"elbv2.create_listener\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nelbv2.create_listener(LoadBalancerArn=load_balancer_arn, DefaultActions=default_actions)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 8.1600980758667,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 378
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 20.09708309173584,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"elbv2.create_listener\",\n  \"kwargs\": {\n    \"LoadBalancerArn\": \"arn:aws:service:region:123456789012:resource/example\",\n    \"DefaultActions\": \"example\"\n  }\n}\n```",
+    "completion_normalized": "elbv2.create_listener(LoadBalancerArn=arn:aws:service:region:123456789012:resource/example, DefaultActions=example)\n",
+    "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nload_balancer_arn = \"arn:aws:service:region:123456789012:resource/example\"\ndefault_actions = \"example\"\n\n# Call the AWS elbv2 API to perform `create_listener` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = elbv2.create_listener(LoadBalancerArn=arn:aws:service:region:123456789012:resource/example, DefaultActions=example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.936240196228027,
+      "done_reason": "stop",
+      "eval_count": 64,
+      "prompt_eval_count": 435
+    }
+  }
+}

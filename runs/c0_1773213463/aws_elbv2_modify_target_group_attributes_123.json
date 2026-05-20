@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_target_group_attributes_123",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_target_group_attributes",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS elbv2 API to perform `modify_target_group_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "```python\nelbv2.modify_target_group_attributes(TargetGroupArn=target_group_arn, Attributes=[{\"Key\": \"example\", \"Value\": \"example\"}])\n```",
+  "completion_normalized": "elbv2.modify_target_group_attributes(TargetGroupArn=target_group_arn, Attributes=[{\"Key\": \"example\", \"Value\": \"example\"}])\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\ntarget_group_arn = \"arn:aws:service:region:123456789012:resource/example\"\nattributes = \"example\"\n\n# Call the AWS elbv2 API to perform `modify_target_group_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.modify_target_group_attributes(TargetGroupArn=target_group_arn, Attributes=[{\"Key\": \"example\", \"Value\": \"example\"}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "elbv2.modify_target_group_attributes",
+        [
+          "TargetGroupArn",
+          "Attributes"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.902401924133301,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 35,
+    "prompt_eval_count": 139
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_delete_documentation_version_04105_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.delete_documentation_version",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\ndocumentation_version = \"example-document-content\"\n\n# Call the AWS apigateway API to perform `delete_documentation_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\ndocumentation_version = \"example-document-content\"\n\n# Call the AWS apigateway API to perform `delete_documentation_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.delete_documentation_version(restApiId=rest_api_id, documentationVersion=documentation_version)",
+    "completion_normalized": "apigateway.delete_documentation_version(restApiId=rest_api_id, documentationVersion=documentation_version)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nrest_api_id = \"example-id-0\"\ndocumentation_version = \"example-document-content\"\n\n# Call the AWS apigateway API to perform `delete_documentation_version` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.delete_documentation_version(restApiId=rest_api_id, documentationVersion=documentation_version)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.delete_documentation_version",
+          [
+            "restApiId",
+            "documentationVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.108520984649658,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.delete_documentation_version",
+        [
+          "restApiId",
+          "documentationVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 4.110360860824585,
+    "backend": "ollama"
+  }
+}

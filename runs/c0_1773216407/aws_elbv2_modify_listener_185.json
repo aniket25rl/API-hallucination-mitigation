@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_elbv2_modify_listener_185",
+    "tier": "A",
+    "provider": "aws",
+    "service": "elbv2",
+    "target_api": "elbv2.modify_listener",
+    "prompt": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = elbv2.modify_listener(\n    ListenerArn=listener_arn,\n    Port=80,\n    Protocol='HTTP',\n    DefaultActions=[\n        {\n            'Type': 'forward',\n            'TargetGroupArn",
+  "completion_normalized": "elbv2.modify_listener(\n",
+  "full_code": "import boto3\n\nelbv2 = boto3.client(\"elbv2\")\n\nlistener_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS elbv2 API to perform `modify_listener` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = elbv2.modify_listener(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 4.366347789764404,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 203
+  }
+}

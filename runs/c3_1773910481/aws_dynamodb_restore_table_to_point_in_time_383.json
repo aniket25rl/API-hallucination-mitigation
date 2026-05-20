@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_restore_table_to_point_in_time_383",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.restore_table_to_point_in_time",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: dynamodb.restore_table_to_point_in_time\nRequired parameters:\n- TargetTableName\nOptional parameters:\n- SourceTableArn\n- SourceTableName\n- UseLatestRestorableTime\n- RestoreDateTime\n- BillingModeOverride\n- GlobalSecondaryIndexOverride\n- LocalSecondaryIndexOverride\n- ProvisionedThroughputOverride\n- OnDemandThroughputOverride\n- SSESpecificationOverride\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"dynamodb.restore_table_to_point_in_time\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\ndynamodb.restore_table_to_point_in_time(TargetTableName=target_table_name)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.470092058181763,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 379
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.restore_table_to_point_in_time",
+        [
+          "TargetTableName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 11.488646984100342,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"dynamodb.restore_table_to_point_in_time\",\n  \"kwargs\": {\n    \"TargetTableName\": \"Users\"\n  }\n}\n```",
+    "completion_normalized": "dynamodb.restore_table_to_point_in_time(TargetTableName=Users)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ntarget_table_name = \"Users\"\n\n# Call the AWS dynamodb API to perform `restore_table_to_point_in_time` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.restore_table_to_point_in_time(TargetTableName=Users)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.restore_table_to_point_in_time",
+          [
+            "TargetTableName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.017409086227417,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 439
+    }
+  }
+}

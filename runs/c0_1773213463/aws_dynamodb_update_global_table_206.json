@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_update_global_table_206",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.update_global_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nglobal_table_name = \"Users\"\nreplica_updates = \"example\"\n\n# Call the AWS dynamodb API to perform `update_global_table` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "dynamodb.update_global_table(GlobalTableName=global_table_name, ReplicaUpdates=[{'Create': {'RegionName': replica_updates}}])",
+  "completion_normalized": "dynamodb.update_global_table(GlobalTableName=global_table_name, ReplicaUpdates=[{'Create': {'RegionName': replica_updates}}])\n",
+  "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nglobal_table_name = \"Users\"\nreplica_updates = \"example\"\n\n# Call the AWS dynamodb API to perform `update_global_table` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = dynamodb.update_global_table(GlobalTableName=global_table_name, ReplicaUpdates=[{'Create': {'RegionName': replica_updates}}])\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.update_global_table",
+        [
+          "GlobalTableName",
+          "ReplicaUpdates"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.466209888458252,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 114
+  }
+}

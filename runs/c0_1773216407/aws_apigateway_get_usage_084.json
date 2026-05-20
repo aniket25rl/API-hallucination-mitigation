@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_usage_084",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_usage",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id\"\nstart_date = \"example\"\nend_date = \"example\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = apigateway.get_usage(usagePlanId=usage_plan_id, startDate=start_date, endDate=end_date)\n",
+  "completion_normalized": "apigateway.get_usage(usagePlanId=usage_plan_id, startDate=start_date, endDate=end_date)\n",
+  "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\nusage_plan_id = \"example-id\"\nstart_date = \"example\"\nend_date = \"example\"\n\n# Call the AWS apigateway API to perform `get_usage` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_usage(usagePlanId=usage_plan_id, startDate=start_date, endDate=end_date)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.get_usage",
+        [
+          "usagePlanId",
+          "startDate",
+          "endDate"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.3570120334625244,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 36,
+    "prompt_eval_count": 198
+  }
+}

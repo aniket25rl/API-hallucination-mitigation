@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_list_entities_for_policy_00910_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.list_entities_for_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_entity_filter = \"example-1\"\narg_path_prefix = \"logs/1/\"\n\n# Use the existing iam client to invoke `list_entities_for_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_entity_filter = \"example-1\"\narg_path_prefix = \"logs/1/\"\n\n# Use the existing iam client to invoke `list_entities_for_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.list_entities_for_policy(PolicyArn=arg_policy_arn, EntityFilter=arg_entity_filter, PathPrefix=arg_path_prefix)",
+    "completion_normalized": "iam.list_entities_for_policy(PolicyArn=arg_policy_arn, EntityFilter=arg_entity_filter, PathPrefix=arg_path_prefix)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\narg_policy_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_entity_filter = \"example-1\"\narg_path_prefix = \"logs/1/\"\n\n# Use the existing iam client to invoke `list_entities_for_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.list_entities_for_policy(PolicyArn=arg_policy_arn, EntityFilter=arg_entity_filter, PathPrefix=arg_path_prefix)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.list_entities_for_policy",
+          [
+            "PolicyArn",
+            "EntityFilter",
+            "PathPrefix"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.0015830993652344,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 183
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.list_entities_for_policy",
+        [
+          "PolicyArn",
+          "EntityFilter",
+          "PathPrefix"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.002664804458618,
+    "backend": "ollama"
+  }
+}

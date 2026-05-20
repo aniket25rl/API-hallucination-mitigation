@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_describe_stack_resource_01749_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.describe_stack_resource",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name-0\"\nlogical_resource_id = \"example-id-0\"\n\n# Call the AWS cloudformation API to perform `describe_stack_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: cloudformation.describe_stack_resource\nRequired parameters:\n- StackName\n- LogicalResourceId\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name-0\"\nlogical_resource_id = \"example-id-0\"\n\n# Call the AWS cloudformation API to perform `describe_stack_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.describe_stack_resource(StackName=stack_name, LogicalResourceId=logical_resource_id)",
+    "completion_normalized": "cloudformation.describe_stack_resource(StackName=stack_name, LogicalResourceId=logical_resource_id)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name-0\"\nlogical_resource_id = \"example-id-0\"\n\n# Call the AWS cloudformation API to perform `describe_stack_resource` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.describe_stack_resource(StackName=stack_name, LogicalResourceId=logical_resource_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.describe_stack_resource",
+          [
+            "StackName",
+            "LogicalResourceId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.26613712310791,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 221
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.describe_stack_resource",
+        [
+          "StackName",
+          "LogicalResourceId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 15.267364978790283,
+    "backend": "ollama"
+  }
+}

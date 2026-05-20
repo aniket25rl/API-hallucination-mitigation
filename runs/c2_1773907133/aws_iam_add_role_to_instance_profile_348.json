@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_iam_add_role_to_instance_profile_348",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.add_role_to_instance_profile",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name\"\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `add_role_to_instance_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: iam.add_role_to_instance_profile\nRequired parameters:\n- InstanceProfileName\n- RoleName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name\"\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `add_role_to_instance_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.add_role_to_instance_profile(InstanceProfileName=instance_profile_name, RoleName=role_name)\n",
+    "completion_normalized": "iam.add_role_to_instance_profile(InstanceProfileName=instance_profile_name, RoleName=role_name)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninstance_profile_name = \"example-name\"\nrole_name = \"example-name\"\n\n# Call the AWS iam API to perform `add_role_to_instance_profile` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.add_role_to_instance_profile(InstanceProfileName=instance_profile_name, RoleName=role_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.add_role_to_instance_profile",
+          [
+            "InstanceProfileName",
+            "RoleName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.239386796951294,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 342
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.add_role_to_instance_profile",
+        [
+          "InstanceProfileName",
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.24019718170166,
+    "backend": "ollama"
+  }
+}

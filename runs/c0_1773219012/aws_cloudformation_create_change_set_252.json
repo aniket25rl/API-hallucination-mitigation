@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_change_set_252",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_change_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "attempt1": {
+    "completion_raw": "cloudformation.create_change_set(StackName=stack_name, ChangeSetName=change_set_name)",
+    "completion_normalized": "cloudformation.create_change_set(StackName=stack_name, ChangeSetName=change_set_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_name = \"example-name\"\nchange_set_name = \"example-name\"\n\n# Call the AWS cloudformation API to perform `create_change_set` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_change_set(StackName=stack_name, ChangeSetName=change_set_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.create_change_set",
+          [
+            "StackName",
+            "ChangeSetName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.4042460918426514,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.create_change_set",
+        [
+          "StackName",
+          "ChangeSetName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 2.405117988586426,
+    "backend": "ollama"
+  }
+}

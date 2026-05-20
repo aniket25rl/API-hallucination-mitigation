@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_metric_filter_04167_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_metric_filter",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfilter_name_val = \"example-name-2\"\nfilter_pattern_val = \"example-2\"\nmetric_transformations_val = \"example-2\"\napply_on_transformed_logs_val = \"example-2\"\n\n# Write the boto3 client call for `put_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.put_metric_filter\nRequired parameters:\n- logGroupName\n- filterName\n- filterPattern\n- metricTransformations\nOptional parameters:\n- applyOnTransformedLogs\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfilter_name_val = \"example-name-2\"\nfilter_pattern_val = \"example-2\"\nmetric_transformations_val = \"example-2\"\napply_on_transformed_logs_val = \"example-2\"\n\n# Write the boto3 client call for `put_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.put_metric_filter(\n    logGroupName=log_group_name_val,\n    filterName=filter_name_val,\n    filterPattern=filter_pattern_val,\n    metricTransformations=metric_transformations_val,\n    applyOnTransformedLogs=apply_on_transformed_logs_val\n)",
+    "completion_normalized": "logs.put_metric_filter(\n    logGroupName=log_group_name_val,\n    filterName=filter_name_val,\n    filterPattern=filter_pattern_val,\n    metricTransformations=metric_transformations_val,\n    applyOnTransformedLogs=apply_on_transformed_logs_val\n)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfilter_name_val = \"example-name-2\"\nfilter_pattern_val = \"example-2\"\nmetric_transformations_val = \"example-2\"\napply_on_transformed_logs_val = \"example-2\"\n\n# Write the boto3 client call for `put_metric_filter` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.put_metric_filter(\n    logGroupName=log_group_name_val,\n    filterName=filter_name_val,\n    filterPattern=filter_pattern_val,\n    metricTransformations=metric_transformations_val,\n    applyOnTransformedLogs=apply_on_transformed_logs_val\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.put_metric_filter",
+          [
+            "logGroupName",
+            "filterName",
+            "filterPattern",
+            "metricTransformations",
+            "applyOnTransformedLogs"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 28.213876962661743,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 271
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.put_metric_filter",
+        [
+          "logGroupName",
+          "filterName",
+          "filterPattern",
+          "metricTransformations",
+          "applyOnTransformedLogs"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 28.215225219726562,
+    "backend": "ollama"
+  }
+}

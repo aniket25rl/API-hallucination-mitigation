@@ -1,0 +1,93 @@
+{
+  "task": {
+    "task_id": "aws_events_describe_endpoint_02808_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "events",
+    "target_api": "events.describe_endpoint",
+    "prompt": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `describe_endpoint` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `describe_endpoint` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "events.describe_endpoint(EndpointName=input_name, HomeRegion=input_home_region)",
+    "completion_normalized": "events.describe_endpoint(EndpointName=input_name, HomeRegion=input_home_region)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `describe_endpoint` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.describe_endpoint(EndpointName=input_name, HomeRegion=input_home_region)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.describe_endpoint",
+          [
+            "EndpointName",
+            "HomeRegion"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.describe_endpoint: {'Name'}",
+        "Invalid params for events.describe_endpoint: {'EndpointName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.974433183670044,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "events.describe_endpoint",
+        [
+          "EndpointName",
+          "HomeRegion"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for events.describe_endpoint: {'Name'}",
+      "Invalid params for events.describe_endpoint: {'EndpointName'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 26.189136743545532,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "events.describe_endpoint(EndpointName=input_name, HomeRegion=input_home_region)",
+    "completion_normalized": "events.describe_endpoint(EndpointName=input_name, HomeRegion=input_home_region)\n",
+    "full_code": "import boto3\n\nevents = boto3.client(\"events\")\n\ninput_name = \"example-name-3\"\ninput_home_region = \"example-3\"\n\n# Return the response from calling `describe_endpoint` on the AWS events client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = events.describe_endpoint(EndpointName=input_name, HomeRegion=input_home_region)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "events.describe_endpoint",
+          [
+            "EndpointName",
+            "HomeRegion"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for events.describe_endpoint: {'Name'}",
+        "Invalid params for events.describe_endpoint: {'EndpointName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.21244192123413,
+      "done_reason": "stop",
+      "eval_count": 16,
+      "prompt_eval_count": 274
+    }
+  }
+}

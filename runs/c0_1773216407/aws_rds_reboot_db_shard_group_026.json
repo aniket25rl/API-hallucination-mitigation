@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_rds_reboot_db_shard_group_026",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.reboot_db_shard_group",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_shard_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.reboot_db_shard_group(DBShardGroupName=dbshard_group_identifier)\n",
+  "completion_normalized": "rds.reboot_db_shard_group(DBShardGroupName=dbshard_group_identifier)\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbshard_group_identifier = \"example\"\n\n# Call the AWS rds API to perform `reboot_db_shard_group` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.reboot_db_shard_group(DBShardGroupName=dbshard_group_identifier)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.reboot_db_shard_group",
+        [
+          "DBShardGroupName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for rds.reboot_db_shard_group: {'DBShardGroupIdentifier'}",
+      "Invalid params for rds.reboot_db_shard_group: {'DBShardGroupName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.033317804336548,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 28,
+    "prompt_eval_count": 181
+  }
+}

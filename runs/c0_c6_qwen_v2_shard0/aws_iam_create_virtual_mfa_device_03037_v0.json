@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_iam_create_virtual_mfa_device_03037_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.create_virtual_mfa_device",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nvirtual_mfadevice_name = \"example-name-0\"\npath = \"example-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `create_virtual_mfa_device` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\nvirtual_mfadevice_name = \"example-name-0\"\npath = \"example-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `create_virtual_mfa_device` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.create_virtual_mfa_device(VirtualMFADeviceName=virtual_mfadevice_name, Path=path, Tags=tags)",
+    "completion_normalized": "iam.create_virtual_mfa_device(VirtualMFADeviceName=virtual_mfadevice_name, Path=path, Tags=tags)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nvirtual_mfadevice_name = \"example-name-0\"\npath = \"example-0\"\ntags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Call the AWS iam API to perform `create_virtual_mfa_device` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.create_virtual_mfa_device(VirtualMFADeviceName=virtual_mfadevice_name, Path=path, Tags=tags)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.create_virtual_mfa_device",
+          [
+            "VirtualMFADeviceName",
+            "Path",
+            "Tags"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.540235042572021,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.create_virtual_mfa_device",
+        [
+          "VirtualMFADeviceName",
+          "Path",
+          "Tags"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.54139494895935,
+    "backend": "ollama"
+  }
+}

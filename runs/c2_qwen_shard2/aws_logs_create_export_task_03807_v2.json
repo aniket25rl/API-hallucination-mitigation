@@ -1,0 +1,71 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_export_task_03807_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_export_task",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfrom_val = \"example-2\"\nto_val = \"example-2\"\ndestination_val = \"example-2\"\ntask_name_val = \"example-name-2\"\nlog_stream_name_prefix_val = \"logs/2/\"\n\n# Write the boto3 client call for `create_export_task` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.create_export_task\nRequired parameters:\n- logGroupName\n- from\n- to\n- destination\nOptional parameters:\n- taskName\n- logStreamNamePrefix\n- destinationPrefix\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfrom_val = \"example-2\"\nto_val = \"example-2\"\ndestination_val = \"example-2\"\ntask_name_val = \"example-name-2\"\nlog_stream_name_prefix_val = \"logs/2/\"\n\n# Write the boto3 client call for `create_export_task` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.create_export_task(logGroupName=log_group_name_val, from_=from_val, to=to_val, destination=destination_val, taskName=task_name_val, logStreamNamePrefix=log_stream_name_prefix_val)",
+    "completion_normalized": "logs.create_export_task(logGroupName=log_group_name_val, from_=from_val, to=to_val, destination=destination_val, taskName=task_name_val, logStreamNamePrefix=log_stream_name_prefix_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_name_val = \"/aws/lambda/my-function-2\"\nfrom_val = \"example-2\"\nto_val = \"example-2\"\ndestination_val = \"example-2\"\ntask_name_val = \"example-name-2\"\nlog_stream_name_prefix_val = \"logs/2/\"\n\n# Write the boto3 client call for `create_export_task` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_export_task(logGroupName=log_group_name_val, from_=from_val, to=to_val, destination=destination_val, taskName=task_name_val, logStreamNamePrefix=log_stream_name_prefix_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.create_export_task",
+          [
+            "logGroupName",
+            "from_",
+            "to",
+            "destination",
+            "taskName",
+            "logStreamNamePrefix"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.create_export_task: {'from'}",
+        "Invalid params for logs.create_export_task: {'from_'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.077605962753296,
+      "done_reason": "stop",
+      "eval_count": 44,
+      "prompt_eval_count": 278
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.create_export_task",
+        [
+          "logGroupName",
+          "from_",
+          "to",
+          "destination",
+          "taskName",
+          "logStreamNamePrefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.create_export_task: {'from'}",
+      "Invalid params for logs.create_export_task: {'from_'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.079163789749146,
+    "backend": "ollama"
+  }
+}

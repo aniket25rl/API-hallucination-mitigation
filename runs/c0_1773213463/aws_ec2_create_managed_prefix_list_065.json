@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_managed_prefix_list_065",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_managed_prefix_list",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nprefix_list_name = \"example-name\"\nmax_entries = \"example\"\naddress_family = \"example\"\n\n# Call the AWS ec2 API to perform `create_managed_prefix_list` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nec2.create_managed_prefix_list(PrefixListName=prefix_list_name, MaxEntries=max_entries, AddressFamily=address_family)\n```",
+  "completion_normalized": "ec2.create_managed_prefix_list(PrefixListName=prefix_list_name, MaxEntries=max_entries, AddressFamily=address_family)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nprefix_list_name = \"example-name\"\nmax_entries = \"example\"\naddress_family = \"example\"\n\n# Call the AWS ec2 API to perform `create_managed_prefix_list` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_managed_prefix_list(PrefixListName=prefix_list_name, MaxEntries=max_entries, AddressFamily=address_family)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_managed_prefix_list",
+        [
+          "PrefixListName",
+          "MaxEntries",
+          "AddressFamily"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 2.146595001220703,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 31,
+    "prompt_eval_count": 121
+  }
+}

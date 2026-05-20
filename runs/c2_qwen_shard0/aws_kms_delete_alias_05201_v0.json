@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_kms_delete_alias_05201_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.delete_alias",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name-0\"\n\n# Call the AWS kms API to perform `delete_alias` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: kms.delete_alias\nRequired parameters:\n- AliasName\nOptional parameters:\n- None\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name-0\"\n\n# Call the AWS kms API to perform `delete_alias` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "kms.delete_alias(AliasName=alias_name)",
+    "completion_normalized": "kms.delete_alias(AliasName=alias_name)\n",
+    "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name-0\"\n\n# Call the AWS kms API to perform `delete_alias` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = kms.delete_alias(AliasName=alias_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "kms.delete_alias",
+          [
+            "AliasName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.509958744049072,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 203
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.delete_alias",
+        [
+          "AliasName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.511080265045166,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_fleets_07021_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_fleets",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfleet_ids = \"example-0\"\nterminate_instances = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `delete_fleets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfleet_ids = \"example-0\"\nterminate_instances = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `delete_fleets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_fleets(FleetIds=[fleet_ids], DryRun=dry_run)",
+    "completion_normalized": "ec2.delete_fleets(FleetIds=[fleet_ids], DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nfleet_ids = \"example-0\"\nterminate_instances = \"example-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `delete_fleets` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_fleets(FleetIds=[fleet_ids], DryRun=dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.delete_fleets",
+          [
+            "FleetIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.delete_fleets: {'TerminateInstances'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.807021141052246,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 162
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.delete_fleets",
+        [
+          "FleetIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.delete_fleets: {'TerminateInstances'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.80777597427368,
+    "backend": "ollama"
+  }
+}

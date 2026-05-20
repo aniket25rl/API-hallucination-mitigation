@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_iam_get_role_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.get_role",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"MyRole\"\n\n# Get details for the role.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = "
+  },
+  "completion_raw": "response = iam.get_role(RoleName=role_name)",
+  "completion_normalized": "iam.get_role(RoleName=role_name)\n",
+  "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\nrole_name = \"MyRole\"\n\n# Get details for the role.\n# IMPORTANT:\n# Output exactly ONE Python line that completes `response = ...`\n# Only output the expression on the right side of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = iam.get_role(RoleName=role_name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "iam.get_role",
+        [
+          "RoleName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: iam.get_role"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.1681971549987793,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 12,
+    "prompt_eval_count": 107
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_sns_set_sms_attributes_066",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sns",
+    "target_api": "sns.set_sms_attributes",
+    "prompt": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "sns.set_sms_attributes(SMSAttributes={\"DefaultSMSType\": attributes})",
+  "completion_normalized": "sns.set_sms_attributes(SMSAttributes={\"DefaultSMSType\": attributes})\n",
+  "full_code": "import boto3\n\nsns = boto3.client(\"sns\")\n\nattributes = \"example\"\n\n# Call the AWS sns API to perform `set_sms_attributes` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = sns.set_sms_attributes(SMSAttributes={\"DefaultSMSType\": attributes})\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "sns.set_sms_attributes",
+        [
+          "SMSAttributes"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for sns.set_sms_attributes: {'attributes'}",
+      "Invalid params for sns.set_sms_attributes: {'SMSAttributes'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.402857780456543,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 16,
+    "prompt_eval_count": 102
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_function_configuration_04326_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_function_configuration",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_role = \"example-1\"\narg_handler = \"example-1\"\n\n# Use the existing lambda client to invoke `update_function_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_role = \"example-1\"\narg_handler = \"example-1\"\n\n# Use the existing lambda client to invoke `update_function_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_function_configuration(FunctionName=arg_function_name, Role=arg_role, Handler=arg_handler)",
+    "completion_normalized": "lam.update_function_configuration(FunctionName=arg_function_name, Role=arg_role, Handler=arg_handler)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\narg_function_name = \"my-function-1\"\narg_role = \"example-1\"\narg_handler = \"example-1\"\n\n# Use the existing lambda client to invoke `update_function_configuration` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_function_configuration(FunctionName=arg_function_name, Role=arg_role, Handler=arg_handler)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_function_configuration",
+          [
+            "FunctionName",
+            "Role",
+            "Handler"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.99793004989624,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 160
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_function_configuration",
+        [
+          "FunctionName",
+          "Role",
+          "Handler"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 12.998524904251099,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_put_resource_policy_06614_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.put_resource_policy",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_expected_revision_id = \"example-id-1\"\narg_confirm_remove_self_resource_access = \"example-1\"\n\n# Use the existing dynamodb client to invoke `put_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_expected_revision_id = \"example-id-1\"\narg_confirm_remove_self_resource_access = \"example-1\"\n\n# Use the existing dynamodb client to invoke `put_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.put_resource_policy(\n    ResourceArn=arg_resource_arn,\n    Policy=arg_policy,\n    ExpectedRevisionId=arg_expected_revision_id,\n    ConfirmRemoveSelfResourceAccess=arg_confirm_remove_self_resource_access\n)",
+    "completion_normalized": "dynamodb.put_resource_policy(\n    ResourceArn=arg_resource_arn,\n    Policy=arg_policy,\n    ExpectedRevisionId=arg_expected_revision_id,\n    ConfirmRemoveSelfResourceAccess=arg_confirm_remove_self_resource_access\n)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\narg_resource_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_policy = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\narg_expected_revision_id = \"example-id-1\"\narg_confirm_remove_self_resource_access = \"example-1\"\n\n# Use the existing dynamodb client to invoke `put_resource_policy` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.put_resource_policy(\n    ResourceArn=arg_resource_arn,\n    Policy=arg_policy,\n    ExpectedRevisionId=arg_expected_revision_id,\n    ConfirmRemoveSelfResourceAccess=arg_confirm_remove_self_resource_access\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.put_resource_policy",
+          [
+            "ResourceArn",
+            "Policy",
+            "ExpectedRevisionId",
+            "ConfirmRemoveSelfResourceAccess"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.71710228919983,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 213
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.put_resource_policy",
+        [
+          "ResourceArn",
+          "Policy",
+          "ExpectedRevisionId",
+          "ConfirmRemoveSelfResourceAccess"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 18.71842908859253,
+    "backend": "ollama"
+  }
+}

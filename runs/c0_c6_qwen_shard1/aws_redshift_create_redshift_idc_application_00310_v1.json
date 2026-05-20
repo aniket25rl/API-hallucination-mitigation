@@ -1,0 +1,82 @@
+{
+  "task": {
+    "task_id": "aws_redshift_create_redshift_idc_application_00310_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.create_redshift_idc_application",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_idc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_redshift_idc_application_name = \"example-name-1\"\narg_idc_display_name = \"example-name-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_identity_namespace = \"example-1\"\narg_authorized_token_issuer_list = \"example-1\"\n\n# Use the existing redshift client to invoke `create_redshift_idc_application` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_idc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_redshift_idc_application_name = \"example-name-1\"\narg_idc_display_name = \"example-name-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_identity_namespace = \"example-1\"\narg_authorized_token_issuer_list = \"example-1\"\n\n# Use the existing redshift client to invoke `create_redshift_idc_application` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.create_redshift_idc_application(\n    IdcInstanceArn=arg_idc_instance_arn,\n    RedshiftIdcApplicationName=arg_redshift_idc_application_name,\n    IdcDisplayName=arg_idc_display_name,\n    IamRoleArn=arg_iam_role_arn,\n    Identity",
+    "completion_normalized": "redshift.create_redshift_idc_application(\n    IdcInstanceArn=arg_idc_instance_arn,\n    RedshiftIdcApplicationName=arg_redshift_idc_application_name,\n    IdcDisplayName=arg_idc_display_name,\n    IamRoleArn=arg_iam_role_arn,\n    Identity)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_idc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_redshift_idc_application_name = \"example-name-1\"\narg_idc_display_name = \"example-name-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_identity_namespace = \"example-1\"\narg_authorized_token_issuer_list = \"example-1\"\n\n# Use the existing redshift client to invoke `create_redshift_idc_application` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_redshift_idc_application(\n    IdcInstanceArn=arg_idc_instance_arn,\n    RedshiftIdcApplicationName=arg_redshift_idc_application_name,\n    IdcDisplayName=arg_idc_display_name,\n    IamRoleArn=arg_iam_role_arn,\n    Identity)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.897259950637817,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 252
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.create_redshift_idc_application",
+        [
+          "IdcInstanceArn",
+          "RedshiftIdcApplicationName",
+          "IdcDisplayName",
+          "IamRoleArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 33.85844922065735,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = redshift.create_redshift_idc_application(\n    IdcInstanceArn=arg_idc_instance_arn,\n    RedshiftIdcApplicationName=arg_redshift_idc_application_name,\n    IdcDisplayName=arg_idc_display_name,\n    IamRoleArn=arg_iam_role_arn,\n",
+    "completion_normalized": "redshift.create_redshift_idc_application(\n    IdcInstanceArn=arg_idc_instance_arn,\n    RedshiftIdcApplicationName=arg_redshift_idc_application_name,\n    IdcDisplayName=arg_idc_display_name,\n    IamRoleArn=arg_iam_role_arn)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\narg_idc_instance_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_redshift_idc_application_name = \"example-name-1\"\narg_idc_display_name = \"example-name-1\"\narg_iam_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_identity_namespace = \"example-1\"\narg_authorized_token_issuer_list = \"example-1\"\n\n# Use the existing redshift client to invoke `create_redshift_idc_application` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.create_redshift_idc_application(\n    IdcInstanceArn=arg_idc_instance_arn,\n    RedshiftIdcApplicationName=arg_redshift_idc_application_name,\n    IdcDisplayName=arg_idc_display_name,\n    IamRoleArn=arg_iam_role_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.create_redshift_idc_application",
+          [
+            "IdcInstanceArn",
+            "RedshiftIdcApplicationName",
+            "IdcDisplayName",
+            "IamRoleArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.95884418487549,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 301
+    }
+  }
+}

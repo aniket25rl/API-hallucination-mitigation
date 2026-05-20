@@ -1,0 +1,57 @@
+{
+  "task": {
+    "task_id": "aws_ec2_enable_vpc_classic_link_dns_support_06010_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.enable_vpc_classic_link_dns_support",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_vpc_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `enable_vpc_classic_link_dns_support` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_vpc_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `enable_vpc_classic_link_dns_support` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.enable_vpc_classic_link_dns_support(VpcId=arg_vpc_id)",
+    "completion_normalized": "ec2.enable_vpc_classic_link_dns_support(VpcId=arg_vpc_id)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_vpc_id = \"example-id-1\"\n\n# Use the existing ec2 client to invoke `enable_vpc_classic_link_dns_support` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.enable_vpc_classic_link_dns_support(VpcId=arg_vpc_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.enable_vpc_classic_link_dns_support",
+          [
+            "VpcId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.050491094589233,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 153
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.enable_vpc_classic_link_dns_support",
+        [
+          "VpcId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 11.051523208618164,
+    "backend": "ollama"
+  }
+}

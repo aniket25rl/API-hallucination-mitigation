@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_local_gateway_route_table_vpc_association_00070_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_local_gateway_route_table_vpc_association",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_vpc_association_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_local_gateway_route_table_vpc_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_vpc_association_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_local_gateway_route_table_vpc_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVPCAssociationId=arg_local_gateway_route_table_vpc_association_id, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVPCAssociationId=arg_local_gateway_route_table_vpc_association_id, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_vpc_association_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_local_gateway_route_table_vpc_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVPCAssociationId=arg_local_gateway_route_table_vpc_association_id, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.delete_local_gateway_route_table_vpc_association",
+          [
+            "LocalGatewayRouteTableVPCAssociationId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableVpcAssociationId'}",
+        "Invalid params for ec2.delete_local_gateway_route_table_vpc_association: {'LocalGatewayRouteTableVPCAssociationId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.073776960372925,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_local_gateway_route_table_vpc_association",
+        [
+          "LocalGatewayRouteTableVpcAssociationId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 23.754522800445557,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVpcAssociationId=arg_local_gateway_route_table_vpc_association_id, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVpcAssociationId=arg_local_gateway_route_table_vpc_association_id, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_local_gateway_route_table_vpc_association_id = \"example-id-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `delete_local_gateway_route_table_vpc_association` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_local_gateway_route_table_vpc_association(LocalGatewayRouteTableVpcAssociationId=arg_local_gateway_route_table_vpc_association_id, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_local_gateway_route_table_vpc_association",
+          [
+            "LocalGatewayRouteTableVpcAssociationId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.6784508228302,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 329
+    }
+  }
+}

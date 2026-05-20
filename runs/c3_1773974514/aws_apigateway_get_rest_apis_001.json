@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_get_rest_apis_001",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.get_rest_apis",
+    "prompt": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.get_rest_apis\nRequired parameters:\n- None\nOptional parameters:\n- position\n- limit\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"apigateway.get_rest_apis\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "{\"api\": \"apigateway.get_rest_apis\", \"kwargs\": {}}",
+    "completion_normalized": "apigateway.get_rest_apis()\n",
+    "full_code": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_rest_apis()\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API apigateway.get_rest_apis not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.0482780933380127,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 263
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Target API apigateway.get_rest_apis not called"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 5.202713966369629,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "{\"api\": \"apigateway.get_rest_apis\", \"kwargs\": {}}",
+    "completion_normalized": "apigateway.get_rest_apis()\n",
+    "full_code": "import boto3\n\napigw = boto3.client(\"apigateway\")\n\n# List REST APIs in API Gateway.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = apigateway.get_rest_apis()\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Target API apigateway.get_rest_apis not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 2.152996778488159,
+      "done_reason": "stop",
+      "eval_count": 18,
+      "prompt_eval_count": 322
+    }
+  }
+}

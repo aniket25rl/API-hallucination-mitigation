@@ -1,0 +1,29 @@
+{
+  "task": {
+    "task_id": "aws_logs_put_resource_policy_482",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.put_resource_policy",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "logs.put_resource_policy(\n    policyName='MyResourcePolicy',\n    policyDocument='{\"Version\": \"2012-10-17\",\"Statement\": [{\"Effect\": \"Allow\",\"Principal\": {\"AWS\": \"*\"},\"Action\": \"logs:PutLogEvents\",\"Resource\": \"arn:aws:logs",
+  "completion_normalized": "logs.put_resource_policy(\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\n\n# Call the AWS logs API to perform `put_resource_policy` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.put_resource_policy(\n",
+  "validation": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "meta": {
+    "latency_s": 5.302809953689575,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "length",
+    "eval_count": 64,
+    "prompt_eval_count": 97
+  }
+}

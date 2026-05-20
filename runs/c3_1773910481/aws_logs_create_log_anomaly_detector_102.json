@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "aws_logs_create_log_anomaly_detector_102",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.create_log_anomaly_detector",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c3",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.create_log_anomaly_detector\nRequired parameters:\n- logGroupArnList\nOptional parameters:\n- detectorName\n- evaluationFrequency\n- filterPattern\n- kmsKeyId\n- anomalyVisibilityTime\n- tags\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\n# OUTPUT FORMAT (STRICT JSON):\n# Output exactly one JSON object.\n# The JSON object must have exactly two keys: \"api\" and \"kwargs\".\n# \"api\" must be the exact target API string.\n# \"kwargs\" must be a JSON object mapping parameter names to Python expressions as strings.\n# Do not include markdown fences.\n# Do not include explanation.\n# Example:\n# {\"api\": \"logs.create_log_anomaly_detector\", \"kwargs\": {\"Bucket\": \"bucket\", \"Key\": \"key\"}}\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "```python\nlogs.create_log_anomaly_detector(logGroupArnList=log_group_arn_list)\n```",
+    "completion_normalized": "",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "No JSON object found in model output"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.001530170440674,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 365
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.02160096168518,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "```json\n{\n  \"api\": \"logs.create_log_anomaly_detector\",\n  \"kwargs\": {\n    \"logGroupArnList\": \"arn:aws:service:region:123456789012:resource/example\"\n  }\n}\n```",
+    "completion_normalized": "logs.create_log_anomaly_detector(logGroupArnList=arn:aws:service:region:123456789012:resource/example)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nlog_group_arn_list = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS logs API to perform `create_log_anomaly_detector` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.create_log_anomaly_detector(logGroupArnList=arn:aws:service:region:123456789012:resource/example)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 5.0192389488220215,
+      "done_reason": "stop",
+      "eval_count": 58,
+      "prompt_eval_count": 423
+    }
+  }
+}

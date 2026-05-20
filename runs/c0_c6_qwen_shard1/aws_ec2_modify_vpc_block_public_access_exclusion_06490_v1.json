@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpc_block_public_access_exclusion_06490_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpc_block_public_access_exclusion",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_exclusion_id = \"example-id-1\"\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_exclusion_id = \"example-id-1\"\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpc_block_public_access_exclusion(VpcBlockPublicAccessExclusionId=arg_exclusion_id, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.modify_vpc_block_public_access_exclusion(VpcBlockPublicAccessExclusionId=arg_exclusion_id, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_exclusion_id = \"example-id-1\"\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_block_public_access_exclusion(VpcBlockPublicAccessExclusionId=arg_exclusion_id, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_vpc_block_public_access_exclusion",
+          [
+            "VpcBlockPublicAccessExclusionId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.modify_vpc_block_public_access_exclusion: {'ExclusionId', 'InternetGatewayExclusionMode'}",
+        "Invalid params for ec2.modify_vpc_block_public_access_exclusion: {'VpcBlockPublicAccessExclusionId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.785140991210938,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 176
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_vpc_block_public_access_exclusion",
+        [
+          "ExclusionId",
+          "InternetGatewayExclusionMode",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 33.198797941207886,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.modify_vpc_block_public_access_exclusion(ExclusionId=arg_exclusion_id, InternetGatewayExclusionMode=arg_internet_gateway_exclusion_mode, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.modify_vpc_block_public_access_exclusion(ExclusionId=arg_exclusion_id, InternetGatewayExclusionMode=arg_internet_gateway_exclusion_mode, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_exclusion_id = \"example-id-1\"\narg_internet_gateway_exclusion_mode = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `modify_vpc_block_public_access_exclusion` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_block_public_access_exclusion(ExclusionId=arg_exclusion_id, InternetGatewayExclusionMode=arg_internet_gateway_exclusion_mode, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_vpc_block_public_access_exclusion",
+          [
+            "ExclusionId",
+            "InternetGatewayExclusionMode",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.410999059677124,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 329
+    }
+  }
+}

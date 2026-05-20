@@ -1,0 +1,36 @@
+{
+  "task": {
+    "task_id": "aws_ssm_put_parameter_047",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.put_parameter",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nvalue = \"example\"\n\n# Call the AWS ssm API to perform `put_parameter` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+  "completion_normalized": "ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+  "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\nname = \"example-name\"\nvalue = \"example\"\n\n# Call the AWS ssm API to perform `put_parameter` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ssm.put_parameter(Name=name, Value=value, Type='String')\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.put_parameter",
+        [
+          "Name",
+          "Value",
+          "Type"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9045188426971436,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 179
+  }
+}

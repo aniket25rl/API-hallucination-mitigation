@@ -1,0 +1,97 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_import_table_00892_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.import_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_s3_bucket_source = \"my-bucket-3\"\ninput_input_format = \"example-3\"\ninput_table_creation_parameters = \"example-3\"\ninput_client_token = \"example-3\"\ninput_input_format_options = \"example-3\"\n\n# Return the response from calling `import_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_s3_bucket_source = \"my-bucket-3\"\ninput_input_format = \"example-3\"\ninput_table_creation_parameters = \"example-3\"\ninput_client_token = \"example-3\"\ninput_input_format_options = \"example-3\"\n\n# Return the response from calling `import_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.import_table(S3Bucket=input_s3_bucket_source, InputFormat=input_input_format, TableCreationParameters=input_table_creation_parameters, ClientToken=input_client_token, InputFormatOptions=input_input_format_options)",
+    "completion_normalized": "dynamodb.import_table(S3Bucket=input_s3_bucket_source, InputFormat=input_input_format, TableCreationParameters=input_table_creation_parameters, ClientToken=input_client_token, InputFormatOptions=input_input_format_options)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_s3_bucket_source = \"my-bucket-3\"\ninput_input_format = \"example-3\"\ninput_table_creation_parameters = \"example-3\"\ninput_client_token = \"example-3\"\ninput_input_format_options = \"example-3\"\n\n# Return the response from calling `import_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.import_table(S3Bucket=input_s3_bucket_source, InputFormat=input_input_format, TableCreationParameters=input_table_creation_parameters, ClientToken=input_client_token, InputFormatOptions=input_input_format_options)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "dynamodb.import_table",
+          [
+            "S3Bucket",
+            "InputFormat",
+            "TableCreationParameters",
+            "ClientToken",
+            "InputFormatOptions"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for dynamodb.import_table: {'S3BucketSource'}",
+        "Invalid params for dynamodb.import_table: {'S3Bucket'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 24.740079879760742,
+      "done_reason": "stop",
+      "eval_count": 42,
+      "prompt_eval_count": 190
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.import_table",
+        [
+          "S3BucketSource",
+          "InputFormat",
+          "TableCreationParameters",
+          "ClientToken",
+          "InputFormatOptions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 48.65296816825867,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "dynamodb.import_table(S3BucketSource=input_s3_bucket_source, InputFormat=input_input_format, TableCreationParameters=input_table_creation_parameters, ClientToken=input_client_token, InputFormatOptions=input_input_format_options)",
+    "completion_normalized": "dynamodb.import_table(S3BucketSource=input_s3_bucket_source, InputFormat=input_input_format, TableCreationParameters=input_table_creation_parameters, ClientToken=input_client_token, InputFormatOptions=input_input_format_options)\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\ninput_s3_bucket_source = \"my-bucket-3\"\ninput_input_format = \"example-3\"\ninput_table_creation_parameters = \"example-3\"\ninput_client_token = \"example-3\"\ninput_input_format_options = \"example-3\"\n\n# Return the response from calling `import_table` on the AWS dynamodb client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.import_table(S3BucketSource=input_s3_bucket_source, InputFormat=input_input_format, TableCreationParameters=input_table_creation_parameters, ClientToken=input_client_token, InputFormatOptions=input_input_format_options)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.import_table",
+          [
+            "S3BucketSource",
+            "InputFormat",
+            "TableCreationParameters",
+            "ClientToken",
+            "InputFormatOptions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.910089015960693,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 393
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_store_image_task_431",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_store_image_task",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "ec2.create_image(\n    InstanceId=image_id,\n    Name='string',\n    Description='string',\n    NoReboot=True|False,\n    BlockDeviceMappings=[\n        {\n            'DeviceName': 'string',\n            '",
+    "completion_normalized": "ec2.create_image(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_image(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 5.24652099609375,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 251
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 9.739102363586426,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ec2.create_image(\n    InstanceId='i-1234567890abcdef0',\n    Name='String',\n    Description='String',\n    NoReboot=True|False,\n    BlockDeviceMappings=[",
+    "completion_normalized": "ec2.create_image(\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\nbucket = \"my-bucket\"\n\n# Call the AWS ec2 API to perform `create_store_image_task` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_image(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.491931200027466,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 320
+    }
+  }
+}

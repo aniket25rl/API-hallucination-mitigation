@@ -1,0 +1,62 @@
+{
+  "task": {
+    "task_id": "aws_rds_backtrack_db_cluster_00278_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.backtrack_db_cluster",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_backtrack_to = \"example-1\"\narg_force = \"example-1\"\narg_use_earliest_time_on_point_in_time_unavailable = \"example-1\"\n\n# Use the existing rds client to invoke `backtrack_db_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_backtrack_to = \"example-1\"\narg_force = \"example-1\"\narg_use_earliest_time_on_point_in_time_unavailable = \"example-1\"\n\n# Use the existing rds client to invoke `backtrack_db_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.backtrack_db_cluster(DBClusterIdentifier=arg_dbcluster_identifier, BacktrackTo=arg_backtrack_to, Force=arg_force, UseEarliestTimeOnPointInTimeUnavailable=arg_use_earliest_time_on_point_in_time_unavailable)",
+    "completion_normalized": "rds.backtrack_db_cluster(DBClusterIdentifier=arg_dbcluster_identifier, BacktrackTo=arg_backtrack_to, Force=arg_force, UseEarliestTimeOnPointInTimeUnavailable=arg_use_earliest_time_on_point_in_time_unavailable)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\narg_dbcluster_identifier = \"example-1\"\narg_backtrack_to = \"example-1\"\narg_force = \"example-1\"\narg_use_earliest_time_on_point_in_time_unavailable = \"example-1\"\n\n# Use the existing rds client to invoke `backtrack_db_cluster` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.backtrack_db_cluster(DBClusterIdentifier=arg_dbcluster_identifier, BacktrackTo=arg_backtrack_to, Force=arg_force, UseEarliestTimeOnPointInTimeUnavailable=arg_use_earliest_time_on_point_in_time_unavailable)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.backtrack_db_cluster",
+          [
+            "DBClusterIdentifier",
+            "BacktrackTo",
+            "Force",
+            "UseEarliestTimeOnPointInTimeUnavailable"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.433168888092041,
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 184
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.backtrack_db_cluster",
+        [
+          "DBClusterIdentifier",
+          "BacktrackTo",
+          "Force",
+          "UseEarliestTimeOnPointInTimeUnavailable"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 15.434137105941772,
+    "backend": "ollama"
+  }
+}

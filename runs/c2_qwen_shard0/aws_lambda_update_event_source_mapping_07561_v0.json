@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_lambda_update_event_source_mapping_07561_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.update_event_source_mapping",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nuuid = \"example-id-0\"\nfunction_name = \"my-function-0\"\nenabled = \"example-0\"\n\n# Call the AWS lambda API to perform `update_event_source_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: lambda.update_event_source_mapping\nRequired parameters:\n- UUID\nOptional parameters:\n- FunctionName\n- Enabled\n- BatchSize\n- FilterCriteria\n- MaximumBatchingWindowInSeconds\n- DestinationConfig\n- MaximumRecordAgeInSeconds\n- BisectBatchOnFunctionError\n- MaximumRetryAttempts\n- ParallelizationFactor\n- SourceAccessConfigurations\n- TumblingWindowInSeconds\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlam = boto3.client(\"lambda\")\n\nuuid = \"example-id-0\"\nfunction_name = \"my-function-0\"\nenabled = \"example-0\"\n\n# Call the AWS lambda API to perform `update_event_source_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.update_event_source_mapping(UUID=uuid, FunctionName=function_name, Enabled=enabled)",
+    "completion_normalized": "lam.update_event_source_mapping(UUID=uuid, FunctionName=function_name, Enabled=enabled)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\nuuid = \"example-id-0\"\nfunction_name = \"my-function-0\"\nenabled = \"example-0\"\n\n# Call the AWS lambda API to perform `update_event_source_mapping` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.update_event_source_mapping(UUID=uuid, FunctionName=function_name, Enabled=enabled)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.update_event_source_mapping",
+          [
+            "UUID",
+            "FunctionName",
+            "Enabled"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.133230209350586,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 280
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.update_event_source_mapping",
+        [
+          "UUID",
+          "FunctionName",
+          "Enabled"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.134572982788086,
+    "backend": "ollama"
+  }
+}

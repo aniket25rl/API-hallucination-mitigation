@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_fleet_039",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_fleet",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_configs = \"example\"\ntarget_capacity_specification = \"example\"\n\n# Call the AWS ec2 API to perform `create_fleet` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "```python\nec2.create_fleet(LaunchTemplateConfigs=[launch_template_configs], TargetCapacitySpecification=target_capacity_specification)\n```",
+  "completion_normalized": "ec2.create_fleet(LaunchTemplateConfigs=[launch_template_configs], TargetCapacitySpecification=target_capacity_specification)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nlaunch_template_configs = \"example\"\ntarget_capacity_specification = \"example\"\n\n# Call the AWS ec2 API to perform `create_fleet` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_fleet(LaunchTemplateConfigs=[launch_template_configs], TargetCapacitySpecification=target_capacity_specification)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_fleet",
+        [
+          "LaunchTemplateConfigs",
+          "TargetCapacitySpecification"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.9086956977844238,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 27,
+    "prompt_eval_count": 115
+  }
+}

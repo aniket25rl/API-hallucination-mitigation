@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_update_stack_set_07236_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.update_stack_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_template_body = b\"hello-3\"\n\n# Return the response from calling `update_stack_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_template_body = b\"hello-3\"\n\n# Return the response from calling `update_stack_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.update_stack_set(\n    StackSetName=input_stack_set_name,\n    Description=input_description,\n    TemplateBody=input_template_body.decode('utf-8')\n)",
+    "completion_normalized": "cloudformation.update_stack_set(\n    StackSetName=input_stack_set_name,\n    Description=input_description,\n    TemplateBody=input_template_body.decode('utf-8')\n)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_description = \"example description 3\"\ninput_template_body = b\"hello-3\"\n\n# Return the response from calling `update_stack_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.update_stack_set(\n    StackSetName=input_stack_set_name,\n    Description=input_description,\n    TemplateBody=input_template_body.decode('utf-8')\n)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.update_stack_set",
+          [
+            "StackSetName",
+            "Description",
+            "TemplateBody"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.584656953811646,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.update_stack_set",
+        [
+          "StackSetName",
+          "Description",
+          "TemplateBody"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 14.586962938308716,
+    "backend": "ollama"
+  }
+}

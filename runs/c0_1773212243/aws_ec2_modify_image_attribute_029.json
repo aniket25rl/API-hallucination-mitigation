@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_image_attribute_029",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_image_attribute",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_image_attribute` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "ec2.modify_image_attribute(ImageId=image_id, Attribute='launchPermission', Operations=[{'Add': [{'UserId': '123456789012'}]}])",
+  "completion_normalized": "ec2.modify_image_attribute(ImageId=image_id, Attribute='launchPermission', Operations=[{'Add': [{'UserId': '123456789012'}]}])\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nimage_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `modify_image_attribute` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.modify_image_attribute(ImageId=image_id, Attribute='launchPermission', Operations=[{'Add': [{'UserId': '123456789012'}]}])\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.modify_image_attribute",
+        [
+          "ImageId",
+          "Attribute",
+          "Operations"
+        ]
+      ]
+    ],
+    "issues": [
+      "Invalid params for ec2.modify_image_attribute: {'Operations'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.7611310482025146,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 40,
+    "prompt_eval_count": 107
+  }
+}

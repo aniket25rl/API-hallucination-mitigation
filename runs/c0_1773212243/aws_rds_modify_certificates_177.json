@@ -1,0 +1,38 @@
+{
+  "task": {
+    "task_id": "aws_rds_modify_certificates_177",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.modify_certificates",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\n\n# Call the AWS rds API to perform `modify_certificates` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "rds.modify_db_certificate(CertificateIdentifier='your-certificate-identifier', CertificateType='your-certificate-type')",
+  "completion_normalized": "rds.modify_db_certificate(CertificateIdentifier='your-certificate-identifier', CertificateType='your-certificate-type')\n",
+  "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\n\n# Call the AWS rds API to perform `modify_certificates` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = rds.modify_db_certificate(CertificateIdentifier='your-certificate-identifier', CertificateType='your-certificate-type')\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "rds.modify_db_certificate",
+        [
+          "CertificateIdentifier",
+          "CertificateType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: rds.modify_db_certificate",
+      "Target API rds.modify_certificates not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.9834091663360596,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 100
+  }
+}

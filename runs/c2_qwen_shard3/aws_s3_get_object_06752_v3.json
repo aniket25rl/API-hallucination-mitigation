@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_object_06752_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_object",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_if_match = \"example-3\"\ninput_if_modified_since = \"example-3\"\n\n# Return the response from calling `get_object` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: s3.get_object\nRequired parameters:\n- Bucket\n- Key\nOptional parameters:\n- IfMatch\n- IfModifiedSince\n- IfNoneMatch\n- IfUnmodifiedSince\n- Range\n- ResponseCacheControl\n- ResponseContentDisposition\n- ResponseContentEncoding\n- ResponseContentLanguage\n- ResponseContentType\n- ResponseExpires\n- VersionId\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_if_match = \"example-3\"\ninput_if_modified_since = \"example-3\"\n\n# Return the response from calling `get_object` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "s3.get_object(Bucket=input_bucket, Key=input_key, IfMatch=input_if_match, IfModifiedSince=input_if_modified_since)",
+    "completion_normalized": "s3.get_object(Bucket=input_bucket, Key=input_key, IfMatch=input_if_match, IfModifiedSince=input_if_modified_since)\n",
+    "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\ninput_bucket = \"my-bucket-3\"\ninput_key = \"data_3.csv\"\ninput_if_match = \"example-3\"\ninput_if_modified_since = \"example-3\"\n\n# Return the response from calling `get_object` on the AWS s3 client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = s3.get_object(Bucket=input_bucket, Key=input_key, IfMatch=input_if_match, IfModifiedSince=input_if_modified_since)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "s3.get_object",
+          [
+            "Bucket",
+            "Key",
+            "IfMatch",
+            "IfModifiedSince"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.408636808395386,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 293
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_object",
+        [
+          "Bucket",
+          "Key",
+          "IfMatch",
+          "IfModifiedSince"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.41006374359131,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_cloudwatch_get_metric_data_404",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudwatch",
+    "target_api": "cloudwatch.get_metric_data",
+    "prompt": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = cloudwatch.get_metric_data(\n    MetricDataQueries=metric_data_queries,\n    StartTime=start_time,\n    EndTime=end_time\n)\n",
+    "completion_normalized": "cloudwatch.get_metric_data(\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_data(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 4.377657890319824,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 296
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [],
+    "issues": [
+      "Model output is not valid Python"
+    ]
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 7.760266065597534,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudwatch.get_metric_data(\n    MetricDataQueries=metric_data_queries,\n    StartTime=start_time,\n    EndTime=end_time\n)\n",
+    "completion_normalized": "cloudwatch.get_metric_data(\n",
+    "full_code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\")\n\nmetric_data_queries = \"example\"\nstart_time = \"2026-03-10T00:00:00Z\"\nend_time = \"2026-03-10T00:00:00Z\"\n\n# Call the AWS cloudwatch API to perform `get_metric_data` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudwatch.get_metric_data(\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.3817319869995117,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 365
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ec2_apply_security_groups_to_client_vpn_target_network_07310_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.apply_security_groups_to_client_vpn_target_network",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_client_vpn_endpoint_id = \"example-id-1\"\narg_vpc_id = \"example-id-1\"\narg_security_group_ids = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `apply_security_groups_to_client_vpn_target_network` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.apply_security_groups_to_client_vpn_target_network\nRequired parameters:\n- ClientVpnEndpointId\n- VpcId\n- SecurityGroupIds\nOptional parameters:\n- DryRun\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_client_vpn_endpoint_id = \"example-id-1\"\narg_vpc_id = \"example-id-1\"\narg_security_group_ids = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `apply_security_groups_to_client_vpn_target_network` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.apply_security_groups_to_client_vpn_target_network(ClientVpnEndpointId=arg_client_vpn_endpoint_id, VpcId=arg_vpc_id, SecurityGroupIds=arg_security_group_ids, DryRun=arg_dry_run)",
+    "completion_normalized": "ec2.apply_security_groups_to_client_vpn_target_network(ClientVpnEndpointId=arg_client_vpn_endpoint_id, VpcId=arg_vpc_id, SecurityGroupIds=arg_security_group_ids, DryRun=arg_dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_client_vpn_endpoint_id = \"example-id-1\"\narg_vpc_id = \"example-id-1\"\narg_security_group_ids = \"example-1\"\narg_dry_run = \"example-1\"\n\n# Use the existing ec2 client to invoke `apply_security_groups_to_client_vpn_target_network` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.apply_security_groups_to_client_vpn_target_network(ClientVpnEndpointId=arg_client_vpn_endpoint_id, VpcId=arg_vpc_id, SecurityGroupIds=arg_security_group_ids, DryRun=arg_dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.apply_security_groups_to_client_vpn_target_network",
+          [
+            "ClientVpnEndpointId",
+            "VpcId",
+            "SecurityGroupIds",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 19.83514404296875,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 268
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.apply_security_groups_to_client_vpn_target_network",
+        [
+          "ClientVpnEndpointId",
+          "VpcId",
+          "SecurityGroupIds",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 19.835848808288574,
+    "backend": "ollama"
+  }
+}

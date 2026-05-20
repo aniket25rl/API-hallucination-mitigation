@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_patch_properties_032",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_patch_properties",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\noperating_system = \"example\"\nproperty = \"example\"\n\n# Call the AWS ssm API to perform `describe_patch_properties` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "attempt1": {
+    "completion_raw": "response = ssm.describe_patch_properties(OperatingSystem=[operating_system], Properties=[property])\n",
+    "completion_normalized": "ssm.describe_patch_properties(OperatingSystem=[operating_system], Properties=[property])\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\noperating_system = \"example\"\nproperty = \"example\"\n\n# Call the AWS ssm API to perform `describe_patch_properties` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_patch_properties(OperatingSystem=[operating_system], Properties=[property])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ssm.describe_patch_properties",
+          [
+            "OperatingSystem",
+            "Properties"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ssm.describe_patch_properties: {'Property'}",
+        "Invalid params for ssm.describe_patch_properties: {'Properties'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.885442018508911,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 245
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ssm.describe_patch_properties",
+        [
+          "OperatingSystem",
+          "Properties"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ssm.describe_patch_properties: {'Property'}",
+      "Invalid params for ssm.describe_patch_properties: {'Properties'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.886461019515991,
+    "backend": "ollama"
+  }
+}

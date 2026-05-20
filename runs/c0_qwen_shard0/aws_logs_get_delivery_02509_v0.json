@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_logs_get_delivery_02509_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.get_delivery",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nid = \"example-id-0\"\n\n# Call the AWS logs API to perform `get_delivery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nid = \"example-id-0\"\n\n# Call the AWS logs API to perform `get_delivery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.get_delivery(DeliveryId=id)",
+    "completion_normalized": "logs.get_delivery(DeliveryId=id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nid = \"example-id-0\"\n\n# Call the AWS logs API to perform `get_delivery` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.get_delivery(DeliveryId=id)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.get_delivery",
+          [
+            "DeliveryId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for logs.get_delivery: {'id'}",
+        "Invalid params for logs.get_delivery: {'DeliveryId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.15331506729126,
+      "done_reason": "stop",
+      "eval_count": 9,
+      "prompt_eval_count": 141
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.get_delivery",
+        [
+          "DeliveryId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.get_delivery: {'id'}",
+      "Invalid params for logs.get_delivery: {'DeliveryId'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.154184103012085,
+    "backend": "ollama"
+  }
+}

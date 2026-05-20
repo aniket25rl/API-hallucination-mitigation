@@ -1,0 +1,58 @@
+{
+  "task": {
+    "task_id": "aws_lambda_put_function_recursion_config_01668_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "lambda",
+    "target_api": "lambda.put_function_recursion_config",
+    "prompt": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_recursive_loop = \"example-3\"\n\n# Return the response from calling `put_function_recursion_config` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_recursive_loop = \"example-3\"\n\n# Return the response from calling `put_function_recursion_config` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "lam.put_function_recursion_config(FunctionName=input_function_name, RecursiveLoop=input_recursive_loop)",
+    "completion_normalized": "lam.put_function_recursion_config(FunctionName=input_function_name, RecursiveLoop=input_recursive_loop)\n",
+    "full_code": "import boto3\n\nlam = boto3.client(\"lambda\")\n\ninput_function_name = \"my-function-3\"\ninput_recursive_loop = \"example-3\"\n\n# Return the response from calling `put_function_recursion_config` on the AWS lambda client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = lam.put_function_recursion_config(FunctionName=input_function_name, RecursiveLoop=input_recursive_loop)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "lambda.put_function_recursion_config",
+          [
+            "FunctionName",
+            "RecursiveLoop"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.182092666625977,
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 158
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "lambda.put_function_recursion_config",
+        [
+          "FunctionName",
+          "RecursiveLoop"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "meta": {
+    "latency_s": 10.183308839797974,
+    "backend": "ollama"
+  }
+}

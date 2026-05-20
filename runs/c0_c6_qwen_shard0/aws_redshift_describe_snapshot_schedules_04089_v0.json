@@ -1,0 +1,83 @@
+{
+  "task": {
+    "task_id": "aws_redshift_describe_snapshot_schedules_04089_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "redshift",
+    "target_api": "redshift.describe_snapshot_schedules",
+    "prompt": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nschedule_identifier = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_snapshot_schedules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nschedule_identifier = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_snapshot_schedules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "redshift.describe_snapshot_schedules(SnapshotScheduleIdentifier=schedule_identifier)",
+    "completion_normalized": "redshift.describe_snapshot_schedules(SnapshotScheduleIdentifier=schedule_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nschedule_identifier = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_snapshot_schedules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_snapshot_schedules(SnapshotScheduleIdentifier=schedule_identifier)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "redshift.describe_snapshot_schedules",
+          [
+            "SnapshotScheduleIdentifier"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for redshift.describe_snapshot_schedules: {'SnapshotScheduleIdentifier'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 10.961671829223633,
+      "done_reason": "stop",
+      "eval_count": 15,
+      "prompt_eval_count": 154
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "redshift.describe_snapshot_schedules",
+        [
+          "ClusterIdentifier"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 25.81966996192932,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "redshift.describe_snapshot_schedules(ClusterIdentifier=cluster_identifier)",
+    "completion_normalized": "redshift.describe_snapshot_schedules(ClusterIdentifier=cluster_identifier)\n",
+    "full_code": "import boto3\n\nredshift = boto3.client(\"redshift\")\n\ncluster_identifier = \"example-0\"\nschedule_identifier = \"example-0\"\n\n# Call the AWS redshift API to perform `describe_snapshot_schedules` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = redshift.describe_snapshot_schedules(ClusterIdentifier=cluster_identifier)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "redshift.describe_snapshot_schedules",
+          [
+            "ClusterIdentifier"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 14.855742931365967,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 292
+    }
+  }
+}

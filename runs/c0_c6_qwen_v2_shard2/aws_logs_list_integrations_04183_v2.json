@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "aws_logs_list_integrations_04183_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.list_integrations",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name_prefix_val = \"logs/2/\"\nintegration_type_val = \"example-2\"\n\n# Write the boto3 client call for `list_integrations` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name_prefix_val = \"logs/2/\"\nintegration_type_val = \"example-2\"\n\n# Write the boto3 client call for `list_integrations` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.list_integrations(NamePrefix=integration_name_prefix_val, Type=integration_type_val)",
+    "completion_normalized": "logs.list_integrations(NamePrefix=integration_name_prefix_val, Type=integration_type_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name_prefix_val = \"logs/2/\"\nintegration_type_val = \"example-2\"\n\n# Write the boto3 client call for `list_integrations` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_integrations(NamePrefix=integration_name_prefix_val, Type=integration_type_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "logs.list_integrations",
+          [
+            "NamePrefix",
+            "Type"
+          ]
+        ]
+      ],
+      "issues": [
+        "Invalid params for logs.list_integrations: {'Type', 'NamePrefix'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.37108302116394,
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 159
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.list_integrations",
+        [
+          "integrationNamePrefix",
+          "integrationType"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 31.515095949172974,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "logs.list_integrations(integrationNamePrefix=integration_name_prefix_val, integrationType=integration_type_val)",
+    "completion_normalized": "logs.list_integrations(integrationNamePrefix=integration_name_prefix_val, integrationType=integration_type_val)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nintegration_name_prefix_val = \"logs/2/\"\nintegration_type_val = \"example-2\"\n\n# Write the boto3 client call for `list_integrations` in AWS logs. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.list_integrations(integrationNamePrefix=integration_name_prefix_val, integrationType=integration_type_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.list_integrations",
+          [
+            "integrationNamePrefix",
+            "integrationType"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.14177680015564,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 325
+    }
+  }
+}

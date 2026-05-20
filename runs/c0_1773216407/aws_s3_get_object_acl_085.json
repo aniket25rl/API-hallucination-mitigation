@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_get_object_acl_085",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.get_object_acl",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Call the AWS s3 API to perform `get_object_acl` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = s3.get_object_acl(Bucket=bucket, Key=key)\n",
+  "completion_normalized": "s3.get_object_acl(Bucket=bucket, Key=key)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Call the AWS s3 API to perform `get_object_acl` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.get_object_acl(Bucket=bucket, Key=key)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.get_object_acl",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8308937549591064,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 186
+  }
+}

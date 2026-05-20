@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_logs_update_anomaly_07465_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.update_anomaly",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nanomaly_id = \"example-id-0\"\npattern_id = \"example-id-0\"\n\n# Call the AWS logs API to perform `update_anomaly` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: logs.update_anomaly\nRequired parameters:\n- anomalyDetectorArn\nOptional parameters:\n- anomalyId\n- patternId\n- suppressionType\n- suppressionPeriod\n- baseline\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nanomaly_id = \"example-id-0\"\npattern_id = \"example-id-0\"\n\n# Call the AWS logs API to perform `update_anomaly` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "logs.update_anomaly(anomalyDetectorArn=anomaly_detector_arn, anomalyId=anomaly_id, patternId=pattern_id)",
+    "completion_normalized": "logs.update_anomaly(anomalyDetectorArn=anomaly_detector_arn, anomalyId=anomaly_id, patternId=pattern_id)\n",
+    "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nanomaly_detector_arn = \"arn:aws:service:region:123456789012:resource/example\"\nanomaly_id = \"example-id-0\"\npattern_id = \"example-id-0\"\n\n# Call the AWS logs API to perform `update_anomaly` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = logs.update_anomaly(anomalyDetectorArn=anomaly_detector_arn, anomalyId=anomaly_id, patternId=pattern_id)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "logs.update_anomaly",
+          [
+            "anomalyDetectorArn",
+            "anomalyId",
+            "patternId"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.36573600769043,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 261
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "logs.update_anomaly",
+        [
+          "anomalyDetectorArn",
+          "anomalyId",
+          "patternId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 20.36683702468872,
+    "backend": "ollama"
+  }
+}

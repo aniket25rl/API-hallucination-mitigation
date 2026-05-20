@@ -1,0 +1,61 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_documentation_version_02722_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_documentation_version",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_documentation_version = \"example-document-content\"\narg_stage_name = \"example-name-1\"\narg_description = \"example description 1\"\n\n# Use the existing apigateway client to invoke `create_documentation_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: apigateway.create_documentation_version\nRequired parameters:\n- restApiId\n- documentationVersion\nOptional parameters:\n- stageName\n- description\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_documentation_version = \"example-document-content\"\narg_stage_name = \"example-name-1\"\narg_description = \"example description 1\"\n\n# Use the existing apigateway client to invoke `create_documentation_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_documentation_version(restApiId=arg_rest_api_id, documentationVersion=arg_documentation_version, stageName=arg_stage_name, description=arg_description)",
+    "completion_normalized": "apigateway.create_documentation_version(restApiId=arg_rest_api_id, documentationVersion=arg_documentation_version, stageName=arg_stage_name, description=arg_description)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_rest_api_id = \"example-id-1\"\narg_documentation_version = \"example-document-content\"\narg_stage_name = \"example-name-1\"\narg_description = \"example description 1\"\n\n# Use the existing apigateway client to invoke `create_documentation_version` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_documentation_version(restApiId=arg_rest_api_id, documentationVersion=arg_documentation_version, stageName=arg_stage_name, description=arg_description)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "apigateway.create_documentation_version",
+          [
+            "restApiId",
+            "documentationVersion",
+            "stageName",
+            "description"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 22.526696920394897,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 253
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "apigateway.create_documentation_version",
+        [
+          "restApiId",
+          "documentationVersion",
+          "stageName",
+          "description"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 22.528058767318726,
+    "backend": "ollama"
+  }
+}

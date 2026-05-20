@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_logs_delete_delivery_source_012",
+    "tier": "A",
+    "provider": "aws",
+    "service": "logs",
+    "target_api": "logs.delete_delivery_source",
+    "prompt": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\n\n# Call the AWS logs API to perform `delete_delivery_source` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "logs.delete_delivery_source(DeliverySourceName=name)",
+  "completion_normalized": "logs.delete_delivery_source(DeliverySourceName=name)\n",
+  "full_code": "import boto3\n\nlogs = boto3.client(\"logs\")\n\nname = \"example-name\"\n\n# Call the AWS logs API to perform `delete_delivery_source` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = logs.delete_delivery_source(DeliverySourceName=name)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "logs.delete_delivery_source",
+        [
+          "DeliverySourceName"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for logs.delete_delivery_source: {'name'}",
+      "Invalid params for logs.delete_delivery_source: {'DeliverySourceName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.0645058155059814,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 11,
+    "prompt_eval_count": 103
+  }
+}

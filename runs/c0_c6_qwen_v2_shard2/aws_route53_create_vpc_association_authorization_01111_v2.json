@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_route53_create_vpc_association_authorization_01111_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "route53",
+    "target_api": "route53.create_vpc_association_authorization",
+    "prompt": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\nvpc_val = \"example-2\"\n\n# Write the boto3 client call for `create_vpc_association_authorization` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\nvpc_val = \"example-2\"\n\n# Write the boto3 client call for `create_vpc_association_authorization` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "route53.create_vpc_association_authorization(HostedZoneId=hosted_zone_id_val, VPCId=vpc_val)",
+    "completion_normalized": "route53.create_vpc_association_authorization(HostedZoneId=hosted_zone_id_val, VPCId=vpc_val)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\nvpc_val = \"example-2\"\n\n# Write the boto3 client call for `create_vpc_association_authorization` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_vpc_association_authorization(HostedZoneId=hosted_zone_id_val, VPCId=vpc_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "route53.create_vpc_association_authorization",
+          [
+            "HostedZoneId",
+            "VPCId"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for route53.create_vpc_association_authorization: {'VPC'}",
+        "Invalid params for route53.create_vpc_association_authorization: {'VPCId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 18.906198978424072,
+      "done_reason": "stop",
+      "eval_count": 30,
+      "prompt_eval_count": 170
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "route53.create_vpc_association_authorization",
+        [
+          "HostedZoneId",
+          "VPC"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 38.93543720245361,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "route53.create_vpc_association_authorization(HostedZoneId=hosted_zone_id_val, VPC=vpc_val)",
+    "completion_normalized": "route53.create_vpc_association_authorization(HostedZoneId=hosted_zone_id_val, VPC=vpc_val)\n",
+    "full_code": "import boto3\n\nroute53 = boto3.client(\"route53\")\n\nhosted_zone_id_val = \"example-id-2\"\nvpc_val = \"example-2\"\n\n# Write the boto3 client call for `create_vpc_association_authorization` in AWS route53. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = route53.create_vpc_association_authorization(HostedZoneId=hosted_zone_id_val, VPC=vpc_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "route53.create_vpc_association_authorization",
+          [
+            "HostedZoneId",
+            "VPC"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 20.027193069458008,
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 348
+    }
+  }
+}

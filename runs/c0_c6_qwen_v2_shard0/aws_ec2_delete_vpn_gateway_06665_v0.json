@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_ec2_delete_vpn_gateway_06665_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.delete_vpn_gateway",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpn_gateway_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `delete_vpn_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpn_gateway_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `delete_vpn_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.delete_vpn_gateway(VpnGatewayId=vpn_gateway_id, DryRun=dry_run)",
+    "completion_normalized": "ec2.delete_vpn_gateway(VpnGatewayId=vpn_gateway_id, DryRun=dry_run)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpn_gateway_id = \"example-id-0\"\ndry_run = \"example-0\"\n\n# Call the AWS ec2 API to perform `delete_vpn_gateway` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.delete_vpn_gateway(VpnGatewayId=vpn_gateway_id, DryRun=dry_run)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.delete_vpn_gateway",
+          [
+            "VpnGatewayId",
+            "DryRun"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.412168979644775,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 156
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.delete_vpn_gateway",
+        [
+          "VpnGatewayId",
+          "DryRun"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": false,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 15.41321325302124,
+    "backend": "ollama"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_update_login_profile_03584_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.update_login_profile",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_user_name = \"example-name-3\"\ninput_password = \"example-3\"\ninput_password_reset_required = \"example-3\"\n\n# Return the response from calling `update_login_profile` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_user_name = \"example-name-3\"\ninput_password = \"example-3\"\ninput_password_reset_required = \"example-3\"\n\n# Return the response from calling `update_login_profile` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.update_login_profile(UserName=input_user_name, Password=input_password, PasswordResetRequired=input_password_reset_required)",
+    "completion_normalized": "iam.update_login_profile(UserName=input_user_name, Password=input_password, PasswordResetRequired=input_password_reset_required)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ninput_user_name = \"example-name-3\"\ninput_password = \"example-3\"\ninput_password_reset_required = \"example-3\"\n\n# Return the response from calling `update_login_profile` on the AWS iam client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.update_login_profile(UserName=input_user_name, Password=input_password, PasswordResetRequired=input_password_reset_required)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.update_login_profile",
+          [
+            "UserName",
+            "Password",
+            "PasswordResetRequired"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 13.926512002944946,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 165
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.update_login_profile",
+        [
+          "UserName",
+          "Password",
+          "PasswordResetRequired"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 13.927258014678955,
+    "backend": "ollama"
+  }
+}

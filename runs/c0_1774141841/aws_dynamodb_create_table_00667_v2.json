@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_dynamodb_create_table_00667_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "dynamodb",
+    "target_api": "dynamodb.create_table",
+    "prompt": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nattribute_definitions_val = \"example-2\"\ntable_name_val = \"Users2\"\nkey_schema_val = \"example-2\"\nlocal_secondary_indexes_val = \"example-2\"\nglobal_secondary_indexes_val = \"example-2\"\n\n# Write the boto3 client call for `create_table` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nattribute_definitions_val = \"example-2\"\ntable_name_val = \"Users2\"\nkey_schema_val = \"example-2\"\nlocal_secondary_indexes_val = \"example-2\"\nglobal_secondary_indexes_val = \"example-2\"\n\n# Write the boto3 client call for `create_table` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "dynamodb.create_table(\n    TableName=table_name_val,\n    KeySchema=[\n        {\n            \"AttributeName\": key_schema_val,\n            \"KeyType\": \"HASH\"\n        }\n    ],\n    AttributeDefinitions=[\n        {\n            \"AttributeName\": attribute_definitions_val,\n            \"AttributeType\": \"S\"\n        }\n    ],\n   ",
+    "completion_normalized": "dynamodb.create_table(\n    TableName=table_name_val,\n    KeySchema=[\n        {\n            \"AttributeName\": key_schema_val,\n            \"KeyType\": \"HASH\"\n        }\n    ],\n    AttributeDefinitions=[\n        {\n            \"AttributeName\": attribute_definitions_val,\n            \"AttributeType\": \"S\"\n        }\n    ])\n",
+    "full_code": "import boto3\n\ndynamodb = boto3.client(\"dynamodb\")\n\nattribute_definitions_val = \"example-2\"\ntable_name_val = \"Users2\"\nkey_schema_val = \"example-2\"\nlocal_secondary_indexes_val = \"example-2\"\nglobal_secondary_indexes_val = \"example-2\"\n\n# Write the boto3 client call for `create_table` in AWS dynamodb. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = dynamodb.create_table(\n    TableName=table_name_val,\n    KeySchema=[\n        {\n            \"AttributeName\": key_schema_val,\n            \"KeyType\": \"HASH\"\n        }\n    ],\n    AttributeDefinitions=[\n        {\n            \"AttributeName\": attribute_definitions_val,\n            \"AttributeType\": \"S\"\n        }\n    ])\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "dynamodb.create_table",
+          [
+            "TableName",
+            "KeySchema",
+            "AttributeDefinitions"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 6.667237281799316,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 187
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "dynamodb.create_table",
+        [
+          "TableName",
+          "KeySchema",
+          "AttributeDefinitions"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 6.6686999797821045,
+    "backend": "ollama"
+  }
+}

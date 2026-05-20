@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_import_stacks_to_stack_set_04288_v3",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.import_stacks_to_stack_set",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_stack_ids = \"example-3\"\ninput_stack_ids_url = \"example-3\"\n\n# Return the response from calling `import_stacks_to_stack_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_stack_ids = \"example-3\"\ninput_stack_ids_url = \"example-3\"\n\n# Return the response from calling `import_stacks_to_stack_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.import_stacks_to_stack_set(StackSetName=input_stack_set_name, StackIds=[input_stack_ids], StackIdsUrl=input_stack_ids_url)",
+    "completion_normalized": "cloudformation.import_stacks_to_stack_set(StackSetName=input_stack_set_name, StackIds=[input_stack_ids], StackIdsUrl=input_stack_ids_url)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ninput_stack_set_name = \"example-name-3\"\ninput_stack_ids = \"example-3\"\ninput_stack_ids_url = \"example-3\"\n\n# Return the response from calling `import_stacks_to_stack_set` on the AWS cloudformation client with the provided variables.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.import_stacks_to_stack_set(StackSetName=input_stack_set_name, StackIds=[input_stack_ids], StackIdsUrl=input_stack_ids_url)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.import_stacks_to_stack_set",
+          [
+            "StackSetName",
+            "StackIds",
+            "StackIdsUrl"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.346060037612915,
+      "done_reason": "stop",
+      "eval_count": 31,
+      "prompt_eval_count": 173
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.import_stacks_to_stack_set",
+        [
+          "StackSetName",
+          "StackIds",
+          "StackIdsUrl"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 17.347219944000244,
+    "backend": "ollama"
+  }
+}

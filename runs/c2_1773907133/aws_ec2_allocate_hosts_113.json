@@ -1,0 +1,55 @@
+{
+  "task": {
+    "task_id": "aws_ec2_allocate_hosts_113",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.allocate_hosts",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\navailability_zone = \"example\"\n\n# Call the AWS ec2 API to perform `allocate_hosts` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.allocate_hosts\nRequired parameters:\n- AvailabilityZone\nOptional parameters:\n- InstanceFamily\n- TagSpecifications\n- HostRecovery\n- OutpostArn\n- HostMaintenance\n- AssetIds\n- AutoPlacement\n- ClientToken\n- InstanceType\n- Quantity\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\navailability_zone = \"example\"\n\n# Call the AWS ec2 API to perform `allocate_hosts` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "response = ec2.allocate_hosts(AvailabilityZone=availability_zone)\n",
+    "completion_normalized": "ec2.allocate_hosts(AvailabilityZone=availability_zone)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\navailability_zone = \"example\"\n\n# Call the AWS ec2 API to perform `allocate_hosts` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call (like s3.get_object(...)).\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.allocate_hosts(AvailabilityZone=availability_zone)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.allocate_hosts",
+          [
+            "AvailabilityZone"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "latency_s": 3.3822641372680664,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 361
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.allocate_hosts",
+        [
+          "AvailabilityZone"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 3.383035898208618,
+    "backend": "ollama"
+  }
+}

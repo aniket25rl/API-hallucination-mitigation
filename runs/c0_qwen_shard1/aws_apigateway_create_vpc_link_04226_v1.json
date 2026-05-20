@@ -1,0 +1,67 @@
+{
+  "task": {
+    "task_id": "aws_apigateway_create_vpc_link_04226_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "apigateway",
+    "target_api": "apigateway.create_vpc_link",
+    "prompt": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_target_arns = \"arn:aws:service:region:123456789012:resource/example\"\narg_description = \"example description 1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing apigateway client to invoke `create_vpc_link` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_target_arns = \"arn:aws:service:region:123456789012:resource/example\"\narg_description = \"example description 1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing apigateway client to invoke `create_vpc_link` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "apigateway.create_vpc_link(name=arg_name, target_arns=[arg_target_arns], description=arg_description, tags=arg_tags)",
+    "completion_normalized": "apigateway.create_vpc_link(name=arg_name, target_arns=[arg_target_arns], description=arg_description, tags=arg_tags)\n",
+    "full_code": "import boto3\n\napigateway = boto3.client(\"apigateway\")\n\narg_name = \"example-name-1\"\narg_target_arns = \"arn:aws:service:region:123456789012:resource/example\"\narg_description = \"example description 1\"\narg_tags = [{\"Key\": \"env\", \"Value\": \"dev\"}]\n\n# Use the existing apigateway client to invoke `create_vpc_link` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = apigateway.create_vpc_link(name=arg_name, target_arns=[arg_target_arns], description=arg_description, tags=arg_tags)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "apigateway.create_vpc_link",
+          [
+            "name",
+            "target_arns",
+            "description",
+            "tags"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for apigateway.create_vpc_link: {'targetArns'}",
+        "Invalid params for apigateway.create_vpc_link: {'target_arns'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.272600889205933,
+      "done_reason": "stop",
+      "eval_count": 34,
+      "prompt_eval_count": 206
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "apigateway.create_vpc_link",
+        [
+          "name",
+          "target_arns",
+          "description",
+          "tags"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for apigateway.create_vpc_link: {'targetArns'}",
+      "Invalid params for apigateway.create_vpc_link: {'target_arns'}"
+    ]
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.273836135864258,
+    "backend": "ollama"
+  }
+}

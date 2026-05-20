@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpn_tunnel_options_06421_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpn_tunnel_options",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpn_connection_id = \"example-id-0\"\nvpn_tunnel_outside_ip_address = \"example-0\"\ntunnel_options = \"example-0\"\ndry_run = \"example-0\"\nskip_tunnel_replacement = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_vpn_tunnel_options` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.modify_vpn_tunnel_options\nRequired parameters:\n- VpnConnectionId\n- VpnTunnelOutsideIpAddress\n- TunnelOptions\nOptional parameters:\n- DryRun\n- SkipTunnelReplacement\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpn_connection_id = \"example-id-0\"\nvpn_tunnel_outside_ip_address = \"example-0\"\ntunnel_options = \"example-0\"\ndry_run = \"example-0\"\nskip_tunnel_replacement = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_vpn_tunnel_options` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpn_tunnel_options(VpnConnectionId=vpn_connection_id, VpnTunnelOutsideIpAddress=vpn_tunnel_outside_ip_address, TunnelOptions=tunnel_options, DryRun=dry_run, SkipTunnelReplacement=skip_tunnel_replacement)",
+    "completion_normalized": "ec2.modify_vpn_tunnel_options(VpnConnectionId=vpn_connection_id, VpnTunnelOutsideIpAddress=vpn_tunnel_outside_ip_address, TunnelOptions=tunnel_options, DryRun=dry_run, SkipTunnelReplacement=skip_tunnel_replacement)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nvpn_connection_id = \"example-id-0\"\nvpn_tunnel_outside_ip_address = \"example-0\"\ntunnel_options = \"example-0\"\ndry_run = \"example-0\"\nskip_tunnel_replacement = \"example-0\"\n\n# Call the AWS ec2 API to perform `modify_vpn_tunnel_options` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpn_tunnel_options(VpnConnectionId=vpn_connection_id, VpnTunnelOutsideIpAddress=vpn_tunnel_outside_ip_address, TunnelOptions=tunnel_options, DryRun=dry_run, SkipTunnelReplacement=skip_tunnel_replacement)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_vpn_tunnel_options",
+          [
+            "VpnConnectionId",
+            "VpnTunnelOutsideIpAddress",
+            "TunnelOptions",
+            "DryRun",
+            "SkipTunnelReplacement"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.39774203300476,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 272
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_vpn_tunnel_options",
+        [
+          "VpnConnectionId",
+          "VpnTunnelOutsideIpAddress",
+          "TunnelOptions",
+          "DryRun",
+          "SkipTunnelReplacement"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.39865016937256,
+    "backend": "ollama"
+  }
+}

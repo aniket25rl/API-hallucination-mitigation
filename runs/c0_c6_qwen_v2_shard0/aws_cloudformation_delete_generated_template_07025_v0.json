@@ -1,0 +1,111 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_delete_generated_template_07025_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.delete_generated_template",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `delete_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `delete_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.delete_stack(StackName=generated_template_name)",
+    "completion_normalized": "cloudformation.delete_stack(StackName=generated_template_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `delete_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.delete_stack(StackName=generated_template_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.delete_stack",
+          [
+            "StackName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.delete_generated_template not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 11.206387042999268,
+      "done_reason": "stop",
+      "eval_count": 12,
+      "prompt_eval_count": 147
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.delete_generated_template",
+        [
+          "GeneratedTemplateName"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 42.22819495201111,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.delete_stack(StackName=generated_template_name)",
+    "completion_normalized": "cloudformation.delete_stack(StackName=generated_template_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `delete_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.delete_stack(StackName=generated_template_name)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.delete_stack",
+          [
+            "StackName"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.delete_generated_template not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.411405801773071,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 196
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudformation.delete_generated_template(GeneratedTemplateName=generated_template_name)",
+    "completion_normalized": "cloudformation.delete_generated_template(GeneratedTemplateName=generated_template_name)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\ngenerated_template_name = \"example-name-0\"\n\n# Call the AWS cloudformation API to perform `delete_generated_template` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.delete_generated_template(GeneratedTemplateName=generated_template_name)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.delete_generated_template",
+          [
+            "GeneratedTemplateName"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.60771107673645,
+      "done_reason": "stop",
+      "eval_count": 14,
+      "prompt_eval_count": 296
+    }
+  }
+}

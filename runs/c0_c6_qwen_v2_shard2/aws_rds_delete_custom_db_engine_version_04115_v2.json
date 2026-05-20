@@ -1,0 +1,88 @@
+{
+  "task": {
+    "task_id": "aws_rds_delete_custom_db_engine_version_04115_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.delete_custom_db_engine_version",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `delete_custom_db_engine_version` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `delete_custom_db_engine_version` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.delete_custom_db_engine_version(EngineName=engine_val, EngineVersion=engine_version_val)",
+    "completion_normalized": "rds.delete_custom_db_engine_version(EngineName=engine_val, EngineVersion=engine_version_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `delete_custom_db_engine_version` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_custom_db_engine_version(EngineName=engine_val, EngineVersion=engine_version_val)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "rds.delete_custom_db_engine_version",
+          [
+            "EngineName",
+            "EngineVersion"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for rds.delete_custom_db_engine_version: {'Engine'}",
+        "Invalid params for rds.delete_custom_db_engine_version: {'EngineName'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 17.50546884536743,
+      "done_reason": "stop",
+      "eval_count": 22,
+      "prompt_eval_count": 161
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.delete_custom_db_engine_version",
+        [
+          "Engine",
+          "EngineVersion"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 33.04986906051636,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "rds.delete_custom_db_engine_version(Engine=engine_val, EngineVersion=engine_version_val)",
+    "completion_normalized": "rds.delete_custom_db_engine_version(Engine=engine_val, EngineVersion=engine_version_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\nengine_val = \"example-2\"\nengine_version_val = \"example-2\"\n\n# Write the boto3 client call for `delete_custom_db_engine_version` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.delete_custom_db_engine_version(Engine=engine_val, EngineVersion=engine_version_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.delete_custom_db_engine_version",
+          [
+            "Engine",
+            "EngineVersion"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.54148817062378,
+      "done_reason": "stop",
+      "eval_count": 21,
+      "prompt_eval_count": 325
+    }
+  }
+}

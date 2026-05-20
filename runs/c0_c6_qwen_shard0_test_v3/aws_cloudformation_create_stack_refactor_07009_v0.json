@@ -1,0 +1,119 @@
+{
+  "task": {
+    "task_id": "aws_cloudformation_create_stack_refactor_07009_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "cloudformation",
+    "target_api": "cloudformation.create_stack_refactor",
+    "prompt": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example-0\"\ndescription = \"example description 0\"\nenable_stack_creation = \"example-0\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example-0\"\ndescription = \"example description 0\"\nenable_stack_creation = \"example-0\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "cloudformation.create_stack(StackName=stack_definitions, TemplateBody=description, Capabilities=[enable_stack_creation])",
+    "completion_normalized": "cloudformation.create_stack(StackName=stack_definitions, TemplateBody=description, Capabilities=[enable_stack_creation])\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example-0\"\ndescription = \"example description 0\"\nenable_stack_creation = \"example-0\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_stack(StackName=stack_definitions, TemplateBody=description, Capabilities=[enable_stack_creation])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.create_stack",
+          [
+            "StackName",
+            "TemplateBody",
+            "Capabilities"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.create_stack_refactor not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.3108971118927,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 163
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "cloudformation.create_stack_refactor",
+        [
+          "StackDefinitions",
+          "Description",
+          "EnableStackCreation"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "used_c6_repair": true,
+  "used_c6_deterministic_fix": false,
+  "meta": {
+    "latency_s": 12.102179050445557,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = cloudformation.create_stack(StackName=stack_definitions, TemplateBody=description, Capabilities=[enable_stack_creation])",
+    "completion_normalized": "cloudformation.create_stack(StackName=stack_definitions, TemplateBody=description, Capabilities=[enable_stack_creation])\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example-0\"\ndescription = \"example description 0\"\nenable_stack_creation = \"example-0\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_stack(StackName=stack_definitions, TemplateBody=description, Capabilities=[enable_stack_creation])\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "cloudformation.create_stack",
+          [
+            "StackName",
+            "TemplateBody",
+            "Capabilities"
+          ]
+        ]
+      ],
+      "issues": [
+        "Target API cloudformation.create_stack_refactor not called"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 3.889388084411621,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 212
+    }
+  },
+  "attempt3_repair": {
+    "completion_raw": "cloudformation.create_stack_refactor(StackDefinitions=stack_definitions, Description=description, EnableStackCreation=enable_stack_creation)",
+    "completion_normalized": "cloudformation.create_stack_refactor(StackDefinitions=stack_definitions, Description=description, EnableStackCreation=enable_stack_creation)\n",
+    "full_code": "import boto3\n\ncloudformation = boto3.client(\"cloudformation\")\n\nstack_definitions = \"example-0\"\ndescription = \"example description 0\"\nenable_stack_creation = \"example-0\"\n\n# Call the AWS cloudformation API to perform `create_stack_refactor` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = cloudformation.create_stack_refactor(StackDefinitions=stack_definitions, Description=description, EnableStackCreation=enable_stack_creation)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "cloudformation.create_stack_refactor",
+          [
+            "StackDefinitions",
+            "Description",
+            "EnableStackCreation"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 4.898845195770264,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 336
+    }
+  }
+}

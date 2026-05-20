@@ -1,0 +1,90 @@
+{
+  "task": {
+    "task_id": "aws_ec2_modify_vpc_endpoint_connection_notification_00261_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.modify_vpc_endpoint_connection_notification",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_id = \"example-id-0\"\ndry_run = \"example-0\"\nconnection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `modify_vpc_endpoint_connection_notification` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_id = \"example-id-0\"\ndry_run = \"example-0\"\nconnection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `modify_vpc_endpoint_connection_notification` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.modify_vpc_endpoint_connection_notification(\n    VpcEndpointConnectionNotificationId=connection_notification_id,\n    DryRun=dry_run,\n    ConnectionNotificationArn=connection_notification_arn\n)",
+    "completion_normalized": "ec2.modify_vpc_endpoint_connection_notification(\n    VpcEndpointConnectionNotificationId=connection_notification_id,\n    DryRun=dry_run,\n    ConnectionNotificationArn=connection_notification_arn\n)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_id = \"example-id-0\"\ndry_run = \"example-0\"\nconnection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `modify_vpc_endpoint_connection_notification` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_endpoint_connection_notification(\n    VpcEndpointConnectionNotificationId=connection_notification_id,\n    DryRun=dry_run,\n    ConnectionNotificationArn=connection_notification_arn\n)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.modify_vpc_endpoint_connection_notification",
+          [
+            "VpcEndpointConnectionNotificationId",
+            "DryRun",
+            "ConnectionNotificationArn"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.modify_vpc_endpoint_connection_notification: {'ConnectionNotificationId'}",
+        "Invalid params for ec2.modify_vpc_endpoint_connection_notification: {'VpcEndpointConnectionNotificationId'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.409595012664795,
+      "done_reason": "stop",
+      "eval_count": 40,
+      "prompt_eval_count": 188
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.modify_vpc_endpoint_connection_notification",
+        [
+          "ConnectionNotificationId",
+          "DryRun",
+          "ConnectionNotificationArn"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 41.760300159454346,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.modify_vpc_endpoint_connection_notification(ConnectionNotificationId=connection_notification_id, DryRun=dry_run, ConnectionNotificationArn=connection_notification_arn)",
+    "completion_normalized": "ec2.modify_vpc_endpoint_connection_notification(ConnectionNotificationId=connection_notification_id, DryRun=dry_run, ConnectionNotificationArn=connection_notification_arn)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nconnection_notification_id = \"example-id-0\"\ndry_run = \"example-0\"\nconnection_notification_arn = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Call the AWS ec2 API to perform `modify_vpc_endpoint_connection_notification` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.modify_vpc_endpoint_connection_notification(ConnectionNotificationId=connection_notification_id, DryRun=dry_run, ConnectionNotificationArn=connection_notification_arn)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.modify_vpc_endpoint_connection_notification",
+          [
+            "ConnectionNotificationId",
+            "DryRun",
+            "ConnectionNotificationArn"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.347954273223877,
+      "done_reason": "stop",
+      "eval_count": 32,
+      "prompt_eval_count": 347
+    }
+  }
+}

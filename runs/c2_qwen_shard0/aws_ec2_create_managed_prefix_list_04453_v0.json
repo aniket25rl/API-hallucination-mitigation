@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_managed_prefix_list_04453_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_managed_prefix_list",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nprefix_list_name = \"example-name-0\"\nmax_entries = \"example-0\"\naddress_family = \"example-0\"\ndry_run = \"example-0\"\nentries = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_managed_prefix_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ec2.create_managed_prefix_list\nRequired parameters:\n- PrefixListName\n- MaxEntries\n- AddressFamily\nOptional parameters:\n- DryRun\n- Entries\n- TagSpecifications\n- ClientToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nec2 = boto3.client(\"ec2\")\n\nprefix_list_name = \"example-name-0\"\nmax_entries = \"example-0\"\naddress_family = \"example-0\"\ndry_run = \"example-0\"\nentries = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_managed_prefix_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_managed_prefix_list(PrefixListName=prefix_list_name, MaxEntries=max_entries, AddressFamily=address_family, DryRun=dry_run, Entries=entries)",
+    "completion_normalized": "ec2.create_managed_prefix_list(PrefixListName=prefix_list_name, MaxEntries=max_entries, AddressFamily=address_family, DryRun=dry_run, Entries=entries)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nprefix_list_name = \"example-name-0\"\nmax_entries = \"example-0\"\naddress_family = \"example-0\"\ndry_run = \"example-0\"\nentries = \"example-0\"\n\n# Call the AWS ec2 API to perform `create_managed_prefix_list` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_managed_prefix_list(PrefixListName=prefix_list_name, MaxEntries=max_entries, AddressFamily=address_family, DryRun=dry_run, Entries=entries)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ec2.create_managed_prefix_list",
+          [
+            "PrefixListName",
+            "MaxEntries",
+            "AddressFamily",
+            "DryRun",
+            "Entries"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 23.706345081329346,
+      "done_reason": "stop",
+      "eval_count": 37,
+      "prompt_eval_count": 262
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ec2.create_managed_prefix_list",
+        [
+          "PrefixListName",
+          "MaxEntries",
+          "AddressFamily",
+          "DryRun",
+          "Entries"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 23.707560062408447,
+    "backend": "ollama"
+  }
+}

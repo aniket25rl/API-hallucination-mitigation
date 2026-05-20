@@ -1,0 +1,96 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_spot_datafeed_subscription_05386_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_spot_datafeed_subscription",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_bucket = \"my-bucket-1\"\narg_dry_run = \"example-1\"\narg_prefix = \"logs/1/\"\n\n# Use the existing ec2 client to invoke `create_spot_datafeed_subscription` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_bucket = \"my-bucket-1\"\narg_dry_run = \"example-1\"\narg_prefix = \"logs/1/\"\n\n# Use the existing ec2 client to invoke `create_spot_datafeed_subscription` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ec2.create_spot_datafeed_subscription(S3Bucket=arg_bucket, DryRun=arg_dry_run, Prefix=arg_prefix)",
+    "completion_normalized": "ec2.create_spot_datafeed_subscription(S3Bucket=arg_bucket, DryRun=arg_dry_run, Prefix=arg_prefix)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_bucket = \"my-bucket-1\"\narg_dry_run = \"example-1\"\narg_prefix = \"logs/1/\"\n\n# Use the existing ec2 client to invoke `create_spot_datafeed_subscription` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_spot_datafeed_subscription(S3Bucket=arg_bucket, DryRun=arg_dry_run, Prefix=arg_prefix)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_spot_datafeed_subscription",
+          [
+            "S3Bucket",
+            "DryRun",
+            "Prefix"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_spot_datafeed_subscription: {'Bucket'}",
+        "Invalid params for ec2.create_spot_datafeed_subscription: {'S3Bucket'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 15.151515007019043,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 167
+    }
+  },
+  "final": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_spot_datafeed_subscription",
+        [
+          "S3Bucket",
+          "DryRun",
+          "Prefix"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.create_spot_datafeed_subscription: {'Bucket'}",
+      "Invalid params for ec2.create_spot_datafeed_subscription: {'S3Bucket'}"
+    ]
+  },
+  "used_retry": false,
+  "used_c6_repair": true,
+  "meta": {
+    "latency_s": 27.52836775779724,
+    "backend": "ollama"
+  },
+  "attempt3_repair": {
+    "completion_raw": "ec2.create_spot_datafeed_subscription(S3Bucket=arg_bucket, DryRun=arg_dry_run, Prefix=arg_prefix)",
+    "completion_normalized": "ec2.create_spot_datafeed_subscription(S3Bucket=arg_bucket, DryRun=arg_dry_run, Prefix=arg_prefix)\n",
+    "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\narg_bucket = \"my-bucket-1\"\narg_dry_run = \"example-1\"\narg_prefix = \"logs/1/\"\n\n# Use the existing ec2 client to invoke `create_spot_datafeed_subscription` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ec2.create_spot_datafeed_subscription(S3Bucket=arg_bucket, DryRun=arg_dry_run, Prefix=arg_prefix)\n",
+    "validation": {
+      "ok": false,
+      "calls": [
+        [
+          "ec2.create_spot_datafeed_subscription",
+          [
+            "S3Bucket",
+            "DryRun",
+            "Prefix"
+          ]
+        ]
+      ],
+      "issues": [
+        "Missing required params for ec2.create_spot_datafeed_subscription: {'Bucket'}",
+        "Invalid params for ec2.create_spot_datafeed_subscription: {'S3Bucket'}"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 12.374588966369629,
+      "done_reason": "stop",
+      "eval_count": 28,
+      "prompt_eval_count": 306
+    }
+  }
+}

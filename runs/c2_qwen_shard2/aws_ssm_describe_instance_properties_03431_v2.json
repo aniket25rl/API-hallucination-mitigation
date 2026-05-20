@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "aws_ssm_describe_instance_properties_03431_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ssm",
+    "target_api": "ssm.describe_instance_properties",
+    "prompt": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_property_filter_list_val = \"example-2\"\nfilters_with_operator_val = \"example-2\"\n\n# Write the boto3 client call for `describe_instance_properties` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: ssm.describe_instance_properties\nRequired parameters:\n- None\nOptional parameters:\n- InstancePropertyFilterList\n- FiltersWithOperator\n- MaxResults\n- NextToken\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_property_filter_list_val = \"example-2\"\nfilters_with_operator_val = \"example-2\"\n\n# Write the boto3 client call for `describe_instance_properties` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "ssm.describe_instance_properties(InstancePropertyFilterList=[{'Key': 'example-2', 'Values': ['example-2']}], FiltersWithOperator=[{'Key': 'example-2', 'Values': ['example-2'], 'Operator': 'example-2'}], MaxResults=10, Next",
+    "completion_normalized": "ssm.describe_instance_properties(InstancePropertyFilterList=[{'Key': 'example-2', 'Values': ['example-2']}], FiltersWithOperator=[{'Key': 'example-2', 'Values': ['example-2'], 'Operator': 'example-2'}], MaxResults=10, Next)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_property_filter_list_val = \"example-2\"\nfilters_with_operator_val = \"example-2\"\n\n# Write the boto3 client call for `describe_instance_properties` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_instance_properties(InstancePropertyFilterList=[{'Key': 'example-2', 'Values': ['example-2']}], FiltersWithOperator=[{'Key': 'example-2', 'Values': ['example-2'], 'Operator': 'example-2'}], MaxResults=10, Next)\n",
+    "validation": {
+      "ok": false,
+      "calls": [],
+      "issues": [
+        "Model output is not valid Python"
+      ]
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.05154299736023,
+      "done_reason": "length",
+      "eval_count": 64,
+      "prompt_eval_count": 239
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "ssm.describe_instance_properties",
+        [
+          "InstancePropertyFilterList",
+          "MaxResults"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": true,
+  "meta": {
+    "latency_s": 52.83037281036377,
+    "backend": "ollama"
+  },
+  "attempt2": {
+    "completion_raw": "response = ssm.describe_instance_properties(InstancePropertyFilterList=[{'Key': 'example-2', 'Values': ['example-2'], 'Option': 'Equal'}], MaxResults=10)",
+    "completion_normalized": "ssm.describe_instance_properties(InstancePropertyFilterList=[{'Key': 'example-2', 'Values': ['example-2'], 'Option': 'Equal'}], MaxResults=10)\n",
+    "full_code": "import boto3\n\nssm = boto3.client(\"ssm\")\n\ninstance_property_filter_list_val = \"example-2\"\nfilters_with_operator_val = \"example-2\"\n\n# Write the boto3 client call for `describe_instance_properties` in AWS ssm. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ssm.describe_instance_properties(InstancePropertyFilterList=[{'Key': 'example-2', 'Values': ['example-2'], 'Option': 'Equal'}], MaxResults=10)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "ssm.describe_instance_properties",
+          [
+            "InstancePropertyFilterList",
+            "MaxResults"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 27.77651309967041,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 288
+    }
+  }
+}

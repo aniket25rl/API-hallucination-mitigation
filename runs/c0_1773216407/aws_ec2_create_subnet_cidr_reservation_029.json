@@ -1,0 +1,39 @@
+{
+  "task": {
+    "task_id": "aws_ec2_create_subnet_cidr_reservation_029",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.create_subnet_cidr_reservation",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\ncidr = \"example\"\nreservation_type = \"example\"\n\n# Call the AWS ec2 API to perform `create_subnet_cidr_reservation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = ec2.create_subnet_cidr_reservation(SubnetId=subnet_id, CidrReservationName=cidr, ReservationType=reservation_type)\n",
+  "completion_normalized": "ec2.create_subnet_cidr_reservation(SubnetId=subnet_id, CidrReservationName=cidr, ReservationType=reservation_type)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nsubnet_id = \"example-id\"\ncidr = \"example\"\nreservation_type = \"example\"\n\n# Call the AWS ec2 API to perform `create_subnet_cidr_reservation` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.create_subnet_cidr_reservation(SubnetId=subnet_id, CidrReservationName=cidr, ReservationType=reservation_type)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.create_subnet_cidr_reservation",
+        [
+          "SubnetId",
+          "CidrReservationName",
+          "ReservationType"
+        ]
+      ]
+    ],
+    "issues": [
+      "Missing required params for ec2.create_subnet_cidr_reservation: {'Cidr'}",
+      "Invalid params for ec2.create_subnet_cidr_reservation: {'CidrReservationName'}"
+    ]
+  },
+  "meta": {
+    "latency_s": 2.779874086380005,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 46,
+    "prompt_eval_count": 201
+  }
+}

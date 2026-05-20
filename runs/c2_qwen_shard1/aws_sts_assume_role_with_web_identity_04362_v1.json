@@ -1,0 +1,63 @@
+{
+  "task": {
+    "task_id": "aws_sts_assume_role_with_web_identity_04362_v1",
+    "tier": "A",
+    "provider": "aws",
+    "service": "sts",
+    "target_api": "sts.assume_role_with_web_identity",
+    "prompt": "import boto3\n\nsts = boto3.client(\"sts\")\n\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_role_session_name = \"example-name-1\"\narg_web_identity_token = \"example-1\"\narg_provider_id = \"example-id-1\"\narg_policy_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sts client to invoke `assume_role_with_web_identity` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: sts.assume_role_with_web_identity\nRequired parameters:\n- RoleArn\n- RoleSessionName\n- WebIdentityToken\nOptional parameters:\n- ProviderId\n- PolicyArns\n- Policy\n- DurationSeconds\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nsts = boto3.client(\"sts\")\n\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_role_session_name = \"example-name-1\"\narg_web_identity_token = \"example-1\"\narg_provider_id = \"example-id-1\"\narg_policy_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sts client to invoke `assume_role_with_web_identity` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "sts.assume_role_with_web_identity(RoleArn=arg_role_arn, RoleSessionName=arg_role_session_name, WebIdentityToken=arg_web_identity_token, ProviderId=arg_provider_id, PolicyArns=arg_policy_arns)",
+    "completion_normalized": "sts.assume_role_with_web_identity(RoleArn=arg_role_arn, RoleSessionName=arg_role_session_name, WebIdentityToken=arg_web_identity_token, ProviderId=arg_provider_id, PolicyArns=arg_policy_arns)\n",
+    "full_code": "import boto3\n\nsts = boto3.client(\"sts\")\n\narg_role_arn = \"arn:aws:service:region:123456789012:resource/example\"\narg_role_session_name = \"example-name-1\"\narg_web_identity_token = \"example-1\"\narg_provider_id = \"example-id-1\"\narg_policy_arns = \"arn:aws:service:region:123456789012:resource/example\"\n\n# Use the existing sts client to invoke `assume_role_with_web_identity` with the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = sts.assume_role_with_web_identity(RoleArn=arg_role_arn, RoleSessionName=arg_role_session_name, WebIdentityToken=arg_web_identity_token, ProviderId=arg_provider_id, PolicyArns=arg_policy_arns)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "sts.assume_role_with_web_identity",
+          [
+            "RoleArn",
+            "RoleSessionName",
+            "WebIdentityToken",
+            "ProviderId",
+            "PolicyArns"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 25.026947021484375,
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 314
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "sts.assume_role_with_web_identity",
+        [
+          "RoleArn",
+          "RoleSessionName",
+          "WebIdentityToken",
+          "ProviderId",
+          "PolicyArns"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 25.028411865234375,
+    "backend": "ollama"
+  }
+}

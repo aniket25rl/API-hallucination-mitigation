@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_s3_delete_object_tagging_231",
+    "tier": "A",
+    "provider": "aws",
+    "service": "s3",
+    "target_api": "s3.delete_object_tagging",
+    "prompt": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Call the AWS s3 API to perform `delete_object_tagging` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "response = s3.delete_object_tagging(Bucket=bucket, Key=key)\n",
+  "completion_normalized": "s3.delete_object_tagging(Bucket=bucket, Key=key)\n",
+  "full_code": "import boto3\n\ns3 = boto3.client(\"s3\")\n\nbucket = \"my-bucket\"\nkey = \"data.csv\"\n\n# Call the AWS s3 API to perform `delete_object_tagging` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = s3.delete_object_tagging(Bucket=bucket, Key=key)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "s3.delete_object_tagging",
+        [
+          "Bucket",
+          "Key"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.8594138622283936,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 24,
+    "prompt_eval_count": 186
+  }
+}

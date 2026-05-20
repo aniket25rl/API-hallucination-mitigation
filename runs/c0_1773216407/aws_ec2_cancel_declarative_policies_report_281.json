@@ -1,0 +1,37 @@
+{
+  "task": {
+    "task_id": "aws_ec2_cancel_declarative_policies_report_281",
+    "tier": "A",
+    "provider": "aws",
+    "service": "ec2",
+    "target_api": "ec2.cancel_declarative_policies_report",
+    "prompt": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nreport_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `cancel_declarative_policies_report` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "completion_raw": "response = ec2.cancel_report_job(ReportJobId=report_id)\n",
+  "completion_normalized": "ec2.cancel_report_job(ReportJobId=report_id)\n",
+  "full_code": "import boto3\n\nec2 = boto3.client(\"ec2\")\n\nreport_id = \"example-id\"\n\n# Call the AWS ec2 API to perform `cancel_declarative_policies_report` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ec2.cancel_report_job(ReportJobId=report_id)\n",
+  "validation": {
+    "ok": false,
+    "calls": [
+      [
+        "ec2.cancel_report_job",
+        [
+          "ReportJobId"
+        ]
+      ]
+    ],
+    "issues": [
+      "Non-existent API: ec2.cancel_report_job",
+      "Target API ec2.cancel_declarative_policies_report not called"
+    ]
+  },
+  "meta": {
+    "latency_s": 1.8440437316894531,
+    "backend": "ollama",
+    "model": "deepseek-coder:6.7b",
+    "done_reason": "stop",
+    "eval_count": 21,
+    "prompt_eval_count": 181
+  }
+}

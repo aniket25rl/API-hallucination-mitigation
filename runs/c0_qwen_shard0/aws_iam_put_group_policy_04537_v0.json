@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_iam_put_group_policy_04537_v0",
+    "tier": "A",
+    "provider": "aws",
+    "service": "iam",
+    "target_api": "iam.put_group_policy",
+    "prompt": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\npolicy_name = \"example-name-0\"\npolicy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS iam API to perform `put_group_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "condition": "c0",
+  "prompt_used": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\npolicy_name = \"example-name-0\"\npolicy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS iam API to perform `put_group_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "iam.put_group_policy(GroupName=group_name, PolicyName=policy_name, PolicyDocument=policy_document)",
+    "completion_normalized": "iam.put_group_policy(GroupName=group_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+    "full_code": "import boto3\n\niam = boto3.client(\"iam\")\n\ngroup_name = \"example-name-0\"\npolicy_name = \"example-name-0\"\npolicy_document = \"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\": []}\"\n\n# Call the AWS iam API to perform `put_group_policy` using the variables above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = iam.put_group_policy(GroupName=group_name, PolicyName=policy_name, PolicyDocument=policy_document)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "iam.put_group_policy",
+          [
+            "GroupName",
+            "PolicyName",
+            "PolicyDocument"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 16.973640203475952,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 175
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "iam.put_group_policy",
+        [
+          "GroupName",
+          "PolicyName",
+          "PolicyDocument"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 16.97473406791687,
+    "backend": "ollama"
+  }
+}

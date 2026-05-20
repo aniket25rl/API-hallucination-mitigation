@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "aws_rds_create_db_instance_read_replica_01831_v2",
+    "tier": "A",
+    "provider": "aws",
+    "service": "rds",
+    "target_api": "rds.create_db_instance_read_replica",
+    "prompt": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_instance_read_replica` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+    "freq_bucket": "low"
+  },
+  "condition": "c2",
+  "prompt_used": "# API CONTRACT\nTarget API: rds.create_db_instance_read_replica\nRequired parameters:\n- DBInstanceIdentifier\nOptional parameters:\n- SourceDBInstanceIdentifier\n- DBInstanceClass\n- AvailabilityZone\n- Port\n- MultiAZ\n- AutoMinorVersionUpgrade\n- Iops\n- OptionGroupName\n- DBParameterGroupName\n- PubliclyAccessible\n- Tags\n- DBSubnetGroupName\n- ...\nRules:\n- Call exactly the target API above.\n- Include every required parameter.\n- Do not invent parameter names.\n- Output exactly one Python expression for the RHS of response =\n\nimport boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_instance_read_replica` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = ",
+  "attempt1": {
+    "completion_raw": "rds.create_db_instance_read_replica(DBInstanceIdentifier=dbinstance_identifier_val, SourceDBInstanceIdentifier=source_dbinstance_identifier_val, DBInstanceClass=dbinstance_class_val)",
+    "completion_normalized": "rds.create_db_instance_read_replica(DBInstanceIdentifier=dbinstance_identifier_val, SourceDBInstanceIdentifier=source_dbinstance_identifier_val, DBInstanceClass=dbinstance_class_val)\n",
+    "full_code": "import boto3\n\nrds = boto3.client(\"rds\")\n\ndbinstance_identifier_val = \"i-0123456789abc002\"\nsource_dbinstance_identifier_val = \"i-0123456789abc002\"\ndbinstance_class_val = \"example-2\"\n\n# Write the boto3 client call for `create_db_instance_read_replica` in AWS rds. Use the variables defined above.\n# OUTPUT FORMAT (STRICT):\n# - Output exactly ONE Python expression (the RHS of `response =`).\n# - The expression must be a single boto3 client method call.\n# - Output must end with ')'.\n# - Do NOT write `response =` again.\n# - No explanation, no markdown fences, no comments, no extra text.\nresponse = rds.create_db_instance_read_replica(DBInstanceIdentifier=dbinstance_identifier_val, SourceDBInstanceIdentifier=source_dbinstance_identifier_val, DBInstanceClass=dbinstance_class_val)\n",
+    "validation": {
+      "ok": true,
+      "calls": [
+        [
+          "rds.create_db_instance_read_replica",
+          [
+            "DBInstanceIdentifier",
+            "SourceDBInstanceIdentifier",
+            "DBInstanceClass"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    "meta": {
+      "backend": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "latency_s": 26.305964946746826,
+      "done_reason": "stop",
+      "eval_count": 36,
+      "prompt_eval_count": 321
+    }
+  },
+  "final": {
+    "ok": true,
+    "calls": [
+      [
+        "rds.create_db_instance_read_replica",
+        [
+          "DBInstanceIdentifier",
+          "SourceDBInstanceIdentifier",
+          "DBInstanceClass"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "used_retry": false,
+  "meta": {
+    "latency_s": 26.307185173034668,
+    "backend": "ollama"
+  }
+}

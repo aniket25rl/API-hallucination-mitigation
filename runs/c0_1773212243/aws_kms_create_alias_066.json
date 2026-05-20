@@ -1,0 +1,35 @@
+{
+  "task": {
+    "task_id": "aws_kms_create_alias_066",
+    "tier": "A",
+    "provider": "aws",
+    "service": "kms",
+    "target_api": "kms.create_alias",
+    "prompt": "import boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name\"\ntarget_key_id = \"example-id\"\n\n# Call the AWS kms API to perform `create_alias` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = ",
+    "freq_bucket": "high"
+  },
+  "completion_raw": "kms.create_alias(AliasName=alias_name, TargetKeyId=target_key_id)",
+  "completion_normalized": "kms.create_alias(AliasName=alias_name, TargetKeyId=target_key_id)\n",
+  "full_code": "import boto3\n\nkms = boto3.client(\"kms\")\n\nalias_name = \"example-name\"\ntarget_key_id = \"example-id\"\n\n# Call the AWS kms API to perform `create_alias` using the variables above.\n# IMPORTANT: Output exactly ONE Python expression for the RHS of `response =`.\n# Do NOT write `response =` again. No explanation, no fences, no comments.\nresponse = kms.create_alias(AliasName=alias_name, TargetKeyId=target_key_id)\n",
+  "validation": {
+    "ok": true,
+    "calls": [
+      [
+        "kms.create_alias",
+        [
+          "AliasName",
+          "TargetKeyId"
+        ]
+      ]
+    ],
+    "issues": []
+  },
+  "meta": {
+    "latency_s": 1.5955703258514404,
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "done_reason": "stop",
+    "eval_count": 18,
+    "prompt_eval_count": 113
+  }
+}
